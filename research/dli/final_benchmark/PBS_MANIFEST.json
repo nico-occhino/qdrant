@@ -684,16 +684,127 @@
     "workload": "W4",
     "seed": 20261201,
     "walltime": "06:00:00",
-    "status": "submitted"
+    "status": "completed 2026-11-28 (exit 0, COMPLETE.json)"
    },
    {
     "job": "26086842.pbs-m1.metacentrum.cz",
     "workload": "W5",
     "seed": 20261201,
     "walltime": "06:00:00",
-    "status": "submitted"
+    "status": "completed 2026-11-28 (exit 0, COMPLETE.json)"
    }
   ],
-  "arms": "submitted per completed plan; IDs in local sweep-submissions.log, copied here when complete"
+  "arms": [
+   {
+    "job": "26087196.pbs-m1.metacentrum.cz",
+    "workload": "W5",
+    "seed": 20261201,
+    "arm": "E1",
+    "cfg": null,
+    "walltime": "12:00:00",
+    "plan_job": "26086842",
+    "submitted_utc": "2026-11-28T17:11:40Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26087197.pbs-m1.metacentrum.cz",
+    "workload": "W5",
+    "seed": 20261201,
+    "arm": "DLI-best",
+    "cfg": null,
+    "walltime": "12:00:00",
+    "plan_job": "26086842",
+    "submitted_utc": "2026-11-28T17:11:40Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26087198.pbs-m1.metacentrum.cz",
+    "workload": "W5",
+    "seed": 20261201,
+    "arm": "S-LMI",
+    "cfg": 10000,
+    "walltime": "24:00:00",
+    "plan_job": "26086842",
+    "submitted_utc": "2026-11-28T17:11:40Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26087199.pbs-m1.metacentrum.cz",
+    "workload": "W5",
+    "seed": 20261201,
+    "arm": "IVF",
+    "cfg": 10000,
+    "walltime": "24:00:00",
+    "plan_job": "26086842",
+    "submitted_utc": "2026-11-28T17:11:40Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26087200.pbs-m1.metacentrum.cz",
+    "workload": "W5",
+    "seed": 20261201,
+    "arm": "HNSW",
+    "cfg": 16,
+    "walltime": "12:00:00",
+    "plan_job": "26086842",
+    "submitted_utc": "2026-11-28T17:11:40Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26088935.pbs-m1.metacentrum.cz",
+    "workload": "W4",
+    "seed": 20261201,
+    "arm": "E1",
+    "cfg": null,
+    "walltime": "12:00:00",
+    "plan_job": "26086841",
+    "submitted_utc": "2026-11-28T17:31:41Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26088937.pbs-m1.metacentrum.cz",
+    "workload": "W4",
+    "seed": 20261201,
+    "arm": "DLI-best",
+    "cfg": null,
+    "walltime": "12:00:00",
+    "plan_job": "26086841",
+    "submitted_utc": "2026-11-28T17:31:41Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26088938.pbs-m1.metacentrum.cz",
+    "workload": "W4",
+    "seed": 20261201,
+    "arm": "S-LMI",
+    "cfg": 10000,
+    "walltime": "24:00:00",
+    "plan_job": "26086841",
+    "submitted_utc": "2026-11-28T17:31:41Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26088940.pbs-m1.metacentrum.cz",
+    "workload": "W4",
+    "seed": 20261201,
+    "arm": "IVF",
+    "cfg": 10000,
+    "walltime": "24:00:00",
+    "plan_job": "26086841",
+    "submitted_utc": "2026-11-28T17:31:41Z",
+    "status": "submitted"
+   },
+   {
+    "job": "26088941.pbs-m1.metacentrum.cz",
+    "workload": "W4",
+    "seed": 20261201,
+    "arm": "HNSW",
+    "cfg": 16,
+    "walltime": "12:00:00",
+    "plan_job": "26086841",
+    "submitted_utc": "2026-11-28T17:31:41Z",
+    "status": "submitted"
+   }
+  ]
  }
 }
