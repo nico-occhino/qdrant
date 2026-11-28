@@ -83,3 +83,14 @@ and peak memory.
 - **The pilot is complete (2026-11-28).** W3 at 500 (26082645) completed with all gates passing. All 9 runs bracket
   0.90 in every batch and panel, with Stage A wall time of 0.04–0.65 h. The choice is unchanged: b_max = 500
   (`evidence/pilot-mlp-final.json`). The archive is `Research-Results/2026-11-28-cli-pilot-mlp/` (verified).
+
+## 9. Result: the C-CLI b_max choice (2026-11-28; validation data only, rule as §4, addendum A1)
+- **The choice: C-CLI b_max = 500.** Mean validation W@0.90 (G1) on W1 batches 1–20, with every candidate attaining
+  in every batch: 500 → **5,085**, 1,000 → 7,296, 2,000 → 11,889.
+  - **The jobs.** 26086853–26086861; all 9 gates pass, and all bracket 0.90 in every batch and panel.
+  - **Wall time.** Stage A takes 0.07–1.68 h per run.
+  - **Evidence.** `evidence/pilot-ccli-final.json`; the archive is `Research-Results/2026-11-28-cli-pilot-ccli/`
+    (verified).
+- **The same edge-of-grid limitation** applies as for CLI (§8).
+- **Descriptive only, not an estimand.** At the same b_max on the same validation data, C-CLI's mean W1 W@0.90 is
+  5,085 against CLI's 11,783. The comparison belongs to the primary.
