@@ -80,3 +80,6 @@ and peak memory.
 - **CLI-I** uses b_max = 500. C-CLI takes its own choice from the addendum-A1 pilot.
 - **Erratum.** §1's spec pin read `a2261ddde`, a transcription error. The frozen spec commit is
   `2261ddded71a438baccd1aa1858d6ebe5a80a382`, and its SHA-256 `8ad6afc0…` is unchanged.
+- **The pilot is complete (2026-11-28).** W3 at 500 (26082645) completed with all gates passing. All 9 runs bracket
+  0.90 in every batch and panel, with Stage A wall time of 0.04–0.65 h. The choice is unchanged: b_max = 500
+  (`evidence/pilot-mlp-final.json`). The archive is `Research-Results/2026-11-28-cli-pilot-mlp/` (verified).
