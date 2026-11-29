@@ -1,0 +1,103 @@
+{
+ "mode": "primary",
+ "runs": [
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W3-20261201-DLI-best-26079707.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W3-20261201.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W3-20261201-E1-26079706.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W3-20261201.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W3-20261201-HNSW-16-26079710.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W3-20261201.json",
+   "cfg": 16
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W3-20261201-IVF-10000-26079709.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W3-20261201.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W3-20261201-S-LMI-10000-26079708.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W3-20261201.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W4-20261201-DLI-best-26088937.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W4-20261201.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W4-20261201-E1-26088935.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W4-20261201.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W4-20261201-HNSW-16-26088941.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W4-20261201.json",
+   "cfg": 16
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W5-20261201-DLI-best-26087197.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W5-20261201.json"
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W5-20261201-E1-26087196.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W5-20261201.json"
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W5-20261201-HNSW-16-26087200.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W5-20261201.json",
+   "cfg": 16
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W5-20261201-IVF-10000-26087199.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W5-20261201.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "~/research-admin/tmp-analysis/fb-primary-W5-20261201-S-LMI-10000-26087198.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/tmp-analysis/plans/W5-20261201.json",
+   "cfg": 10000
+  }
+ ]
+}
