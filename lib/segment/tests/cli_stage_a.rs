@@ -209,6 +209,8 @@ fn cli_stage_a_plan() {
     drop(bytes);
     let mut params = CliParams::thesis(b_max, routing, signal);
     params.threads = std::env::var("CLI_THREADS").map_or(8, |v| v.parse().unwrap());
+    // CLI_SEED (default 42, spec §6): only for descriptive seed-variability diagnostics.
+    params.seed = std::env::var("CLI_SEED").map_or(42, |v| v.parse().unwrap());
     // CLI_REPLAY: "v3" (default, 2% of live) or "v2" (⌊n_init / 20⌋, the rule of the first centroid control).
     params.replay_permille = match std::env::var("CLI_REPLAY").as_deref().unwrap_or("v3") {
         "v3" => Some(20),

@@ -120,6 +120,8 @@ fn cli_stage_b_plan() {
     };
     let mut params = CliParams::thesis(b_max, routing, signal);
     params.threads = std::env::var("CLI_THREADS").map_or(8, |v| v.parse().unwrap());
+    // CLI_SEED (default 42, spec §6): only for descriptive seed-variability diagnostics.
+    params.seed = std::env::var("CLI_SEED").map_or(42, |v| v.parse().unwrap());
     let seg_dir = work.join("segment");
     let mut seg = shell_segment(&seg_dir);
     let mut op = 0u64;
