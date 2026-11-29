@@ -64,14 +64,19 @@
 ## 4. Where DLI's claimed strengths lie, and what our data say
 - **What the prior theses rest DLI's case on.** Memory footprint, and insert/delete throughput or "balance"
   [ES abstract, §4.7; SP Conclusion].
-- **What our primary leaves out.** It does not measure memory or update throughput as estimands. It does record
-  ingest and maintenance time per batch.
-- **What that time shows.** In the stage-2 selection pilot (`RESULTS_SELECTION_STAGE2.md`), W3's ingest, meaning
-  writes plus index build, totalled **0.07–0.08 h for E1 and DLI-best**, against **12.0 h for S-LMI and 8.7 h for
-  IVF**. That is two orders of magnitude.
+- **What our primary adds.** Neither is a preregistered estimand, but both are now reported descriptively from the
+  primary runs ([RESULTS_PRIMARY.md](RESULTS_PRIMARY.md) §4).
+  - **Maintenance per batch:** E1 and DLI-best about 6–17 s; HNSW 10–23 s; S-LMI and IVF, rebuilt every batch,
+    470–2,750 s. That is 55–200× the DLI arms, consistent with the stage-2 pilot (0.07–0.08 h of W3 ingest for the
+    DLI arms against 12.0 h for S-LMI and 8.7 h for IVF).
+  - **Index overhead (estimated from final topology):** the DLI arms about 5–8 B per live point, S-LMI 10–14 B, IVF
+    35–60 B, HNSW about 140 B.
+- **Agreement with the prior theses.** Sommerová reports HNSW's memory growing to 14 GB under deletes
+  [ES Table 4.9]; our estimate puts HNSW's index structure at 20–25× the DLI's. The prior theses' memory figures are
+  process-level; ours estimate the index structure only, so only the direction is comparable, not the GB values.
 - **So the honest summary is a trade-off.**
-  - **Static rebuilding** buys 4–15× cheaper searches with about 100–170× more index maintenance.
-  - **DLI** buys cheap maintenance with more search work.
+  - **Static rebuilding** buys 4–15× cheaper searches with about 55–200× more index maintenance.
+  - **DLI** buys cheap maintenance and the smallest index with more search work.
   - **This matches the prior theses' "balance" framing,** now with both sides measured on the same workloads.
 
 ## 5. Answer to "did we fail?"
