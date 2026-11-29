@@ -1,0 +1,86 @@
+# The final benchmark against the prior FI MU theses (Sommerová 2026, Plhák 2026)
+
+**Status: draft (2026-11-29).** It compares the partial primary results ([RESULTS_PRIMARY.md](RESULTS_PRIMARY.md),
+`e657df435`) with:
+- **E. Sommerová**, *Temporally Dynamic Learned Index for Similarity Search over Complex Data*, MSc thesis, FI MU,
+  2026: the DLI framework that our E1 reproduces. Cited as [ES §/Table].
+- **Š. Plhák**, *A High-Performance Dynamic Learned Index for Complex Data in Rust*, MSc thesis, FI MU, 2026: the
+  Rust DLI. Cited as [SP §].
+
+## 1. How each work measures
+| | Sommerová | Plhák | This thesis (Qdrant primary) |
+|---|---|---|---|
+| Data | LAION2B-10M and others, up to 100M | LAION-5B 10M/100M, Deep1B, VIBE | SISAP23 LAION CLIP-768, 1M, 20 batches |
+| Search setting | fixed n_candidates = 50K for DLI and LMI; IVFFlat nprobe matched to 50K; HNSW efSearch = 100 [ES §4.1.3–4.1.5] | fixed n_candidates = 50K [SP §5.2.2] | **matched recall**: vectors scored to reach Recall@30 = 0.90 (W@0.90), first crossing; R@30 at 50K secondary |
+| What is reported | average recall, QPS, inserts/s, deletes/s and memory [ES Tables 4.8–4.9] | recall, QPS, build time, IPS, DPS and memory [SP §5.2] | work at matched recall, latency at that point, per batch, with paired bootstrap CIs and two-seed replication |
+| Static LMI baseline | LMI rebuilt **every 4 batches**, 11,110 buckets [ES §4.1.3] | LMI **retrained incrementally** from the first batch [SP §5.2.2] | S-LMI **rebuilt every batch** (10,000 buckets, chosen by pilot) |
+| HNSW | Faiss, M = 16, soft deletes by filtering [ES §4.1.3] | — | Qdrant native HNSW, m = 16, ef swept |
+| IVF | Faiss IVFFlat, nlist = √\|first batch\| | Faiss IVFFlat | Qdrant-native centroid routing, 10,000 buckets, rebuilt every batch |
+
+- **The main methodological difference.** At a fixed nominal budget, recall and work move together. Whole-bucket
+  selection lets real work exceed the budget, and each index reaches a different recall there.
+  - **What we hold fixed instead.** Recall, so that search cost can be compared directly.
+  - **What it is not.** A better or worse method. It answers a narrower question.
+
+## 2. Where the results agree
+1. **A rebuilt static LMI searches more efficiently than DLI.**
+   - **Sommerová:** her periodically rebuilt LMI has the highest recall at the same 50K budget in every scenario.
+     For example, Insert-only is 96.65 against DLI OPT's 92.18, and Shift-M 90.28 against 68.78 [ES Table 4.8].
+     Under deletes it is 96.72–98.84 against 92.27–96.35 [ES Table 4.9].
+   - **Ours:** DLI-best needs **4–15×** S-LMI's work to reach 0.90 (W1, W2, W3, W5).
+   - **The difference.** Our S-LMI is rebuilt every batch, a stronger baseline than every 4 batches.
+2. **IVF beats DLI on search quality.**
+   - **Plhák:** "IVFFlat attains the highest recall overall" and "IVFFlat maintains a better recall" [SP §5.2.1];
+     under drift, IVFFlat 0.77–0.95 against DLI 0.48–0.60 [SP §5.2.2].
+   - **Sommerová:** IVFFlat's recall is at or above DLI OPT's in every scenario [ES Tables 4.8–4.9].
+   - **Ours:** DLI-best needs **9–35×** IVF's work.
+3. **HNSW is the fastest searcher on insert-only data.**
+   - **Sommerová:** HNSW QPS is about 8–18× DLI OPT's [ES Table 4.8].
+   - **Ours:** DLI-best needs about 27× HNSW's work on W1, and is slower in latency.
+4. **HNSW degrades under deletes.**
+   - **Sommerová:** HNSW recall falls to 84.64 under constant inserts and deletes (CI/RD), against 96.35 for DLI OPT
+     [ES Table 4.9], and its memory grows to 14 GB.
+   - **Ours:** HNSW's work rises from about 600 (insert-only) to 4,100–5,900 at 10–100% deletes. DLI-best's gap to
+     HNSW shrinks from 27× to 1.3–4×.
+5. **DLI is more fragile under shift and OOD queries.**
+   - **Sommerová:** Shift-OOD recall is 53.63 for DLI OPT, against 83.94 for LMI [ES Table 4.8], and she names OOD
+     sensitivity as open [ES §5.0.1].
+   - **Ours:** under Shift, DLI-best's advantage over E1 is smallest on the drifting-cluster panel (R = 0.933, not
+     supported), and the work ratio to S-LMI and IVF is largest on Shift.
+
+## 3. What is new here
+1. **DLI-best improves on Sommerová's E1, and the improvement replicates.** It needs **0.65–0.83×** E1's work on the
+   uniform and delete workloads, on both seeds where both exist, and 0.84–0.93× under Shift.
+   - **What it is.** The two prior theses tune within Sommerová's design space; DLI-best is a new combination of
+     threshold rebuild, consolidation and proportional allocation.
+   - **How it was tested.** Preregistered and replicated.
+2. **The comparison at matched recall, with CIs and replication.** This quantifies the gaps that the prior theses
+   show only at a fixed budget: 4–35× the work of rebuilt or partition baselines.
+3. **The delete-rate sweep (0, 10, 50, 100%).** Deletes lower the work of partition indexes and raise HNSW's. Neither
+   prior thesis varies the delete rate continuously.
+4. **Two native integrations.** The comparison runs inside Qdrant, and a cross-engine replication runs in
+   PostgreSQL. With shared routers and topology, the engines agree to ≤ 0.1 pp (Q4).
+
+## 4. Where DLI's claimed strengths lie, and what our data say
+- **What the prior theses rest DLI's case on.** Memory footprint, and insert/delete throughput or "balance"
+  [ES abstract, §4.7; SP Conclusion].
+- **What our primary leaves out.** It does not measure memory or update throughput as estimands. It does record
+  ingest and maintenance time per batch.
+- **What that time shows.** In the stage-2 selection pilot (`RESULTS_SELECTION_STAGE2.md`), W3's ingest, meaning
+  writes plus index build, totalled **0.07–0.08 h for E1 and DLI-best**, against **12.0 h for S-LMI and 8.7 h for
+  IVF**. That is two orders of magnitude.
+- **So the honest summary is a trade-off.**
+  - **Static rebuilding** buys 4–15× cheaper searches with about 100–170× more index maintenance.
+  - **DLI** buys cheap maintenance with more search work.
+  - **This matches the prior theses' "balance" framing,** now with both sides measured on the same workloads.
+
+## 5. Answer to "did we fail?"
+**No.**
+- **The preregistered hypothesis held, and replicated.** DLI-best improves on E1.
+- **The finding about baselines is negative, but expected.** At matched recall, dynamic learned indexes are not
+  competitive with rebuilt static or partition indexes for search cost. That agrees with, and sharpens, what both
+  prior theses report in their own tables at a fixed budget.
+- **What was refuted is a stronger claim than either prior thesis made.** Neither claimed that DLI out-searches
+  IVF or a rebuilt LMI at equal recall.
+- **The defensible position.** DLI's value is cheap, incremental maintenance. Its cost is search work. This thesis
+  is the first to measure both, at matched recall, in a production vector database.
