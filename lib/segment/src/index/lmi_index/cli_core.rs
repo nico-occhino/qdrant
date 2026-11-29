@@ -731,6 +731,21 @@ impl<V: CliVectors> CliCore<V> {
     /// Spec §1: whole buckets by logit (ties by lower id) until the live candidates reach each budget. Returns, per
     /// budget (ascending), the vectors scored and the top `k` ids by cosine (ties by lower id).
     pub fn search(&self, query: &[f32], budgets: &[usize], k: usize) -> Vec<(usize, Vec<u32>)> {
+        self.search_scored(query, budgets, k, &|_| true)
+            .into_iter()
+            .map(|(n, top)| (n, top.into_iter().map(|(id, _)| id).collect()))
+            .collect()
+    }
+
+    /// As `search`, with scores, and with an extra visibility test applied before a candidate consumes budget or is
+    /// scored (spec v2 §0; Stage B passes Qdrant's id-tracker and storage deletion flags).
+    pub fn search_scored(
+        &self,
+        query: &[f32],
+        budgets: &[usize],
+        k: usize,
+        visible: &dyn Fn(u32) -> bool,
+    ) -> Vec<(usize, Vec<(u32, f32)>)> {
         let z = self.logits(query);
         let mut order: Vec<usize> = (0..z.len()).collect();
         order.sort_by(|&a, &b| z[b].total_cmp(&z[a]).then(a.cmp(&b)));
@@ -741,11 +756,11 @@ impl<V: CliVectors> CliCore<V> {
             let mut v = scored.to_vec();
             v.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
             v.truncate(k);
-            v.into_iter().map(|(_, id)| id).collect::<Vec<_>>()
+            v.into_iter().map(|(s, id)| (id, s)).collect::<Vec<_>>()
         };
         for b in order {
             for &id in &self.buckets[b] {
-                if self.live[id as usize] && self.assign[id as usize] == b as u32 {
+                if self.live[id as usize] && self.assign[id as usize] == b as u32 && visible(id) {
                     scored.push((dot(query, &*self.vectors.row(id)), id));
                 }
             }
@@ -762,6 +777,23 @@ impl<V: CliVectors> CliCore<V> {
             bi += 1;
         }
         out
+    }
+
+    /// Stage B: Qdrant deletes never reach the vector index (CLI_QDRANT_DESIGN.md F2). Before maintenance, every id
+    /// the core still holds as live but that is no longer `visible` is deleted, so censuses are live counts.
+    /// Returns the number removed.
+    pub fn sync_visibility(&mut self, visible: &dyn Fn(u32) -> bool) -> usize {
+        let gone: Vec<u32> =
+            (0..self.live.len() as u32).filter(|&id| self.live[id as usize] && !visible(id)).collect();
+        for &id in &gone {
+            self.unplace(id);
+        }
+        gone.len()
+    }
+
+    /// Live ids (ascending), for G2 reconciliation with the segment.
+    pub fn live_ids(&self) -> Vec<u32> {
+        (0..self.live.len() as u32).filter(|&id| self.live[id as usize]).collect()
     }
 
     pub fn buckets(&self) -> usize {

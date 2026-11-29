@@ -2256,7 +2256,9 @@ impl VectorDataConfig {
         let is_index_appendable = match self.index {
             Indexes::Plain {} => true,
             Indexes::Hnsw(_) => false,
-            Indexes::Lmi {} | Indexes::LmiTrained(_) => false,
+            // CLI Stage B: the LMI shell hosts Jakubík's mutable CLI on an appendable segment (cli-research only).
+            Indexes::Lmi {} => cfg!(all(feature = "cli-research", feature = "lmi-training")),
+            Indexes::LmiTrained(_) => false,
         };
         let is_storage_appendable = match self.storage_type {
             VectorStorageType::Memory => true,

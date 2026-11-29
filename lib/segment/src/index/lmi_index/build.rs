@@ -45,7 +45,7 @@ pub(super) fn record_profile(mut value: serde_json::Value) {
     }
 }
 
-fn eligible_offsets<'a>(
+pub(super) fn eligible_offsets<'a>(
     tracker: &'a impl IdTrackerRead,
     storage: &'a impl VectorStorageRead,
     end: PointOffsetType,

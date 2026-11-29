@@ -453,6 +453,16 @@ impl StorageSegmentEntry for Segment {
             .values()
             .filter_map(|v| v.quantized_vectors.borrow().as_ref().map(|q| q.flusher()))
             .collect();
+        // CLI Stage B: CLI states hosted in LMI shells, captured with the other flushers.
+        #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+        let cli_payloads: Vec<(std::path::PathBuf, u64, Vec<u8>)> = self
+            .vector_data
+            .values()
+            .filter_map(|v| match &*v.vector_index.borrow() {
+                crate::index::VectorIndexEnum::Lmi(l) => l.cli_flush_payload(),
+                _ => None,
+            })
+            .collect();
         let mut state = self.get_state();
         // The state captured above holds only part of `version` when the operation writing it
         // has not finished; `up_to` is the last one that did. Persist the segment as that
@@ -559,6 +569,13 @@ impl StorageSegmentEntry for Segment {
                 }
                 for quantization_flusher in quantization_flushers {
                     skip_if_cancelled(quantization_flusher(), "quantized vectors")?;
+                }
+                // CLI states are written before the id-tracker versions (the "persisted" marker), so a reloaded CLI
+                // state never lags the segment.
+                #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+                for (dir, generation, bytes) in &cli_payloads {
+                    crate::index::lmi_index::cli_host::CliHost::persist(dir, *generation, bytes)
+                        .map_err(|err| wrap_err(err, "cli state"))?;
                 }
                 payload_index_flusher().map_err(|err| wrap_err(err, "payload_index"))?;
                 // Id Tracker contains versions of points. We need to flush it after vector_storage and payload_index flush.
