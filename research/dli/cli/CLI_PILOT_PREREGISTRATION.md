@@ -94,3 +94,25 @@ and peak memory.
 - **The same edge-of-grid limitation** applies as for CLI (§8).
 - **Descriptive only, not an estimand.** At the same b_max on the same validation data, C-CLI's mean W1 W@0.90 is
   5,085 against CLI's 11,783. The comparison belongs to the primary.
+
+## 10. The Stage B equivalence gate (2026-11-29, before any Stage B plan run)
+- **The run.** CLI at b_max 500 (MLP, the entropy trigger and spec v3) on seed 20261202 W1, panel `val`, twice:
+  - **Stage A:** `tests/cli_stage_a.rs::cli_stage_a_plan`, at the Stage B code revision. That revision has the
+    per-maintenance RNG reseed and sorted sampling; the pilot runs of §3 used the earlier RNG, and their b_max choice
+    is not revisited.
+  - **Stage B:** `tests/cli_stage_b.rs`. Qdrant's own appendable Float16 Cosine segment, with points written through
+    `upsert_point` and `delete_point`, CLI hosted in the LMI shell, maintenance under the segment and a forced flush
+    after every batch.
+- **Pass criteria, all of them:**
+  1. **Batch-level agreement.** |ΔR@30 at 50K| ≤ 0.02 (G1 recall) in every batch.
+  2. **Work.** The ratio of mean W@0.90 over batches 1–20, Stage B / Stage A, lies in [0.95, 1.05].
+  3. **Structure.** The final bucket count is within ±5%, and the maintenance path (split or recluster) agrees in
+     at least 18 of 20 batches.
+  4. **Reload.** A Stage B segment reopened from disk at batches 1, 10 and 20 reloads a CLI state byte-identical to
+     the live one.
+- **Why there is a tolerance, not bit equality.** Qdrant normalizes with its SIMD path before Float16 storage, while
+  Stage A normalizes with a scalar sum and then rounds to Float16. A few rows can therefore differ in the last
+  Float16 bit.
+- **The declared limit of this Stage B.** The harness drives one segment directly. Qdrant's collection, WAL and
+  optimizer layers are not exercised. WAL replay safety rests on the idempotent `upsert` and on the segment-level G3
+  tests.
