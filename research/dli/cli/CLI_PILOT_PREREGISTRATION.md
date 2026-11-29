@@ -116,3 +116,26 @@ and peak memory.
 - **The declared limit of this Stage B.** The harness drives one segment directly. Qdrant's collection, WAL and
   optimizer layers are not exercised. WAL replay safety rests on the idempotent `upsert` and on the segment-level G3
   tests.
+
+## 11. Result of the Stage B equivalence gate (2026-11-29): FAILED on criterion 2
+- **The runs.** Local, at revision `04d7d1d99` plus `tests/cli_stage_b.rs` (committed unchanged in `e0a3ec715`), with
+  identical parameters for both stages. The evidence is `evidence/stage-b-equivalence-w1.json`.
+
+| Criterion | Result | Pass |
+|---|---|---|
+| 1. Max \|ΔR@30 at 50K\| (G1) over 21 batches | 0.0104 (≤ 0.02) | yes |
+| 2. Mean W@0.90, batches 1–20, B / A | **1.061** (allowed [0.95, 1.05]) | **no** |
+| 3. Final buckets 3,450 → 3,428 (−0.6%); paths agree in 20 / 20 | | yes |
+| 4. Reloads at batches 1, 10 and 20, byte-identical | 3 / 3 | yes |
+
+- **What was observed, descriptively.**
+  - **The build is identical:** batch 0 has W@0.90 = 3,483 in both stages.
+  - **Structure stays aligned:** the maintenance path agrees in every batch, and bucket counts are within about 1%.
+  - **The per-batch work ratio then fluctuates in both directions** (0.89–1.25). This is consistent with MLP
+    fine-tuning amplifying last-bit differences in the stored Float16 rows: Qdrant's SIMD normalization against
+    Stage A's scalar normalization. No systematic defect has been identified.
+- **The consequence,** as §2 preregistered: "If it does not [reproduce Stage A], the pilot is repeated on Stage B."
+  The tolerance is not changed after the data. The author decides between repeating the pilot on Stage B (9 MLP jobs;
+  C-CLI's routing has no training) and any other course, recorded as a dated amendment.
+- **Diagnostics run after this result, descriptive only.** C-CLI Stage A against Stage B, and Stage A against Stage A
+  with seed 43, both reported in §12.
