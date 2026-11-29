@@ -139,3 +139,19 @@ and peak memory.
   C-CLI's routing has no training) and any other course, recorded as a dated amendment.
 - **Diagnostics run after this result, descriptive only.** C-CLI Stage A against Stage B, and Stage A against Stage A
   with seed 43, both reported in §12.
+
+## 12. Diagnostics after the §11 failure (2026-11-29; descriptive, run after the gate result)
+| Comparison (W1, seed-20261202 plan, b_max 500, panel `val`) | Mean W@0.90 ratio | Max \|ΔR@30 at 50K\| | Final buckets | Paths agree |
+|---|---|---|---|---|
+| MLP CLI, Stage B / Stage A, seed 42 (the §11 gate) | 1.061 | 0.010 | 3,428 / 3,450 | 20 / 20 |
+| **MLP CLI, Stage A seed 43 / Stage A seed 42** (same code) | **1.185** | 0.014 | 3,259 / 3,450 | 19 / 19 |
+| C-CLI (centroid, no training), Stage B / Stage A, seed 42 | 0.967 | 0.005 | 3,409 / 3,395 | 20 / 20 |
+
+- **What these runs show.** MLP CLI's own run-to-run variation across seeds (about 18% in mean W@0.90) is roughly 3×
+  the Stage A / Stage B difference (about 6%). Without training (C-CLI), the two stages agree within about 3%.
+  - **So §10 criterion 2's 5% tolerance** was tighter than the algorithm's own seed variation.
+  - **Stage B is within that variation;** no Stage B defect has been found.
+- **A consequence for the pilot.** The pilot's b_max margin (500: 11,783 against 1,000: 12,674, about 7.5%) is
+  smaller than this seed variation. The b_max choice therefore rests on one seed, and that is reported as a limitation.
+- **The evidence.** `evidence/stage-b-diag-ccli.json` and `evidence/stage-b-diag-mlp-seed43.json`; local runs at
+  `5e7c06693`.
