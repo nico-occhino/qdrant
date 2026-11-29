@@ -67,7 +67,8 @@ def analyze(runs):
         res["runs"][key] = {"per_batch": per, "gates": gates, "bracketing": dict(bracket),
                             "finetune_seconds": float(sum(b["maintenance"]["train_seconds"] for b in batches[1:])),
                             "wall_seconds": float(sum(b["batch_seconds"] for b in batches))}
-    w1 = {k: v for k, v in res["runs"].items() if k.startswith("W1:")}
+    # The b_max choice applies to pilot runs only (numeric keys); primary runs are keyed by arm name.
+    w1 = {k: v for k, v in res["runs"].items() if k.startswith("W1:") and k.split(":")[1].isdigit()}
     if w1:
         common = None
         for k, v in w1.items():
