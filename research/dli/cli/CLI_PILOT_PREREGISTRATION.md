@@ -155,3 +155,11 @@ and peak memory.
   smaller than this seed variation. The b_max choice therefore rests on one seed, and that is reported as a limitation.
 - **The evidence.** `evidence/stage-b-diag-ccli.json` and `evidence/stage-b-diag-mlp-seed43.json`; local runs at
   `5e7c06693`.
+
+## 13. Author decision (2026-11-29, after §11–§12, before any Stage B pilot data): repeat the pilot on Stage B
+- **The decision.** As §2 preregistered, the MLP CLI selection pilot is repeated on Stage B (`tests/cli_stage_b.rs`).
+  It covers the same plans, panels, candidates (b_max ∈ {500, 1,000, 2,000}), seed (20261202), rule (§4) and gates
+  (§5). The jobs run `pbs/cli.pbs` with `STAGE=B`; that is 9 jobs.
+- **The Stage B choice replaces the Stage A choice (§8) for CLI and CLI-I.** C-CLI keeps its §9 choice, because its
+  Stage A and Stage B agree (§12).
+- **The added Stage B gate per job:** the reload identity at batches 1, 10 and 20, asserted in the run.
