@@ -174,5 +174,88 @@
     "status": "submitted"
    }
   ]
+ },
+ "stage_b_pilot": {
+  "decision": "CLI_PILOT_PREREGISTRATION.md \u00a713 (author: repeat), commit f60ef596d",
+  "staging": {
+   "dir": "/storage/budejovice1/home/nico/lmi-metacentrum/cli-20261128/native-f60ef596d1c9",
+   "commit": "f60ef596d1c92d2a7395e06e8d65eea7341b3f9b",
+   "source_bundle_sha256": "b08a1cc45e45a1dffe67be94abb672cb1c7b892e1f0a97ae3c86b55401e50b3c",
+   "cli_pbs_sha256": "a604f4075311faa33742dc473c9fa4ec4e1ec9ebfcd901a8c2f5700295855d8d"
+  },
+  "jobs": [
+   {
+    "job": "26132003.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 500,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26132004.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 1000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26132005.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 2000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26132006.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 500,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26132007.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 1000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26132008.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 2000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26132009.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 500,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26132010.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 1000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26132011.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 2000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   }
+  ]
  }
 }
