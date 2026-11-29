@@ -1,0 +1,157 @@
+{
+ "mode": "primary",
+ "runs": [
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261201-DLI-best-26079658.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261201.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261201-E1-26079657.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261201.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261201-HNSW-16-26079661.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261201.json",
+   "cfg": 16
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261201-IVF-10000-26079660.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261201.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261201-S-LMI-10000-26079659.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261201.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261205-DLI-best-26080115.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261205.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261205-E1-26080114.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261205.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261205-HNSW-16-26080118.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261205.json",
+   "cfg": 16
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261205-IVF-10000-26080117.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261205.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W1-20261205-S-LMI-10000-26080116.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W1-20261205.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261201-DLI-best-26079350.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261201.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261201-E1-26079349.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261201.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261201-HNSW-16-26079353.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261201.json",
+   "cfg": 16
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261201-IVF-10000-26079352.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261201.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261201-S-LMI-10000-26079351.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261201.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261205-DLI-best-26079427.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261205.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261205-E1-26079426.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261205.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261205-HNSW-16-26079430.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261205.json",
+   "cfg": 16
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261205-IVF-10000-26079429.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261205.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/fb-primary-W2-20261205-S-LMI-10000-26079428.pbs-m1.metacentrum.cz/run",
+   "plan": "~/research-admin/experiments/2026-11-26-final-benchmark/primary/plans/W2-20261205.json",
+   "cfg": 10000
+  }
+ ]
+}
