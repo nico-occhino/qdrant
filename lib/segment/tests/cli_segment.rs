@@ -62,6 +62,13 @@ fn with_lmi<R>(segment: &Segment, f: impl FnOnce(&mut segment::index::lmi_index:
     f(lmi)
 }
 
+/// Read-only access, as Qdrant's search path takes it (shared borrow; concurrent readers are fine).
+fn with_lmi_ref<R>(segment: &Segment, f: impl FnOnce(&segment::index::lmi_index::LmiIndex) -> R) -> R {
+    let index = segment.vector_data[DEFAULT_VECTOR_NAME].vector_index.borrow();
+    let VectorIndexEnum::Lmi(lmi) = &*index else { panic!("not an LMI shell") };
+    f(lmi)
+}
+
 fn state(segment: &Segment) -> Vec<u8> {
     with_lmi(segment, |l| l.cli_host().expect("CLI attached").core().snapshot().to_bytes().unwrap())
 }
@@ -175,5 +182,87 @@ fn cli_stage_b_segment_gates() {
         bytes[mid] ^= 0x01;
         std::fs::write(&file, &bytes).unwrap();
         assert!(load_segment(&path, uuid, None, &AtomicBool::new(false), true).is_err(), "{routing:?}: torn state opened");
+    }
+}
+
+/// G4 (CLI_QDRANT_DESIGN.md §4): searches concurrent with a maintenance commit see either the whole pre-maintenance
+/// or the whole post-maintenance state. The segment is held behind an `RwLock`, as Qdrant's `LockedSegment` holds
+/// it; maintenance plus forced flush runs under the write lock.
+#[test]
+fn cli_stage_b_concurrent_search_sees_one_generation() {
+    let _scope = ambient::test_guard();
+    let n = 2_000usize;
+    let vs = vectors(n, 0x0BAD_F00D_1234_5678);
+    for routing in [RoutingKind::Mlp, RoutingKind::Centroid] {
+        let root = tempfile::tempdir().unwrap();
+        let mut params = CliParams::thesis(100, routing, DriftSignal::Entropy);
+        params.build_epochs = 3;
+        params.finetune_epochs = 2;
+        params.threads = 1;
+        let mut seg = shell_segment(root.path(), "g4");
+        let mut op = 0u64;
+        for id in 1..=1_000u64 {
+            op += 1;
+            seg.upsert_point(op, id.into(), only_default_vector(&vs[id as usize])).unwrap();
+        }
+        let dir = get_vector_index_path(&seg.segment_path, DEFAULT_VECTOR_NAME).join("cli");
+        with_lmi(&seg, |l| l.cli_attach(dir, params.clone(), DIM).unwrap());
+        for id in 1_001..=2_000u64 {
+            op += 1;
+            seg.upsert_point(op, id.into(), only_default_vector(&vs[id as usize])).unwrap();
+        }
+        let queries: Vec<Vec<f32>> = (0..8).map(|i| vs[37 + i * 211].clone()).collect();
+        let budgets = [200usize, 600];
+        let answer = |seg: &Segment| -> Vec<Vec<(usize, Vec<u32>)>> {
+            queries
+                .iter()
+                .map(|q| {
+                    with_lmi_ref(seg, |l| l.cli_search(q, &budgets, 10).unwrap())
+                        .into_iter()
+                        .map(|(c, hits)| (c, hits.into_iter().map(|h| h.0).collect()))
+                        .collect()
+                })
+                .collect()
+        };
+        let pre = answer(&seg);
+        let lock = parking_lot::RwLock::new(seg);
+        let stop = AtomicBool::new(false);
+        let (post, seen) = std::thread::scope(|scope| {
+            let readers: Vec<_> = (0..3)
+                .map(|_| {
+                    scope.spawn(|| {
+                        let mut seen = Vec::new();
+                        while !stop.load(std::sync::atomic::Ordering::Relaxed) {
+                            seen.push(answer(&lock.read()));
+                        }
+                        seen.push(answer(&lock.read()));
+                        seen
+                    })
+                })
+                .collect();
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            {
+                let seg = lock.write();
+                let path = maintain(&seg);
+                assert!(path == "split" || path == "recluster", "{routing:?}: maintenance must restructure, got {path}");
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            stop.store(true, std::sync::atomic::Ordering::Relaxed);
+            let post = answer(&lock.read());
+            let seen: Vec<_> = readers.into_iter().flat_map(|r| r.join().unwrap()).collect();
+            (post, seen)
+        });
+        assert_ne!(pre, post, "{routing:?}: maintenance should change some answers for the test to bite");
+        let mut counts = (0usize, 0usize);
+        for got in seen {
+            if got == pre {
+                counts.0 += 1;
+            } else if got == post {
+                counts.1 += 1;
+            } else {
+                panic!("{routing:?}: a concurrent search saw a mixed state");
+            }
+        }
+        assert!(counts.0 > 0 && counts.1 > 0, "{routing:?}: readers saw only one side ({counts:?})");
     }
 }
