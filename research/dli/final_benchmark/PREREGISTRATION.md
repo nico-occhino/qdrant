@@ -599,3 +599,18 @@ Authorised by the author ("analyze, document and try again"). Details are in `RE
     is W1, W4, W5 and W2, all on seed 20261201, with the paired-bootstrap intervals of §5. Reported as a descriptive
     trend; no new hypothesis.
 - **A6.4 Gates:** §6, unchanged.
+
+### A7 (2026-11-29, while the jobs ran; before they completed): walltime extensions
+- **A7.1 What happened.** At about 18–22 h of run time, batch progress projected four arms beyond their requested
+  walltime. The slowdown is host speed and W4's large live set (910,000); no code or input differs.
+  - **W4 static arms:** S-LMI 26088938 had done 9 of 21 batches at 17.7 h, about 41 h projected; IVF 26088940 had
+    done 10 of 21, about 37 h projected. Both had 24 h. A6 had set W4's walltime from W1.
+  - **W3 seed-20261205 arms:** DLI-best 26079663 and IVF 26079665 had each done 10 of 20 at 22.3 h, about 45 h
+    projected against 48 h.
+- **A7.2 What was done.** With the author's authorisation, MetaCentrum `qextend` was applied to the running jobs:
+  +24 h on 26088938 and 26088940 (now 48 h), and +12 h on 26079663 and 26079665 (now 60 h).
+  - **What it does not change:** code, inputs or what is measured. Vectors scored and recall do not depend on
+    walltime; timed latency is per query and unaffected.
+  - **A4.3.** The rule that a job exceeding 48 h is an infrastructure failure is superseded for these two W3 jobs
+    only, at 60 h.
+- **A7.3 For future jobs.** W4 and W5 static arms request 48 h, as W3 does.

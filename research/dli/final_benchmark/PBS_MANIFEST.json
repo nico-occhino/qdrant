@@ -528,7 +528,9 @@
     "walltime": "48:00:00",
     "plan_job": "26079254",
     "submitted_utc": "2026-11-28T12:23:21Z",
-    "status": "submitted"
+    "status": "submitted",
+    "walltime_extended": "60:00:00",
+    "extension": "qextend 2026-11-29 (A7)"
    },
    {
     "job": "26079664.pbs-m1.metacentrum.cz",
@@ -550,7 +552,9 @@
     "walltime": "48:00:00",
     "plan_job": "26079254",
     "submitted_utc": "2026-11-28T12:23:21Z",
-    "status": "submitted"
+    "status": "submitted",
+    "walltime_extended": "60:00:00",
+    "extension": "qextend 2026-11-29 (A7)"
    },
    {
     "job": "26079666.pbs-m1.metacentrum.cz",
@@ -781,7 +785,9 @@
     "walltime": "24:00:00",
     "plan_job": "26086841",
     "submitted_utc": "2026-11-28T17:31:41Z",
-    "status": "submitted"
+    "status": "submitted",
+    "walltime_extended": "48:00:00",
+    "extension": "qextend 2026-11-29 (A7)"
    },
    {
     "job": "26088940.pbs-m1.metacentrum.cz",
@@ -792,7 +798,9 @@
     "walltime": "24:00:00",
     "plan_job": "26086841",
     "submitted_utc": "2026-11-28T17:31:41Z",
-    "status": "submitted"
+    "status": "submitted",
+    "walltime_extended": "48:00:00",
+    "extension": "qextend 2026-11-29 (A7)"
    },
    {
     "job": "26088941.pbs-m1.metacentrum.cz",
