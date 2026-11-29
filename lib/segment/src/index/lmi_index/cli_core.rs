@@ -25,13 +25,13 @@ use crate::common::operation_error::{OperationError, OperationResult};
 const KMEANS_ITERATIONS: usize = 20;
 const LROUTE_SAMPLE: usize = 20_000;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum RoutingKind {
     Mlp,
     Centroid,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct CliParams {
     pub b_max: usize,
     pub hidden: usize,
@@ -54,6 +54,7 @@ impl CliParams {
     }
 }
 
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
 enum Routing {
     Mlp(MlpRouter),
     /// One unit centroid per bucket.
@@ -86,11 +87,87 @@ pub struct MaintenanceRecord {
     pub residual_overflow: usize,
 }
 
-pub struct CliCore<'a> {
+/// Where the core reads point vectors (normalized, as stored). Stage A uses a slice; Stage B (the LMI shell inside an
+/// appendable segment) reads Qdrant's vector storage.
+pub trait CliVectors {
+    fn row(&self, id: u32) -> std::borrow::Cow<'_, [f32]>;
+}
+
+/// Stage A: row-major normalized vectors of every id that can ever be inserted (id = row).
+pub struct SliceVectors<'a> {
+    pub data: &'a [f32],
+    pub dim: usize,
+}
+
+impl CliVectors for SliceVectors<'_> {
+    fn row(&self, id: u32) -> std::borrow::Cow<'_, [f32]> {
+        std::borrow::Cow::Borrowed(&self.data[id as usize * self.dim..(id as usize + 1) * self.dim])
+    }
+}
+
+/// The persisted state of a core (Stage B; CLI_QDRANT_DESIGN.md §3). Bucket member lists are derived from `assign`
+/// and `live` on load, so their order never affects behaviour: sampling sorts its input first.
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+pub struct CliSnapshot {
     params: CliParams,
     dim: usize,
-    /// Row-major normalized vectors of every point id that can ever be inserted (id = row).
-    vectors: &'a [f32],
+    routing: Routing,
+    assign: Vec<u32>,
+    live: Vec<bool>,
+    buckets: usize,
+    h_init: f64,
+    buckets_last: usize,
+    replay_fixed: usize,
+    maintenances: u64,
+    batch_entropy: Vec<f64>,
+}
+
+const SNAPSHOT_MAGIC: &[u8; 8] = b"QCLISTA1";
+
+fn fnv1a(bytes: &[u8]) -> u64 {
+    let mut h = 0xcbf2_9ce4_8422_2325u64;
+    for &b in bytes {
+        h ^= u64::from(b);
+        h = h.wrapping_mul(0x0000_0100_0000_01b3);
+    }
+    h
+}
+
+impl CliSnapshot {
+    /// `QCLISTA1` · u64 payload length · u64 FNV-1a of the payload · bincode payload.
+    pub fn to_bytes(&self) -> OperationResult<Vec<u8>> {
+        let payload = bincode::serialize(self)
+            .map_err(|e| OperationError::service_error(format!("CLI state encode: {e}")))?;
+        let mut out = SNAPSHOT_MAGIC.to_vec();
+        out.extend((payload.len() as u64).to_le_bytes());
+        out.extend(fnv1a(&payload).to_le_bytes());
+        out.extend(payload);
+        Ok(out)
+    }
+
+    /// Rejects a wrong magic, a truncated or extended file, or a checksum mismatch (a torn write).
+    pub fn from_bytes(bytes: &[u8]) -> OperationResult<Self> {
+        let bad = |w: &str| OperationError::service_error(format!("CLI state rejected: {w}"));
+        if bytes.len() < 24 || &bytes[..8] != SNAPSHOT_MAGIC {
+            return Err(bad("magic"));
+        }
+        let len = u64::from_le_bytes(bytes[8..16].try_into().unwrap()) as usize;
+        let sum = u64::from_le_bytes(bytes[16..24].try_into().unwrap());
+        let payload = &bytes[24..];
+        if payload.len() != len {
+            return Err(bad("length"));
+        }
+        if fnv1a(payload) != sum {
+            return Err(bad("checksum"));
+        }
+        bincode::deserialize(payload).map_err(|e| bad(&format!("decode: {e}")))
+    }
+}
+
+pub struct CliCore<V: CliVectors> {
+    params: CliParams,
+    dim: usize,
+    vectors: V,
     routing: Routing,
     /// Bucket of each id (`u32::MAX` = not indexed).
     assign: Vec<u32>,
@@ -102,14 +179,14 @@ pub struct CliCore<'a> {
     /// v2 replay size, ⌊n_init / 20⌋, used when `params.replay_permille` is `None`.
     replay_fixed: usize,
     rng: StdRng,
+    /// Completed maintenance steps. Each step reseeds `rng` from (seed, this count), so a reloaded core continues
+    /// deterministically (G3).
+    maintenances: u64,
     /// Entropies of the current batch's inserts (MLP only).
     batch_entropy: Vec<f64>,
     stopped: AtomicBool,
 }
 
-fn row<'v>(vectors: &'v [f32], dim: usize, id: u32) -> &'v [f32] {
-    &vectors[id as usize * dim..(id as usize + 1) * dim]
-}
 
 fn dot(a: &[f32], b: &[f32]) -> f32 {
     a.iter().zip(b).map(|(x, y)| x * y).sum()
@@ -125,7 +202,7 @@ fn argmax(logits: &[f32]) -> usize {
     best
 }
 
-impl<'a> CliCore<'a> {
+impl<V: CliVectors> CliCore<V> {
     fn logits(&self, x: &[f32]) -> Vec<f32> {
         match &self.routing {
             Routing::Mlp(r) => r.forward(x).expect("router forward"),
@@ -140,7 +217,7 @@ impl<'a> CliCore<'a> {
     fn kmeans(&self, ids: &[u32], k: usize) -> OperationResult<(Vec<i64>, Vec<Vec<f32>>)> {
         let mut data = Vec::with_capacity(ids.len() * self.dim);
         for &id in ids {
-            data.extend_from_slice(row(self.vectors, self.dim, id));
+            data.extend_from_slice(&*self.vectors.row(id));
         }
         let config = LmiConfig {
             n_buckets: k,
@@ -158,7 +235,7 @@ impl<'a> CliCore<'a> {
     fn train(&self, ids: &[u32], labels: &[i64], buckets: usize, epochs: usize, init: Option<&MlpRouter>) -> OperationResult<MlpRouter> {
         let mut data = Vec::with_capacity(ids.len() * self.dim);
         for &id in ids {
-            data.extend_from_slice(row(self.vectors, self.dim, id));
+            data.extend_from_slice(&*self.vectors.row(id));
         }
         let config = LmiConfig {
             n_buckets: buckets,
@@ -174,7 +251,7 @@ impl<'a> CliCore<'a> {
     }
 
     /// Spec §2 / v2 §0: build on `init_ids` (the first plan batch). Returns the build record.
-    pub fn build(params: CliParams, dim: usize, vectors: &'a [f32], capacity: usize, init_ids: &[u32]) -> OperationResult<(Self, MaintenanceRecord)> {
+    pub fn build(params: CliParams, dim: usize, vectors: V, capacity: usize, init_ids: &[u32]) -> OperationResult<(Self, MaintenanceRecord)> {
         let started = Instant::now();
         let n = init_ids.len();
         let b = initial_buckets(n, params.b_max);
@@ -198,6 +275,7 @@ impl<'a> CliCore<'a> {
             buckets_last: b,
             replay_fixed: n / 20,
             rng,
+            maintenances: 0,
             batch_entropy: Vec::new(),
             stopped: AtomicBool::new(false),
             params,
@@ -210,7 +288,7 @@ impl<'a> CliCore<'a> {
         };
         let train_seconds = train_started.elapsed().as_secs_f64();
         if core.params.routing == RoutingKind::Mlp {
-            let h: f64 = holdout.iter().map(|&id| entropy_bits(&core.logits(row(vectors, dim, id)))).sum();
+            let h: f64 = holdout.iter().map(|&id| entropy_bits(&core.logits(&*core.vectors.row(id)))).sum();
             core.h_init = h / holdout.len() as f64;
         }
         for &id in init_ids {
@@ -243,8 +321,17 @@ impl<'a> CliCore<'a> {
         Ok((core, rec))
     }
 
+    fn ensure(&mut self, id: u32) {
+        if id as usize >= self.assign.len() {
+            let n = (id as usize + 1).max(self.assign.len() * 2);
+            self.assign.resize(n, u32::MAX);
+            self.live.resize(n, false);
+        }
+    }
+
     fn place(&mut self, id: u32) {
-        let bucket = argmax(&self.logits(row(self.vectors, self.dim, id)));
+        self.ensure(id);
+        let bucket = argmax(&self.logits(&*self.vectors.row(id)));
         self.assign[id as usize] = bucket as u32;
         self.live[id as usize] = true;
         self.buckets[bucket].push(id);
@@ -253,9 +340,10 @@ impl<'a> CliCore<'a> {
     /// Spec §3: insert by argmax; records the entropy under the current (pre-maintenance) router.
     pub fn insert(&mut self, ids: &[u32]) {
         for &id in ids {
+            self.ensure(id);
             assert!(!self.live[id as usize], "id {id} inserted twice");
             if self.params.routing == RoutingKind::Mlp {
-                let z = self.logits(row(self.vectors, self.dim, id));
+                let z = self.logits(&*self.vectors.row(id));
                 self.batch_entropy.push(entropy_bits(&z));
             }
             self.place(id);
@@ -266,9 +354,85 @@ impl<'a> CliCore<'a> {
     pub fn delete(&mut self, ids: &[u32]) {
         for &id in ids {
             assert!(self.live[id as usize], "id {id} deleted while not live");
-            self.live[id as usize] = false;
-            self.assign[id as usize] = u32::MAX;
+            self.unplace(id);
         }
+    }
+
+    /// Removes a live id from its bucket list as well as marking it dead. A stale list entry would otherwise be
+    /// counted twice if the same id is later placed into the same bucket (an upsert, or WAL replay of delete then
+    /// insert). Found by `cli_core_snapshot_restore_twin`. Empty buckets are still removed only at maintenance.
+    fn unplace(&mut self, id: u32) {
+        let b = self.assign[id as usize];
+        if (b as usize) < self.buckets.len() {
+            self.buckets[b as usize].retain(|&x| x != id);
+        }
+        self.live[id as usize] = false;
+        self.assign[id as usize] = u32::MAX;
+    }
+
+    /// Stage B write path (`VectorIndex::update_vector`): `Some` routes the (new) vector, replacing any previous
+    /// placement of `id` (spec §3: an update is a delete then an insert); `None` removes it. Idempotent for WAL
+    /// replay: re-applying the same operation leaves the same state.
+    pub fn upsert(&mut self, id: u32, present: bool) {
+        self.ensure(id);
+        if self.live[id as usize] {
+            self.unplace(id);
+        }
+        if present {
+            self.insert(&[id]);
+        }
+    }
+
+    pub fn is_live(&self, id: u32) -> bool {
+        self.live.get(id as usize).copied().unwrap_or(false)
+    }
+
+    /// The persisted state (Stage B). Bucket lists are not stored: `restore` derives them from `assign` and `live`.
+    pub fn snapshot(&self) -> CliSnapshot {
+        CliSnapshot {
+            params: self.params.clone(),
+            dim: self.dim,
+            routing: self.routing.clone(),
+            assign: self.assign.clone(),
+            live: self.live.clone(),
+            buckets: self.n_buckets(),
+            h_init: self.h_init,
+            buckets_last: self.buckets_last,
+            replay_fixed: self.replay_fixed,
+            maintenances: self.maintenances,
+            batch_entropy: self.batch_entropy.clone(),
+        }
+    }
+
+    pub fn restore(snap: CliSnapshot, vectors: V) -> OperationResult<Self> {
+        let mut buckets = vec![Vec::new(); snap.buckets];
+        for (id, (&b, &l)) in snap.assign.iter().zip(&snap.live).enumerate() {
+            if l {
+                let b = b as usize;
+                if b >= buckets.len() {
+                    return Err(OperationError::service_error("CLI state: assignment outside the bucket directory"));
+                }
+                buckets[b].push(id as u32);
+            }
+        }
+        let core = Self {
+            rng: StdRng::seed_from_u64(snap.params.seed),
+            params: snap.params,
+            dim: snap.dim,
+            vectors,
+            routing: snap.routing,
+            assign: snap.assign,
+            live: snap.live,
+            buckets,
+            h_init: snap.h_init,
+            buckets_last: snap.buckets_last,
+            replay_fixed: snap.replay_fixed,
+            maintenances: snap.maintenances,
+            batch_entropy: snap.batch_entropy,
+            stopped: AtomicBool::new(false),
+        };
+        core.check_membership()?;
+        Ok(core)
     }
 
     fn live_members(&self, bucket: usize) -> Vec<u32> {
@@ -282,6 +446,8 @@ impl<'a> CliCore<'a> {
 
     fn sample_without_replacement(&mut self, ids: &[u32], n: usize) -> Vec<u32> {
         let mut v = ids.to_vec();
+        // Sorted first, so the sample depends only on the set of ids, never on bucket-list order (reload-safe).
+        v.sort_unstable();
         v.shuffle(&mut self.rng);
         v.truncate(n);
         v.sort_unstable();
@@ -332,6 +498,9 @@ impl<'a> CliCore<'a> {
     /// Spec §4 / v2 §0: one maintenance step after a committed plan batch.
     pub fn maintain(&mut self) -> OperationResult<MaintenanceRecord> {
         let started = Instant::now();
+        // One RNG stream per maintenance step, derived from (seed, step), so a reloaded core continues identically.
+        self.maintenances += 1;
+        self.rng = StdRng::seed_from_u64(self.params.seed ^ self.maintenances.wrapping_mul(0x9E37_79B9_7F4A_7C15));
         let sizes = self.census();
         let live: usize = sizes.iter().sum();
         let b0 = self.n_buckets();
@@ -478,7 +647,7 @@ impl<'a> CliCore<'a> {
             self.place(id);
         }
         rec.reassigned = movers.len();
-        let now: Vec<usize> = probe.iter().map(|&id| argmax(&self.logits(row(self.vectors, self.dim, id)))).collect();
+        let now: Vec<usize> = probe.iter().map(|&id| argmax(&self.logits(&*self.vectors.row(id)))).collect();
         rec.l_route = (!probe.is_empty() && self.params.routing == RoutingKind::Mlp).then(|| routing_accuracy_loss(&stored, &now));
         // Lazy removal: compact lists, then drop empty buckets and their neurons (never all of them).
         for b in 0..self.n_buckets() {
@@ -577,7 +746,7 @@ impl<'a> CliCore<'a> {
         for b in order {
             for &id in &self.buckets[b] {
                 if self.live[id as usize] && self.assign[id as usize] == b as u32 {
-                    scored.push((dot(query, row(self.vectors, self.dim, id)), id));
+                    scored.push((dot(query, &*self.vectors.row(id)), id));
                 }
             }
             while bi < budgets.len() && scored.len() >= budgets[bi] {

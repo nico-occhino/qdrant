@@ -59,7 +59,7 @@ pub enum Trigger {
 }
 
 /// Which drift signal the arm uses: CLI's entropy rule, or CLI-I's imbalance rule (spec §5). Growth is common.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub enum DriftSignal {
     Entropy,
     Imbalance,

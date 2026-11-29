@@ -20,7 +20,7 @@ use std::path::{Path, PathBuf};
 use common::ambient;
 use half::f16;
 use segment::index::lmi_index::cli::DriftSignal;
-use segment::index::lmi_index::cli_core::{CliCore, CliParams, RoutingKind};
+use segment::index::lmi_index::cli_core::{CliCore, CliParams, CliSnapshot, RoutingKind, SliceVectors};
 
 const DIM: usize = 768;
 const K: usize = 30;
@@ -66,7 +66,7 @@ fn cli_core_synthetic_loop() {
         params.finetune_epochs = 3;
         params.threads = 2;
         let init: Vec<u32> = (1..=1_000).collect();
-        let (mut core, rec) = CliCore::build(params, dim, &vectors, n + 1, &init).unwrap();
+        let (mut core, rec) = CliCore::build(params, dim, SliceVectors { data: &vectors, dim }, n + 1, &init).unwrap();
         assert_eq!(rec.buckets_after, 10, "eq. 2.1: 2 * 1000 / 200");
         let mut live: Vec<u32> = init.clone();
         let (mut splits, mut created, mut removed) = (0, 0, 0);
@@ -97,6 +97,61 @@ fn cli_core_synthetic_loop() {
         brute.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
         let want: Vec<u32> = brute.iter().take(K).map(|p| p.1).collect();
         assert_eq!(got.1, want, "{routing:?}");
+    }
+}
+
+/// G3 at core level (CLI_QDRANT_DESIGN.md §6): a snapshot survives encode/decode and restore, and a restored core
+/// continues byte-identically to a never-restored twin under the same operations and maintenance. Torn or altered
+/// state bytes are rejected.
+#[test]
+fn cli_core_snapshot_restore_twin() {
+    let _scope = ambient::test_guard();
+    let dim = 8;
+    let n = 4_000usize;
+    let mut x: u64 = 0x1234_5678_9ABC_DEF1;
+    let mut vectors = vec![0f32; (n + 1) * dim];
+    for id in 1..=n {
+        for j in 0..dim {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            vectors[id * dim + j] = (x % 2001) as f32 / 1000.0 - 1.0 + if j == (id * 3 / n) { 1.5 } else { 0.0 };
+        }
+        normalize(&mut vectors[id * dim..(id + 1) * dim]);
+    }
+    for routing in [RoutingKind::Mlp, RoutingKind::Centroid] {
+        let mut params = CliParams::thesis(150, routing, DriftSignal::Entropy);
+        params.build_epochs = 3;
+        params.finetune_epochs = 2;
+        params.threads = 2;
+        let src = || SliceVectors { data: &vectors, dim };
+        let init: Vec<u32> = (1..=1_000).collect();
+        let (mut a, _) = CliCore::build(params, dim, src(), 1_001, &init).unwrap();
+        let ins: Vec<u32> = (1_001..=2_000).collect();
+        a.insert(&ins);
+        a.maintain().unwrap();
+        a.insert(&(2_001..=2_500).collect::<Vec<u32>>()); // a half batch, not yet maintained
+        let bytes = a.snapshot().to_bytes().unwrap();
+        let mut b = CliCore::restore(CliSnapshot::from_bytes(&bytes).unwrap(), src()).unwrap();
+        assert_eq!(b.snapshot().to_bytes().unwrap(), bytes, "{routing:?}: restore round trip");
+        for core in [&mut a, &mut b] {
+            core.insert(&(2_501..=3_000).collect::<Vec<u32>>());
+            core.delete(&(1..=3_000).filter(|i| i % 11 == 0).collect::<Vec<u32>>());
+            core.upsert(5, true);
+            core.maintain().unwrap();
+            core.insert(&(3_001..=4_000).collect::<Vec<u32>>());
+            core.maintain().unwrap();
+        }
+        assert_eq!(a.snapshot().to_bytes().unwrap(), b.snapshot().to_bytes().unwrap(), "{routing:?}: twin diverged");
+        // Torn-state rejection.
+        let mut torn = bytes.clone();
+        torn.truncate(bytes.len() - 7);
+        assert!(CliSnapshot::from_bytes(&torn).is_err(), "truncated");
+        let mut flipped = bytes.clone();
+        let last = flipped.len() - 1;
+        flipped[last] ^= 0x40;
+        assert!(CliSnapshot::from_bytes(&flipped).is_err(), "bit flip");
+        assert!(CliSnapshot::from_bytes(b"QCLISTA0........................").is_err(), "magic");
     }
 }
 
@@ -162,13 +217,13 @@ fn cli_stage_a_plan() {
     };
     let mut rows = std::fs::File::create(out.join("rows.jsonl")).unwrap();
     let mut log = std::fs::File::create(out.join("batches.jsonl")).unwrap();
-    let mut core: Option<CliCore> = None;
+    let mut core: Option<CliCore<SliceVectors>> = None;
     for (t, (ins, del)) in streams.iter().enumerate() {
         let started = std::time::Instant::now();
         let rec = match core.as_mut() {
             None => {
                 assert!(del.is_empty(), "batch 0 has no deletes");
-                let (c, rec) = CliCore::build(params.clone(), DIM, &vectors, max_id + 1, ins).unwrap();
+                let (c, rec) = CliCore::build(params.clone(), DIM, SliceVectors { data: &vectors, dim: DIM }, max_id + 1, ins).unwrap();
                 core = Some(c);
                 rec
             }
