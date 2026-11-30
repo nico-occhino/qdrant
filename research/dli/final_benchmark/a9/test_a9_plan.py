@@ -19,6 +19,7 @@ def load(name, path):
 
 
 A = load("a9_plan", HERE / "a9_plan.py")
+O = load("a9_oracle_check", HERE / "a9_oracle_check.py")
 PR = load("a9_prepare", HERE / "a9_prepare.py")
 
 
@@ -98,6 +99,27 @@ def test_end_to_end_npy_holdout_and_plan():
             assert not (np.abs(corpus.astype(np.float32) - row.astype(np.float16).astype(np.float32)).max(1) == 0).any()
         for f, h in plan["files"].items():
             assert A.P.sha256_file(t / "plan" / f) == h
+
+
+def test_oracle_passes_on_model_bits_and_fails_on_one_flipped_bit():
+    rng = np.random.default_rng(5)
+    for metric, d in (("cosine", 512), ("euclid", 1024), ("dot", 128)):
+        corpus = (rng.standard_normal((200, d)) * 2).astype(np.float16)
+        ids = np.arange(1, 201, 7, dtype=np.uint64)
+        model, _ = A.stored(corpus[ids.astype(np.int64) - 1], np.ones((1, d), np.float32), metric)
+        model = np.asarray(model, dtype=np.float16)
+        with tempfile.TemporaryDirectory() as t:
+            b = Path(t) / "batch_00"
+            b.mkdir()
+            rec = np.concatenate([ids.view(np.uint8).reshape(-1, 8), model.view(np.uint8).reshape(len(ids), -1)], 1)
+            rec.tofile(b / "stored_sample.bin")
+            assert O.check(corpus, t, metric)["pass"], metric
+            bad = model.copy()
+            bad.view("<u2")[3, 5] ^= 1
+            rec = np.concatenate([ids.view(np.uint8).reshape(-1, 8), bad.view(np.uint8).reshape(len(ids), -1)], 1)
+            rec.tofile(b / "stored_sample.bin")
+            r = O.check(corpus, t, metric)
+            assert not r["pass"] and r["batches"][0]["identical"] == len(ids) - 1, metric
 
 
 if __name__ == "__main__":

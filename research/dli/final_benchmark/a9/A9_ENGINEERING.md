@@ -8,11 +8,11 @@ This file records the A9 engineering as it happens. **No step reads A9 test resu
 | Step (A9.7) | What | Status |
 |---|---|---|
 | 1 | HDF5 / NPY → Float16 converter (`a9_prepare.py`) | **done, tested** (2026-11-30) |
-| 2 | Remove the 768-d constants (planner, harness, job script, CLI Stage B) | planner **done** (`a9_plan.py`); harness, job script and CLI pending |
-| 3 | G1 known-answer tests at d = 384, 512, 640, 768 (and 64 end to end) | **done for the planner model** (`test_a9_plan.py`) |
-| 4 | Smoke run on a 100K DreaMS prefix (E1, W1, 3 batches, no test panel) | pending (needs step 2) |
-| 5 | Metric extension (Euclidean, inner product), gate by 8 December | planner gold **done**; Qdrant LMI/DLI build pending |
-| 6 | S-LMI/4 (rebuild after batches 0, 4, 8, 12, 16, 20) | pending |
+| 2 | Remove the 768-d constants | **done:** planner (`a9_plan.py`), Qdrant harness (geometry from `plan.json`), CLI Stage B harness (CLI branch), job scripts (`a9/pbs/a9.pbs`, `cli_primary.pbs` `DATASET=`) |
+| 3 | G1 known-answer tests at d = 64, 128, 384, 512, 640, 768, 1,024 | **done for the planner model and the oracle** (`test_a9_plan.py`) |
+| 4 | Smoke runs (100,100 non-test rows, 3 batches): DreaMS, and the Euclidean / inner-product VIBE train rows | script ready (`a9.pbs MODE=smoke SMOKE=...`); submitted with the preparation jobs |
+| 5 | Metric extension (Euclidean, inner product), gate by 8 December | **code done, unit and segment gates pass** (2026-11-30); corpus-row smokes pending |
+| 6 | S-LMI/4 (rebuild after batches 0, 4, 8, 12, 16, 20) | **code done:** `DLI_P3_STATIC_REBUILD_EVERY=4`; smoke pending |
 
 ## Step 1: `a9_prepare.py`
 - **Input:** a VIBE HDF5 file (`train`, `test`, `neighbors`) or a NumPy `.npy` matrix (DreaMS).
@@ -55,3 +55,54 @@ This file records the A9 engineering as it happens. **No step reads A9 test resu
 4. **The subset and query-draw rules** are deterministic, sized correctly, and a permutation when m = 1,000.
 5. **End to end on a toy `.npy`:** prepare (100 held out), then plan (constant-R, 4 batches). Dimension and
    metric are carried; no query is a corpus row; every file hash in `plan.json` verifies.
+
+## Step 2: the Qdrant harness (`dli_selection_frontier.rs`, `dli_sisap_scaling_benchmark.rs`)
+- **A process-wide geometry** `(dimension, distance)` is set once by `dli_phase3_workload` from `plan.json`
+  (`dim`, `metric`).
+  - **Unset, it is 768-d Cosine,** so every earlier study's code path is unchanged.
+  - **It is used by:** the collection's vector parameters, the corpus reader, the query reader, the stored-vector
+    oracle dump, and the routed-query preprocessing (`distance().preprocess_vector`, the identity for Euclidean
+    and inner product).
+- **The CLI Stage B harness** (`research/cli-20261128`, `lib/segment/tests/cli_stage_b.rs`) reads `dim` from the
+  plan and refuses a non-cosine plan.
+
+## Step 5: the metric extension (segment crate)
+- **`spherical_kmeans.rs`** gains a `Geometry` (Spherical, Euclid, InnerProduct) on the same parallel Lloyd loop:
+  - **Euclid** assigns by the largest x · c − ‖c‖²/2 (the smallest squared distance), in the native f32 dot
+    kernel;
+  - **InnerProduct** assigns by the largest x · c;
+  - **both** use plain means, and skip the unit-norm input check;
+  - **Spherical** adds a zero bias, so the cosine path is bit-identical (tested).
+- **`training.rs`:** Euclidean and Dot fields use this parallel teacher; Manhattan keeps the naive one. The router
+  (MLP) is unchanged; non-cosine queries route without preprocessing, which is the existing
+  `RouterPreprocessing::Identity`.
+- **`build.rs`:** the "validated for Cosine only" guard stays for production. Euclidean and Dot are opted into per
+  process with `LMI_RESEARCH_METRICS=1`, which `a9.pbs` sets only for those two datasets.
+- **Unit tests:**
+  - Euclid recovers three separated blobs with plain means, and the spherical path rejects the same raw rows;
+  - Euclid and inner-product assignment match an independent full-table reference;
+  - parallel runs are bit-identical to single-threaded ones for both geometries;
+  - `Spherical` through the new entry point equals `cluster_with_centers_qdrant`.
+
+## Step 6: S-LMI/4 (`DLI_P3_STATIC_REBUILD_EVERY=k`)
+- **The mechanism.** Before each batch, the harness sets the static system's optimizer jobs to 1 on batches 0, k,
+  2k, … and to 0 otherwise. It does so synchronously on the shard (`update_optimizer_params_from_diff`, then
+  `on_optimizer_config_update`).
+  - **Between rebuilds** no optimizer runs, so new points stay in the appendable plain segment, which is scanned
+    in full and counted, and nothing is re-indexed or vacuumed.
+  - **On rebuild batches** the ordinary optimizer re-indexes, retraining on all live points, and the harness
+    settles as in the primary.
+- **Recorded per batch:** `static_rebuild` (true or false).
+
+## Test results (local, 2026-11-30)
+- **`cargo test -p segment --lib --features testing,lmi-training spherical_kmeans`:** 9 passed, including the 4 new
+  geometry tests.
+- **`cargo test -p segment --features testing,lmi-training --test lmi_metric_research`:** passed. For both
+  Euclidean and Dot:
+  - the production guard refuses the build without `LMI_RESEARCH_METRICS=1`;
+  - with it, the Float16 build puts every live point in exactly one bucket;
+  - a full-probe search returns Qdrant's exact-search ids and scores, for 12 queries × top-20.
+- **`--test lmi_training_v120`** (the existing cosine build tests): 3 passed.
+- **`cargo check -p collection --features testing,lmi-training,dli-research --tests`:** no errors; only the
+  pre-existing unused-constant warnings.
+- **`python3 -I a9/test_a9_plan.py`:** 6 passed.

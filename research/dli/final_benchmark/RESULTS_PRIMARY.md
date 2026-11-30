@@ -26,7 +26,7 @@ the remaining arms finish.
 ## 1. Family A: is DLI-best cheaper than E1? (hypothesis: R ≤ 0.90 and CI upper bound < 1)
 | Workload / panel | R (DLI-best / E1), seed 20261201 | Seed 20261205 | Decision |
 |---|---|---|---|
-| W1 test | **0.774** [0.766, 0.783] | 0.775 [0.767, 0.784] | supported, replicated |
+| W1 test | **0.774** [0.766, 0.783] | 0.775 [0.767, 0.784] | supported; re-run on the same plan (see §2) |
 | W2 test | **0.650** [0.643, 0.658] | 0.648 [0.641, 0.656] | supported, replicated |
 | W3 mq | 0.933 [0.924, 0.941] | pending | **not supported** (R > 0.90) |
 | W3 ids | 0.890 [0.882, 0.898] | pending | supported |
@@ -58,6 +58,15 @@ Every work comparison is **worse** for DLI-best, with intervals far above 1.05:
 - **HNSW.** Its W is an `upper_bound` in many uniform batches, because ef cannot go below k = 30 (A2). The W1 HNSW
   ratios therefore understate HNSW's advantage.
 - **Replication.** Every W1/W2 work verdict replicates across both seeds. The W3 replication is pending.
+- **Correction (2026-11-30): W1's two seeds are the same plan.** The insert-only stream does not depend on the plan
+  seed: `uniform_batches` inserts rows in order and uses the seed only to choose deletes, and the uniform query
+  panels are shared by design (§2.2).
+  - **Checked:** all 21 W1 batches have identical live sets in `plans/W1-20261201` and `plans/W1-20261205`. W2's
+    differ in 20 of 21.
+  - **What W1's "replication" measures** is therefore run-to-run variation (training randomness, host) on one
+    plan, not variation across workload draws.
+  - **What still holds:** W2, and W3 when complete, are true replications. W1's agreement (0.774 against 0.775)
+    shows the result is stable under re-running.
 
 ## 3. The delete-rate sweep (A6; seed 20261201, test panels; descriptive)
 Mean W@0.90 per arm, over the batches of each comparison where both arms attain:

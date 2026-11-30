@@ -181,7 +181,11 @@ impl LmiIndex {
     ) -> OperationResult<Self> {
         config.check()?;
         check_process_stopped(args.stopped)?;
-        if vector_config.distance != Distance::Cosine {
+        // Final-benchmark A9.7 step 5: Euclidean and inner-product training is research-only, opted
+        // into per process with `LMI_RESEARCH_METRICS=1`; production stays Cosine-only.
+        let research_metric = matches!(vector_config.distance, Distance::Euclid | Distance::Dot)
+            && std::env::var("LMI_RESEARCH_METRICS").as_deref() == Ok("1");
+        if vector_config.distance != Distance::Cosine && !research_metric {
             return Err(OperationError::service_error(
                 "Production LMI training is validated for Cosine only",
             ));
