@@ -928,3 +928,15 @@ Float32, from the group's MetaCentrum storage).
   - **cosine:** imagenet-align-640 (anchor, 1M subset), arxiv-nomic-768 (1M subset), landmark-nomic-768 (760,757),
     coco-nomic-768 (OOD, 282,360) and DreaMS (499,000 corpus + 1,000 held-out queries);
   - **gated:** agnews-mxbai-1024-euclidean and llama-128-ip.
+- **A9 addendum A9.4b (2026-11-30, before any A9 run data; only preparation and smoke jobs submitted):
+  standard CLI alongside a centroid CLI-best.** Decided by the author.
+  - **The rule.** If the frozen CLI-best rule (A9.4) selects C-CLI, the standard CLI (spec v3, A8.1, b_max = 500)
+    also runs on the A9 cosine datasets, W1 and W2.
+  - **Why.** Centroid routing is a radical change to Jakubík's CLI. A9 should report the specified method as well
+    as the best variant.
+  - **If the rule selects CLI or CLI-I,** nothing changes.
+  - **Jobs:** 5 cosine datasets × 2 workloads = 10 more, at the same walltimes. The total becomes 76 run jobs.
+  - **Estimands.** Family A9-C adds R(CLI, DLI-best), R(CLI, HNSW), R(CLI, S-LMI/4) and R(C-CLI, CLI), with the
+    same rule and work only. C-CLI keeps its exploratory label.
+  - **DreaMS** stays in. The author informs its owners, whose group is working on it, and offers them the
+    results.
