@@ -916,3 +916,15 @@ Float32, from the group's MetaCentrum storage).
 - **Estimate:** about 5 days for steps 1–4 and 6, plus 4–6 days for step 5, partly in parallel. Then about 2 days of
   jobs (66 jobs, about 1–11 h each, run in parallel).
 - **Deadline:** the A9 results must be in before the 20 December freeze, or A9 is reported as not completed.
+- **A9 draw result (2026-11-30, after the A9 freeze commit `fba31b729`; no dataset file touched).**
+  `a9/a9_draw.py` (seed 20261209) drew:
+  - **in-distribution:** `arxiv-nomic-768-normalized` and `landmark-nomic-768-normalized`;
+  - **out-of-distribution:** `coco-nomic-768-normalized`.
+  - **No redraw was needed.** The output is in `a9/a9_draw_result.json`.
+  - **An observation, not a change.** All three drawn datasets use the same embedding model (nomic, 768-d). The draw
+    stands as frozen; the model diversity of A9 therefore comes from the anchor (ALIGN), DreaMS and the two metric
+    datasets (mxbai, Llama), and this is stated as a limit.
+- **The A9 dataset set:**
+  - **cosine:** imagenet-align-640 (anchor, 1M subset), arxiv-nomic-768 (1M subset), landmark-nomic-768 (760,757),
+    coco-nomic-768 (OOD, 282,360) and DreaMS (499,000 corpus + 1,000 held-out queries);
+  - **gated:** agnews-mxbai-1024-euclidean and llama-128-ip.
