@@ -614,3 +614,36 @@ Authorised by the author ("analyze, document and try again"). Details are in `RE
   - **A4.3.** The rule that a job exceeding 48 h is an infrastructure failure is superseded for these two W3 jobs
     only, at 60 h.
 - **A7.3 For future jobs.** W4 and W5 static arms request 48 h, as W3 does.
+
+### A7.4 (2026-11-30, while the jobs ran; before they completed): a further extension, and two refusals
+- **What happened.** At about 41–46 h of run time, the last five batches projected three arms past their walltime:
+  - W3 seed-20261205 S-LMI 26079664: 17 of 20 batches at 46.0 h, 3.5 h per batch, about 54 h against 48 h;
+  - W3 seed-20261205 IVF 26079665: 16 of 20 at 46.0 h, 4.0 h per batch, about 62 h against 60 h;
+  - W4 S-LMI 26088938: 16 of 21 at 41.4 h, 3.2 h per batch, about 55 h against 48 h.
+  - The other two running arms were projected to finish in time: W3 DLI-best 26079663 at about 52 h of 60 h, and
+    W4 IVF 26088940 at about 44 h of 48 h.
+  - The cause is the same as in A7.1, on slow zenon hosts: per-batch rebuilds of 1.6–2.6 h, plus evaluation.
+- **What was done.** With the author's authorisation, `qextend` was requested for all three (2026-11-30, about
+  12:00 CET):
+  - **26079664: extended 48 → 60 h** (granted). The A4.3 exception at 60 h now covers this job as well.
+  - **26079665: refused.** Its host zenon54 has an administrator reservation (`planned_reboot`, M26135946) at
+    2026-12-01 02:04 CET; its 60 h walltime ends at 02:01.
+  - **26088938: refused.** Its host zenon19 has an administrator reservation (`planned_reboot`, M26113769) at
+    2026-11-30 18:37 CET; its 48 h walltime ends at 18:34.
+  - **The author is asking MetaCentrum support** to extend past or postpone those reservations. If support grants
+    an extension and the job completes, it is analysed as any other arm, and A7.5 does not apply to it.
+
+### A7.5 (2026-11-30, before either job ended): how a killed primary arm is reported
+This fixes, in advance, the handling of an arm killed by walltime or by infrastructure. No threshold, estimand or
+gate changes.
+- **The gate.** An arm with fewer than its plan's batches fails the §6 completeness gate. It is reported as a
+  **failed gate**, with its job id, the batches completed and the cause.
+- **No confirmatory verdict.** Such an arm enters no Family B verdict and no replication claim.
+  - For W3 IVF and S-LMI, the replication then rests on whichever seed-20261205 arms completed; a missing arm is
+    stated as missing.
+  - For W4, the S-LMI cell stays empty in the Family B table and in the delete-rate sweep.
+- **Descriptive only.** Its completed, gate-passing batches may be reported, labelled **incomplete, descriptive**:
+  - the same W@0.90 and bootstrap (§5), with the paired arm restricted to the same batches;
+  - no better, equivalent or worse label.
+- **No silent rerun.** A rerun would be a new, separately authorised job under its own amendment. It is not
+  planned, because a full W4 S-LMI replay projects to about 67 h on these hosts.
