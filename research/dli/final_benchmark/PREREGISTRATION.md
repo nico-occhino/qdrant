@@ -576,3 +576,124 @@ Authorised by the author ("analyze, document and try again"). Details are in `RE
     on seed 20261202's validation panels, as in §8; the replay-buffer size; the fine-tune cadence; and the
     hyperparameters, from thesis Table 3.2, following the thesis where `cli_ablation` disagrees (A4–A7 of the
     audit).
+
+### A6 (2026-11-28, before any W4/W5 data): the delete-rate sweep
+- **A6.1 Why.** The supervisor's benchmark list (Task 4.3) includes "varying update/delete rate". The primary has 0%
+  (W1) and 100% (W2) deletes per batch, relative to inserts. A6 adds two intermediate rates with the existing planner
+  (`fb_plan.uniform_batches`; no planner code changes):
+  - **W4** = `heavy_r`: 4,500 random deletes per 45,000-insert batch (10%), ending at 910,000 live;
+  - **W5** = `medium_r`: 22,500 per batch (50%), ending at 550,000 live.
+  - **The rest is as W1 and W2:** the same corpus, panels (test 1,000; val 64), G1 gold, 21 snapshots and batches
+    1–20 eligible.
+- **A6.2 Runs.**
+  - **One plan seed only:** 20261201, the primary seed. There is no replication seed and no selection pilot.
+  - **The arms and configurations** are those already selected: E1, DLI-best, S-LMI 10,000, IVF 10,000 and HNSW 16.
+  - **Walltimes,** as W1: 24 h for the static arms, 12 h for the others.
+  - **The jobs.** Two plan jobs, then ten arm jobs, each submitted when its plan has completed (A4.4). The staging is
+    the commit that carries this amendment; its source key and binary are unchanged.
+  - **CLI.** The CLI arms (and the centroid-routed CLI variant, by its own amendment) join later on the same plans.
+- **A6.3 Estimands.**
+  - **Per workload:** the §5 contrasts, computed exactly as for W1 and W2. Single seed, so the verdicts are
+    descriptive, not replicated.
+  - **The sweep itself:** each arm's mean W@0.90 and R@30 at 50K, against the delete rate ∈ {0, 10, 50, 100}%. That
+    is W1, W4, W5 and W2, all on seed 20261201, with the paired-bootstrap intervals of §5. Reported as a descriptive
+    trend; no new hypothesis.
+- **A6.4 Gates:** §6, unchanged.
+
+### A7 (2026-11-29, while the jobs ran; before they completed): walltime extensions
+- **A7.1 What happened.** At about 18–22 h of run time, batch progress projected four arms beyond their requested
+  walltime. The slowdown is host speed and W4's large live set (910,000); no code or input differs.
+  - **W4 static arms:** S-LMI 26088938 had done 9 of 21 batches at 17.7 h, about 41 h projected; IVF 26088940 had
+    done 10 of 21, about 37 h projected. Both had 24 h. A6 had set W4's walltime from W1.
+  - **W3 seed-20261205 arms:** DLI-best 26079663 and IVF 26079665 had each done 10 of 20 at 22.3 h, about 45 h
+    projected against 48 h.
+- **A7.2 What was done.** With the author's authorisation, MetaCentrum `qextend` was applied to the running jobs:
+  +24 h on 26088938 and 26088940 (now 48 h), and +12 h on 26079663 and 26079665 (now 60 h).
+  - **What it does not change:** code, inputs or what is measured. Vectors scored and recall do not depend on
+    walltime; timed latency is per query and unaffected.
+  - **A4.3.** The rule that a job exceeding 48 h is an infrastructure failure is superseded for these two W3 jobs
+    only, at 60 h.
+- **A7.3 For future jobs.** W4 and W5 static arms request 48 h, as W3 does.
+
+### A7.4 (2026-11-30, while the jobs ran; before they completed): a further extension, and two refusals
+- **What happened.** At about 41–46 h of run time, the last five batches projected three arms past their walltime:
+  - W3 seed-20261205 S-LMI 26079664: 17 of 20 batches at 46.0 h, 3.5 h per batch, about 54 h against 48 h;
+  - W3 seed-20261205 IVF 26079665: 16 of 20 at 46.0 h, 4.0 h per batch, about 62 h against 60 h;
+  - W4 S-LMI 26088938: 16 of 21 at 41.4 h, 3.2 h per batch, about 55 h against 48 h.
+  - The other two running arms were projected to finish in time: W3 DLI-best 26079663 at about 52 h of 60 h, and
+    W4 IVF 26088940 at about 44 h of 48 h.
+  - The cause is the same as in A7.1, on slow zenon hosts: per-batch rebuilds of 1.6–2.6 h, plus evaluation.
+- **What was done.** With the author's authorisation, `qextend` was requested for all three (2026-11-30, about
+  12:00 CET):
+  - **26079664: extended 48 → 60 h** (granted). The A4.3 exception at 60 h now covers this job as well.
+  - **26079665: refused.** Its host zenon54 has an administrator reservation (`planned_reboot`, M26135946) at
+    2026-12-01 02:04 CET; its 60 h walltime ends at 02:01.
+  - **26088938: refused.** Its host zenon19 has an administrator reservation (`planned_reboot`, M26113769) at
+    2026-11-30 18:37 CET; its 48 h walltime ends at 18:34.
+  - **The author is asking MetaCentrum support** to extend past or postpone those reservations. If support grants
+    an extension and the job completes, it is analysed as any other arm, and A7.5 does not apply to it.
+
+### A7.5 (2026-11-30, before either job ended): how a killed primary arm is reported
+This fixes, in advance, the handling of an arm killed by walltime or by infrastructure. No threshold, estimand or
+gate changes.
+- **The gate.** An arm with fewer than its plan's batches fails the §6 completeness gate. It is reported as a
+  **failed gate**, with its job id, the batches completed and the cause.
+- **No confirmatory verdict.** Such an arm enters no Family B verdict and no replication claim.
+  - For W3 IVF and S-LMI, the replication then rests on whichever seed-20261205 arms completed; a missing arm is
+    stated as missing.
+  - For W4, the S-LMI cell stays empty in the Family B table and in the delete-rate sweep.
+- **Descriptive only.** Its completed, gate-passing batches may be reported, labelled **incomplete, descriptive**:
+  - the same W@0.90 and bootstrap (§5), with the paired arm restricted to the same batches;
+  - no better, equivalent or worse label.
+- **No silent rerun.** A rerun would be a new, separately authorised job under its own amendment. It is not
+  planned, because a full W4 S-LMI replay projects to about 67 h on these hosts.
+
+### A8 (2026-11-30, before any CLI primary data): the CLI arms enter the primary
+Frozen by the author on 2026-11-30 ("freeze and submit"). Source: the A8 draft and the CLI pilot record on branch
+`research/cli-20261128` (`research/dli/cli/CLI_PRIMARY_AMENDMENT_DRAFT.md`, `CLI_PILOT_PREREGISTRATION.md` §8–§14).
+- **A8.1 Arms.** All at b_max = 500.
+  - **CLI:** spec v3, frozen at `2261ddded` (MLP routing; entropy and growth triggers; DEDRIFT; replay
+    ⌊0.02 · live⌋; seed 42). b_max from the Stage B pilot (CLI pilot §14).
+  - **CLI-I:** CLI with the frozen 8× imbalance trigger in place of entropy (spec §5).
+  - **C-CLI:** centroid-routed CLI (shared-spec addendum C1), b_max from CLI pilot §9. **Exploratory**, labelled
+    as such.
+- **A8.2 Implementation and its declared limits.**
+  - **Stage B:** CLI hosted in the LMI shell of a Qdrant appendable Float16 Cosine segment
+    (`lib/segment/src/index/lmi_index/cli_host.rs`), driven by `lib/segment/tests/cli_stage_b.rs`.
+  - **What is not exercised:** the harness drives one segment directly, so Qdrant's collection, WAL and optimizer
+    layers are not. WAL safety rests on the idempotent `upsert` and the segment gates G2–G4.
+  - **Stage A and B are not claimed equivalent:** the §10 equivalence gate of the CLI pilot failed (§11), and the
+    difference is attributed to training randomness (§12), not shown to be zero.
+- **A8.3 Runs.**
+  - **Plans and panels:** the primary plans and test panels used by the other arms. W1, W2 and W3 on seeds
+    20261201 and 20261205; W4 and W5 on seed 20261201 (A6).
+  - **Jobs.** One per (workload, seed, arm), except W3, which runs **one job per panel** (mq, ids, ood). Each W3
+    job replays the full plan and evaluates one panel. That gives 6 × 3 = 18 non-W3 jobs plus 2 × 3 × 3 = 18 W3
+    jobs: **36 jobs**.
+    - **Why W3 is split:** the Stage B pilot's evaluation (0.95 h for 3 × 64 queries) projects to about 15 h for
+      3 × 1,000 queries on a fast node, and about 30 h on the slower zenon nodes. That breaks the author's 24 h
+      rule (A7.3).
+    - **What it changes:** W3 panels are analysed separately in Family B anyway. A W3 panel's CLI state comes from
+      its own replay of the same plan, seed and code; it is not asserted byte-identical across panels.
+  - **Walltime:** 24 h per job, and 12 h for W2. A job that would exceed it is handled by A7.5. There is no
+    extension and no resume.
+  - **Grid:** the same budget grid as the other arms, plus 2,000,000 (gate only). Recall is G1.
+- **A8.4 Estimands.**
+  - **Primary.** R(CLI, Y) = mean_t W_CLI(t) / mean_t W_Y(t) for Y ∈ {E1, DLI-best, S-LMI, IVF, HNSW}, from the §5
+    batch-stratified paired query bootstrap (10,000 resamples, seed 20261204).
+    - Verdicts follow Family B (better, equivalent, worse).
+    - Replication across the two seeds applies to W1–W3.
+  - **Variants:** R(CLI-I, CLI) and R(C-CLI, CLI), on the same footing. C-CLI is exploratory.
+  - **Work only.** CLI search runs in the Stage B harness, not the other arms' timed in-process path. CLI latency is
+    therefore not compared; this is declared.
+  - **Recorded per batch:** the maintenance path, triggers, buckets, fine-tune seconds and the reload checks.
+- **A8.5 Gates per job.**
+  - **Inputs:** the plan's file hashes, seed and scenario, and the corpus prefix SHA-256.
+  - **Unit tests in the job:** `cli_core_synthetic_loop`, `cli_core_snapshot_restore_twin` and the segment gates.
+  - **During the run:** G2 inside every maintenance, and the reload identity at batches 1, 10 and 20 (where the
+    plan has them).
+  - **After the run:** completeness; the G1 known answer ≥ 0.999 at the exhaustive budget on every batch and panel;
+    monotone mean work.
+  - **A failed gate** is reported under A7.5, never silently rerun.
+- **A8.6 Job script:** `research/dli/cli/pbs/cli_primary.pbs` on `research/cli-20261128`. It refuses to run unless
+  the staged commit contains this A8.
