@@ -29,7 +29,6 @@ use segment::segment_constructor::simple_segment_constructor::build_simple_segme
 use segment::segment_constructor::{build_segment, get_vector_index_path, load_segment};
 use segment::types::{Distance, ExtendedPointId, Indexes, VectorStorageDatatype};
 
-const DIM: usize = 768;
 const K: usize = 30;
 const BUDGETS: [usize; 18] = [
     1000, 2000, 3500, 5000, 7000, 10000, 14000, 20000, 28000, 40000, 50000, 56000, 80000, 113000, 160000, 226000, 320000,
@@ -48,9 +47,9 @@ fn u32s(path: &Path) -> Vec<u32> {
     std::fs::read(path).unwrap().chunks_exact(4).map(|b| u32::from_le_bytes(b.try_into().unwrap())).collect()
 }
 
-fn shell_segment(dir: &Path) -> Segment {
+fn shell_segment(dir: &Path, dim: usize) -> Segment {
     std::fs::create_dir_all(dir).unwrap();
-    let plain = build_simple_segment(dir, DIM, Distance::Cosine).unwrap();
+    let plain = build_simple_segment(dir, dim, Distance::Cosine).unwrap();
     let mut cfg = plain.config().clone();
     let v = cfg.vector_data.get_mut(DEFAULT_VECTOR_NAME).unwrap();
     v.index = Indexes::Lmi {};
@@ -100,6 +99,9 @@ fn cli_stage_b_plan() {
     };
     let b_max: usize = std::env::var("CLI_BMAX").map_or(500, |v| v.parse().unwrap());
     let plan: serde_json::Value = serde_json::from_slice(&std::fs::read(plan_dir.join("plan.json")).unwrap()).unwrap();
+    // Final-benchmark A9 plans (a9_plan.py) carry their dimension and metric; CLI is cosine only (A9.4).
+    let dim = plan["dim"].as_u64().map_or(768, |d| d as usize);
+    assert_eq!(plan["metric"].as_str().unwrap_or("cosine"), "cosine", "CLI runs on cosine plans only");
     let batches = plan["batches"].as_array().unwrap();
     let max_batches: usize = std::env::var("CLI_MAX_BATCHES").map_or(batches.len(), |v| v.parse().unwrap());
     let streams: Vec<(Vec<u32>, Vec<u32>)> = batches
@@ -111,10 +113,10 @@ fn cli_stage_b_plan() {
         })
         .collect();
     let max_id = streams.iter().flat_map(|(i, _)| i.iter()).copied().max().unwrap() as usize;
-    let mut corpus = vec![0u8; max_id * DIM * 2];
+    let mut corpus = vec![0u8; max_id * dim * 2];
     std::fs::File::open(var("CLI_CORPUS")).unwrap().read_exact(&mut corpus).expect("corpus shorter than the plan's ids");
     let row = |id: u32| -> Vec<f32> {
-        let src = &corpus[(id as usize - 1) * DIM * 2..id as usize * DIM * 2];
+        let src = &corpus[(id as usize - 1) * dim * 2..id as usize * dim * 2];
         // Qdrant's own Cosine preprocessing (the stored representation), not the harness's.
         Distance::Cosine.preprocess_vector::<f32>(src.chunks_exact(2).map(|b| f16::from_le_bytes([b[0], b[1]]).to_f32()).collect())
     };
@@ -123,7 +125,7 @@ fn cli_stage_b_plan() {
     // CLI_SEED (default 42, spec §6): only for descriptive seed-variability diagnostics.
     params.seed = std::env::var("CLI_SEED").map_or(42, |v| v.parse().unwrap());
     let seg_dir = work.join("segment");
-    let mut seg = shell_segment(&seg_dir);
+    let mut seg = shell_segment(&seg_dir, dim);
     let mut op = 0u64;
     let mut rows = std::fs::File::create(out.join("rows.jsonl")).unwrap();
     let mut log = std::fs::File::create(out.join("batches.jsonl")).unwrap();
@@ -139,7 +141,7 @@ fn cli_stage_b_plan() {
         }
         let rec = if t == 0 {
             let dir = get_vector_index_path(&seg.segment_path, DEFAULT_VECTOR_NAME).join("cli");
-            lmi_mut(&seg, |l| l.cli_attach(dir, params.clone(), DIM).unwrap())
+            lmi_mut(&seg, |l| l.cli_attach(dir, params.clone(), dim).unwrap())
         } else {
             lmi_mut(&seg, |l| l.cli_maintain().unwrap())
         };
@@ -175,7 +177,7 @@ fn cli_stage_b_plan() {
                 off.windows(2).map(|w| ids[w[0] as usize..w[1] as usize].iter().copied().collect()).collect()
             });
             for q in 0..qn {
-                let mut query: Vec<f32> = qbytes[q * DIM * 4..(q + 1) * DIM * 4]
+                let mut query: Vec<f32> = qbytes[q * dim * 4..(q + 1) * dim * 4]
                     .chunks_exact(4)
                     .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
                     .collect();

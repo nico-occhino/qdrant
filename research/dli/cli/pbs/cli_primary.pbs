@@ -7,6 +7,8 @@
 # (workload, seed, arm). Test panels only. Refuses to run unless the staged commit carries the frozen A8.
 #   qsub -l walltime=24:00:00 (12:00:00 for W2) -v WORKLOAD=W1..W5,SEED=20261201|20261205,ARM=CLI|CLI-I|C-CLI,IN=<staged dir>[,PANEL=mq|ids|ood] cli_primary.pbs
 # W3 runs one job per panel (A8.3): PANEL is required for W3 and refused otherwise.
+# A9 CLI-best (final-benchmark PREREGISTRATION.md A9.4): add DATASET=<A9 cosine dataset>; WORKLOAD W1|W2, SEED 20261206.
+#   The plan and corpus come from the A9 store (a9-20261130/plans, /data), written by a9.pbs MODE=prepare.
 set -euo pipefail
 : "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${WORKLOAD:?}" "${SEED:?}" "${ARM:?}" "${IN:?}"
 ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
@@ -26,10 +28,16 @@ case "$WORKLOAD" in
   *) echo "unknown WORKLOAD"; exit 2 ;;
 esac
 [[ $WORKLOAD != W3 && -n "${PANEL:-}" ]] && { echo "PANEL is for W3 only"; exit 2; }
-case "$SEED" in 20261201) ;; 20261205) [[ $WORKLOAD = W4 || $WORKLOAD = W5 ]] && { echo "W4/W5 run on seed 20261201 only (A6)"; exit 2; } ;; *) echo "not a primary seed"; exit 2 ;; esac
+if [[ -n "${DATASET:-}" ]]; then
+  case "$DATASET" in imagenet-align-640-normalized|arxiv-nomic-768-normalized|landmark-nomic-768-normalized|coco-nomic-768-normalized|dreams) ;;
+    *) echo "CLI-best runs on the A9 cosine datasets only"; exit 2 ;; esac
+  [[ $WORKLOAD = W1 || $WORKLOAD = W2 ]] && [[ $SEED = 20261206 ]] || { echo "A9: W1/W2 with plan seed 20261206"; exit 2; }
+fi
+case "$SEED" in 20261206) [[ -n "${DATASET:-}" ]] || { echo "seed 20261206 is A9's"; exit 2; } ;; 20261201) ;; 20261205) [[ $WORKLOAD = W4 || $WORKLOAD = W5 ]] && { echo "W4/W5 run on seed 20261201 only (A6)"; exit 2; } ;; *) echo "not a primary seed"; exit 2 ;; esac
 case "$ARM" in CLI) ROUTING=mlp; SIGNAL=entropy ;; CLI-I) ROUTING=mlp; SIGNAL=imbalance ;; C-CLI) ROUTING=centroid; SIGNAL=entropy ;; *) echo "unknown ARM"; exit 2 ;; esac
 EXPECTED_COMMIT=$(cat "$IN/native.commit")
 LABEL="primary-$WORKLOAD-$SEED-$ARM$([[ $WORKLOAD = W3 ]] && echo "-$PANEL" || true)"
+[[ -n "${DATASET:-}" ]] && LABEL="a9-$DATASET-$WORKLOAD-$ARM"
 OUT="$CR/results/cli-$LABEL-$PBS_JOBID"
 mkdir -p "$CR/results"; mkdir "$OUT"
 exec > >(tee "$OUT/job.log") 2>&1
@@ -66,9 +74,16 @@ test -z "$(git -C "$W/qdrant" status --porcelain)"
 HERE="$W/qdrant/research/dli/cli"
 grep -q "^### A8 " "$W/qdrant/research/dli/final_benchmark/PREREGISTRATION.md" || { echo "A8 is not frozen in the staged commit"; exit 2; }
 "$PY" -I "$HERE/test_analyze_pilot.py" > "$OUT/python-tests.log"
-head -c "$PREFIX_BYTES" "$CORPUS" > "$W/data/vectors.f16"
-echo "$PREFIX_SHA  $W/data/vectors.f16" | sha256sum -c -
-cp -r "$FB/plans/$WORKLOAD-$SEED" "$W/plan"; chmod -R u+w "$W/plan"
+if [[ -n "${DATASET:-}" ]]; then
+  A9="$ROOT/a9-20261130"
+  grep -q "^### A9 " "$W/qdrant/research/dli/final_benchmark/PREREGISTRATION.md" || { echo "A9 is not frozen in the staged commit"; exit 2; }
+  cp "$A9/data/$DATASET/corpus.f16" "$W/data/vectors.f16"
+  cp -r "$A9/plans/$DATASET-$WORKLOAD" "$W/plan"; chmod -R u+w "$W/plan"
+else
+  head -c "$PREFIX_BYTES" "$CORPUS" > "$W/data/vectors.f16"
+  echo "$PREFIX_SHA  $W/data/vectors.f16" | sha256sum -c -
+  cp -r "$FB/plans/$WORKLOAD-$SEED" "$W/plan"; chmod -R u+w "$W/plan"
+fi
 "$PY" -I -c "
 import json,sys,hashlib,pathlib
 d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
