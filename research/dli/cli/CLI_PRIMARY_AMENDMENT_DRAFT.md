@@ -1,13 +1,13 @@
 # Draft: final-benchmark amendment A8, the CLI arms enter the primary
 
 **Status: DRAFT (2026-11-29), for the author to freeze.** This would be recorded in
-`research/dli/final_benchmark/PREREGISTRATION.md` as A8, once the Stage B equivalence gate
-(`CLI_PILOT_PREREGISTRATION.md` §10) has passed. No CLI primary job exists.
+`research/dli/final_benchmark/PREREGISTRATION.md` as A8, with b_max from the Stage B pilot
+(`CLI_PILOT_PREREGISTRATION.md` §13–§14). No CLI primary job exists.
 
 ## A8.1 Arms
 | Arm | Algorithm | b_max | Status |
 |---|---|---|---|
-| **CLI** | spec v3 (MLP, entropy and growth triggers, DEDRIFT, replay ⌊0.02 · live⌋) | 500 (pilot §8) | the §3.6 arm |
+| **CLI** | spec v3 (MLP, entropy and growth triggers, DEDRIFT, replay ⌊0.02 · live⌋) | 500 (Stage B pilot §14) | the §3.6 arm |
 | **CLI-I** | CLI with the frozen 8× imbalance trigger in place of entropy (spec §5) | 500 | the §3.6 variant |
 | **C-CLI** | centroid-routed CLI (shared-spec addendum C1) | 500 (pilot §9) | exploratory, labelled as such |
 
@@ -45,6 +45,11 @@
   and monotone mean work.
 - **Failures.** A failed gate is reported, never silently rerun.
 
-## A8.5 Precondition
-The Stage B equivalence gate (§10) must pass on seed 20261202 W1. If it fails, the CLI arms are reported from
-Stage A on the same plans instead, with that limit stated.
+## A8.5 Precondition (updated 2026-11-30)
+- **The Stage B equivalence gate (§10) failed** on criterion 2 (§11). Following the author's decision (§13), the
+  CLI arms run on Stage B, with b_max chosen by the Stage B pilot itself: 500 for CLI and CLI-I (§14). C-CLI keeps
+  its §9 choice (500), as its Stage A and Stage B agree (§12).
+- **Declared limit.** Stage A and Stage B MLP runs are not claimed to be equivalent; the difference is attributed to
+  training randomness (§12), not shown to be zero.
+- **Walltime evidence.** The Stage B pilot took 0.5–1.5 h per job on 64-query validation panels. The primary's
+  1,000-query test panels lengthen evaluation, so the 12 h (24 h for W3) requests in A8.2 stand.

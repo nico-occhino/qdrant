@@ -163,3 +163,21 @@ and peak memory.
 - **The Stage B choice replaces the Stage A choice (§8) for CLI and CLI-I.** C-CLI keeps its §9 choice, because its
   Stage A and Stage B agree (§12).
 - **The added Stage B gate per job:** the reload identity at batches 1, 10 and 20, asserted in the run.
+
+## 14. Result: the Stage B b_max choice for CLI and CLI-I (2026-11-30; validation data only, rule as §4, decision §13)
+- **The choice: CLI b_max = 500, on Stage B.** Mean validation W@0.90 (G1) on W1 batches 1–20, with every candidate
+  attaining in every batch: 500 → **9,988**, 1,000 → 13,905, 2,000 → 18,712. It replaces §8 as §13 prescribes; the
+  value is the same as Stage A's. CLI-I takes b_max = 500; C-CLI keeps its §9 choice (500).
+- **The jobs.** 26132003–26132011 (staging `native-f60ef596d1c9`, commit `f60ef596d`), all exit 0, PBS walltime
+  0.5–1.5 h each.
+- **Gates.** All 9 runs pass (§5): checksums verified (`SHA256SUMS`), completeness, the G1 known answer (minimum
+  1.0 at the exhaustive budget on every batch and panel), monotone work, and G2 inside every maintenance.
+  - **The reload identity (§13)** held at every reload performed: batches 1, 10 and 20 on W1 and W2. The W3 plan
+    has batches 0–19, so its runs reload at batches 1 and 10 only; batch 20 does not exist there.
+- **Bracketing.** Every run brackets 0.90 in every batch and panel.
+- **Fine-tune seconds on W1** (tie-break only, not used): 471, 187 and 90 s for 500, 1,000 and 2,000.
+- **Evidence.** `evidence/pilot-stageb-final.json` (`41a18a76…`), from `analyze_pilot.py` (`2426ebc4…`, as
+  committed) over the 9 runs on MetaCentrum. Raw runs stay on MetaCentrum storage.
+- **Descriptive, not an estimand.** Stage B's W1 value at 500 (9,988) is below Stage A's (11,783), within the
+  seed-to-seed variability seen in §12 (MLP seed 43 against 42: ratio 1.185).
+- **The edge-of-grid limitation** of §8 still applies.

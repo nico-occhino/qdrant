@@ -190,7 +190,7 @@
     "b_max": 500,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    },
    {
     "job": "26132004.pbs-m1.metacentrum.cz",
@@ -198,7 +198,7 @@
     "b_max": 1000,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    },
    {
     "job": "26132005.pbs-m1.metacentrum.cz",
@@ -206,7 +206,7 @@
     "b_max": 2000,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    },
    {
     "job": "26132006.pbs-m1.metacentrum.cz",
@@ -214,7 +214,7 @@
     "b_max": 500,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    },
    {
     "job": "26132007.pbs-m1.metacentrum.cz",
@@ -222,7 +222,7 @@
     "b_max": 1000,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    },
    {
     "job": "26132008.pbs-m1.metacentrum.cz",
@@ -230,7 +230,7 @@
     "b_max": 2000,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    },
    {
     "job": "26132009.pbs-m1.metacentrum.cz",
@@ -238,7 +238,7 @@
     "b_max": 500,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    },
    {
     "job": "26132010.pbs-m1.metacentrum.cz",
@@ -246,7 +246,7 @@
     "b_max": 1000,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    },
    {
     "job": "26132011.pbs-m1.metacentrum.cz",
@@ -254,8 +254,13 @@
     "b_max": 2000,
     "stage": "B",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed, gates pass (\u00a714)"
    }
-  ]
+  ],
+  "analysis": {
+   "file": "evidence/pilot-stageb-final.json",
+   "sha256": "41a18a76c92841483a41bda8539e43fbaddd51c6feb3c6d42aaed3a895f18bb4",
+   "choice_b_max": 500
+  }
  }
 }
