@@ -3,9 +3,10 @@
 #PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=60gb:cpu_vendor=amd
 #PBS -j oe
 #
-# CLI primary, Stage B (DRAFT amendment A8, research/dli/cli/CLI_PRIMARY_AMENDMENT_DRAFT.md). One job per
+# CLI primary, Stage B (final-benchmark PREREGISTRATION.md A8, frozen 2026-11-30). One job per
 # (workload, seed, arm). Test panels only. Refuses to run unless the staged commit carries the frozen A8.
-#   qsub -l walltime=12:00:00|24:00:00 -v WORKLOAD=W1..W5,SEED=20261201|20261205,ARM=CLI|CLI-I|C-CLI,IN=<staged dir> cli_primary.pbs
+#   qsub -l walltime=24:00:00 (12:00:00 for W2) -v WORKLOAD=W1..W5,SEED=20261201|20261205,ARM=CLI|CLI-I|C-CLI,IN=<staged dir>[,PANEL=mq|ids|ood] cli_primary.pbs
+# W3 runs one job per panel (A8.3): PANEL is required for W3 and refused otherwise.
 set -euo pipefail
 : "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${WORKLOAD:?}" "${SEED:?}" "${ARM:?}" "${IN:?}"
 ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
@@ -19,15 +20,16 @@ BMAX=500
 case "$WORKLOAD" in
   W1) SCENARIO=insert_only; SETS=test ;;
   W2) SCENARIO=constant_r;  SETS=test ;;
-  W3) SCENARIO=shift;       SETS=mq,ids,ood ;;
+  W3) SCENARIO=shift;       case "${PANEL:-}" in mq|ids|ood) SETS=$PANEL ;; *) echo "W3 needs PANEL=mq|ids|ood (A8.3)"; exit 2 ;; esac ;;
   W4) SCENARIO=heavy_r;     SETS=test ;;
   W5) SCENARIO=medium_r;    SETS=test ;;
   *) echo "unknown WORKLOAD"; exit 2 ;;
 esac
+[[ $WORKLOAD != W3 && -n "${PANEL:-}" ]] && { echo "PANEL is for W3 only"; exit 2; }
 case "$SEED" in 20261201) ;; 20261205) [[ $WORKLOAD = W4 || $WORKLOAD = W5 ]] && { echo "W4/W5 run on seed 20261201 only (A6)"; exit 2; } ;; *) echo "not a primary seed"; exit 2 ;; esac
 case "$ARM" in CLI) ROUTING=mlp; SIGNAL=entropy ;; CLI-I) ROUTING=mlp; SIGNAL=imbalance ;; C-CLI) ROUTING=centroid; SIGNAL=entropy ;; *) echo "unknown ARM"; exit 2 ;; esac
 EXPECTED_COMMIT=$(cat "$IN/native.commit")
-LABEL="primary-$WORKLOAD-$SEED-$ARM"
+LABEL="primary-$WORKLOAD-$SEED-$ARM$([[ $WORKLOAD = W3 ]] && echo "-$PANEL" || true)"
 OUT="$CR/results/cli-$LABEL-$PBS_JOBID"
 mkdir -p "$CR/results"; mkdir "$OUT"
 exec > >(tee "$OUT/job.log") 2>&1

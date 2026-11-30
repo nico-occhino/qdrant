@@ -1,6 +1,6 @@
 # Draft: final-benchmark amendment A8, the CLI arms enter the primary
 
-**Status: DRAFT (2026-11-29), for the author to freeze.** This would be recorded in
+**Status: SUPERSEDED (2026-11-30).** Frozen by the author as final-benchmark `PREREGISTRATION.md` A8 (`331ce6256`), which adds the W3 per-panel split and 24 h walltimes; A8 there governs. Original draft text follows. This would be recorded in
 `research/dli/final_benchmark/PREREGISTRATION.md` as A8, with b_max from the Stage B pilot
 (`CLI_PILOT_PREREGISTRATION.md` §13–§14). No CLI primary job exists.
 
