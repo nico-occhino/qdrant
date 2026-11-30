@@ -1,6 +1,6 @@
 # Draft: final-benchmark amendment A9, the cross-dataset study
 
-**Status: DRAFT (2026-11-30, revised the same evening), for the author to freeze.** No A9 data exists: no VIBE dataset has been downloaded,
+**Status: FROZEN as `PREREGISTRATION.md` A9 (2026-11-30).** A9 there governs; this file is kept as the draft record. No A9 data exists: no VIBE dataset has been downloaded,
 planned or run. Once frozen, it is recorded in `PREREGISTRATION.md` as A9. Points marked **[DECIDE]** are the
 author's.
 
