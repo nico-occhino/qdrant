@@ -1,0 +1,114 @@
+{
+ "study": "final_benchmark A9 (PREREGISTRATION.md A9, frozen fba31b729; draw cc62b6872)",
+ "authorised": "author, 2026-11-30 ('freeze A9 ... start the engineering'; 'continue and submit when tests pass')",
+ "staging": {
+  "dir": "a9-20261130/native-41b787803e7e",
+  "commit": "41b787803e7ede9f0fae4c525603ad055dbf5fc0",
+  "source_bundle_sha256": "da688ed702e87db474cda97c5c1795aae7faebb55e16d067a4fd972af00fd0cb",
+  "a9_pbs_sha256": "99a6392c968712cdfada51d5e9ac4b83ef43bee729692346227371ffb2444992"
+ },
+ "submitted_utc": "2026-11-30T21:50:53Z",
+ "jobs": [
+  {
+   "job": "26175634.pbs-m1.metacentrum.cz",
+   "mode": "prepare",
+   "dataset": "imagenet-align-640-normalized",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175637.pbs-m1.metacentrum.cz",
+   "mode": "prepare",
+   "dataset": "arxiv-nomic-768-normalized",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175639.pbs-m1.metacentrum.cz",
+   "mode": "prepare",
+   "dataset": "landmark-nomic-768-normalized",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175641.pbs-m1.metacentrum.cz",
+   "mode": "prepare",
+   "dataset": "coco-nomic-768-normalized",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175643.pbs-m1.metacentrum.cz",
+   "mode": "prepare",
+   "dataset": "dreams",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175644.pbs-m1.metacentrum.cz",
+   "mode": "prepare",
+   "dataset": "agnews-mxbai-1024-euclidean",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175645.pbs-m1.metacentrum.cz",
+   "mode": "prepare",
+   "dataset": "llama-128-ip",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175646.pbs-m1.metacentrum.cz",
+   "mode": "smoke",
+   "smoke": "dreams",
+   "arm": "E1",
+   "walltime": "06:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175647.pbs-m1.metacentrum.cz",
+   "mode": "smoke",
+   "smoke": "dreams",
+   "arm": "S-LMI4",
+   "walltime": "06:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26175648.pbs-m1.metacentrum.cz",
+   "mode": "smoke",
+   "smoke": "llama-128-ip",
+   "arm": "E1",
+   "walltime": "06:00:00",
+   "status": "submitted",
+   "depends_on_prepare": true
+  },
+  {
+   "job": "26175649.pbs-m1.metacentrum.cz",
+   "mode": "smoke",
+   "smoke": "llama-128-ip",
+   "arm": "S-LMI4",
+   "walltime": "06:00:00",
+   "status": "submitted",
+   "depends_on_prepare": true
+  },
+  {
+   "job": "26175650.pbs-m1.metacentrum.cz",
+   "mode": "smoke",
+   "smoke": "agnews-mxbai-1024-euclidean",
+   "arm": "E1",
+   "walltime": "06:00:00",
+   "status": "submitted",
+   "depends_on_prepare": true
+  },
+  {
+   "job": "26175651.pbs-m1.metacentrum.cz",
+   "mode": "smoke",
+   "smoke": "agnews-mxbai-1024-euclidean",
+   "arm": "S-LMI4",
+   "walltime": "06:00:00",
+   "status": "submitted",
+   "depends_on_prepare": true
+  }
+ ]
+}
