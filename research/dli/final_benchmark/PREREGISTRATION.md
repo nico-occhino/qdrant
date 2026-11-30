@@ -697,3 +697,8 @@ Frozen by the author on 2026-11-30 ("freeze and submit"). Source: the A8 draft a
   - **A failed gate** is reported under A7.5, never silently rerun.
 - **A8.6 Job script:** `research/dli/cli/pbs/cli_primary.pbs` on `research/cli-20261128`. It refuses to run unless
   the staged commit contains this A8.
+- **A7.4 update (2026-11-30, about 14:50 CET; both jobs still running).** MetaCentrum support (ticket #1568861)
+  extended both refused jobs: **26088938 to 62 h** (+14 h) and **26079665 to 64 h** (+4 h). The projected finishes
+  are about 56 h and 62 h. The `planned_reboot` reservations M26113769 (zenon19, 2026-11-30 18:37 CET) and
+  M26135946 (zenon54, 2026-12-01 02:04 CET) were still listed after the extension. Whether they wait for the jobs
+  is being confirmed with support. A7.5 applies if either job is killed.
