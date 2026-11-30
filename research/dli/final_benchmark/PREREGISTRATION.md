@@ -647,3 +647,53 @@ gate changes.
   - no better, equivalent or worse label.
 - **No silent rerun.** A rerun would be a new, separately authorised job under its own amendment. It is not
   planned, because a full W4 S-LMI replay projects to about 67 h on these hosts.
+
+### A8 (2026-11-30, before any CLI primary data): the CLI arms enter the primary
+Frozen by the author on 2026-11-30 ("freeze and submit"). Source: the A8 draft and the CLI pilot record on branch
+`research/cli-20261128` (`research/dli/cli/CLI_PRIMARY_AMENDMENT_DRAFT.md`, `CLI_PILOT_PREREGISTRATION.md` §8–§14).
+- **A8.1 Arms.** All at b_max = 500.
+  - **CLI:** spec v3, frozen at `2261ddded` (MLP routing; entropy and growth triggers; DEDRIFT; replay
+    ⌊0.02 · live⌋; seed 42). b_max from the Stage B pilot (CLI pilot §14).
+  - **CLI-I:** CLI with the frozen 8× imbalance trigger in place of entropy (spec §5).
+  - **C-CLI:** centroid-routed CLI (shared-spec addendum C1), b_max from CLI pilot §9. **Exploratory**, labelled
+    as such.
+- **A8.2 Implementation and its declared limits.**
+  - **Stage B:** CLI hosted in the LMI shell of a Qdrant appendable Float16 Cosine segment
+    (`lib/segment/src/index/lmi_index/cli_host.rs`), driven by `lib/segment/tests/cli_stage_b.rs`.
+  - **What is not exercised:** the harness drives one segment directly, so Qdrant's collection, WAL and optimizer
+    layers are not. WAL safety rests on the idempotent `upsert` and the segment gates G2–G4.
+  - **Stage A and B are not claimed equivalent:** the §10 equivalence gate of the CLI pilot failed (§11), and the
+    difference is attributed to training randomness (§12), not shown to be zero.
+- **A8.3 Runs.**
+  - **Plans and panels:** the primary plans and test panels used by the other arms. W1, W2 and W3 on seeds
+    20261201 and 20261205; W4 and W5 on seed 20261201 (A6).
+  - **Jobs.** One per (workload, seed, arm), except W3, which runs **one job per panel** (mq, ids, ood). Each W3
+    job replays the full plan and evaluates one panel. That gives 6 × 3 = 18 non-W3 jobs plus 2 × 3 × 3 = 18 W3
+    jobs: **36 jobs**.
+    - **Why W3 is split:** the Stage B pilot's evaluation (0.95 h for 3 × 64 queries) projects to about 15 h for
+      3 × 1,000 queries on a fast node, and about 30 h on the slower zenon nodes. That breaks the author's 24 h
+      rule (A7.3).
+    - **What it changes:** W3 panels are analysed separately in Family B anyway. A W3 panel's CLI state comes from
+      its own replay of the same plan, seed and code; it is not asserted byte-identical across panels.
+  - **Walltime:** 24 h per job, and 12 h for W2. A job that would exceed it is handled by A7.5. There is no
+    extension and no resume.
+  - **Grid:** the same budget grid as the other arms, plus 2,000,000 (gate only). Recall is G1.
+- **A8.4 Estimands.**
+  - **Primary.** R(CLI, Y) = mean_t W_CLI(t) / mean_t W_Y(t) for Y ∈ {E1, DLI-best, S-LMI, IVF, HNSW}, from the §5
+    batch-stratified paired query bootstrap (10,000 resamples, seed 20261204).
+    - Verdicts follow Family B (better, equivalent, worse).
+    - Replication across the two seeds applies to W1–W3.
+  - **Variants:** R(CLI-I, CLI) and R(C-CLI, CLI), on the same footing. C-CLI is exploratory.
+  - **Work only.** CLI search runs in the Stage B harness, not the other arms' timed in-process path. CLI latency is
+    therefore not compared; this is declared.
+  - **Recorded per batch:** the maintenance path, triggers, buckets, fine-tune seconds and the reload checks.
+- **A8.5 Gates per job.**
+  - **Inputs:** the plan's file hashes, seed and scenario, and the corpus prefix SHA-256.
+  - **Unit tests in the job:** `cli_core_synthetic_loop`, `cli_core_snapshot_restore_twin` and the segment gates.
+  - **During the run:** G2 inside every maintenance, and the reload identity at batches 1, 10 and 20 (where the
+    plan has them).
+  - **After the run:** completeness; the G1 known answer ≥ 0.999 at the exhaustive budget on every batch and panel;
+    monotone mean work.
+  - **A failed gate** is reported under A7.5, never silently rerun.
+- **A8.6 Job script:** `research/dli/cli/pbs/cli_primary.pbs` on `research/cli-20261128`. It refuses to run unless
+  the staged commit contains this A8.
