@@ -1,0 +1,28 @@
+{
+ "seed": 20261209,
+ "in_distribution_pool": [
+  "arxiv-nomic-768-normalized",
+  "ccnews-nomic-768-normalized",
+  "celeba-resnet-2048-cosine",
+  "codesearchnet-jina-768-cosine",
+  "gooaq-distilroberta-768-normalized",
+  "imagenet-clip-512-normalized",
+  "inaturalist-resnet-2048-cosine",
+  "landmark-dino-768-cosine",
+  "landmark-nomic-768-normalized",
+  "simplewiki-openai-3072-normalized",
+  "yahoo-minilm-384-normalized"
+ ],
+ "ood_pool": [
+  "coco-nomic-768-normalized",
+  "laion-clip-512-normalized"
+ ],
+ "in_distribution": [
+  "arxiv-nomic-768-normalized",
+  "landmark-nomic-768-normalized"
+ ],
+ "out_of_distribution": [
+  "coco-nomic-768-normalized"
+ ],
+ "log": []
+}

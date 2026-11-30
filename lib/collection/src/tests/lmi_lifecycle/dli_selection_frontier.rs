@@ -41,6 +41,24 @@ use crate::collection_manager::dli_native_route::{
 
 const TOP: usize = 30;
 
+/// Benchmark geometry (final-benchmark A9): the vector dimension and distance of the plan being
+/// replayed. The workload driver sets it once from `plan.json` (`dim`, `metric`) before any
+/// collection is built; every earlier study leaves it unset and gets SISAP23's 768-d Cosine.
+static GEOMETRY: std::sync::OnceLock<(usize, Distance)> = std::sync::OnceLock::new();
+
+pub(super) fn set_geometry(dim: usize, distance: Distance) {
+    let got = *GEOMETRY.get_or_init(|| (dim, distance));
+    assert_eq!(got, (dim, distance), "benchmark geometry set twice with different values");
+}
+
+pub(super) fn dims() -> usize {
+    GEOMETRY.get().map_or(768, |g| g.0)
+}
+
+pub(super) fn distance() -> Distance {
+    GEOMETRY.get().map_or(Distance::Cosine, |g| g.1)
+}
+
 pub(super) struct QuerySet {
     label: String,
     pub(super) queries: Vec<Vec<f32>>,
@@ -88,7 +106,7 @@ pub(super) fn read_set(label: &str, queries: &Path, gold: &Path) -> QuerySet {
         .chunks_exact(4)
         .map(|b| f32::from_le_bytes(b.try_into().unwrap()))
         .collect();
-    let queries: Vec<Vec<f32>> = floats.chunks_exact(768).map(<[f32]>::to_vec).collect();
+    let queries: Vec<Vec<f32>> = floats.chunks_exact(dims()).map(<[f32]>::to_vec).collect();
     let g = fs_err::read(gold).unwrap();
     let ids: Vec<u64> = g
         .chunks_exact(8)
@@ -152,7 +170,7 @@ fn member_ranking(segment: &Segment, query: &[f32]) -> Vec<usize> {
     let VectorIndexEnum::Lmi(lmi) = &*index else {
         unreachable!()
     };
-    let routed = Distance::Cosine.preprocess_vector::<f32>(query.to_vec());
+    let routed = distance().preprocess_vector::<f32>(query.to_vec());
     let logits = lmi
         .routing_state()
         .unwrap()
@@ -170,7 +188,7 @@ fn member_probabilities(segment: &Segment, query: &[f32]) -> Vec<f32> {
     let VectorIndexEnum::Lmi(lmi) = &*index else {
         unreachable!()
     };
-    let routed = Distance::Cosine.preprocess_vector::<f32>(query.to_vec());
+    let routed = distance().preprocess_vector::<f32>(query.to_vec());
     let logits = lmi.routing_state().unwrap().router().forward(&routed).unwrap();
     let max = logits.iter().copied().fold(f32::NEG_INFINITY, f32::max);
     let denominator: f32 = logits.iter().map(|v| (v - max).exp()).sum();
@@ -809,7 +827,7 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
             }
             TimedSystem::Static | TimedSystem::Hnsw => {
                 let original = QueryVector::Nearest(VectorInternal::Dense(query.to_vec()));
-                let routed = QueryVector::Nearest(VectorInternal::Dense(Distance::Cosine.preprocess_vector::<f32>(query.to_vec())));
+                let routed = QueryVector::Nearest(VectorInternal::Dense(distance().preprocess_vector::<f32>(query.to_vec())));
                 let mut hits: Vec<(f32, u64)> = Vec::new();
                 for (_, segment) in &members {
                     let data = &segment.vector_data[DEFAULT_VECTOR_NAME];
@@ -878,7 +896,7 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
 
 /// Stored-vector oracle sample (final benchmark I5, PREREGISTRATION.md §2.3): from a flushed shard
 /// copy, `count` live points evenly spaced over the sorted live ids, written to
-/// `stored_sample.bin` as records of (id: u64 LE, 768 × f16 LE). The f32 values read back are
+/// `stored_sample.bin` as records of (id: u64 LE, d × f16 LE; d = 768 unless A9 sets the geometry). The f32 values read back are
 /// widened f16, so narrowing them again recovers the stored bits exactly. Each sampled id must be
 /// visible in exactly one segment. `oracle_check.py` compares the bits with the planner's model.
 pub(super) fn dump_stored_sample(segments_dir: &Path, output: &Path, count: usize) {
@@ -922,7 +940,7 @@ pub(super) fn dump_stored_sample(segments_dir: &Path, output: &Path, count: usiz
                 let VectorInternal::Dense(v) = storage.get_vector_opt::<Random>(offset).expect("stored vector").to_owned() else {
                     panic!("dense vector expected")
                 };
-                assert_eq!(v.len(), 768, "dimension");
+                assert_eq!(v.len(), dims(), "dimension");
                 found = Some(v);
             }
         }
@@ -1122,7 +1140,7 @@ pub(super) fn run_static_frontier(
         for (qi, (query, gold)) in set.queries.iter().zip(&set.gold).enumerate().take(query_cap) {
             let original = QueryVector::Nearest(VectorInternal::Dense(query.clone()));
             let routed = QueryVector::Nearest(VectorInternal::Dense(
-                Distance::Cosine.preprocess_vector::<f32>(query.clone()),
+                distance().preprocess_vector::<f32>(query.clone()),
             ));
             for &nprobe in nprobes {
                 let started = std::time::Instant::now();

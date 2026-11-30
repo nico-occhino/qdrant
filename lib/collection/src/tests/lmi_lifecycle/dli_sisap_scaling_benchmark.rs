@@ -146,7 +146,7 @@ fn recursive_storage_measurement_includes_nested_mmap_chunks() {
 }
 
 fn collection_config(dli: bool) -> CollectionConfigInternal {
-    let mut vectors = VectorParamsBuilder::new(DIMENSIONS as u64, Distance::Cosine)
+    let mut vectors = VectorParamsBuilder::new(super::dli_selection_frontier::dims() as u64, super::dli_selection_frontier::distance())
         .with_on_disk(true)
         .with_datatype(Datatype::Float16)
         .build();
@@ -238,8 +238,9 @@ async fn create_collection_with_config(
 }
 
 fn point_from_row(row: usize, id: u64, vectors: &[u8]) -> PointStructPersisted {
-    let begin = row * DIMENSIONS * 2;
-    let source = &vectors[begin..begin + DIMENSIONS * 2];
+    let d = super::dli_selection_frontier::dims();
+    let begin = row * d * 2;
+    let source = &vectors[begin..begin + d * 2];
     let vector = source
         .chunks_exact(2)
         .map(|half| f16::from_bits(u16::from_le_bytes([half[0], half[1]])).to_f32())
@@ -2626,6 +2627,34 @@ async fn settle_static_optimizers(collection: &Collection, limit: Duration) -> f
     }
 }
 
+/// S-LMI/4 (final-benchmark PREREGISTRATION.md A9.4): turn the static system's optimizer jobs on
+/// (1) or off (0) for the coming batch, synchronously on the local shard. Between scheduled
+/// rebuilds no optimizer runs, so new points stay in Qdrant's appendable plain segment (scanned in
+/// full, and counted) and the learned segment is neither re-indexed nor vacuumed.
+async fn set_static_optimizer_jobs(
+    collection: &Collection,
+    local: &crate::shards::replica_set::ShardReplicaSet,
+    jobs: usize,
+) {
+    use crate::operations::config_diff::OptimizersConfigDiff;
+    collection
+        .update_optimizer_params_from_diff(OptimizersConfigDiff {
+            deleted_threshold: None,
+            vacuum_min_vector_number: None,
+            default_segment_number: None,
+            max_segment_size: None,
+            #[expect(deprecated)]
+            memmap_threshold: None,
+            indexing_threshold: None,
+            flush_interval_sec: None,
+            max_optimization_threads: Some(api::rest::MaxOptimizationThreads::Threads(jobs)),
+            prevent_unoptimized: None,
+        })
+        .await
+        .unwrap();
+    local.on_optimizer_config_update().await.unwrap();
+}
+
 /// Segment topology of the local shard: kind, live and deleted points, learned buckets.
 async fn segment_topology(collection: &Collection) -> Vec<serde_json::Value> {
     let holder = replica(collection).await.local_segments_for_test().await.unwrap();
@@ -2822,6 +2851,15 @@ async fn dli_phase3_workload() {
     std::fs::create_dir_all(&output).unwrap();
     let plan: serde_json::Value =
         serde_json::from_slice(&std::fs::read(plan_dir.join("plan.json")).unwrap()).unwrap();
+    // A9 plans (a9_plan.py) carry their dimension and metric; earlier plans are 768-d Cosine.
+    let dim = plan["dim"].as_u64().map_or(DIMENSIONS, |d| d as usize);
+    let distance = match plan["metric"].as_str().unwrap_or("cosine") {
+        "cosine" => Distance::Cosine,
+        "euclid" => Distance::Euclid,
+        "dot" => Distance::Dot,
+        other => panic!("plan metric {other}"),
+    };
+    super::dli_selection_frontier::set_geometry(dim, distance);
     let (config, static_system, static_model, arm_label, buffer_capacity, arity, base_model) = p3_setup();
     let hnsw_system = std::env::var("DLI_P3_SYSTEM").as_deref() == Ok("hnsw");
     let hnsw_efs: Vec<usize> = if hnsw_system {
@@ -2835,6 +2873,14 @@ async fn dli_phase3_workload() {
         Vec::new()
     };
     let max_batches = std::env::var("DLI_P3_MAX_BATCHES").map_or(usize::MAX, |v| v.parse().unwrap());
+    // S-LMI/4 (A9.4): `DLI_P3_STATIC_REBUILD_EVERY=k` re-indexes only after batches 0, k, 2k, ...;
+    // unset, the static system re-indexes after every batch as in the primary.
+    let rebuild_every: Option<usize> =
+        std::env::var("DLI_P3_STATIC_REBUILD_EVERY").ok().map(|v| v.parse().expect("DLI_P3_STATIC_REBUILD_EVERY"));
+    assert!(
+        rebuild_every.is_none_or(|k| k >= 1 && static_system && !hnsw_system),
+        "DLI_P3_STATIC_REBUILD_EVERY applies to the static LMI system only"
+    );
     let eval: Option<HashSet<usize>> =
         env_list("DLI_P3_EVAL").map(|v| v.iter().map(|s| s.parse().unwrap()).collect());
     let static_batches: HashSet<usize> = env_list("DLI_P3_STATIC_BATCHES")
@@ -2861,8 +2907,8 @@ async fn dli_phase3_workload() {
         ids.iter()
             .map(|&id| {
                 let row = id as usize - 1;
-                let mut bytes = vec![0u8; DIMENSIONS * 2];
-                corpus.seek(SeekFrom::Start((row * DIMENSIONS * 2) as u64)).unwrap();
+                let mut bytes = vec![0u8; dim * 2];
+                corpus.seek(SeekFrom::Start((row * dim * 2) as u64)).unwrap();
                 corpus.read_exact(&mut bytes).unwrap();
                 point_from_row(0, id as u64, &bytes)
             })
@@ -2883,6 +2929,10 @@ async fn dli_phase3_workload() {
         let dir = plan_dir.join(format!("batch_{index:02}"));
         let batch_started = Instant::now();
         let events_before = local.local_dli_publication_events_for_test().await.map_or(0, |e| e.len());
+        let rebuild_now = rebuild_every.is_none_or(|k| index % k == 0);
+        if rebuild_every.is_some() {
+            set_static_optimizer_jobs(&collection, &local, usize::from(rebuild_now)).await;
+        }
         let inserts = read_u32(dir.join("insert.u32"));
         // DLI drains synchronously after every buffer-sized chunk (Phase 3 protocol); the
         // static system lets Qdrant's optimizers run concurrently and settles at batch end.
@@ -2900,7 +2950,7 @@ async fn dli_phase3_workload() {
             }
         }
         let writes_seconds = batch_started.elapsed().as_secs_f64();
-        let settle_seconds = if static_system {
+        let settle_seconds = if static_system && rebuild_now {
             settle_static_optimizers(&collection, Duration::from_secs(4 * 3600)).await
         } else {
             0.0
@@ -2920,6 +2970,7 @@ async fn dli_phase3_workload() {
             "batch": index, "arm": arm_label, "live": live, "live_sha256": digest,
             "ingest_seconds": ingest_seconds, "writes_seconds": writes_seconds, "settle_seconds": settle_seconds,
             "elapsed_seconds": started.elapsed().as_secs_f64(), "segments": segments,
+            "static_rebuild": rebuild_every.map(|_| rebuild_now),
             "publications": &events[events_before..],
             "levels": members.iter().map(|(l, (_, fp, b, n))| serde_json::json!({
                 "level": l, "live": n, "buckets": b, "router": format!("{fp:016x}")})).collect::<Vec<_>>(),

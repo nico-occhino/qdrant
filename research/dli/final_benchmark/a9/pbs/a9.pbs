@@ -1,0 +1,250 @@
+#!/bin/bash
+#PBS -N a9
+#PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd
+#PBS -j oe
+#
+# Final benchmark A9, the cross-dataset study (research/dli/final_benchmark/PREREGISTRATION.md A9).
+#
+#   prepare: qsub -l walltime=24:00:00 -v MODE=prepare,DATASET=<name>,IN=<staged dir> a9.pbs
+#            (download or copy, a9_prepare.py, then a9_plan.py for W1 and W2; data and plans are immutable)
+#   smoke:   qsub -l walltime=06:00:00 -v MODE=smoke,ARM=E1|S-LMI4|...,[SMOKE=dreams|llama-128-ip|agnews-mxbai-1024-euclidean,]IN=<dir> a9.pbs
+#            (A9.7 steps 4-6: 100,100 rows that are never test queries, 100 of them held out as queries, 3 batches;
+#             SMOKE defaults to dreams; the VIBE smokes read the raw file a prepare job downloaded, train rows only)
+#   primary: qsub -l walltime=24:00:00 (12:00:00 for W2) -v MODE=primary,DATASET=<name>,WORKLOAD=W1|W2,ARM=<arm>,IN=<dir> a9.pbs
+#
+# ARM: E1 | DLI-best | HNSW | S-LMI4 (static LMI, 10,000 buckets, rebuilt after batches 0, 4, ..., 20; A9.4).
+# CLI-best runs from the CLI branch (research/dli/cli/pbs), not here.
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${MODE:?}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A9="$ROOT/a9-20261130"
+BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
+HF=https://huggingface.co/datasets/vector-index-bench/vibe/resolve/main
+DREAMS=/storage/brno12-cerit/home/prochazka/datasets/dreams/GeMS_A1_DreaMS_rand500k.npy
+PLAN_SEED=20261206
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+if [[ "$MODE" = smoke ]]; then SMOKE=${SMOKE:-dreams}; DATASET=smoke-$SMOKE; fi
+: "${DATASET:?}"
+case "$DATASET" in
+  imagenet-align-640-normalized|arxiv-nomic-768-normalized|landmark-nomic-768-normalized|coco-nomic-768-normalized)
+    METRIC=cosine; SOURCE=hdf5 ;;
+  dreams|smoke-dreams) METRIC=cosine; SOURCE=npy ;;
+  agnews-mxbai-1024-euclidean|smoke-agnews-mxbai-1024-euclidean) METRIC=euclid; SOURCE=hdf5 ;;
+  llama-128-ip|smoke-llama-128-ip) METRIC=dot; SOURCE=hdf5 ;;
+  *) echo "DATASET is not an A9 dataset"; exit 2 ;;
+esac
+case "$MODE" in
+  prepare) LABEL="prepare-$DATASET" ;;
+  smoke|primary)
+    : "${ARM:?}"
+    WORKLOAD=${WORKLOAD:-W1}
+    case "$WORKLOAD" in W1) SCENARIO=insert_only ;; W2) SCENARIO=constant_r ;; *) echo "A9 runs W1 and W2 only"; exit 2 ;; esac
+    LABEL="$MODE-$DATASET-$WORKLOAD-$ARM" ;;
+  *) echo "unknown MODE $MODE"; exit 2 ;;
+esac
+OUT="$A9/results/a9-$LABEL-$PBS_JOBID"
+mkdir -p "$A9/results"; mkdir "$OUT"                 # never reuse a result directory
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+phase=start
+finish() {
+  rc=$?
+  if [[ $rc -ne 0 ]]; then
+    printf '{"job":"%s","mode":"%s","label":"%s","phase":"%s","exit":%d,"utc":"%s"}\n' \
+      "$PBS_JOBID" "$MODE" "$LABEL" "$phase" "$rc" "$(date -u +%FT%TZ)" > "$OUT/FAILED.json"
+    for f in "$W"/run/*.log "$W"/run/*.jsonl; do [[ -f "$f" ]] && cp -n "$f" "$OUT/partial-$(basename "$f")" || true; done
+  fi
+  rm -rf "$W"
+  exit $rc
+}
+trap finish EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID label=$LABEL commit=$EXPECTED_COMMIT"
+{ lscpu; free -g; df -h "$SCRATCHDIR"; } > "$OUT/hardware.txt"
+grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
+
+phase=verify_inputs
+( cd "$IN" && sha256sum -c inputs.sha256 )
+phase=environment
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+sisap23_check_build_environment | tee "$OUT/toolchain.txt"
+PY="$SISAP23_PYTHON_ENV/bin/python"
+
+phase=stage
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W/data" "$W/run/scratch"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test "$(git -C "$W/qdrant" rev-parse HEAD)" = "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+grep -q "^### A9 " "$W/qdrant/research/dli/final_benchmark/PREREGISTRATION.md" || { echo "A9 is not frozen in the staged commit"; exit 2; }
+FB="$W/qdrant/research/dli/final_benchmark"
+HERE="$FB/a9"
+"$PY" -I "$HERE/test_a9_plan.py" > "$OUT/python-tests.log"
+"$PY" -I "$FB/test_analyze_final.py" >> "$OUT/python-tests.log"
+
+verify_tree() {  # every file hash recorded in a plan.json or meta.json
+  "$PY" -I -c "
+import json,sys,hashlib,pathlib
+d=pathlib.Path(sys.argv[1]); m=json.load(open(d/sys.argv[2]))['files']
+bad=[f for f,h in m.items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
+assert not bad, bad; print('verified', len(m), 'files in', d.name)" "$1" "$2"
+}
+
+if [[ "$MODE" = prepare ]]; then
+  # ---------------- prepare: data (A9.2-A9.3) and the W1/W2 plans (A9.4) of one dataset ----------------
+  phase=source
+  [[ -e "$A9/data/$DATASET" ]] && { echo "data $DATASET already exists; data are immutable"; exit 4; }
+  mkdir -p "$A9/raw"
+  if [[ "$SOURCE" = hdf5 ]]; then
+    RAW="$A9/raw/$DATASET.hdf5"
+    [[ -f "$RAW" ]] || { curl -sfL --retry 3 -o "$RAW.tmp-$PBS_JOBID" "$HF/$DATASET.hdf5" && mv "$RAW.tmp-$PBS_JOBID" "$RAW"; }
+    cp "$RAW" "$W/data/source.hdf5"; SRC="$W/data/source.hdf5"
+  else
+    cp "$DREAMS" "$W/data/source.npy"; SRC="$W/data/source.npy"
+  fi
+  sha256sum "$SRC" | tee "$OUT/source.sha256"
+  phase=prepare
+  "$PY" -I "$HERE/a9_prepare.py" --source "$SRC" --name "$DATASET" --metric "$METRIC" --out "$W/prepared" | tee "$OUT/prepare.json"
+  phase=plan
+  for WL in W1 W2; do
+    SC=$([[ $WL = W1 ]] && echo insert_only || echo constant_r)
+    /usr/bin/time -v "$PY" -I "$HERE/a9_plan.py" --data "$W/prepared" --scenario "$SC" --seed "$PLAN_SEED" \
+        --out "$W/plan-$WL" > "$OUT/plan-$WL.log" 2>&1
+  done
+  phase=publish
+  mkdir -p "$A9/data" "$A9/plans"
+  cp -r "$W/prepared" "$A9/data/$DATASET.tmp-$PBS_JOBID"; verify_tree "$A9/data/$DATASET.tmp-$PBS_JOBID" meta.json
+  mv "$A9/data/$DATASET.tmp-$PBS_JOBID" "$A9/data/$DATASET"; chmod -R a-w "$A9/data/$DATASET"
+  for WL in W1 W2; do
+    P="$A9/plans/$DATASET-$WL"
+    cp -r "$W/plan-$WL" "$P.tmp-$PBS_JOBID"; verify_tree "$P.tmp-$PBS_JOBID" plan.json
+    mv "$P.tmp-$PBS_JOBID" "$P"; chmod -R a-w "$P"
+    sha256sum "$P/plan.json" | tee -a "$OUT/plan.json.sha256"
+  done
+  cp "$A9/data/$DATASET/meta.json" "$OUT/"
+  phase=vibe_gate   # A9.3: G1 top-30 vs VIBE's top-30 at the last W1 batch, when the whole train set is the corpus
+  "$PY" -I -c "
+import json,sys; v=json.load(open(sys.argv[1]))['vibe_check']; json.dump(v, open(sys.argv[2],'w'), indent=1); print('vibe_check', v)
+sys.exit(0 if v is None or v['pass'] else 1)" "$A9/plans/$DATASET-W1/plan.json" "$OUT/vibe_check.json"
+else
+  # ---------------- smoke or primary arm job ----------------
+  phase=stage_arm
+  tar -C "$W" -xf "$IN/vendor.tar"
+  mkdir -p "$W/qdrant/.cargo"
+  sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
+  if [[ "$MODE" = smoke ]]; then
+    # A9.7 steps 4-6: never the test panel. DreaMS: its test rows (the seed-20261207 hold-out) are excluded, and
+    # the first 100,100 remaining rows are taken. VIBE: the first 100,100 rows of `train` (queries are `test`).
+    # a9_prepare then holds 100 of these rows out as queries.
+    if [[ "$SMOKE" = dreams ]]; then
+      "$PY" -I -c "
+import sys, importlib.util, numpy as np
+spec=importlib.util.spec_from_file_location('p', sys.argv[3]); p=importlib.util.module_from_spec(spec); spec.loader.exec_module(p)
+x=np.load(sys.argv[1], mmap_mode='r'); held=set(np.random.default_rng(p.QUERY_SEED).choice(len(x), 1000, replace=False).tolist())
+rows=[r for r in range(len(x)) if r not in held][:100_100]; np.save(sys.argv[2], np.asarray(x[rows], dtype=np.float32))
+print('smoke rows', len(rows), 'test rows excluded', len(held))" "$DREAMS" "$W/data/smoke.npy" "$HERE/a9_prepare.py" | tee "$OUT/smoke-source.txt"
+    else
+      "$PY" -I -c "
+import sys, h5py, numpy as np
+f=h5py.File(sys.argv[1],'r'); x=np.asarray(f['train'][:100_100], dtype=np.float32); np.save(sys.argv[2], x)
+print('smoke rows', len(x), 'from train only')" "$A9/raw/$SMOKE.hdf5" "$W/data/smoke.npy" | tee "$OUT/smoke-source.txt"
+    fi
+    "$PY" -I "$HERE/a9_prepare.py" --source "$W/data/smoke.npy" --name "smoke-$SMOKE" --metric "$METRIC" --out "$W/prepared" --holdout 100 > "$OUT/prepare.json"
+    "$PY" -I "$HERE/a9_plan.py" --data "$W/prepared" --scenario "$SCENARIO" --seed "$PLAN_SEED" --out "$W/plan" --max-batches 3 > "$OUT/plan.log" 2>&1
+    DATA="$W/prepared"
+  else
+    DATA="$A9/data/$DATASET"; P="$A9/plans/$DATASET-$WORKLOAD"
+    verify_tree "$DATA" meta.json
+    cp -r "$P" "$W/plan"; chmod -R u+w "$W/plan"; verify_tree "$W/plan" plan.json | tee "$OUT/plan-check.txt"
+  fi
+  "$PY" -I -c "
+import json,sys; m=json.load(open(sys.argv[1]))
+assert m['scenario']==sys.argv[2] and m['metric']==sys.argv[3] and m['seed']==int(sys.argv[4]), 'plan identity'
+print('plan', m['dataset'], m['scenario'], m['metric'], m['dim'])" "$W/plan/plan.json" "$SCENARIO" "$METRIC" "$PLAN_SEED" | tee -a "$OUT/plan-check.txt"
+  cp "$DATA/corpus.f16" "$W/data/vectors.f16"
+  sha256sum "$W/plan/plan.json" | tee "$OUT/plan.json.sha256"
+
+  phase=build
+  cd "$W/qdrant"
+  SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
+  CACHE="$BINCACHE/$SRC_KEY"
+  echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
+  if [[ -f "$CACHE/collection.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); then
+    mkdir -p "$W/target/perf/deps"
+    cp "$CACHE/collection" "$W/target/perf/deps/collection-cached"
+    BIN="$W/target/perf/deps/collection-cached"
+    echo "binary from cache $CACHE" | tee -a "$OUT/source-key.txt"
+  else
+    export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
+    /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
+        --features 'testing,lmi-training,dli-research' --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+    BIN=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
+    mkdir -p "$CACHE.tmp-$PBS_JOBID"
+    cp "$BIN" "$CACHE.tmp-$PBS_JOBID/collection"
+    ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
+    [[ -e "$CACHE" ]] || mv "$CACHE.tmp-$PBS_JOBID" "$CACHE"
+    rm -rf "$CACHE.tmp-$PBS_JOBID"
+  fi
+  sha256sum "$BIN" | tee "$OUT/binary.sha256"
+  phase=unit_tests
+  "$BIN" --exact tests::lmi_lifecycle::dli_selection_frontier::g1_recall_counts_tied_copies_and_caps_at_top \
+      tests::lmi_lifecycle::dli_selection_frontier::ivf_router_classifier_and_centroid_ranking \
+      tests::lmi_lifecycle::dli_selection_frontier::ivf_centroid_ranking_rejects_a_wrong_pick \
+      collection_manager::dli_bucket_plan::tests::proportional_splits_by_live_population_and_always_scores_buffer \
+      tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_best_maintenance_and_proportional_serving_in_configured_collection \
+      > "$OUT/unit-tests.log" 2>&1
+  grep -q "test result: ok. 5 passed" "$OUT/unit-tests.log"
+
+  phase=configure
+  DLI_BUDGETS=1000,2000,3500,5000,7000,10000,14000,20000,28000,40000,50000,56000,80000,113000,160000,226000,320000,2000000
+  HNSW_EFS=30,45,64,90,128,181,256,362,512,724,1024,1448,2048
+  nprobes() { local b=$1 p=1 out=""; while (( p < b )); do out+="$p,"; p=$((p*2)); done; echo "${out}$b"; }
+  ENVS=(DLI_ARM=E1 DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$W/data/vectors.f16" DLI_P3_OUTPUT="$OUT/run"
+        DLI_P3_SCRATCH="$W/run/scratch" DLI_P3_SETS=test DLI_P3_STATIC_BATCHES= DLI_P3_TIMED=1
+        DLI_BENCH_HEAD="$EXPECTED_COMMIT" DLI_BENCH_PUBLICATION_TIMEOUT_S=14400 QDRANT_DLI_BUILD_CPUS="$NCPUS"
+        QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000
+        QDRANT_OPTIMIZATION_EVENTS="$W/run/native-events.jsonl" QDRANT_LMI_BUILD_EVENTS="$W/run/build-events.jsonl")
+  [[ "$METRIC" = cosine ]] || ENVS+=(LMI_RESEARCH_METRICS=1)   # A9.7 step 5: research-only metric extension
+  [[ "$MODE" = smoke ]] && ENVS+=(DLI_P3_MAX_BATCHES=3)
+  case "$ARM" in
+    E1)       ENVS+=(DLI_P3_SYSTEM=dli DLI_P3_VARIANT=none DLI_FRONTIER_BUDGETS=$DLI_BUDGETS
+                     DLI_FRONTIER_POLICIES=mdn_code DLI_P3_TIMED_POLICIES=mdn_code) ;;
+    DLI-best) ENVS+=(DLI_P3_SYSTEM=dli DLI_P3_VARIANT=dlibest DLI_FRONTIER_BUDGETS=$DLI_BUDGETS
+                     DLI_FRONTIER_POLICIES=mdn_code,proportional,proportional_native
+                     DLI_P3_TIMED_POLICIES=proportional_native) ;;
+    S-LMI4)   ENVS+=(DLI_P3_SYSTEM=static DLI_P3_STATIC_BUCKETS=10000 DLI_P3_STATIC_SEGMENTS=1
+                     DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_STATIC_NPROBES="$(nprobes 10000)"
+                     DLI_P3_STATIC_REBUILD_EVERY=4 LMI_RESEARCH_ROUTER=mlp) ;;
+    HNSW)     ENVS+=(DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
+                     DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS) ;;
+    *) echo "unknown ARM $ARM"; exit 2 ;;
+  esac
+  printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$OUT/run-env.txt"
+
+  phase=run
+  env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
+      tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload --nocapture > "$W/run/run.log" 2>&1
+  shopt -s nullglob; cp "$W/run/run.log" "$W/run"/*.jsonl "$OUT/run/"; shopt -u nullglob
+
+  phase=oracle
+  "$PY" -I "$HERE/a9_oracle_check.py" --plan "$W/plan" --corpus "$W/data/vectors.f16" --run "$OUT/run" --out "$OUT/oracle.json" > /dev/null
+
+  phase=gates   # the primary's gates (analyze_final.gates); S-LMI4 is gated as a static-LMI arm
+  GATE_ARM=$([[ "$ARM" = S-LMI4 ]] && echo S-LMI || echo "$ARM")
+  "$PY" -I -c "
+import json,sys; sys.path.insert(0,sys.argv[1]); import analyze_final as A
+run={'workload':sys.argv[2],'seed':int(sys.argv[3]),'arm':sys.argv[4],'dir':sys.argv[5],'plan':sys.argv[6]}
+g=A.gates(run, ['test']); json.dump(g, open(sys.argv[7],'w'), indent=1); print(json.dumps(g))
+sys.exit(0 if g['pass'] else 1)" "$FB" "$WORKLOAD" "$PLAN_SEED" "$GATE_ARM" "$OUT/run" "$W/plan/plan.json" "$OUT/gates.json"
+fi
+
+phase=persist
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+( cd "$OUT" && sha256sum -c --quiet SHA256SUMS )
+printf '{"job":"%s","mode":"%s","label":"%s","commit":"%s","utc":"%s","status":"COMPLETED (not ACCEPTED until reviewed)"}\n' \
+  "$PBS_JOBID" "$MODE" "$LABEL" "$EXPECTED_COMMIT" "$(date -u +%FT%TZ)" > "$OUT/COMPLETE.json"
+phase=done
+echo "COMPLETE $(date -u +%FT%TZ)"

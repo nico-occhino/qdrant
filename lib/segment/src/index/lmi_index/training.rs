@@ -461,10 +461,28 @@ pub(super) fn train_with_tch(
             teacher_centers = Some(centers);
             labels
         }
-        // Preserve the existing teacher for non-cosine fields in this phase.
-        Distance::Euclid | Distance::Dot | Distance::Manhattan => {
-            cluster(data, dim, config, stopped)?
+        // Final-benchmark A9.7 step 5: Euclidean and inner-product fields use the parallel Lloyd
+        // loop of the spherical teacher on raw rows (plain means; Euclid assigns by squared
+        // distance, Dot by raw inner product). Manhattan keeps the naive Euclidean teacher.
+        Distance::Euclid | Distance::Dot => {
+            let geometry = if distance == Distance::Euclid {
+                super::spherical_kmeans::Geometry::Euclid
+            } else {
+                super::spherical_kmeans::Geometry::InnerProduct
+            };
+            let (labels, _, stats) = super::spherical_kmeans::cluster_with_centers_metric(
+                data, dim, config, threads, stopped, geometry,
+            )?;
+            log::info!(
+                "LMI {geometry:?} teacher: iterations={} empty_buckets={} min_bucket={} max_bucket={}",
+                stats.iterations,
+                stats.sizes.iter().filter(|&&size| size == 0).count(),
+                stats.sizes.iter().min().copied().unwrap_or(0),
+                stats.sizes.iter().max().copied().unwrap_or(0),
+            );
+            labels
         }
+        Distance::Manhattan => cluster(data, dim, config, stopped)?,
     };
     let cluster_seconds = cluster_started.elapsed().as_secs_f64();
     if research_router == ResearchRouter::Centroid {
