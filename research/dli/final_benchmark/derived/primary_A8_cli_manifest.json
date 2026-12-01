@@ -1,0 +1,821 @@
+{
+ "root": "$ROOT = the MetaCentrum project storage",
+ "runs": [
+  {
+   "kind": "cli",
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261201-CLI-26159196.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-ood-26159205.pbs-m1.metacentrum.cz",
+   "panel": "ood"
+  },
+  {
+   "kind": "cli",
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261201-CLI-I-26159210.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-I-ood-26159218.pbs-m1.metacentrum.cz",
+   "panel": "ood"
+  },
+  {
+   "kind": "cli",
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261201-C-CLI-26159222.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-C-CLI-ood-26159230.pbs-m1.metacentrum.cz",
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-E1-26079657.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-DLI-best-26079658.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-S-LMI-10000-26079659.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-IVF-10000-26079660.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-HNSW-16-26079661.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json",
+   "cfg": 16
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-E1-26079706.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-DLI-best-26079707.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-S-LMI-10000-26079708.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 10000,
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-IVF-10000-26079709.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 10000,
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-HNSW-16-26079710.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 16,
+   "panel": "ood"
+  },
+  {
+   "kind": "cli",
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261205-CLI-26159197.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-ood-26159208.pbs-m1.metacentrum.cz",
+   "panel": "ood"
+  },
+  {
+   "kind": "cli",
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261205-CLI-I-26159211.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-I-ood-26159221.pbs-m1.metacentrum.cz",
+   "panel": "ood"
+  },
+  {
+   "kind": "cli",
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261205-C-CLI-26159223.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-C-CLI-ood-26159233.pbs-m1.metacentrum.cz",
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-E1-26079662.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-DLI-best-26079663.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-S-LMI-10000-26079664.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 10000,
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-IVF-10000-26079665.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 10000,
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-HNSW-16-26079666.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 16,
+   "panel": "ood"
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-E1-26080114.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261205/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-DLI-best-26080115.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261205/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-S-LMI-10000-26080116.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261205/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-IVF-10000-26080117.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261205/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-HNSW-16-26080118.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261205/plan.json",
+   "cfg": 16
+  },
+  {
+   "kind": "cli",
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261201-CLI-26159198.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W4-20261201-CLI-26159200.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261201-CLI-I-26159212.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W4-20261201-CLI-I-26159214.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261201-C-CLI-26159224.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W4-20261201-C-CLI-26159226.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-E1-26079349.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261201/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-DLI-best-26079350.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261201/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-S-LMI-10000-26079351.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-IVF-10000-26079352.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-HNSW-16-26079353.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261201/plan.json",
+   "cfg": 16
+  },
+  {
+   "kind": "primary",
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-E1-26088935.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-DLI-best-26088937.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-S-LMI-10000-26088938.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-IVF-10000-26088940.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-HNSW-16-26088941.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json",
+   "cfg": 16
+  },
+  {
+   "kind": "cli",
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261205-CLI-26159199.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W5-20261201-CLI-26159202.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261205-CLI-I-26159213.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W5-20261201-CLI-I-26159215.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261205-C-CLI-26159225.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "cli",
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W5-20261201-C-CLI-26159227.pbs-m1.metacentrum.cz"
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-E1-26079426.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261205/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-DLI-best-26079427.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261205/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-S-LMI-10000-26079428.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261205/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-IVF-10000-26079429.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261205/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-HNSW-16-26079430.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W2-20261205/plan.json",
+   "cfg": 16
+  },
+  {
+   "kind": "primary",
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-E1-26087196.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W5-20261201/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-DLI-best-26087197.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W5-20261201/plan.json"
+  },
+  {
+   "kind": "primary",
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-S-LMI-10000-26087198.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W5-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-IVF-10000-26087199.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W5-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "kind": "primary",
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-HNSW-16-26087200.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W5-20261201/plan.json",
+   "cfg": 16
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-ids-26159204.pbs-m1.metacentrum.cz",
+   "panel": "ids"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-I-ids-26159217.pbs-m1.metacentrum.cz",
+   "panel": "ids"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-C-CLI-ids-26159229.pbs-m1.metacentrum.cz",
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-E1-26079706.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-DLI-best-26079707.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-S-LMI-10000-26079708.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 10000,
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-IVF-10000-26079709.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 10000,
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-HNSW-16-26079710.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 16,
+   "panel": "ids"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-ids-26159207.pbs-m1.metacentrum.cz",
+   "panel": "ids"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-I-ids-26159220.pbs-m1.metacentrum.cz",
+   "panel": "ids"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-C-CLI-ids-26159232.pbs-m1.metacentrum.cz",
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-E1-26079662.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-DLI-best-26079663.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-S-LMI-10000-26079664.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 10000,
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-IVF-10000-26079665.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 10000,
+   "panel": "ids"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-HNSW-16-26079666.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 16,
+   "panel": "ids"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-mq-26159203.pbs-m1.metacentrum.cz",
+   "panel": "mq"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-I-mq-26159216.pbs-m1.metacentrum.cz",
+   "panel": "mq"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-C-CLI-mq-26159228.pbs-m1.metacentrum.cz",
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-E1-26079706.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-DLI-best-26079707.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-S-LMI-10000-26079708.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 10000,
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-IVF-10000-26079709.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 10000,
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-HNSW-16-26079710.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261201/plan.json",
+   "cfg": 16,
+   "panel": "mq"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-mq-26159206.pbs-m1.metacentrum.cz",
+   "panel": "mq"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI-I",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-I-mq-26159219.pbs-m1.metacentrum.cz",
+   "panel": "mq"
+  },
+  {
+   "kind": "cli",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-C-CLI-mq-26159231.pbs-m1.metacentrum.cz",
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-E1-26079662.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-DLI-best-26079663.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-S-LMI-10000-26079664.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 10000,
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-IVF-10000-26079665.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 10000,
+   "panel": "mq"
+  },
+  {
+   "kind": "primary",
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-HNSW-16-26079666.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 16,
+   "panel": "mq"
+  }
+ ]
+}
