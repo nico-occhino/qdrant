@@ -488,7 +488,7 @@
     "arm": "E1",
     "walltime": "24:00:00",
     "job": "26183810.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "failed: exit 101 in run phase, batch 11 of 21 (copy_dir NotFound); data not used (A9.6a)"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -609,6 +609,14 @@
     "walltime": "12:00:00",
     "job": "26183825.pbs-m1.metacentrum.cz",
     "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W1",
+    "arm": "E1",
+    "walltime": "24:00:00",
+    "job": "26190059.pbs-m1.metacentrum.cz",
+    "status": "submitted (A9.6a rerun of 26183810, once, unchanged)"
    }
   ],
   "pending": "CLI-best (and CLI if C-CLI is chosen, A9.4b) after the A8 selection"
