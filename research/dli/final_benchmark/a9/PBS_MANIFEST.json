@@ -620,5 +620,90 @@
    }
   ],
   "pending": "CLI-best (and CLI if C-CLI is chosen, A9.4b) after the A8 selection"
+ },
+ "sensitivity_f16q": {
+  "authorised": "author, 2026-12-01 ('yes write A9.6c and submit the 8 llama jobs')",
+  "prereg": "PREREGISTRATION.md A9.6b Rule 2 and A9.6c (d9ac1818b)",
+  "staging": {
+   "dir": "a9-20261130/native-d9ac1818bb9d",
+   "commit": "d9ac1818bb9d960121d41a5ff24989ebcba6ce69",
+   "source_bundle_sha256": "db590394dd96e50f6e5e21f9566ac67737c777c18c722c1fb4e5294b849d7f31",
+   "a9_pbs_sha256": "2d33fab9ddb8fb695631c1aa3aa18ac7a9056e7d16bd2dc234cdbec572543ab1"
+  },
+  "plans": "a9-20261130/plans-f16q (postgresql-learned-indexes ccea1da); plan.json W1 f9f655ae..., W2 94d7d21f...",
+  "jobs": [
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W1",
+    "arm": "E1",
+    "plan_variant": "f16q",
+    "walltime": "24:00:00",
+    "job": "26199811.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W1",
+    "arm": "DLI-best",
+    "plan_variant": "f16q",
+    "walltime": "24:00:00",
+    "job": "26199812.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W1",
+    "arm": "HNSW",
+    "plan_variant": "f16q",
+    "walltime": "24:00:00",
+    "job": "26199813.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W1",
+    "arm": "S-LMI4",
+    "plan_variant": "f16q",
+    "walltime": "24:00:00",
+    "job": "26199814.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W2",
+    "arm": "E1",
+    "plan_variant": "f16q",
+    "walltime": "12:00:00",
+    "job": "26199815.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W2",
+    "arm": "DLI-best",
+    "plan_variant": "f16q",
+    "walltime": "12:00:00",
+    "job": "26199816.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W2",
+    "arm": "HNSW",
+    "plan_variant": "f16q",
+    "walltime": "12:00:00",
+    "job": "26199817.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W2",
+    "arm": "S-LMI4",
+    "plan_variant": "f16q",
+    "walltime": "12:00:00",
+    "job": "26199818.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   }
+  ]
  }
 }
