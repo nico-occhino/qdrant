@@ -281,7 +281,7 @@
     "seed": 20261201,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159197.pbs-m1.metacentrum.cz",
@@ -289,7 +289,7 @@
     "seed": 20261205,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159198.pbs-m1.metacentrum.cz",
@@ -297,7 +297,7 @@
     "seed": 20261201,
     "arm": "CLI",
     "walltime": "12:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159199.pbs-m1.metacentrum.cz",
@@ -305,7 +305,7 @@
     "seed": 20261205,
     "arm": "CLI",
     "walltime": "12:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159200.pbs-m1.metacentrum.cz",
@@ -313,7 +313,7 @@
     "seed": 20261201,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159202.pbs-m1.metacentrum.cz",
@@ -321,7 +321,7 @@
     "seed": 20261201,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159203.pbs-m1.metacentrum.cz",
@@ -329,7 +329,7 @@
     "seed": 20261201,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "mq"
    },
    {
@@ -338,7 +338,7 @@
     "seed": 20261201,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ids"
    },
    {
@@ -347,7 +347,7 @@
     "seed": 20261201,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ood"
    },
    {
@@ -356,7 +356,7 @@
     "seed": 20261205,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "mq"
    },
    {
@@ -365,7 +365,7 @@
     "seed": 20261205,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ids"
    },
    {
@@ -374,7 +374,7 @@
     "seed": 20261205,
     "arm": "CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ood"
    },
    {
@@ -383,7 +383,7 @@
     "seed": 20261201,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159211.pbs-m1.metacentrum.cz",
@@ -391,7 +391,7 @@
     "seed": 20261205,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159212.pbs-m1.metacentrum.cz",
@@ -399,7 +399,7 @@
     "seed": 20261201,
     "arm": "CLI-I",
     "walltime": "12:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159213.pbs-m1.metacentrum.cz",
@@ -407,7 +407,7 @@
     "seed": 20261205,
     "arm": "CLI-I",
     "walltime": "12:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159214.pbs-m1.metacentrum.cz",
@@ -415,7 +415,7 @@
     "seed": 20261201,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159215.pbs-m1.metacentrum.cz",
@@ -423,7 +423,7 @@
     "seed": 20261201,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159216.pbs-m1.metacentrum.cz",
@@ -431,7 +431,7 @@
     "seed": 20261201,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "mq"
    },
    {
@@ -440,7 +440,7 @@
     "seed": 20261201,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ids"
    },
    {
@@ -449,7 +449,7 @@
     "seed": 20261201,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ood"
    },
    {
@@ -458,7 +458,7 @@
     "seed": 20261205,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "mq"
    },
    {
@@ -467,7 +467,7 @@
     "seed": 20261205,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ids"
    },
    {
@@ -476,7 +476,7 @@
     "seed": 20261205,
     "arm": "CLI-I",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ood"
    },
    {
@@ -485,7 +485,7 @@
     "seed": 20261201,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159223.pbs-m1.metacentrum.cz",
@@ -493,7 +493,7 @@
     "seed": 20261205,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159224.pbs-m1.metacentrum.cz",
@@ -501,7 +501,7 @@
     "seed": 20261201,
     "arm": "C-CLI",
     "walltime": "12:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159225.pbs-m1.metacentrum.cz",
@@ -509,7 +509,7 @@
     "seed": 20261205,
     "arm": "C-CLI",
     "walltime": "12:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159226.pbs-m1.metacentrum.cz",
@@ -517,7 +517,7 @@
     "seed": 20261201,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159227.pbs-m1.metacentrum.cz",
@@ -525,7 +525,7 @@
     "seed": 20261201,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted"
+    "status": "completed (exit 0), COMPLETE, gates pass"
    },
    {
     "job": "26159228.pbs-m1.metacentrum.cz",
@@ -533,7 +533,7 @@
     "seed": 20261201,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "mq"
    },
    {
@@ -542,7 +542,7 @@
     "seed": 20261201,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ids"
    },
    {
@@ -551,7 +551,7 @@
     "seed": 20261201,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ood"
    },
    {
@@ -560,7 +560,7 @@
     "seed": 20261205,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "mq"
    },
    {
@@ -569,7 +569,7 @@
     "seed": 20261205,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ids"
    },
    {
@@ -578,7 +578,7 @@
     "seed": 20261205,
     "arm": "C-CLI",
     "walltime": "24:00:00",
-    "status": "submitted",
+    "status": "completed (exit 0), COMPLETE, gates pass",
     "panel": "ood"
    }
   ]
