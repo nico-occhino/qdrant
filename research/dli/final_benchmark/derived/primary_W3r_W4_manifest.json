@@ -1,0 +1,73 @@
+{
+ "mode": "primary",
+ "runs": [
+  {
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-E1-26079662.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-DLI-best-26079663.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-S-LMI-10000-26079664.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-HNSW-16-26079666.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W3-20261205/plan.json",
+   "cfg": 16
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-E1-26088935.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-DLI-best-26088937.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-S-LMI-10000-26088938.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-IVF-10000-26088940.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json",
+   "cfg": 10000
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-HNSW-16-26088941.pbs-m1.metacentrum.cz/run",
+   "plan": "$ROOT/final-benchmark-20261126/plans/W4-20261201/plan.json",
+   "cfg": 16
+  }
+ ]
+}

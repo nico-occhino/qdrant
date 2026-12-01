@@ -51,7 +51,11 @@ impl LocalShard {
             && matches!(
                 &collection.params.vectors,
                 VectorsConfig::Single(vector)
-                    if vector.distance == Distance::Cosine
+                    if (vector.distance == Distance::Cosine
+                        // Final-benchmark A9.7 step 5: Euclidean and inner-product DLI are
+                        // research-only, opted into per process like the LMI build itself.
+                        || (matches!(vector.distance, Distance::Euclid | Distance::Dot)
+                            && std::env::var("LMI_RESEARCH_METRICS").as_deref() == Ok("1")))
                         && vector.datatype == Some(Datatype::Float16)
             );
         if !supported {

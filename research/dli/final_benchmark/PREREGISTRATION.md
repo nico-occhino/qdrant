@@ -928,3 +928,31 @@ Float32, from the group's MetaCentrum storage).
   - **cosine:** imagenet-align-640 (anchor, 1M subset), arxiv-nomic-768 (1M subset), landmark-nomic-768 (760,757),
     coco-nomic-768 (OOD, 282,360) and DreaMS (499,000 corpus + 1,000 held-out queries);
   - **gated:** agnews-mxbai-1024-euclidean and llama-128-ip.
+- **A9 addendum A9.4b (2026-11-30, before any A9 run data; only preparation and smoke jobs submitted):
+  standard CLI alongside a centroid CLI-best.** Decided by the author.
+  - **The rule.** If the frozen CLI-best rule (A9.4) selects C-CLI, the standard CLI (spec v3, A8.1, b_max = 500)
+    also runs on the A9 cosine datasets, W1 and W2.
+  - **Why.** Centroid routing is a radical change to Jakubík's CLI. A9 should report the specified method as well
+    as the best variant.
+  - **If the rule selects CLI or CLI-I,** nothing changes.
+  - **Jobs:** 5 cosine datasets × 2 workloads = 10 more, at the same walltimes. The total becomes 76 run jobs.
+  - **Estimands.** Family A9-C adds R(CLI, DLI-best), R(CLI, HNSW), R(CLI, S-LMI/4) and R(C-CLI, CLI), with the
+    same rule and work only. C-CLI keeps its exploratory label.
+  - **DreaMS** stays in. The author informs its owners, whose group is working on it, and offers them the
+    results.
+- **A9 note (2026-12-01): the CLI-best choice (A9.4), recorded before any A9 CLI job is submitted.**
+  - **Input.** The complete A8 analysis (`derived/primary_A8_cli.json`, 204 comparisons, MetaCentrum job
+    26183741), with no other data read.
+  - **Eligibility.** All 36 A8 jobs passed every gate (`research/dli/cli/PBS_MANIFEST.json`, `primary_A8`), so all
+    three candidates are eligible.
+  - **Scores.** The geometric mean of R(candidate, CLI) over the 12 A8 test cells (W1 ×2 seeds, W2 ×2, W3 mq / ids /
+    ood ×2, W4, W5):
+    - CLI 1;
+    - CLI-I 0.9586;
+    - C-CLI 0.4394.
+  - **Choice: C-CLI.** Its score is below 0.98, so the rule does not fall back to CLI. C-CLI keeps its exploratory
+    label.
+  - **A9.4b therefore applies.** The standard CLI also runs.
+  - **Jobs:** C-CLI and CLI × 5 cosine datasets × W1 and W2 = 20, with walltimes of 24 h for W1 and 12 h for W2.
+    - **Why these walltimes are enough:** the longest A8 runs took 10.4 h on W1 and 2.0 h on W2, at 1M rows and
+      768 dimensions.

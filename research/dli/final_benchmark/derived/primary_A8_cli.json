@@ -1,0 +1,10040 @@
+{
+ "source": "a8_analyze.py (sha256 8db02817..., commit 64a7950fd) on 8 split manifests, MetaCentrum job 26183741, 2026-12-01; the analysis directory inputs.sha256 is stale from the cancelled first attempt",
+ "family_size": 204,
+ "resamples": 10000,
+ "part_sha256": {
+  "a8_cli_part0.json": "e3d80b677d518d857f79625eaa732f47337b7d790b43a84e968a42a7a5442807",
+  "a8_cli_part1.json": "c32dfea58d7a1fccd291ff26694f343e96f20ff6d09aa8884870ba3130c9615e",
+  "a8_cli_part2.json": "86d4ae3dfbb0883c3fe612c7b980d8404abc474134f62419387d49026fc9dc9a",
+  "a8_cli_part3.json": "46ad8f79498c14dc8f572b612115b07b611885a2b9764a45bd7b1b1de1aa2c19",
+  "a8_cli_part4.json": "9c23d3a44de1a4786f7287b35173d0a80cb58d2d10330530044545972e37cca0",
+  "a8_cli_part5.json": "cc9cc3301c59b26758fdc5b966d6229540cbea7ce79cb2d745ef52b9b0a3478f",
+  "a8_cli_part6.json": "c1c7da35a4cf945587e50cc9cce0d8fcd33480b0e31b7c8c0d0478550859419d",
+  "a8_cli_part7.json": "56bfafd27e373afe4d5694591263b68015978749aa0ad8bfcc03f5ff7f3a97f2"
+ },
+ "comparisons": [
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5599748399007177,
+   "ci95": [
+    0.5494232228081904,
+    0.571960667190644
+   ],
+   "ci_bonferroni": [
+    0.5413297955365252,
+    0.5793469614696114
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.723271639054219,
+   "ci95": [
+    0.7088177272889694,
+    0.7388740299407488
+   ],
+   "ci_bonferroni": [
+    0.6991342643660549,
+    0.7497157358735976
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.4740700911389943,
+   "ci95": [
+    3.3925683838012684,
+    3.5745434428392695
+   ],
+   "ci_bonferroni": [
+    3.324617002466906,
+    3.649747054769233
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 6.457872221508927,
+   "ci95": [
+    6.313602563377783,
+    6.6321265193543955
+   ],
+   "ci_bonferroni": [
+    6.211884286900305,
+    6.808433349927199
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 19.66659630370255,
+   "ci95": [
+    19.214224773204194,
+    20.104141851988732
+   ],
+   "ci_bonferroni": [
+    18.90575949557814,
+    20.40727217458968
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5347110868893633,
+   "ci95": [
+    0.525336405356181,
+    0.5456507811310203
+   ],
+   "ci_bonferroni": [
+    0.5181053337574048,
+    0.5524165682550797
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.6906406086093102,
+   "ci95": [
+    0.6774731936687779,
+    0.7048479395463497
+   ],
+   "ci_bonferroni": [
+    0.6671298558225314,
+    0.717337352028131
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.3173343907596164,
+   "ci95": [
+    3.2425312839495515,
+    3.4105333819085333
+   ],
+   "ci_bonferroni": [
+    3.1867789218259857,
+    3.4833443448302805
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 6.166519687148607,
+   "ci95": [
+    6.0362052075668835,
+    6.32885174500655
+   ],
+   "ci_bonferroni": [
+    5.9264472392180325,
+    6.463897708294404
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 18.77932066882073,
+   "ci95": [
+    18.359232844447483,
+    19.187748153774365
+   ],
+   "ci_bonferroni": [
+    18.025498143055497,
+    19.61375340541678
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.224524570793497,
+   "ci95": [
+    0.22133623249991932,
+    0.2285142326066938
+   ],
+   "ci_bonferroni": [
+    0.21815904566211,
+    0.23148406032523594
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.28999919773993665,
+   "ci95": [
+    0.28554500904411595,
+    0.29528325772830466
+   ],
+   "ci_bonferroni": [
+    0.28191921105610174,
+    0.2995744387071844
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.3929448977704113,
+   "ci95": [
+    1.365930298692276,
+    1.427946992516646
+   ],
+   "ci_bonferroni": [
+    1.3435535011674946,
+    1.4596329029293058
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.589314528900284,
+   "ci95": [
+    2.5483406531174237,
+    2.6437238680085704
+   ],
+   "ci_bonferroni": [
+    2.517729325003383,
+    2.6922295725310907
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.8854151640825005,
+   "ci95": [
+    7.7521313725153895,
+    8.015946859803984
+   ],
+   "ci_bonferroni": [
+    7.666585898083286,
+    8.114602724280932
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.954884128337206,
+   "ci95": [
+    0.9420671061446155,
+    0.9676487874662534
+   ],
+   "ci_bonferroni": [
+    0.9290420075360439,
+    0.9776354303856385
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "inconclusive",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.40095474795493435,
+   "ci95": [
+    0.3936070158594767,
+    0.40877842248981955
+   ],
+   "ci_bonferroni": [
+    0.3868003874996532,
+    0.41454920090402597
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.545184539771499,
+   "ci95": [
+    0.5379768133322634,
+    0.5534924221347493
+   ],
+   "ci_bonferroni": [
+    0.5314811017898629,
+    0.5582949182413907
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.6464803166934474,
+   "ci95": [
+    0.6375526954950428,
+    0.6557733420582859
+   ],
+   "ci_bonferroni": [
+    0.6291941105973669,
+    0.6619438054058463
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.5707558290399692,
+   "ci95": [
+    2.526056114229386,
+    2.625930053854497
+   ],
+   "ci_bonferroni": [
+    2.48927676279698,
+    2.6752397703223303
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.2076652390507805,
+   "ci95": [
+    7.0911329452281535,
+    7.354923965270455
+   ],
+   "ci_bonferroni": [
+    7.006394824242235,
+    7.4625843808333645
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 8.046844650790309,
+   "ci95": [
+    7.934595378440976,
+    8.149523216434272
+   ],
+   "ci_bonferroni": [
+    7.853650785438467,
+    8.243668125889045
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5530612218448596,
+   "ci95": [
+    0.5455698741844072,
+    0.5628572061019086
+   ],
+   "ci_bonferroni": [
+    0.5383307990246494,
+    0.5710802498764329
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.6558204933672283,
+   "ci95": [
+    0.6464795099485793,
+    0.6670781301610111
+   ],
+   "ci_bonferroni": [
+    0.6381635104082861,
+    0.6756976514711212
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.6078974295007473,
+   "ci95": [
+    2.5662665395755617,
+    2.6647705517551183
+   ],
+   "ci_bonferroni": [
+    2.531480552605556,
+    2.726337388616087
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.311799680579532,
+   "ci95": [
+    7.205792365201018,
+    7.4581173208450044
+   ],
+   "ci_bonferroni": [
+    7.100682625881438,
+    7.570312752656987
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 8.163103334564727,
+   "ci95": [
+    8.052351485068485,
+    8.28259314936932
+   ],
+   "ci_bonferroni": [
+    7.956700620897539,
+    8.386958984562488
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.2194412591562609,
+   "ci95": [
+    0.21589922713953905,
+    0.22284319147893394
+   ],
+   "ci_bonferroni": [
+    0.2133133226808434,
+    0.22550402888028453
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.2602136421080603,
+   "ci95": [
+    0.2559426999363431,
+    0.2641365706592029
+   ],
+   "ci_bonferroni": [
+    0.2522563483354308,
+    0.2673518688483229
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.0347503550710915,
+   "ci95": [
+    1.0158429299083351,
+    1.0556561585333202
+   ],
+   "ci_bonferroni": [
+    1.0008481997577883,
+    1.0745744621216258
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "inconclusive",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.9011445120894837,
+   "ci95": [
+    2.8559731301612197,
+    2.952732160224978
+   ],
+   "ci_bonferroni": [
+    2.811973301804509,
+    2.9955765545823785
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.238921124110277,
+   "ci95": [
+    3.187451419015533,
+    3.278275007472617
+   ],
+   "ci_bonferroni": [
+    3.152986031013657,
+    3.312520702404003
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.0144477355808033,
+   "ci95": [
+    1.0019265110797744,
+    1.0292650663787881
+   ],
+   "ci_bonferroni": [
+    0.990475784888158,
+    1.040539006199838
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "equivalent",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.40250822088284893,
+   "ci95": [
+    0.3964072347481746,
+    0.4079322543119679
+   ],
+   "ci_bonferroni": [
+    0.39199881949439874,
+    0.4116454908155551
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5349502538938896,
+   "ci95": [
+    0.525551018169341,
+    0.545898842052583
+   ],
+   "ci_bonferroni": [
+    0.5184032400213328,
+    0.5526332335094023
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.6906036157197646,
+   "ci95": [
+    0.6774142455363247,
+    0.7048312395178811
+   ],
+   "ci_bonferroni": [
+    0.6670748467794418,
+    0.7173478634586321
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.3193199115904637,
+   "ci95": [
+    3.2435495365317975,
+    3.413178367681679
+   ],
+   "ci_bonferroni": [
+    3.1885177482141556,
+    3.485849614894459
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 6.166519687148607,
+   "ci95": [
+    6.0362052075668835,
+    6.32885174500655
+   ],
+   "ci_bonferroni": [
+    5.9264472392180325,
+    6.463897708294404
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 19.095346213964955,
+   "ci95": [
+    18.65577796749291,
+    19.50604273345052
+   ],
+   "ci_bonferroni": [
+    18.33075722288616,
+    19.85655301459229
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5349502538938896,
+   "ci95": [
+    0.525551018169341,
+    0.545898842052583
+   ],
+   "ci_bonferroni": [
+    0.5184032400213328,
+    0.5526332335094023
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.6906036157197646,
+   "ci95": [
+    0.6774142455363247,
+    0.7048312395178811
+   ],
+   "ci_bonferroni": [
+    0.6670748467794418,
+    0.7173478634586321
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.3193199115904637,
+   "ci95": [
+    3.2435495365317975,
+    3.413178367681679
+   ],
+   "ci_bonferroni": [
+    3.1885177482141556,
+    3.485849614894459
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 6.166519687148607,
+   "ci95": [
+    6.0362052075668835,
+    6.32885174500655
+   ],
+   "ci_bonferroni": [
+    5.9264472392180325,
+    6.463897708294404
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 19.095346213964955,
+   "ci95": [
+    18.65577796749291,
+    19.50604273345052
+   ],
+   "ci_bonferroni": [
+    18.33075722288616,
+    19.85655301459229
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.2246249967438015,
+   "ci95": [
+    0.2214408150323336,
+    0.2286035832675496
+   ],
+   "ci_bonferroni": [
+    0.21821448087654433,
+    0.23158677099564082
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.28998366446813567,
+   "ci95": [
+    0.28553406249480584,
+    0.2952675345159178
+   ],
+   "ci_bonferroni": [
+    0.28191156741390383,
+    0.29954798011472494
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.393778615685147,
+   "ci95": [
+    1.3666660123383954,
+    1.429394647521856
+   ],
+   "ci_bonferroni": [
+    1.34254411338302,
+    1.4631714013003496
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.589314528900284,
+   "ci95": [
+    2.5483406531174237,
+    2.6437238680085704
+   ],
+   "ci_bonferroni": [
+    2.517729325003383,
+    2.6922295725310907
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 8.018113927252095,
+   "ci95": [
+    7.880391607588295,
+    8.148133103752661
+   ],
+   "ci_bonferroni": [
+    7.774655935590465,
+    8.270234379605686
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci_bonferroni": [
+    1.0,
+    1.0
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "equivalent",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W1",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.4198988506104292,
+   "ci95": [
+    0.41246993214524863,
+    0.42750821677862294
+   ],
+   "ci_bonferroni": [
+    0.40611957834790324,
+    0.4345368826980973
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.36731974626319325,
+   "ci95": [
+    0.36048552050791627,
+    0.3743181178708479
+   ],
+   "ci_bonferroni": [
+    0.3551195228881665,
+    0.38015693926932037
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5622218775911307,
+   "ci95": [
+    0.5515429908416721,
+    0.5730504313923906
+   ],
+   "ci_bonferroni": [
+    0.542211900451956,
+    0.5816990760983209
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.0621480843517332,
+   "ci95": [
+    2.990370148321446,
+    3.125514654177412
+   ],
+   "ci_bonferroni": [
+    2.9329671812089932,
+    3.1946921649749815
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 8.065343322607763,
+   "ci95": [
+    7.927307429813545,
+    8.23062989835134
+   ],
+   "ci_bonferroni": [
+    7.804874567383398,
+    8.381186753817754
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 21.5854059219153,
+   "ci95": [
+    21.13201204206997,
+    22.06046580484837
+   ],
+   "ci_bonferroni": [
+    20.783858674076967,
+    22.44352833875184
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.3419435896772425,
+   "ci95": [
+    0.3362356649068498,
+    0.34844301179450626
+   ],
+   "ci_bonferroni": [
+    0.33176596635648126,
+    0.35284994014247595
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5233809752248934,
+   "ci95": [
+    0.5145696768178578,
+    0.5332998082487571
+   ],
+   "ci_bonferroni": [
+    0.5074749661284104,
+    0.5405091037760305
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.8506006517173845,
+   "ci95": [
+    2.7872307888436096,
+    2.909524520008889
+   ],
+   "ci_bonferroni": [
+    2.7397929756924952,
+    2.963419357491908
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.508151891556032,
+   "ci95": [
+    7.397373156426127,
+    7.650438381239914
+   ],
+   "ci_bonferroni": [
+    7.300037727348958,
+    7.773716307921179
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 20.094185680645307,
+   "ci95": [
+    19.696533781053255,
+    20.52785331687965
+   ],
+   "ci_bonferroni": [
+    19.354779938284565,
+    20.83830287779694
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.14001204298674108,
+   "ci95": [
+    0.13803300281404615,
+    0.142039962171696
+   ],
+   "ci_bonferroni": [
+    0.13639320042544517,
+    0.14384617199505928
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.21430329976590068,
+   "ci95": [
+    0.21118222339966974,
+    0.21738493301658307
+   ],
+   "ci_bonferroni": [
+    0.20879058494520727,
+    0.21998714812470285
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.1672054486034114,
+   "ci95": [
+    1.1386950015585209,
+    1.1911118401953729
+   ],
+   "ci_bonferroni": [
+    1.1191191974966372,
+    1.211875003177071
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.074283937838323,
+   "ci95": [
+    3.027555632248636,
+    3.128241973520392
+   ],
+   "ci_bonferroni": [
+    2.986035579060505,
+    3.1729741687357405
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 8.227754735679174,
+   "ci95": [
+    8.063739526324012,
+    8.390683099439586
+   ],
+   "ci_bonferroni": [
+    7.952808348615589,
+    8.536610742175178
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.9309153487006708,
+   "ci95": [
+    0.9159102135517686,
+    0.9472353701153597
+   ],
+   "ci_bonferroni": [
+    0.9000326687849481,
+    0.9602202453080159
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ood",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.38117211070493107,
+   "ci95": [
+    0.3750229927253104,
+    0.38723098941142325
+   ],
+   "ci_bonferroni": [
+    0.36994864029394836,
+    0.3913223893290455
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5031692828698948,
+   "ci95": [
+    0.4957214667710243,
+    0.5118659215813948
+   ],
+   "ci_bonferroni": [
+    0.49044013522826485,
+    0.518815805281254
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.7742404196188779,
+   "ci95": [
+    0.7627015006421095,
+    0.7854804160217939
+   ],
+   "ci_bonferroni": [
+    0.7544802490336143,
+    0.7948007356056217
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.4487749841838697,
+   "ci95": [
+    3.4043679917812635,
+    3.50066402316898
+   ],
+   "ci_bonferroni": [
+    3.3632152466309964,
+    3.5388916532055927
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.516694702790726,
+   "ci95": [
+    7.401491856120253,
+    7.656215515937625
+   ],
+   "ci_bonferroni": [
+    7.278909534623793,
+    7.758718540614457
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.9686992192311619,
+   "ci95": [
+    0.9522832916802093,
+    0.9862367208127026
+   ],
+   "ci_bonferroni": [
+    0.9377148092716211,
+    0.9999351767171522
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "decision_before_bound_rule": "equivalent"
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5254371208137609,
+   "ci95": [
+    0.5167427455620329,
+    0.5347411271115705
+   ],
+   "ci_bonferroni": [
+    0.5098646941316477,
+    0.5420483262693664
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.8085045545345262,
+   "ci95": [
+    0.7955253393340398,
+    0.8203845809377611
+   ],
+   "ci_bonferroni": [
+    0.7850556161022225,
+    0.8297445346017216
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.601401078556414,
+   "ci95": [
+    3.5491294561020093,
+    3.657074083308973
+   ],
+   "ci_bonferroni": [
+    3.508305988839469,
+    3.6995369338783135
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.849347241834014,
+   "ci95": [
+    7.718975078747135,
+    7.997774782083768
+   ],
+   "ci_bonferroni": [
+    7.592682318773757,
+    8.091705835342255
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.0115691597552672,
+   "ci95": [
+    0.9921811636003854,
+    1.030308158429188
+   ],
+   "ci_bonferroni": [
+    0.9765924587327626,
+    1.0446610149151003
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "decision_before_bound_rule": "equivalent"
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.30402453368545496,
+   "ci95": [
+    0.29965363684861146,
+    0.30874759973895644
+   ],
+   "ci_bonferroni": [
+    0.29689119736346253,
+    0.31256920969034074
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.4678109148326627,
+   "ci95": [
+    0.4613496937987172,
+    0.47359321329226683
+   ],
+   "ci_bonferroni": [
+    0.45639673299105704,
+    0.4788279319613214
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.0838160079491153,
+   "ci95": [
+    2.0594825864147386,
+    2.1103534027594604
+   ],
+   "ci_bonferroni": [
+    2.0386396726694898,
+    2.129605272636766
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 4.541731142325679,
+   "ci95": [
+    4.476099583446104,
+    4.616265097646934
+   ],
+   "ci_bonferroni": [
+    4.412750951815514,
+    4.682415801757233
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5853066521240124,
+   "ci95": [
+    0.5771074913417032,
+    0.5933866865494686
+   ],
+   "ci_bonferroni": [
+    0.5699635119302867,
+    0.600689082666091
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "decision_before_bound_rule": "better"
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.044255161636375,
+   "ci95": [
+    1.035760913916008,
+    1.051741918090481
+   ],
+   "ci_bonferroni": [
+    1.0293489568516918,
+    1.05883579522378
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "inconclusive",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.6042191843496675,
+   "ci95": [
+    0.5972830947828701,
+    0.6103257052516198
+   ],
+   "ci_bonferroni": [
+    0.5917629426083346,
+    0.6159261523537597
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5608730111437216,
+   "ci95": [
+    0.5508979759102637,
+    0.5725816521053545
+   ],
+   "ci_bonferroni": [
+    0.5423122839004617,
+    0.5810579799061593
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.7043642876852834,
+   "ci95": [
+    0.6908204425988954,
+    0.7196308282270062
+   ],
+   "ci_bonferroni": [
+    0.6806169519620713,
+    0.7316936985969343
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.53128166144035,
+   "ci95": [
+    3.448466973428366,
+    3.6283745648301413
+   ],
+   "ci_bonferroni": [
+    3.3884594437522173,
+    3.698002965684432
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 6.531079664028743,
+   "ci95": [
+    6.386861680659318,
+    6.697511405865262
+   ],
+   "ci_bonferroni": [
+    6.278223511220686,
+    6.844931370455485
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.0751819607990916,
+   "ci95": [
+    2.0248401331525687,
+    2.128522966672551
+   ],
+   "ci_bonferroni": [
+    1.9889785429199693,
+    2.170096719392799
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5608730111437216,
+   "ci95": [
+    0.5508979759102637,
+    0.5725816521053545
+   ],
+   "ci_bonferroni": [
+    0.5423122839004617,
+    0.5810579799061593
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.7043642876852834,
+   "ci95": [
+    0.6908204425988954,
+    0.7196308282270062
+   ],
+   "ci_bonferroni": [
+    0.6806169519620713,
+    0.7316936985969343
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.53128166144035,
+   "ci95": [
+    3.448466973428366,
+    3.6283745648301413
+   ],
+   "ci_bonferroni": [
+    3.3884594437522173,
+    3.698002965684432
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 6.531079664028743,
+   "ci95": [
+    6.386861680659318,
+    6.697511405865262
+   ],
+   "ci_bonferroni": [
+    6.278223511220686,
+    6.844931370455485
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.0751819607990916,
+   "ci95": [
+    2.0248401331525687,
+    2.128522966672551
+   ],
+   "ci_bonferroni": [
+    1.9889785429199693,
+    2.170096719392799
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.2366812754706981,
+   "ci95": [
+    0.23353531022017768,
+    0.24135560616511176
+   ],
+   "ci_bonferroni": [
+    0.23073305490696575,
+    0.2445267036727386
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.2972327687249758,
+   "ci95": [
+    0.2928983146527391,
+    0.30322453844509056
+   ],
+   "ci_bonferroni": [
+    0.2885401993912299,
+    0.30825181506824867
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.4901559373870823,
+   "ci95": [
+    1.4641268938917162,
+    1.5281288404181543
+   ],
+   "ci_bonferroni": [
+    1.4434857245957726,
+    1.5564969445944048
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.7560325320894425,
+   "ci95": [
+    2.716914303158472,
+    2.813963459724315
+   ],
+   "ci_bonferroni": [
+    2.6775805117080025,
+    2.851924483575868
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.8757003877119275,
+   "ci95": [
+    0.8602831329642782,
+    0.8956833053523544
+   ],
+   "ci_bonferroni": [
+    0.8453146041525873,
+    0.9103826520967991
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   },
+   "decision_before_bound_rule": "better"
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ],
+   "ci_bonferroni": [
+    1.0,
+    1.0
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "equivalent",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W4",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.4219872783467725,
+   "ci95": [
+    0.4151280702946031,
+    0.43061673663886885
+   ],
+   "ci_bonferroni": [
+    0.40870224274119693,
+    0.4364009730819193
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.538102133838615,
+   "ci95": [
+    0.5308259387170202,
+    0.5483827790606245
+   ],
+   "ci_bonferroni": [
+    0.5227156564240939,
+    0.554375623461375
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.8307213639914965,
+   "ci95": [
+    0.8193756908657992,
+    0.843879228431534
+   ],
+   "ci_bonferroni": [
+    0.8099944774340645,
+    0.8535109653043207
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.706025715201643,
+   "ci95": [
+    3.6603418728786115,
+    3.7709736344894815
+   ],
+   "ci_bonferroni": [
+    3.6145024554298057,
+    3.8123180207433442
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.976174511576282,
+   "ci95": [
+    7.860033072993321,
+    8.142958630919123
+   ],
+   "ci_bonferroni": [
+    7.759021240976519,
+    8.258750711532482
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.4107370611499799,
+   "ci95": [
+    1.388456335912181,
+    1.4394726259884998
+   ],
+   "ci_bonferroni": [
+    1.3687593293601321,
+    1.4645072772924448
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5795131336927529,
+   "ci95": [
+    0.5700083864492921,
+    0.5907054798451781
+   ],
+   "ci_bonferroni": [
+    0.5601333082579645,
+    0.5978668518212692
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.894651610908894,
+   "ci95": [
+    0.8798858554242878,
+    0.9092383594412888
+   ],
+   "ci_bonferroni": [
+    0.8687760539451069,
+    0.9209563571683205
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.9912322228526134,
+   "ci95": [
+    3.930412653399226,
+    4.060510000748717
+   ],
+   "ci_bonferroni": [
+    3.884596198426796,
+    4.120545967233157
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 8.590001034023276,
+   "ci95": [
+    8.446220556383256,
+    8.762098658331547
+   ],
+   "ci_bonferroni": [
+    8.344711261893229,
+    8.895045232141896
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.519303871351535,
+   "ci95": [
+    1.4893575280885183,
+    1.5510949842772095
+   ],
+   "ci_bonferroni": [
+    1.466333706249449,
+    1.5804767950883227
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.3019519635391914,
+   "ci95": [
+    0.2976681352406936,
+    0.30666372939224557
+   ],
+   "ci_bonferroni": [
+    0.2945878614730901,
+    0.30968437443848307
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.4661530427723927,
+   "ci95": [
+    0.45949086826024127,
+    0.4720521017766567
+   ],
+   "ci_bonferroni": [
+    0.4540084548629288,
+    0.4767667275463857
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.079608444681414,
+   "ci95": [
+    2.0536745073409746,
+    2.1072797481289003
+   ],
+   "ci_bonferroni": [
+    2.038467788831875,
+    2.1295291092764628
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 4.475770311708207,
+   "ci95": [
+    4.411744038822834,
+    4.549035559688945
+   ],
+   "ci_bonferroni": [
+    4.361239638615169,
+    4.613832580627013
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.7916244869965542,
+   "ci95": [
+    0.7798813159084373,
+    0.8031002340047914
+   ],
+   "ci_bonferroni": [
+    0.7704089191184406,
+    0.8131906670416192
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "decision_before_bound_rule": "better"
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.0769575090861052,
+   "ci95": [
+    1.0619396203567382,
+    1.0892051032389218
+   ],
+   "ci_bonferroni": [
+    1.0510266825999255,
+    1.1008237482177141
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W2",
+   "panel": "test",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5611424756582574,
+   "ci95": [
+    0.5534661708193063,
+    0.5665474404614753
+   ],
+   "ci_bonferroni": [
+    0.5465934891384412,
+    0.5721776209791024
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.4893808704297521,
+   "ci95": [
+    0.47981971949649604,
+    0.4987733917858592
+   ],
+   "ci_bonferroni": [
+    0.4722785726339691,
+    0.5065034903900062
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5925132003998473,
+   "ci95": [
+    0.5804163421260858,
+    0.6026825464755406
+   ],
+   "ci_bonferroni": [
+    0.5716527133408864,
+    0.6120149661064535
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.815780697355316,
+   "ci95": [
+    3.7332982240356465,
+    3.900779654509326
+   ],
+   "ci_bonferroni": [
+    3.6725035179106458,
+    3.975633101618551
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.291028505471164,
+   "ci95": [
+    7.136929035134027,
+    7.455749959693869
+   ],
+   "ci_bonferroni": [
+    7.011369317016192,
+    7.6046841291633935
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.3696312468523035,
+   "ci95": [
+    2.3147374713386704,
+    2.424992629625491
+   ],
+   "ci_bonferroni": [
+    2.2643785647387693,
+    2.4626929147654
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.485196989851198,
+   "ci95": [
+    0.4757136167196541,
+    0.4943627149112313
+   ],
+   "ci_bonferroni": [
+    0.467777674841683,
+    0.5014685255509448
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5874476070726851,
+   "ci95": [
+    0.5754609550878337,
+    0.5977352235957519
+   ],
+   "ci_bonferroni": [
+    0.567334514954316,
+    0.6057061564074651
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.783158313203547,
+   "ci95": [
+    3.7035527910085393,
+    3.8633142563624085
+   ],
+   "ci_bonferroni": [
+    3.646992932604546,
+    3.9299786689422618
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.228695066620282,
+   "ci95": [
+    7.079829302252465,
+    7.385270747009605
+   ],
+   "ci_bonferroni": [
+    6.942175332134,
+    7.509548099572036
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.3493724775560416,
+   "ci95": [
+    2.2949476062103638,
+    2.4036498892275673
+   ],
+   "ci_bonferroni": [
+    2.2553525159738474,
+    2.441339224715365
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.22555825410590633,
+   "ci95": [
+    0.2213044682901789,
+    0.22952603768431085
+   ],
+   "ci_bonferroni": [
+    0.21803401811743184,
+    0.23308935410157167
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.2730924952165181,
+   "ci95": [
+    0.26774528811049525,
+    0.2774708100081806
+   ],
+   "ci_bonferroni": [
+    0.26356106502523086,
+    0.2813940713853078
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.758713681208405,
+   "ci95": [
+    1.728097376983049,
+    1.7888627179853165
+   ],
+   "ci_bonferroni": [
+    1.7048236374907635,
+    1.813079383378768
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.3604739369691763,
+   "ci95": [
+    3.309230843305865,
+    3.4123971386139296
+   ],
+   "ci_bonferroni": [
+    3.2710530119069885,
+    3.4555363367399146
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.092175684034079,
+   "ci95": [
+    1.072190450504449,
+    1.1107931792369763
+   ],
+   "ci_bonferroni": [
+    1.0572810509554196,
+    1.1266973833262088
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     1,
+     2,
+     3,
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.991450665869142,
+   "ci95": [
+    0.979614927201175,
+    1.0029307988745373
+   ],
+   "ci_bonferroni": [
+    0.9706315023201015,
+    1.0124087651141689
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "equivalent",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W5",
+   "panel": "test",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.46090533515915993,
+   "ci95": [
+    0.4527301258808265,
+    0.46885904708501336
+   ],
+   "ci_bonferroni": [
+    0.44603527138108745,
+    0.47559237266045135
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.25383306826626223,
+   "ci95": [
+    0.24850817744577805,
+    0.2596240218518142
+   ],
+   "ci_bonferroni": [
+    0.24335421733143747,
+    0.2653047404807781
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.28532877512363114,
+   "ci95": [
+    0.27904074640413884,
+    0.29177126458866853
+   ],
+   "ci_bonferroni": [
+    0.2732198167808587,
+    0.29823818593834106
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 4.20902255198717,
+   "ci95": [
+    4.112303016454892,
+    4.324018979090649
+   ],
+   "ci_bonferroni": [
+    4.031738829340897,
+    4.4074377556700455
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 8.421029203906393,
+   "ci95": [
+    8.233972036951277,
+    8.631070624590542
+   ],
+   "ci_bonferroni": [
+    8.092019759427778,
+    8.786097163859631
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.397463320689117,
+   "ci95": [
+    2.342336714620634,
+    2.4541393363657282
+   ],
+   "ci_bonferroni": [
+    2.2933246727740064,
+    2.512517251606384
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     0,
+     9
+    ]
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.19017849384895347,
+   "ci95": [
+    0.1861067226431136,
+    0.1952506317840733
+   ],
+   "ci_bonferroni": [
+    0.18258995742358225,
+    0.19959625932809014
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.21377591609875848,
+   "ci95": [
+    0.20916120761448484,
+    0.219506180591791
+   ],
+   "ci_bonferroni": [
+    0.20381425129125,
+    0.22543384372078548
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.1535117744136363,
+   "ci95": [
+    3.094185029006667,
+    3.2382191270881866
+   ],
+   "ci_bonferroni": [
+    3.0350474337874016,
+    3.2963232429560736
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 6.309259315957415,
+   "ci95": [
+    6.191628464802715,
+    6.466568177110574
+   ],
+   "ci_bonferroni": [
+    6.092446325453772,
+    6.583303935937411
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.7962433598623762,
+   "ci95": [
+    1.7551314194350234,
+    1.8457206375992554
+   ],
+   "ci_bonferroni": [
+    1.7203741508462247,
+    1.8822325581150225
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     0,
+     9
+    ]
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.11036306182199074,
+   "ci95": [
+    0.10840321101884004,
+    0.11260344796072888
+   ],
+   "ci_bonferroni": [
+    0.10646777226590912,
+    0.11462107440451245
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.12405695390141411,
+   "ci95": [
+    0.1217808526523617,
+    0.12654328454704467
+   ],
+   "ci_bonferroni": [
+    0.1196100747188565,
+    0.1284313887136361
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.8300240362215017,
+   "ci95": [
+    1.7916431598634472,
+    1.8788391939536173
+   ],
+   "ci_bonferroni": [
+    1.7622980402117085,
+    1.907197816083432
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.661345517285528,
+   "ci95": [
+    3.590684273330749,
+    3.7409470108988856
+   ],
+   "ci_bonferroni": [
+    3.5407817811129223,
+    3.7987511874424307
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.0423834628182522,
+   "ci95": [
+    1.0236396877647334,
+    1.062184500426974
+   ],
+   "ci_bonferroni": [
+    1.0099989552273394,
+    1.0766589241541173
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     0,
+     9
+    ]
+   },
+   "decision_before_bound_rule": "inconclusive"
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.7492266281454815,
+   "ci95": [
+    0.7350917889889859,
+    0.7660532856577946
+   ],
+   "ci_bonferroni": [
+    0.7201353922209901,
+    0.7835011580480279
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.43478598976798266,
+   "ci95": [
+    0.42643169493959127,
+    0.4434996524343639
+   ],
+   "ci_bonferroni": [
+    0.4201295380350513,
+    0.4505233435165689
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.17398627094552177,
+   "ci95": [
+    0.16982971563171212,
+    0.17818463658855999
+   ],
+   "ci_bonferroni": [
+    0.16684032447690852,
+    0.18199513356513658
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.2373169881584996,
+   "ci95": [
+    0.23129155697529896,
+    0.24298597429702448
+   ],
+   "ci_bonferroni": [
+    0.22723521214214626,
+    0.24828891775410938
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 4.081887271247118,
+   "ci95": [
+    3.988984850510915,
+    4.1849925032891315
+   ],
+   "ci_bonferroni": [
+    3.9201118927957856,
+    4.256382932446522
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.675303921705422,
+   "ci95": [
+    7.501414511005585,
+    7.8583909656502575
+   ],
+   "ci_bonferroni": [
+    7.3939928241506765,
+    8.000767229148199
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 20.23070992456239,
+   "ci95": [
+    19.765528159364422,
+    20.670855921464195
+   ],
+   "ci_bonferroni": [
+    19.45863588411354,
+    21.034150073748325
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.1275024287208509,
+   "ci95": [
+    0.12460742558180969,
+    0.13096792936419693
+   ],
+   "ci_bonferroni": [
+    0.12202654535983679,
+    0.13350566586864646
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.17391310361724227,
+   "ci95": [
+    0.169660451597176,
+    0.1786290071584185
+   ],
+   "ci_bonferroni": [
+    0.16631486293014835,
+    0.18182199143978803
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.9913310861849367,
+   "ci95": [
+    2.9369077175814895,
+    3.0638617086200743
+   ],
+   "ci_bonferroni": [
+    2.8894447200304874,
+    3.1142290635945176
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 5.624696051417393,
+   "ci95": [
+    5.5248748596157675,
+    5.754645423820444
+   ],
+   "ci_bonferroni": [
+    5.421714961708935,
+    5.8794428939724
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 14.825679268316545,
+   "ci95": [
+    14.509361454325926,
+    15.179447780465722
+   ],
+   "ci_bonferroni": [
+    14.294146272563035,
+    15.45570836591134
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.08049370670958468,
+   "ci95": [
+    0.07883490615572189,
+    0.08234708845441079
+   ],
+   "ci_bonferroni": [
+    0.07731772555246011,
+    0.08413541911896628
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.10979328390809405,
+   "ci95": [
+    0.10735989426986163,
+    0.11236382477245024
+   ],
+   "ci_bonferroni": [
+    0.1051257833244513,
+    0.11457803689766125
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.8884607104214128,
+   "ci95": [
+    1.8485566361213732,
+    1.9343140766167015
+   ],
+   "ci_bonferroni": [
+    1.817605822142128,
+    1.9692098651827852
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.5509334122928005,
+   "ci95": [
+    3.4839249338442624,
+    3.629635338102205
+   ],
+   "ci_bonferroni": [
+    3.429372679293162,
+    3.6920726339044037
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 9.359616838413098,
+   "ci95": [
+    9.177359667591409,
+    9.545380877630352
+   ],
+   "ci_bonferroni": [
+    9.042971507562173,
+    9.73239487409256
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7
+    ]
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.7328304010882227,
+   "ci95": [
+    0.7184217101334018,
+    0.7508937776144847
+   ],
+   "ci_bonferroni": [
+    0.7057062112385564,
+    0.7633911161352575
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "ids",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.46264401364627616,
+   "ci95": [
+    0.45376111244997497,
+    0.47265981963980375
+   ],
+   "ci_bonferroni": [
+    0.44562540496848263,
+    0.4811522682096706
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.3554465048150238,
+   "ci95": [
+    0.3489982665198591,
+    0.36188167930981535
+   ],
+   "ci_bonferroni": [
+    0.34346978904466197,
+    0.36764032279321024
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.38113904588975506,
+   "ci95": [
+    0.37396610374540756,
+    0.3881383925815853
+   ],
+   "ci_bonferroni": [
+    0.36865546907315516,
+    0.3943395722447374
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.4662496457414247,
+   "ci95": [
+    3.4030880388521996,
+    3.534691306744941
+   ],
+   "ci_bonferroni": [
+    3.3522459690234165,
+    3.587346679294502
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 13.201522472743351,
+   "ci95": [
+    12.955393533286669,
+    13.468832180016614
+   ],
+   "ci_bonferroni": [
+    12.8045246298166,
+    13.65813418721969
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 5.699049370657623,
+   "ci95": [
+    5.591544904587863,
+    5.80381044806241
+   ],
+   "ci_bonferroni": [
+    5.505633212620972,
+    5.885238250924622
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.3306176972557566,
+   "ci95": [
+    0.32477747260205525,
+    0.3366804637918887
+   ],
+   "ci_bonferroni": [
+    0.319749134301214,
+    0.3413926771069097
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.3545155515086691,
+   "ci95": [
+    0.347934107678667,
+    0.36130426217034095
+   ],
+   "ci_bonferroni": [
+    0.34325937152298464,
+    0.36659231538583825
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.2241236317262367,
+   "ci95": [
+    3.172276295669418,
+    3.282646986647197
+   ],
+   "ci_bonferroni": [
+    3.1299581880781626,
+    3.3292894834547386
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 12.279363845425681,
+   "ci95": [
+    12.078060707739137,
+    12.514523471064159
+   ],
+   "ci_bonferroni": [
+    11.906191251821456,
+    12.704094010855401
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 5.300956835837345,
+   "ci95": [
+    5.203230870931777,
+    5.398244666105584
+   ],
+   "ci_bonferroni": [
+    5.122814317679076,
+    5.479964853964401
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.12021883646564803,
+   "ci95": [
+    0.1184407462447949,
+    0.12254745776811952
+   ],
+   "ci_bonferroni": [
+    0.11665052304001093,
+    0.12414330805487313
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.1289085474404611,
+   "ci95": [
+    0.12693993014272115,
+    0.13142395338074359
+   ],
+   "ci_bonferroni": [
+    0.12505287226057682,
+    0.1329913312277518
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.172352220842222,
+   "ci95": [
+    1.1541238344098301,
+    1.1975156551048376
+   ],
+   "ci_bonferroni": [
+    1.1353119010639328,
+    1.2189274741670464
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 4.465008516750588,
+   "ci95": [
+    4.402100570597419,
+    4.557406916766082
+   ],
+   "ci_bonferroni": [
+    4.333429685704012,
+    4.619819340442347
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.9275279824661378,
+   "ci95": [
+    1.8999238913302374,
+    1.9624468556764076
+   ],
+   "ci_bonferroni": [
+    1.8783222980614331,
+    1.9870787738209752
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.9301475546307925,
+   "ci95": [
+    0.9137167335352815,
+    0.9473922339457904
+   ],
+   "ci_bonferroni": [
+    0.9003662472789544,
+    0.96368162209194
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261201,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.3382192111530553,
+   "ci95": [
+    0.33272872503840156,
+    0.34531366492160825
+   ],
+   "ci_bonferroni": [
+    0.32894776600645115,
+    0.3510026184605334
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.28078400529593933,
+   "ci95": [
+    0.27535952818670484,
+    0.28690639402968454
+   ],
+   "ci_bonferroni": [
+    0.270706322309918,
+    0.29134102565301767
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.3364548433184982,
+   "ci95": [
+    0.329968985093676,
+    0.3437148289418935
+   ],
+   "ci_bonferroni": [
+    0.32474039821119016,
+    0.3490459413818229
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.7393675435742226,
+   "ci95": [
+    2.647327667188209,
+    2.8096759519245387
+   ],
+   "ci_bonferroni": [
+    2.587326944479756,
+    2.8748695551836057
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 9.172558682942944,
+   "ci95": [
+    8.99791048406921,
+    9.380957871761236
+   ],
+   "ci_bonferroni": [
+    8.865531984412105,
+    9.53885152684442
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 26.005733238421048,
+   "ci95": [
+    25.424514344253666,
+    26.55827376816615
+   ],
+   "ci_bonferroni": [
+    24.941909478714397,
+    27.079588220523377
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     18,
+     19
+    ]
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.32915630097619253,
+   "ci95": [
+    0.3204686599065385,
+    0.3381666475997624
+   ],
+   "ci_bonferroni": [
+    0.31342995442188976,
+    0.34735568880855144
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.3944178784525761,
+   "ci95": [
+    0.38387978827290614,
+    0.4051724544481504
+   ],
+   "ci_bonferroni": [
+    0.3765734242195585,
+    0.4154978400740474
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.211294342449392,
+   "ci95": [
+    3.0958392779023334,
+    3.296131862394889
+   ],
+   "ci_bonferroni": [
+    3.0297784635951377,
+    3.363093507161591
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 10.75276878176301,
+   "ci95": [
+    10.478837227405837,
+    11.045379545549032
+   ],
+   "ci_bonferroni": [
+    10.237707774591007,
+    11.281340011856896
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 30.485892342444217,
+   "ci95": [
+    29.62987640399626,
+    31.25784206980486
+   ],
+   "ci_bonferroni": [
+    28.912157546823863,
+    32.00295170695338
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     18,
+     19
+    ]
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "E1",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.12543283636859193,
+   "ci95": [
+    0.12340228958910016,
+    0.1276393077118672
+   ],
+   "ci_bonferroni": [
+    0.1217377924697941,
+    0.12923635053577565
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.15030231249429274,
+   "ci95": [
+    0.14789429833008608,
+    0.15293073671583254
+   ],
+   "ci_bonferroni": [
+    0.14607707713855256,
+    0.154778388881628
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "S-LMI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.2237400790847197,
+   "ci95": [
+    1.1834917645618326,
+    1.2530224801010783
+   ],
+   "ci_bonferroni": [
+    1.1534276437325373,
+    1.2778023535508212
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "IVF",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 4.097598262929004,
+   "ci95": [
+    4.0313216842313855,
+    4.175942653388126
+   ],
+   "ci_bonferroni": [
+    3.9820863145700045,
+    4.2448623935851755
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 11.617374282064542,
+   "ci95": [
+    11.386186044997798,
+    11.821631008283505
+   ],
+   "ci_bonferroni": [
+    11.206606105606983,
+    11.992846147425862
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": [
+     18,
+     19
+    ]
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "CLI-I",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.1722758232943862,
+   "ci95": [
+    1.1398993931363415,
+    1.2039400702818766
+   ],
+   "ci_bonferroni": [
+    1.1155429174452791,
+    1.2280861278804391
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  },
+  {
+   "workload": "W3",
+   "panel": "mq",
+   "seed": 20261205,
+   "X": "C-CLI",
+   "Y": "CLI",
+   "batches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.44672358112560173,
+   "ci95": [
+    0.4388920866476032,
+    0.4542264558838834
+   ],
+   "ci_bonferroni": [
+    0.43314795737656114,
+    0.46059526942633555
+   ],
+   "bonferroni_level": 0.9997549019607843,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "upper_bound_batches": {
+    "A": [],
+    "B": []
+   }
+  }
+ ]
+}
