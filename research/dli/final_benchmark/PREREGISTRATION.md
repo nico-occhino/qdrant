@@ -972,3 +972,43 @@ Float32, from the group's MetaCentrum storage).
     are used.
   - **If it fails again,** the cell is reported under A7.5, and batches 0–10 of the better of the two attempts are
     descriptive only. Its Family A9-A and A9-B decisions are then missing, and this is stated.
+- **A9.6b (2026-12-01): reporting rules for unindexed static arms and for Float16 query rounding.** Decided by the
+  author ("yes write the note and push"). **No A9 result has been read.** What the rules rest on:
+  - per-batch rebuild flags and segment layouts (`batches.jsonl`: `static_rebuild`, segment live counts and
+    learned bucket counts), with no work, recall or latency field;
+  - plan-only audits by the PostgreSQL agent (`QDRANT_A9_INDEPENDENT_REVIEW_2026-12-01.md` and
+    `QDRANT_A9_PLAN_ONLY_ADDENDUM_2026-12-01.json`, postgresql-learned-indexes commit `ff2c9dc`).
+  - **Finding 1: the static arms are not fully indexed on the two small datasets.**
+    - **Why.** Qdrant indexes a segment only above `indexing_threshold` (20,000 KB). This is the same mechanism
+      as RESULTS_PRIMARY.md §3a.
+    - **llama-128-ip W2:** about 25.7K live rows × 256 B is 6.6 MB, below the threshold. S-LMI/4 and HNSW are
+      therefore **never indexed**; both are an exact full scan in every batch.
+    - **llama-128-ip W1, coco-nomic-768 W1 and W2:** some rebuild batches leave a plain tail of 8.7K–72K rows,
+      and on llama W1 the previous learned segment is kept. HNSW has similar tails.
+    - **The other 5 datasets:** every scheduled rebuild replaced the learned segments and left no plain tail.
+    - **E1 and DLI-best** index in 25,000-row units through their own optimizer, and are unaffected everywhere.
+  - **Rule 1.**
+    - **llama W2:** R(DLI-best, S-LMI/4), R(DLI-best, HNSW) and the CLI-best comparisons against those arms are
+      reported **descriptive only**, labelled "static arm unindexed (exact scan)". No better, equivalent or worse
+      label.
+    - **llama W1, coco W1 and coco W2:** the A9-B and A9-C decisions against S-LMI/4 and HNSW stand. Each is
+      labelled "partially unindexed", with the per-batch plain-tail fraction of the live set reported beside it.
+    - **Family A9-A** (DLI-best against E1) is unchanged.
+    - **The family sizes** for the Bonferroni intervals are unchanged; descriptive cells keep their interval.
+  - **Finding 2: Qdrant rounds the query to Float16 before scoring Float16 storage.**
+    - **Where:** both the full-scan and the bucket-scoring paths (`MetricQueryScorer`).
+    - **The mismatch:** the G1 planner, here and in the primary (`fb_plan.stored_queries`), scores with the Float32
+      query.
+    - **The plan-only count:** gold built with the query rounded to Float16 puts native top-30 ids outside the
+      frozen G1 tie set:
+      - 74 times in total, all on llama-128-ip (W1 32, W2 42);
+      - 0 times on every cosine A9 dataset, agnews (Euclidean) and the primary W1 and W2 plans.
+  - **Rule 2.**
+    - **The frozen G1 gold stays primary** for every decision.
+    - **For llama-128-ip only,** every A9 decision is also recomputed with the Float16-query gold. It is reported
+      beside the primary as a sensitivity analysis. Where the two disagree, this is stated.
+    - **The limitation is stated:** the cosine datasets and the primary had no affected id.
+  - **Also recorded (no rule change).**
+    - **The Euclidean teacher** can in principle pick a farther centroid through Float32 cancellation. On
+      100,000 agnews rows × 10,000 centres it agreed with exact Float64 assignment on every row.
+    - **It cannot affect correctness,** because candidates are scored exactly.
