@@ -582,5 +582,200 @@
     "panel": "ood"
    }
   ]
+ },
+ "a9_cli": {
+  "authorised": "author, 2026-12-01 ('yes submit the 56 now and CLI-best after')",
+  "prereg": "final_benchmark/PREREGISTRATION.md A9.4, A9.4b and the A9 note of 2026-12-01 (b16249a43): CLI-best = C-CLI, so standard CLI also runs",
+  "staging": {
+   "dir": "cli-20261128/native-38ee122659ec",
+   "commit": "38ee122659ec84661e9511c3f031486b7a032074",
+   "source_bundle_sha256": "476107e48ec97a0625870e8696af11ff5c2cb9069ecd654c8de59e79a8d93139",
+   "cli_primary_pbs_sha256": "c85650bd51983e29b5615f83381f8d9840ee5d7beb974a43bbc5f09abc483f86",
+   "vendor_tar_sha256": "554f10d86a8cc4efc0b7c58dda7433ffc5bb05a475ab39a0a94e75e89f27c133 (same Cargo.lock as A8)"
+  },
+  "submitted_utc": "2026-12-01T10:58Z",
+  "b_max": 500,
+  "jobs": [
+   {
+    "job": "26185782.pbs-m1.metacentrum.cz",
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185783.pbs-m1.metacentrum.cz",
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185784.pbs-m1.metacentrum.cz",
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185785.pbs-m1.metacentrum.cz",
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185786.pbs-m1.metacentrum.cz",
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185787.pbs-m1.metacentrum.cz",
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185788.pbs-m1.metacentrum.cz",
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185789.pbs-m1.metacentrum.cz",
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185790.pbs-m1.metacentrum.cz",
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185791.pbs-m1.metacentrum.cz",
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185792.pbs-m1.metacentrum.cz",
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185793.pbs-m1.metacentrum.cz",
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185794.pbs-m1.metacentrum.cz",
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185795.pbs-m1.metacentrum.cz",
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185796.pbs-m1.metacentrum.cz",
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185797.pbs-m1.metacentrum.cz",
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185798.pbs-m1.metacentrum.cz",
+    "dataset": "dreams",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185799.pbs-m1.metacentrum.cz",
+    "dataset": "dreams",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185800.pbs-m1.metacentrum.cz",
+    "dataset": "dreams",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26185801.pbs-m1.metacentrum.cz",
+    "dataset": "dreams",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "submitted"
+   }
+  ]
  }
 }
