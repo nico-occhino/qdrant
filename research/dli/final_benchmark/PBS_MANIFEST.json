@@ -352,7 +352,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079250",
     "submitted_utc": "2026-11-28T11:37:55Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079350.pbs-m1.metacentrum.cz",
@@ -363,7 +363,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079250",
     "submitted_utc": "2026-11-28T11:37:55Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079351.pbs-m1.metacentrum.cz",
@@ -374,7 +374,7 @@
     "walltime": "24:00:00",
     "plan_job": "26079250",
     "submitted_utc": "2026-11-28T11:37:55Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079352.pbs-m1.metacentrum.cz",
@@ -385,7 +385,7 @@
     "walltime": "24:00:00",
     "plan_job": "26079250",
     "submitted_utc": "2026-11-28T11:37:55Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079353.pbs-m1.metacentrum.cz",
@@ -396,7 +396,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079250",
     "submitted_utc": "2026-11-28T11:37:55Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079426.pbs-m1.metacentrum.cz",
@@ -407,7 +407,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079253",
     "submitted_utc": "2026-11-28T11:53:00Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079427.pbs-m1.metacentrum.cz",
@@ -418,7 +418,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079253",
     "submitted_utc": "2026-11-28T11:53:00Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079428.pbs-m1.metacentrum.cz",
@@ -429,7 +429,7 @@
     "walltime": "24:00:00",
     "plan_job": "26079253",
     "submitted_utc": "2026-11-28T11:53:00Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079429.pbs-m1.metacentrum.cz",
@@ -440,7 +440,7 @@
     "walltime": "24:00:00",
     "plan_job": "26079253",
     "submitted_utc": "2026-11-28T11:53:00Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079430.pbs-m1.metacentrum.cz",
@@ -451,7 +451,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079253",
     "submitted_utc": "2026-11-28T11:53:00Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079657.pbs-m1.metacentrum.cz",
@@ -462,7 +462,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079249",
     "submitted_utc": "2026-11-28T12:23:20Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079658.pbs-m1.metacentrum.cz",
@@ -473,7 +473,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079249",
     "submitted_utc": "2026-11-28T12:23:20Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079659.pbs-m1.metacentrum.cz",
@@ -484,7 +484,7 @@
     "walltime": "24:00:00",
     "plan_job": "26079249",
     "submitted_utc": "2026-11-28T12:23:20Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079660.pbs-m1.metacentrum.cz",
@@ -495,7 +495,7 @@
     "walltime": "24:00:00",
     "plan_job": "26079249",
     "submitted_utc": "2026-11-28T12:23:20Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079661.pbs-m1.metacentrum.cz",
@@ -506,7 +506,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079249",
     "submitted_utc": "2026-11-28T12:23:20Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079662.pbs-m1.metacentrum.cz",
@@ -517,7 +517,7 @@
     "walltime": "48:00:00",
     "plan_job": "26079254",
     "submitted_utc": "2026-11-28T12:23:21Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079663.pbs-m1.metacentrum.cz",
@@ -528,7 +528,7 @@
     "walltime": "48:00:00",
     "plan_job": "26079254",
     "submitted_utc": "2026-11-28T12:23:21Z",
-    "status": "submitted",
+    "status": "completed (exit 0)",
     "walltime_extended": "60:00:00",
     "extension": "qextend 2026-11-29 (A7)"
    },
@@ -541,7 +541,7 @@
     "walltime": "48:00:00",
     "plan_job": "26079254",
     "submitted_utc": "2026-11-28T12:23:21Z",
-    "status": "submitted",
+    "status": "completed (exit 0)",
     "walltime_extended": "60:00:00",
     "extension": "qextend 2026-11-30 (A7.4)"
    },
@@ -554,7 +554,7 @@
     "walltime": "48:00:00",
     "plan_job": "26079254",
     "submitted_utc": "2026-11-28T12:23:21Z",
-    "status": "submitted",
+    "status": "FAILED: killed by PBS at 64:01:17 walltime (2026-12-01), 19 of 20 batches complete (0-18) on storage; A7.5 applies",
     "walltime_extended": "64:00:00",
     "extension": "MetaCentrum support, ticket #1568861, 2026-11-30 (A7.4 update)",
     "extension_refused": "qextend +12h refused 2026-11-30: zenon54 planned_reboot M26135946 at 2026-12-01 02:04 CET (A7.4)"
@@ -568,7 +568,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079254",
     "submitted_utc": "2026-11-28T12:23:21Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079706.pbs-m1.metacentrum.cz",
@@ -579,7 +579,7 @@
     "walltime": "48:00:00",
     "plan_job": "26079251",
     "submitted_utc": "2026-11-28T12:33:23Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079707.pbs-m1.metacentrum.cz",
@@ -590,7 +590,7 @@
     "walltime": "48:00:00",
     "plan_job": "26079251",
     "submitted_utc": "2026-11-28T12:33:23Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079708.pbs-m1.metacentrum.cz",
@@ -601,7 +601,7 @@
     "walltime": "48:00:00",
     "plan_job": "26079251",
     "submitted_utc": "2026-11-28T12:33:23Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079709.pbs-m1.metacentrum.cz",
@@ -612,7 +612,7 @@
     "walltime": "48:00:00",
     "plan_job": "26079251",
     "submitted_utc": "2026-11-28T12:33:23Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26079710.pbs-m1.metacentrum.cz",
@@ -623,7 +623,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079251",
     "submitted_utc": "2026-11-28T12:33:23Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26080114.pbs-m1.metacentrum.cz",
@@ -634,7 +634,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079252",
     "submitted_utc": "2026-11-28T13:48:27Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26080115.pbs-m1.metacentrum.cz",
@@ -645,7 +645,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079252",
     "submitted_utc": "2026-11-28T13:48:27Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26080116.pbs-m1.metacentrum.cz",
@@ -656,7 +656,7 @@
     "walltime": "24:00:00",
     "plan_job": "26079252",
     "submitted_utc": "2026-11-28T13:48:27Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26080117.pbs-m1.metacentrum.cz",
@@ -667,7 +667,7 @@
     "walltime": "24:00:00",
     "plan_job": "26079252",
     "submitted_utc": "2026-11-28T13:48:27Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26080118.pbs-m1.metacentrum.cz",
@@ -678,7 +678,7 @@
     "walltime": "12:00:00",
     "plan_job": "26079252",
     "submitted_utc": "2026-11-28T13:48:27Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    }
   ]
  },
@@ -711,7 +711,7 @@
     "walltime": "12:00:00",
     "plan_job": "26086842",
     "submitted_utc": "2026-11-28T17:11:40Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26087197.pbs-m1.metacentrum.cz",
@@ -722,7 +722,7 @@
     "walltime": "12:00:00",
     "plan_job": "26086842",
     "submitted_utc": "2026-11-28T17:11:40Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26087198.pbs-m1.metacentrum.cz",
@@ -733,7 +733,7 @@
     "walltime": "24:00:00",
     "plan_job": "26086842",
     "submitted_utc": "2026-11-28T17:11:40Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26087199.pbs-m1.metacentrum.cz",
@@ -744,7 +744,7 @@
     "walltime": "24:00:00",
     "plan_job": "26086842",
     "submitted_utc": "2026-11-28T17:11:40Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26087200.pbs-m1.metacentrum.cz",
@@ -755,7 +755,7 @@
     "walltime": "12:00:00",
     "plan_job": "26086842",
     "submitted_utc": "2026-11-28T17:11:40Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26088935.pbs-m1.metacentrum.cz",
@@ -766,7 +766,7 @@
     "walltime": "12:00:00",
     "plan_job": "26086841",
     "submitted_utc": "2026-11-28T17:31:41Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26088937.pbs-m1.metacentrum.cz",
@@ -777,7 +777,7 @@
     "walltime": "12:00:00",
     "plan_job": "26086841",
     "submitted_utc": "2026-11-28T17:31:41Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    },
    {
     "job": "26088938.pbs-m1.metacentrum.cz",
@@ -788,7 +788,7 @@
     "walltime": "24:00:00",
     "plan_job": "26086841",
     "submitted_utc": "2026-11-28T17:31:41Z",
-    "status": "submitted",
+    "status": "completed (exit 0)",
     "walltime_extended": "62:00:00",
     "extension": "MetaCentrum support, ticket #1568861, 2026-11-30 (A7.4 update)",
     "extension_refused": "qextend +14h refused 2026-11-30: zenon19 planned_reboot M26113769 at 2026-11-30 18:37 CET (A7.4)"
@@ -802,7 +802,7 @@
     "walltime": "24:00:00",
     "plan_job": "26086841",
     "submitted_utc": "2026-11-28T17:31:41Z",
-    "status": "submitted",
+    "status": "completed (exit 0)",
     "walltime_extended": "48:00:00",
     "extension": "qextend 2026-11-29 (A7)"
    },
@@ -815,7 +815,7 @@
     "walltime": "12:00:00",
     "plan_job": "26086841",
     "submitted_utc": "2026-11-28T17:31:41Z",
-    "status": "submitted"
+    "status": "completed (exit 0)"
    }
   ]
  }

@@ -14,49 +14,49 @@
    "mode": "prepare",
    "dataset": "imagenet-align-640-normalized",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175637.pbs-m1.metacentrum.cz",
    "mode": "prepare",
    "dataset": "arxiv-nomic-768-normalized",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175639.pbs-m1.metacentrum.cz",
    "mode": "prepare",
    "dataset": "landmark-nomic-768-normalized",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175641.pbs-m1.metacentrum.cz",
    "mode": "prepare",
    "dataset": "coco-nomic-768-normalized",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175643.pbs-m1.metacentrum.cz",
    "mode": "prepare",
    "dataset": "dreams",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175644.pbs-m1.metacentrum.cz",
    "mode": "prepare",
    "dataset": "agnews-mxbai-1024-euclidean",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175645.pbs-m1.metacentrum.cz",
    "mode": "prepare",
    "dataset": "llama-128-ip",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175646.pbs-m1.metacentrum.cz",
@@ -64,7 +64,7 @@
    "smoke": "dreams",
    "arm": "E1",
    "walltime": "06:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175647.pbs-m1.metacentrum.cz",
@@ -72,7 +72,7 @@
    "smoke": "dreams",
    "arm": "S-LMI4",
    "walltime": "06:00:00",
-   "status": "submitted"
+   "status": "completed (exit 0), gates pass"
   },
   {
    "job": "26175648.pbs-m1.metacentrum.cz",
@@ -80,7 +80,7 @@
    "smoke": "llama-128-ip",
    "arm": "E1",
    "walltime": "06:00:00",
-   "status": "submitted",
+   "status": "FAILED (exit 101): DLI activation refused a non-cosine field; fixed in 4d2f5d408, smoke resubmitted",
    "depends_on_prepare": true
   },
   {
@@ -89,7 +89,7 @@
    "smoke": "llama-128-ip",
    "arm": "S-LMI4",
    "walltime": "06:00:00",
-   "status": "submitted",
+   "status": "completed (exit 0), gates pass",
    "depends_on_prepare": true
   },
   {
@@ -98,7 +98,7 @@
    "smoke": "agnews-mxbai-1024-euclidean",
    "arm": "E1",
    "walltime": "06:00:00",
-   "status": "submitted",
+   "status": "FAILED (exit 101): DLI activation refused a non-cosine field; fixed in 4d2f5d408, smoke resubmitted",
    "depends_on_prepare": true
   },
   {
@@ -107,8 +107,54 @@
    "smoke": "agnews-mxbai-1024-euclidean",
    "arm": "S-LMI4",
    "walltime": "06:00:00",
-   "status": "submitted",
+   "status": "completed (exit 0), gates pass",
    "depends_on_prepare": true
   }
- ]
+ ],
+ "smoke_resubmission": {
+  "staging": "a9-20261130/native-4d2f5d4081f8",
+  "commit": "4d2f5d408",
+  "jobs": [
+   {
+    "smoke": "llama-128-ip",
+    "arm": "E1",
+    "job": "26183043.pbs-m1.metacentrum.cz"
+   },
+   {
+    "smoke": "llama-128-ip",
+    "arm": "DLI-best",
+    "job": "26183044.pbs-m1.metacentrum.cz"
+   },
+   {
+    "smoke": "llama-128-ip",
+    "arm": "HNSW",
+    "job": "26183045.pbs-m1.metacentrum.cz"
+   },
+   {
+    "smoke": "agnews-mxbai-1024-euclidean",
+    "arm": "E1",
+    "job": "26183046.pbs-m1.metacentrum.cz"
+   },
+   {
+    "smoke": "agnews-mxbai-1024-euclidean",
+    "arm": "DLI-best",
+    "job": "26183047.pbs-m1.metacentrum.cz"
+   },
+   {
+    "smoke": "agnews-mxbai-1024-euclidean",
+    "arm": "HNSW",
+    "job": "26183048.pbs-m1.metacentrum.cz"
+   },
+   {
+    "smoke": "dreams",
+    "arm": "DLI-best",
+    "job": "26183049.pbs-m1.metacentrum.cz"
+   },
+   {
+    "smoke": "dreams",
+    "arm": "HNSW",
+    "job": "26183050.pbs-m1.metacentrum.cz"
+   }
+  ]
+ }
 }
