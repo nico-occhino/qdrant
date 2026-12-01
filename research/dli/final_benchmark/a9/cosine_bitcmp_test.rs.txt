@@ -1,0 +1,75 @@
+
+#[cfg(test)]
+mod a9_bitcmp {
+    use std::io::Write;
+    use std::sync::atomic::AtomicBool;
+
+    use super::*;
+
+    fn rows(n: usize, dim: usize, seed: u64, dup: bool) -> Vec<f32> {
+        let mut s = seed ^ 0x9E37_79B9_7F4A_7C15;
+        let mut next = move || {
+            s ^= s << 13;
+            s ^= s >> 7;
+            s ^= s << 17;
+            (s >> 40) as f32 / (1u64 << 23) as f32 - 1.0
+        };
+        let mut out = vec![0f32; n * dim];
+        for i in 0..n {
+            if i % 997 == 5 {
+                continue; // exact zero row
+            }
+            if dup && i % 7 == 3 {
+                let (a, b) = out.split_at_mut(i * dim);
+                b[..dim].copy_from_slice(&a[(i - 1) * dim..]);
+                continue;
+            }
+            let row = &mut out[i * dim..(i + 1) * dim];
+            let shift = (i % 5) as f32;
+            for x in row.iter_mut() {
+                *x = next() + 0.3 * shift;
+            }
+            let norm = row.iter().map(|x| x * x).sum::<f32>().sqrt();
+            for x in row.iter_mut() {
+                *x /= norm;
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn a9_bitcmp_dump() {
+        let path = std::env::var("A9_BITCMP_OUT").expect("A9_BITCMP_OUT");
+        let mut f = std::fs::File::create(path).unwrap();
+        for (n, dim, buckets, iters, seed, dup) in [
+            (5_000usize, 64usize, 50usize, 20usize, 7u64, false),
+            (20_000, 128, 200, 15, 20_261_201, true),
+            (3_000, 768, 30, 25, 42, false),
+            (8_000, 32, 500, 10, 3, true),
+        ] {
+            let data = rows(n, dim, seed, dup);
+            let cfg = LmiConfig {
+                n_buckets: buckets,
+                sample_size: n,
+                nprobe: 1,
+                kmeans_iterations: iters,
+                seed,
+                ..LmiConfig::default()
+            };
+            for threads in [1usize, 4] {
+                let (labels, centers, stats) =
+                    cluster_with_centers_qdrant(&data, dim, &cfg, threads, &AtomicBool::new(false)).unwrap();
+                writeln!(f, "case n={n} dim={dim} b={buckets} it={iters} seed={seed} dup={dup} threads={threads} iterations={}", stats.iterations).unwrap();
+                for l in &labels {
+                    f.write_all(&l.to_le_bytes()).unwrap();
+                }
+                for c in &centers {
+                    for x in c {
+                        f.write_all(&x.to_bits().to_le_bytes()).unwrap();
+                    }
+                }
+                f.write_all(b"\n").unwrap();
+            }
+        }
+    }
+}

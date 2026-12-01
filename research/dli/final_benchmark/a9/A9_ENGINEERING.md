@@ -125,3 +125,26 @@ This file records the A9 engineering as it happens. **No step reads A9 test resu
 
   llama HNSW was still running at the time of writing.
 - **The 8 December metric gate is therefore met** for Euclidean and inner product.
+
+## Post-submission checks (2026-12-01; no A9 result read)
+### S-LMI/4 rebuild schedule
+- **What was read:** only the `static_rebuild` flag and the segment layout in each run's `batches.jsonl`.
+- **The flag is correct in every run:** true at batches 0, 4, …, 20 and only then.
+- **On agnews, arxiv, DreaMS, imagenet and landmark:**
+  - every rebuild replaces the learned segments and leaves no plain tail;
+  - the plain tail grows between rebuilds as specified.
+- **On llama-128-ip and coco-nomic-768:** Qdrant's `indexing_threshold` leaves the static arms partly unindexed,
+  and never indexed on llama W2. The reporting rule is A9.6b.
+
+### Cosine k-means bit identity (answers the independent review's "Low" finding)
+- **Pre-change versus post-change:** the k-means at the parent of the metric change (`344a72c21`) and at
+  `4d2f5d408` were run on the same inputs, both through `cluster_with_centers_qdrant`.
+- **The test:** `cosine_bitcmp_test.rs.txt`, appended to `spherical_kmeans.rs` in each tree. It runs
+  `cargo test --release -p segment --lib --features testing,lmi-training a9_bitcmp`. Each case writes its labels
+  and the exact f64 bits of every centre.
+- **The cases:**
+  - normalised rows with exact-zero rows (every 997th) and duplicate rows;
+  - n / d / buckets of 5,000 / 64 / 50, 20,000 / 128 / 200, 3,000 / 768 / 30 and 8,000 / 32 / 500;
+  - 1 and 4 threads each.
+- **Result:** the two outputs are **byte-identical**: 1,662,038 bytes, sha256 `cb4b584c…07b9`. The cosine
+  teacher is therefore unchanged by the metric extension.
