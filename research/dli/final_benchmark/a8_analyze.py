@@ -48,7 +48,7 @@ def load_cli(run_dir, panel):
     return out
 
 
-def analyze(manifest, resamples):
+def analyze(manifest, resamples, family_size=None):
     data = {}
     for r in manifest["runs"]:
         panel = r.get("panel", "test")
@@ -60,10 +60,12 @@ def analyze(manifest, resamples):
     cells = sorted({k[:3] for k in data})
     pairs = [(x, y) for x in CLI_ARMS for y in BASELINES] + [("CLI-I", "CLI"), ("C-CLI", "CLI")]
     todo = [(c, x, y) for c in cells for x, y in pairs if c + (x,) in data and c + (y,) in data]
-    out = {"resamples": resamples, "family_size": len(todo), "comparisons": []}
+    # When the manifest is one part of a split run, the caller passes the whole family's size.
+    family = family_size or len(todo)
+    out = {"resamples": resamples, "family_size": family, "comparisons": []}
     for (w, panel, seed), x, y in todo:
         rng = np.random.default_rng(A.SEED)
-        r = A.ratio(data[(w, panel, seed, x)], data[(w, panel, seed, y)], w, resamples, rng, family_size=len(todo))
+        r = A.ratio(data[(w, panel, seed, x)], data[(w, panel, seed, y)], w, resamples, rng, family_size=family)
         r["decision"] = A.family_b(r)
         r["decision"] = A.bound_adjust(r)
         r.pop("per_batch", None)
@@ -73,13 +75,25 @@ def analyze(manifest, resamples):
     return out
 
 
+def count(manifest):
+    keys = {(r["workload"], r.get("panel", "test"), r["seed"], r["arm"]) for r in manifest["runs"]}
+    cells = sorted({k[:3] for k in keys})
+    pairs = [(x, y) for x in CLI_ARMS for y in BASELINES] + [("CLI-I", "CLI"), ("C-CLI", "CLI")]
+    return sum(1 for c in cells for x, y in pairs if c + (x,) in keys and c + (y,) in keys)
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--manifest", type=Path, required=True)
     a.add_argument("--out", type=Path, required=True)
     a.add_argument("--resamples", type=int, default=A.RESAMPLES)
+    a.add_argument("--family-size", type=int, help="Bonferroni family size when this manifest is one part of a split")
+    a.add_argument("--count-only", action="store_true", help="print the number of comparisons and exit")
     args = a.parse_args()
-    res = analyze(json.loads(args.manifest.read_text()), args.resamples)
+    if args.count_only:
+        print(count(json.loads(args.manifest.read_text())))
+        return
+    res = analyze(json.loads(args.manifest.read_text()), args.resamples, args.family_size)
     args.out.write_text(json.dumps(res, indent=1))
 
 

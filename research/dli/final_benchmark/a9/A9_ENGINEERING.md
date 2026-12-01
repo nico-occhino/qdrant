@@ -10,9 +10,9 @@ This file records the A9 engineering as it happens. **No step reads A9 test resu
 | 1 | HDF5 / NPY → Float16 converter (`a9_prepare.py`) | **done, tested** (2026-11-30) |
 | 2 | Remove the 768-d constants | **done:** planner (`a9_plan.py`), Qdrant harness (geometry from `plan.json`), CLI Stage B harness (CLI branch), job scripts (`a9/pbs/a9.pbs`, `cli_primary.pbs` `DATASET=`) |
 | 3 | G1 known-answer tests at d = 64, 128, 384, 512, 640, 768, 1,024 | **done for the planner model and the oracle** (`test_a9_plan.py`) |
-| 4 | Smoke runs (100,100 non-test rows, 3 batches): DreaMS, and the Euclidean / inner-product VIBE train rows | script ready (`a9.pbs MODE=smoke SMOKE=...`); submitted with the preparation jobs |
-| 5 | Metric extension (Euclidean, inner product), gate by 8 December | **code done, unit and segment gates pass** (2026-11-30); corpus-row smokes pending |
-| 6 | S-LMI/4 (rebuild after batches 0, 4, 8, 12, 16, 20) | **code done:** `DLI_P3_STATIC_REBUILD_EVERY=4`; smoke pending |
+| 4 | Smoke runs (100,100 non-test rows, 3 batches): DreaMS, and the Euclidean / inner-product VIBE train rows | **passed** (13 of 14 runs; llama HNSW still running, 2026-12-01) |
+| 5 | Metric extension (Euclidean, inner product), gate by 8 December | **passed** (2026-12-01): unit, segment and corpus-row smoke gates for E1, DLI-best, S-LMI/4 (and HNSW on Euclidean) |
+| 6 | S-LMI/4 (rebuild after batches 0, 4, 8, 12, 16, 20) | **passed** smoke gates on cosine, Euclidean and inner product |
 
 ## Step 1: `a9_prepare.py`
 - **Input:** a VIBE HDF5 file (`train`, `test`, `neighbors`) or a NumPy `.npy` matrix (DreaMS).
@@ -106,3 +106,22 @@ This file records the A9 engineering as it happens. **No step reads A9 test resu
 - **`cargo check -p collection --features testing,lmi-training,dli-research --tests`:** no errors; only the
   pre-existing unused-constant warnings.
 - **`python3 -I a9/test_a9_plan.py`:** 6 passed.
+
+## Preparation and smoke results (MetaCentrum, 2026-11-30 / 12-01)
+- **The 7 preparation jobs** (26175634–26175645) all completed, data and plans published read-only.
+  - **The VIBE known-answer gate** (G1 top-30 against VIBE's top-30 at the last W1 batch, required ≥ 0.99):
+    agnews-euclid 0.9998, coco-nomic 0.9986, landmark-nomic 0.9988, llama-ip 0.9963.
+  - **Not applicable** to arxiv and imagenet-align (1M subsets) or DreaMS (no VIBE neighbours).
+- **The first smoke round** (26175646–26175651): E1 and S-LMI/4 passed on DreaMS. S-LMI/4 also passed on llama (dot)
+  and agnews (Euclidean).
+  - **E1 failed (exit 101) on the two metric datasets:** the collection's DLI activation
+    (`shards/local_shard/search.rs`) still required a cosine field.
+  - **The fix:** it accepts Euclidean and Dot under the same `LMI_RESEARCH_METRICS=1` switch (`4d2f5d408`). This
+    is exactly what the smoke gate exists to catch.
+- **The second smoke round** (26183043–26183050): E1, DLI-best and HNSW on llama and agnews; DLI-best and HNSW on
+  DreaMS. Every completed run passes:
+  - every gate, with the G1 known answer 1.0 at the exhaustive budget;
+  - the stored-vector oracle, bit-identical.
+
+  llama HNSW was still running at the time of writing.
+- **The 8 December metric gate is therefore met** for Euclidean and inner product.
