@@ -1037,3 +1037,25 @@ Float32, from the group's MetaCentrum storage).
     - **What can differ besides the gold:** run-to-run variation (training, scheduling) also differs between the
       two sets of runs. This is stated as part of what the comparison measures.
   - **If a sensitivity job fails,** its cell is reported as missing, with no rerun.
+- **A9.6d (2026-12-01): analysis conventions for A9, fixed before any A9 analysis.** Authorised by the author
+  ("yes write the note and push"). No A9 result has been read; both analyzers (Qdrant side and the independent
+  PostgreSQL-side implementation, postgresql-learned-indexes `1e45ba4e3`) are bound by it.
+  - **Why.** The independent implementation found three passages that admit more than one reading. Each is settled
+    by following the primary's rule text and `analyze_final.py`; none changes a threshold.
+  - **1. Bonferroni family sizes** are the planned sizes. They stay fixed when a cell is missing, killed (A7.5) or
+    descriptive (A9.6b: "family sizes unchanged").
+    - **A9-A:** 14 (7 datasets × W1, W2).
+    - **A9-B:** 56 (7 datasets × W1, W2 × {HNSW, S-LMI/4} × {work, latency}), counted as the primary's 30.
+    - **A9-C:** 70. CLI-best (C-CLI) against {DLI-best, HNSW, S-LMI/4} over the 10 cosine cells (30), plus the
+      A9.4b estimands R(CLI, DLI-best), R(CLI, HNSW), R(CLI, S-LMI/4) and R(C-CLI, CLI) over the same cells (40),
+      in the same family.
+    - **The f16q sensitivity rows (A9.6c)** are not new decisions. Each uses the size of the frozen decision it
+      mirrors and is labelled "sensitivity (A9.6c)".
+  - **2. The deciding interval** is the ordinary 95% percentile interval (§5.1: "the 95% CI upper bound is < 1";
+    §5.2). The Bonferroni interval, at level 1 − 0.05 / size, is reported beside it and never decides.
+  - **3. Resamples that lose attainment.** The batches are those used for the point estimate (both arms attain).
+    A bootstrap resample in which any of those batches no longer reaches 0.90 for either arm is dropped as a
+    whole. The number dropped is reported (`resamples_not_reached`), as in `analyze_final.py`.
+  - **Agreement check.** Before any A9 result is reported, both analyzers run on the same frozen input list (paths
+    and sha256). They pass if every R and CI endpoint agrees to 1e-9 relative and every decision label is
+    identical. A mismatch is reported and resolved by finding the defect, never by tuning.
