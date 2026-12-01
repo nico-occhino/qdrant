@@ -156,5 +156,461 @@
     "job": "26183050.pbs-m1.metacentrum.cz"
    }
   ]
+ },
+ "primary": {
+  "authorised": "author, 2026-12-01 ('yes submit the 56 now and CLI-best after')",
+  "staging": "a9-20261130/native-4d2f5d4081f8 (commit 4d2f5d408)",
+  "submitted_utc": "2026-12-01T09:39:56Z",
+  "jobs": [
+   {
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W1",
+    "arm": "E1",
+    "walltime": "24:00:00",
+    "job": "26183770.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W1",
+    "arm": "DLI-best",
+    "walltime": "24:00:00",
+    "job": "26183771.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W1",
+    "arm": "HNSW",
+    "walltime": "24:00:00",
+    "job": "26183772.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W1",
+    "arm": "S-LMI4",
+    "walltime": "24:00:00",
+    "job": "26183773.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W2",
+    "arm": "E1",
+    "walltime": "12:00:00",
+    "job": "26183774.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W2",
+    "arm": "DLI-best",
+    "walltime": "12:00:00",
+    "job": "26183775.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W2",
+    "arm": "HNSW",
+    "walltime": "12:00:00",
+    "job": "26183776.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W2",
+    "arm": "S-LMI4",
+    "walltime": "12:00:00",
+    "job": "26183777.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "E1",
+    "walltime": "24:00:00",
+    "job": "26183778.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "DLI-best",
+    "walltime": "24:00:00",
+    "job": "26183779.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "HNSW",
+    "walltime": "24:00:00",
+    "job": "26183780.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "S-LMI4",
+    "walltime": "24:00:00",
+    "job": "26183781.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "E1",
+    "walltime": "12:00:00",
+    "job": "26183782.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "DLI-best",
+    "walltime": "12:00:00",
+    "job": "26183783.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "HNSW",
+    "walltime": "12:00:00",
+    "job": "26183784.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "S-LMI4",
+    "walltime": "12:00:00",
+    "job": "26183785.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "E1",
+    "walltime": "24:00:00",
+    "job": "26183786.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "DLI-best",
+    "walltime": "24:00:00",
+    "job": "26183787.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "HNSW",
+    "walltime": "24:00:00",
+    "job": "26183788.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "S-LMI4",
+    "walltime": "24:00:00",
+    "job": "26183789.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "E1",
+    "walltime": "12:00:00",
+    "job": "26183790.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "DLI-best",
+    "walltime": "12:00:00",
+    "job": "26183791.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "HNSW",
+    "walltime": "12:00:00",
+    "job": "26183792.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "S-LMI4",
+    "walltime": "12:00:00",
+    "job": "26183793.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "E1",
+    "walltime": "24:00:00",
+    "job": "26183794.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "DLI-best",
+    "walltime": "24:00:00",
+    "job": "26183795.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "HNSW",
+    "walltime": "24:00:00",
+    "job": "26183796.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W1",
+    "arm": "S-LMI4",
+    "walltime": "24:00:00",
+    "job": "26183797.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "E1",
+    "walltime": "12:00:00",
+    "job": "26183798.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "DLI-best",
+    "walltime": "12:00:00",
+    "job": "26183799.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "HNSW",
+    "walltime": "12:00:00",
+    "job": "26183800.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W2",
+    "arm": "S-LMI4",
+    "walltime": "12:00:00",
+    "job": "26183801.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "dreams",
+    "workload": "W1",
+    "arm": "E1",
+    "walltime": "24:00:00",
+    "job": "26183802.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "dreams",
+    "workload": "W1",
+    "arm": "DLI-best",
+    "walltime": "24:00:00",
+    "job": "26183803.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "dreams",
+    "workload": "W1",
+    "arm": "HNSW",
+    "walltime": "24:00:00",
+    "job": "26183804.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "dreams",
+    "workload": "W1",
+    "arm": "S-LMI4",
+    "walltime": "24:00:00",
+    "job": "26183805.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "dreams",
+    "workload": "W2",
+    "arm": "E1",
+    "walltime": "12:00:00",
+    "job": "26183806.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "dreams",
+    "workload": "W2",
+    "arm": "DLI-best",
+    "walltime": "12:00:00",
+    "job": "26183807.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "dreams",
+    "workload": "W2",
+    "arm": "HNSW",
+    "walltime": "12:00:00",
+    "job": "26183808.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "dreams",
+    "workload": "W2",
+    "arm": "S-LMI4",
+    "walltime": "12:00:00",
+    "job": "26183809.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W1",
+    "arm": "E1",
+    "walltime": "24:00:00",
+    "job": "26183810.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W1",
+    "arm": "DLI-best",
+    "walltime": "24:00:00",
+    "job": "26183811.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W1",
+    "arm": "HNSW",
+    "walltime": "24:00:00",
+    "job": "26183812.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W1",
+    "arm": "S-LMI4",
+    "walltime": "24:00:00",
+    "job": "26183813.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W2",
+    "arm": "E1",
+    "walltime": "12:00:00",
+    "job": "26183814.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W2",
+    "arm": "DLI-best",
+    "walltime": "12:00:00",
+    "job": "26183815.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W2",
+    "arm": "HNSW",
+    "walltime": "12:00:00",
+    "job": "26183816.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "agnews-mxbai-1024-euclidean",
+    "workload": "W2",
+    "arm": "S-LMI4",
+    "walltime": "12:00:00",
+    "job": "26183817.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W1",
+    "arm": "E1",
+    "walltime": "24:00:00",
+    "job": "26183818.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W1",
+    "arm": "DLI-best",
+    "walltime": "24:00:00",
+    "job": "26183819.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W1",
+    "arm": "HNSW",
+    "walltime": "24:00:00",
+    "job": "26183820.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W1",
+    "arm": "S-LMI4",
+    "walltime": "24:00:00",
+    "job": "26183821.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W2",
+    "arm": "E1",
+    "walltime": "12:00:00",
+    "job": "26183822.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W2",
+    "arm": "DLI-best",
+    "walltime": "12:00:00",
+    "job": "26183823.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W2",
+    "arm": "HNSW",
+    "walltime": "12:00:00",
+    "job": "26183824.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   },
+   {
+    "dataset": "llama-128-ip",
+    "workload": "W2",
+    "arm": "S-LMI4",
+    "walltime": "12:00:00",
+    "job": "26183825.pbs-m1.metacentrum.cz",
+    "status": "submitted"
+   }
+  ],
+  "pending": "CLI-best (and CLI if C-CLI is chosen, A9.4b) after the A8 selection"
  }
 }
