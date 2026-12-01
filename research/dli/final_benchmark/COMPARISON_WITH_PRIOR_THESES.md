@@ -37,11 +37,18 @@
 3. **HNSW is the fastest searcher on insert-only data.**
    - **Sommerová:** HNSW QPS is about 8–18× DLI OPT's [ES Table 4.8].
    - **Ours:** DLI-best needs about 27× HNSW's work on W1, and is slower in latency.
-4. **HNSW degrades under deletes.**
+4. **HNSW under deletes: partly agrees, and corrected (2026-12-01).**
    - **Sommerová:** HNSW recall falls to 84.64 under constant inserts and deletes (CI/RD), against 96.35 for DLI OPT
-     [ES Table 4.9], and its memory grows to 14 GB.
-   - **Ours:** HNSW's work rises from about 600 (insert-only) to 4,100–5,900 at 10–100% deletes. DLI-best's gap to
-     HNSW shrinks from 27× to 1.3–4×.
+     [ES Table 4.9], and its memory grows to 14 GB. Her HNSW is Faiss with soft deletes by filtering, so the
+     tombstones stay in the graph.
+   - **Ours, at the system level:** Qdrant HNSW's work rises from about 600 (insert-only) to 4,100–5,900 at 10–100%
+     deletes.
+   - **Ours, decomposed** (`RESULTS_PRIMARY.md` §3a): the rise is entirely an **unindexed tail**. Qdrant left up to
+     about 10,000 recent points in a plain segment below its indexing threshold, and every query scans them.
+     Without the tail, the graph's work stays at about 530–650 under deletes.
+   - **So:** our data do **not** show a Qdrant HNSW graph degrading under deletes; they show a lifecycle cost. The
+     two engines delete differently (Qdrant rebuilds segments through its optimizer; Faiss filters soft-deleted
+     ids), so the results are not in conflict.
 5. **DLI is more fragile under shift and OOD queries.**
    - **Sommerová:** Shift-OOD recall is 53.63 for DLI OPT, against 83.94 for LMI [ES Table 4.8], and she names OOD
      sensitivity as open [ES §5.0.1].
@@ -56,8 +63,9 @@
    - **How it was tested.** Preregistered and replicated.
 2. **The comparison at matched recall, with CIs and replication.** This quantifies the gaps that the prior theses
    show only at a fixed budget: 4–35× the work of rebuilt or partition baselines.
-3. **The delete-rate sweep (0, 10, 50, 100%).** Deletes lower the work of partition indexes and raise HNSW's. Neither
-   prior thesis varies the delete rate continuously.
+3. **The delete-rate sweep (0, 10, 50, 100%).** Deletes lower the work of partition indexes. HNSW's graph cost stays
+   flat, and only Qdrant's unindexed tail raises its system-level cost (`RESULTS_PRIMARY.md` §3a). Neither prior
+   thesis varies the delete rate continuously.
 4. **Two native integrations.** The comparison runs inside Qdrant, and a cross-engine replication runs in
    PostgreSQL. With shared routers and topology, the engines agree to ≤ 0.1 pp (Q4).
 
