@@ -956,3 +956,19 @@ Float32, from the group's MetaCentrum storage).
   - **Jobs:** C-CLI and CLI × 5 cosine datasets × W1 and W2 = 20, with walltimes of 24 h for W1 and 12 h for W2.
     - **Why these walltimes are enough:** the longest A8 runs took 10.4 h on W1 and 2.0 h on W2, at 1M rows and
       768 dimensions.
+- **A9.6a (2026-12-01): agnews W1 E1 rerun, authorised by the author ("yes write the note and resubmit").** No
+  A9 result has been read.
+  - **What happened.** Job 26183810 (agnews-mxbai-1024-euclidean, W1, E1) failed in its run phase (exit 101) during
+    batch 11 of 21, after 3 h 16 min.
+    - **The panic:** `No such file or directory` in the harness's `copy_dir`
+      (`dli_sisap_scaling_benchmark.rs:2723`, commit `4d2f5d408`). This copies the collection's storage before each
+      evaluated batch.
+    - **The most likely cause:** E1's background optimizer removed a segment file between the directory listing
+      and the copy.
+    - **What it is not:** a gate failure. Batches 0–10 had completed. The same copy runs in every E1 job, cosine
+      and other metrics alike.
+  - **What we do, as in A1.1.** The job is resubmitted **once, unchanged**, on the same staged revision
+    (`a9-20261130/native-4d2f5d4081f8`), with the same arguments and a 24 h walltime. No data from the failed job
+    are used.
+  - **If it fails again,** the cell is reported under A7.5, and batches 0–10 of the better of the two attempts are
+    descriptive only. Its Family A9-A and A9-B decisions are then missing, and this is stated.
