@@ -1012,3 +1012,28 @@ Float32, from the group's MetaCentrum storage).
     - **The Euclidean teacher** can in principle pick a farther centroid through Float32 cancellation. On
       100,000 agnews rows × 10,000 centres it agreed with exact Float64 assignment on every row.
     - **It cannot affect correctness,** because candidates are scored exactly.
+- **A9.6c (2026-12-01): how the llama Float16-query sensitivity (A9.6b, Rule 2) is computed.** Authorised by the
+  author ("yes write A9.6c and submit the 8 llama jobs"). No A9 result has been read.
+  - **Why new runs are needed.**
+    - **What the runs record:** each query's hit count (`recall30_g1`) per budget, scored against the plan's tie set
+      at run time. The returned ids are not kept.
+    - **So** a different gold cannot be applied to the existing runs.
+  - **The gold.** Built from plan files only by the PostgreSQL agent (postgresql-learned-indexes `ccea1da`;
+    MetaCentrum `a9-20261130/plans-f16q/`, read-only).
+    - **It is the same plan stream,** with test-panel G1 files recomputed for a query rounded to Float16, as
+      `MetricQueryScorer` does.
+    - **`plan.json` sha256:** W1 `f9f655ae…`, W2 `94d7d21f…` (originals `99d7c498…` and `b1893151…`). Each
+      carries `"gold_variant": "f16_query"`.
+  - **The runs.** E1, DLI-best, HNSW and S-LMI/4 on llama-128-ip, W1 and W2: 8 jobs.
+    - **What changes:** only the plan directory, through `a9.pbs` `PLAN_VARIANT=f16q`, which also adds `-f16q` to
+      the label and checks the `gold_variant` field.
+    - **What does not:** the Rust code is unchanged, so the binary source key is the same as the primary's. The
+      walltimes are the same.
+    - **The gates** are the primary's, applied against the variant gold.
+  - **The analysis.** Every llama A9 decision (Families A9-A and A9-B; A9.6b Rule 1 still applies to W2) is
+    computed from these 8 runs with the frozen estimator.
+    - **Reporting:** beside the primary decision, as a sensitivity analysis. Any disagreement is stated.
+    - **What it is not:** it never replaces the primary.
+    - **What can differ besides the gold:** run-to-run variation (training, scheduling) also differs between the
+      two sets of runs. This is stated as part of what the comparison measures.
+  - **If a sensitivity job fails,** its cell is reported as missing, with no rerun.

@@ -11,6 +11,8 @@
 #            (A9.7 steps 4-6: 100,100 rows that are never test queries, 100 of them held out as queries, 3 batches;
 #             SMOKE defaults to dreams; the VIBE smokes read the raw file a prepare job downloaded, train rows only)
 #   primary: qsub -l walltime=24:00:00 (12:00:00 for W2) -v MODE=primary,DATASET=<name>,WORKLOAD=W1|W2,ARM=<arm>,IN=<dir> a9.pbs
+#            [PLAN_VARIANT=f16q]: A9.6c sensitivity runs, llama-128-ip only. The plan comes from plans-f16q/ (Float16-query
+#            gold, A9.6b) and must carry "gold_variant": "f16_query"; the label gains "-f16q". Everything else unchanged.
 #
 # ARM: E1 | DLI-best | HNSW | S-LMI4 (static LMI, 10,000 buckets, rebuilt after batches 0, 4, ..., 20; A9.4).
 # CLI-best runs from the CLI branch (research/dli/cli/pbs), not here.
@@ -41,6 +43,13 @@ case "$MODE" in
     case "$WORKLOAD" in W1) SCENARIO=insert_only ;; W2) SCENARIO=constant_r ;; *) echo "A9 runs W1 and W2 only"; exit 2 ;; esac
     LABEL="$MODE-$DATASET-$WORKLOAD-$ARM" ;;
   *) echo "unknown MODE $MODE"; exit 2 ;;
+esac
+PLANS="$A9/plans"
+case "${PLAN_VARIANT:-}" in
+  "") ;;
+  f16q) [[ "$MODE" = primary && "$DATASET" = llama-128-ip ]] || { echo "PLAN_VARIANT=f16q is for llama-128-ip primary runs only (A9.6c)"; exit 2; }
+        PLANS="$A9/plans-f16q"; LABEL="$LABEL-f16q" ;;
+  *) echo "unknown PLAN_VARIANT"; exit 2 ;;
 esac
 OUT="$A9/results/a9-$LABEL-$PBS_JOBID"
 mkdir -p "$A9/results"; mkdir "$OUT"                 # never reuse a result directory
@@ -156,14 +165,15 @@ print('smoke rows', len(x), 'from train only')" "$A9/raw/$SMOKE.hdf5" "$W/data/s
     "$PY" -I "$HERE/a9_plan.py" --data "$W/prepared" --scenario "$SCENARIO" --seed "$PLAN_SEED" --out "$W/plan" --max-batches 3 > "$OUT/plan.log" 2>&1
     DATA="$W/prepared"
   else
-    DATA="$A9/data/$DATASET"; P="$A9/plans/$DATASET-$WORKLOAD"
+    DATA="$A9/data/$DATASET"; P="$PLANS/$DATASET-$WORKLOAD"
     verify_tree "$DATA" meta.json
     cp -r "$P" "$W/plan"; chmod -R u+w "$W/plan"; verify_tree "$W/plan" plan.json | tee "$OUT/plan-check.txt"
   fi
   "$PY" -I -c "
 import json,sys; m=json.load(open(sys.argv[1]))
 assert m['scenario']==sys.argv[2] and m['metric']==sys.argv[3] and m['seed']==int(sys.argv[4]), 'plan identity'
-print('plan', m['dataset'], m['scenario'], m['metric'], m['dim'])" "$W/plan/plan.json" "$SCENARIO" "$METRIC" "$PLAN_SEED" | tee -a "$OUT/plan-check.txt"
+assert m.get('gold_variant') == (sys.argv[5] or None), 'gold variant'
+print('plan', m['dataset'], m['scenario'], m['metric'], m['dim'], m.get('gold_variant', 'g1'))" "$W/plan/plan.json" "$SCENARIO" "$METRIC" "$PLAN_SEED" "$([[ ${PLAN_VARIANT:-} = f16q ]] && echo f16_query || true)" | tee -a "$OUT/plan-check.txt"
   cp "$DATA/corpus.f16" "$W/data/vectors.f16"
   sha256sum "$W/plan/plan.json" | tee "$OUT/plan.json.sha256"
 
