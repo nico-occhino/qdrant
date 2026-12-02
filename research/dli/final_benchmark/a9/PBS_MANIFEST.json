@@ -723,5 +723,19 @@
   "sha256": "78acc0832519d8cc5672d90495d71ae5a8f2dcfdc9c5c9cabbb523b64984ba8c",
   "inputs": 84,
   "verified": "Claude, 2026-12-02: job set = the two manifests minus 26183810; dataset, workload, arm, plan variant (f16_query = f16q) and analysis batches (1-20; 26183789: 1-19) match; source manifest hashes match 148345db9 and dcaf397f7; recomputed on MetaCentrum, every plan.json sha256, archived plan.json.sha256 and checksum-manifest sha256 matches (0 mismatches). No result field read."
+ },
+ "analysis": {
+  "authorised": "author, 2026-12-02 ('yes submit it and push')",
+  "job": "26210329.pbs-m1.metacentrum.cz",
+  "pbs": "a9/pbs/a9_analyze.pbs",
+  "commit": "82d5cff00",
+  "staging": "a9-20261130/analysis-in-82d5cff00ab4",
+  "inputs": {
+   "source.bundle": "073716e241be6354de53e20abba3c92bf838036ff9ed867c529c092762c12a41",
+   "agreement_inputs.json": "78acc0832519d8cc5672d90495d71ae5a8f2dcfdc9c5c9cabbb523b64984ba8c"
+  },
+  "walltime": "08:00:00",
+  "status": "submitted",
+  "note": "Qdrant-side analyzer for the A9.6d agreement run; no result reported before agreement"
  }
 }
