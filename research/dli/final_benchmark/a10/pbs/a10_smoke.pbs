@@ -8,8 +8,10 @@
 # planner payload files and filtered gold ... you can go on to the end monitoring jobs").
 # 100K plans of the primary stream (seed 20261201; W1 insert_only, W2 constant_r), filtered sets on the VALIDATION
 # panel (`val`, 64 queries), never the test panel. Arms E1, DLI-best, S-LMI4, HNSW as A9.4, batches 0-4.
-# Its outputs are checks, not results.
-#   qsub -v IN=<staged dir> a10_smoke.pbs
+# Its outputs are checks, not results. SMOKE_ARMS (comma-separated, default all four) restricts the arms, e.g. for
+# a re-smoke after a fix to one code path. Every run is also passed through a10_gates.py on the plan cut to the
+# run batches (the in-job gates of a10_f.pbs), so a gate problem appears here, not in a test job.
+#   qsub -v IN=<staged dir>[,SMOKE_ARMS=E1,DLI-best] a10_smoke.pbs
 set -euo pipefail
 : "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}"
 ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
@@ -18,6 +20,7 @@ BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
 CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
 CORPUS_SHA=f5868d6e002a6e73aea47491ee040a70a151406fe9e4552292428e2bfe0616e5
 EXPECTED_COMMIT=$(cat "$IN/native.commit")
+SMOKE_ARMS="${SMOKE_ARMS:-E1,DLI-best,S-LMI4,HNSW}"
 N=100000; BATCHES=20; MAXB=5; SEED=20261201
 OUT="$A10/smoke/a10-smoke-${EXPECTED_COMMIT:0:12}-$PBS_JOBID"
 mkdir -p "$A10/smoke"; mkdir "$OUT"
@@ -98,7 +101,7 @@ nprobes() { local b=$1 p=1 out=""; while (( p < b )); do out+="$p,"; p=$((p*2));
 rc_all=0
 for WL in W1 W2; do
   SETS=$("$PY" -I -c "import json,sys; p=json.load(open(sys.argv[1])); print(','.join(['val']+sorted(n for n,e in p['batches'][0]['sets'].items() if 'filter' in e)))" "$OUT/plan-$WL/plan.json")
-  for ARM in E1 DLI-best S-LMI4 HNSW; do
+  for ARM in ${SMOKE_ARMS//,/ }; do
     echo "RUN $WL $ARM $(date -u +%FT%TZ)"
     R="$OUT/run-$WL-$ARM"; mkdir -p "$R/run" "$W/run/$WL-$ARM/scratch"
     ENVS=(DLI_ARM=E1 DLI_P3_PLAN="$OUT/plan-$WL" DLI_P3_CORPUS="$W/data/corpus.f16" DLI_P3_OUTPUT="$R/run"
@@ -121,6 +124,11 @@ for WL in W1 W2; do
         tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload --nocapture > "$R/run.log" 2>&1; then
       "$PY" -I "$HERE/oracle_check.py" --corpus "$W/data/corpus.f16" --run "$R/run" --out "$R/oracle.json" > /dev/null \
         && echo "oracle pass $WL $ARM" || { echo "oracle FAIL $WL $ARM"; rc_all=1; }
+      "$PY" -I -c "import json,sys; p=json.load(open(sys.argv[1])); p['batches']=p['batches'][:int(sys.argv[3])]; json.dump(p,open(sys.argv[2],'w'))" \
+          "$OUT/plan-$WL/plan.json" "$R/plan-cut.json" "$MAXB"
+      "$PY" -I "$HERE/a10/a10_gates.py" --run "$R/run" --plan "$R/plan-cut.json" --workload "$WL" --arm "$ARM" \
+          --sets "${SETS#val,}" --out "$R/gates.json" > "$R/gates.log" 2>&1 \
+        && echo "gates pass $WL $ARM" || { echo "gates FAIL $WL $ARM"; rc_all=1; }
     else
       echo "run FAILED $WL $ARM"; rc_all=1
     fi
