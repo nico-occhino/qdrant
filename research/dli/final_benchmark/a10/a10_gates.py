@@ -9,6 +9,10 @@ carries no recall and is left out of the recall-based gates. Added:
   * completeness over every evaluated (batch, set): rows for every query and knob, k_eff in the rows = the plan's;
   * the filtered known answer at the exhaustive knob, per batch and set, recall = 1 for every query (k_eff > 0);
   * payload indexes: every recorded segment lists both `r` and `rc` as indexed.
+A10.8 (frozen 2026-12-02): on a filtered set with s < 1, a batch-mean work drop left by the primary gate is accepted
+as a filtered plan transition when every query whose work falls on that step either switched toward the exact plan
+at the higher knob or widened at the lower one (`transition_reason`); accepted drops are listed in
+`filtered_transition_points`, the others stay in `non_monotone_points` and fail the gate.
 """
 import argparse
 import json
@@ -59,6 +63,55 @@ def load_rows_keff(run_dir, name, policy, panel):
     return out
 
 
+def exact_share(row):
+    """A10.8: the query's exact-plan share. S-LMI: filtered_exact_plans; DLI: exact members per widening step."""
+    if "filtered_route" in row:
+        f = row["filtered_route"]
+        return f["exact_members"] / (f["widenings"] + 1)
+    return row.get("filtered_exact_plans")
+
+
+def widened(row):
+    if "filtered_route" in row:
+        return row["filtered_route"]["widenings"] > 0
+    return row.get("widened", 0) > 0
+
+
+def transition_reason(lo, hi):
+    """Why a query's work falls from knob lo to knob hi (A10.8), or None if neither condition holds."""
+    a, b = exact_share(lo), exact_share(hi)
+    if a is not None and b is not None and b > a:
+        return "plan_switch"
+    if widened(lo):
+        return "widening_restart"
+    return None
+
+
+def filtered_transitions(run_dir, plan, policy, points):
+    """Split the primary gate's non-monotone points into A10.8 transitions and the rest."""
+    accepted, rest = [], []
+    for pt in points:
+        e = plan["batches"][pt["batch"]]["sets"].get(pt["panel"], {})
+        if "filter" not in e or e.get("selectivity", 1) >= 1:
+            rest.append(pt)
+            continue
+        lo_b, hi_b = pt["knobs"]
+        rows = defaultdict(dict)
+        for line in open(Path(run_dir) / f"batch_{pt['batch']:02d}" / "rows.jsonl"):
+            r = json.loads(line)
+            if r["set"] == pt["panel"] and r["policy"] == policy and r["budget"] in (lo_b, hi_b):
+                rows[r["query"]][r["budget"]] = r
+        counts = defaultdict(int)
+        for q, d in rows.items():
+            if d[lo_b]["scored_total"] > d[hi_b]["scored_total"]:
+                counts[transition_reason(d[lo_b], d[hi_b])] += 1
+        if counts and None not in counts:
+            accepted.append({**pt, "queries": dict(counts)})
+        else:
+            rest.append({**pt, "unexplained_queries": counts.get(None, 0)})
+    return accepted, rest
+
+
 def gates(run_dir, plan_path, workload, arm, sets):
     plan = json.loads(Path(plan_path).read_text())
     PLAN_KEFF.clear()
@@ -67,6 +120,10 @@ def gates(run_dir, plan_path, workload, arm, sets):
     g = A.gates({"workload": workload, "seed": plan["seed"], "arm": GATE_ARM.get(arm, arm), "dir": str(run_dir),
                  "plan": str(plan_path)}, sets)
     policy = A.ARM_POLICY[GATE_ARM.get(arm, arm)]
+    accepted, rest = filtered_transitions(run_dir, plan, policy, g["non_monotone_points"])
+    g["filtered_transition_points"] = accepted
+    g["non_monotone_points"] = rest
+    g["monotone_work"] = not rest
     missing, keff_bad, known_fail, known_checked = [], 0, 0, 0
     for meta in plan["batches"]:
         b = meta["index"]

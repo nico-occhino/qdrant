@@ -63,6 +63,44 @@ def test_timed_rows_without_k_eff_use_the_plan():
     assert g["pass"] and g["timed_mismatches"] == 0, g
 
 
+def _drop(root, extra_lo, extra_hi, selectivity=0.01):
+    """A one-batch run whose work drops from budget 1000 to 5000 for every query; returns the gates."""
+    run, plan_path = make(root, [30])
+    plan = json.loads(plan_path.read_text())
+    plan["batches"][0]["sets"]["s"]["selectivity"] = selectivity
+    plan_path.write_text(json.dumps(plan))
+    f = run / "batch_00" / "rows.jsonl"
+    rows = [json.loads(x) for x in f.read_text().splitlines()]
+    for r in rows:
+        if r["budget"] == 1000:
+            r.update(scored_total=900, **extra_lo)
+        elif r["budget"] == 5000:
+            r.update(scored_total=300, **extra_hi)
+    f.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    return G.gates(run, plan_path, "W1", "E1", ["s"])
+
+
+def test_a10_8_filtered_transitions():
+    route = lambda exact, widenings: {"filtered_route": {"exact_members": exact, "widenings": widenings,
+                                                         "routed_members": 1, "surviving": 0}}
+    with tempfile.TemporaryDirectory() as t:  # plan switch: more exact members per step at the higher knob
+        g = _drop(Path(t), route(0, 0), route(2, 0))
+        assert g["monotone_work"] and g["pass"], g
+        assert g["filtered_transition_points"][0]["queries"] == {"plan_switch": 3}
+    with tempfile.TemporaryDirectory() as t:  # widening restart at the lower knob
+        g = _drop(Path(t), route(0, 2), route(0, 0))
+        assert g["monotone_work"] and g["filtered_transition_points"][0]["queries"] == {"widening_restart": 3}, g
+    with tempfile.TemporaryDirectory() as t:  # S-LMI fields
+        g = _drop(Path(t), {"filtered_exact_plans": 0, "widened": 0}, {"filtered_exact_plans": 1, "widened": 0})
+        assert g["monotone_work"], g
+    with tempfile.TemporaryDirectory() as t:  # neither: still fails
+        g = _drop(Path(t), route(1, 0), route(1, 0))
+        assert not g["monotone_work"] and not g["pass"] and g["non_monotone_points"][0]["unexplained_queries"] == 3
+    with tempfile.TemporaryDirectory() as t:  # s = 1 keeps the primary rule
+        g = _drop(Path(t), route(0, 2), route(0, 0), selectivity=1)
+        assert not g["monotone_work"] and not g["filtered_transition_points"], g
+
+
 def test_zero_matches_dropped_not_failed():
     g = check([0, 30])
     assert g["pass"], g
@@ -80,6 +118,6 @@ def test_failures():
 
 if __name__ == "__main__":
     for fn in (test_pass_and_keff_normalisation, test_timed_rows_without_k_eff_use_the_plan,
-               test_zero_matches_dropped_not_failed, test_failures):
+               test_a10_8_filtered_transitions, test_zero_matches_dropped_not_failed, test_failures):
         fn()
         print("ok", fn.__name__)
