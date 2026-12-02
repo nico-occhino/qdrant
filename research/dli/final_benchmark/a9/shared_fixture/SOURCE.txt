@@ -1,0 +1,4 @@
+Copied unchanged from postgresql-learned-indexes, branch research/cli-postgresql-20261128, commit 5412641
+(54126417b6d3a7e4d3778a9974209fab1c162054), docs/research/a9_independent/shared_fixture/.
+Synthetic data and hand-written expected answers by the PostgreSQL agent (A9.6d agreement check).
+Every file except FILES_SHA256.json and this note is pinned in FILES_SHA256.json; test_a9_analyze.py checks the pins.

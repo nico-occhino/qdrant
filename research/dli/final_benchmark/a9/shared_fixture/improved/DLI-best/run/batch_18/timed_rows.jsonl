@@ -1,0 +1,4 @@
+{"set": "test", "query": 0, "budget": 1000, "policy": "synthetic", "elapsed_ns": 800000}
+{"set": "test", "query": 1, "budget": 1000, "policy": "synthetic", "elapsed_ns": 800000}
+{"set": "test", "query": 0, "budget": 2000, "policy": "synthetic", "elapsed_ns": 800000}
+{"set": "test", "query": 1, "budget": 2000, "policy": "synthetic", "elapsed_ns": 800000}

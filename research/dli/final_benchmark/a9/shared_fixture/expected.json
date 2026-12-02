@@ -1,0 +1,68 @@
+{
+  "interpolation": {
+    "R": 0.8,
+    "work_decision": "supported",
+    "label": "primary",
+    "attained_share": 1.0
+  },
+  "identical": {
+    "R": 1.0,
+    "work_decision": "not supported",
+    "label": "primary",
+    "attained_share": 1.0
+  },
+  "upper_bound": {
+    "R": 0.4,
+    "work_decision": "supported",
+    "label": "primary",
+    "attained_share": 1.0
+  },
+  "nonattainment": {
+    "R": null,
+    "work_decision": "not attained",
+    "label": "primary",
+    "attained_share": 0.0
+  },
+  "killed": {
+    "R": null,
+    "work_decision": null,
+    "label": "failed gate",
+    "attained_share": null
+  },
+  "unindexed": {
+    "R": 0.8,
+    "work_decision": "descriptive (static arm unindexed)",
+    "label": "static arm unindexed (exact scan)",
+    "attained_share": 1.0
+  },
+  "f16q": {
+    "R": 0.8,
+    "work_decision": "supported",
+    "label": "sensitivity (A9.6c)",
+    "attained_share": 1.0
+  },
+  "missing": {
+    "R": null,
+    "work_decision": null,
+    "label": "missing arm",
+    "attained_share": null
+  },
+  "cli_layout": {
+    "R": 0.8,
+    "work_decision": "better",
+    "label": "primary",
+    "attained_share": 1.0
+  },
+  "equivalence": {
+    "R": 1.0,
+    "work_decision": "equivalent",
+    "label": "primary",
+    "attained_share": 1.0
+  },
+  "a75": {
+    "R": 0.8,
+    "work_decision": null,
+    "label": "incomplete, descriptive (A7.5)",
+    "attained_share": 1.0
+  }
+}

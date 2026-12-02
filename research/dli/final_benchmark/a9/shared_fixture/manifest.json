@@ -1,0 +1,5519 @@
+{
+  "family_sizes": {
+    "A9-A": 14,
+    "A9-B": 56,
+    "A9-C": 70
+  },
+  "comparisons": [
+    {
+      "case_id": "interpolation",
+      "dataset": "fixture",
+      "workload": "W1",
+      "family": "A9-A",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "DLI-best",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "improved/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      },
+      "right": {
+        "name": "E1",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "reference/E1/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "reference/E1/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "identical",
+      "dataset": "fixture",
+      "workload": "W1",
+      "family": "A9-A",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "DLI-best",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "identical/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "identical/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "identical/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "identical/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "identical/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "identical/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "identical/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "identical/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "identical/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "identical/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "identical/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "identical/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "identical/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "identical/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "identical/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "identical/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "identical/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "identical/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "identical/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "identical/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "identical/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "identical/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "identical/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "identical/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "identical/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "identical/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "identical/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "identical/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "identical/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "identical/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "identical/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "identical/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "identical/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "identical/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "identical/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "identical/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "identical/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "identical/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "identical/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "identical/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "identical/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "identical/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      },
+      "right": {
+        "name": "E1",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "reference/E1/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "reference/E1/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "upper_bound",
+      "dataset": "fixture",
+      "workload": "W1",
+      "family": "A9-A",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "DLI-best",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "upper/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "upper/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "upper/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "upper/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "upper/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "upper/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "upper/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "upper/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "upper/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "upper/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "upper/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "upper/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "upper/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "upper/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "upper/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "upper/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "upper/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "upper/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "upper/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "upper/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "upper/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "upper/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "upper/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "upper/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "upper/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "upper/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "upper/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "upper/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "upper/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "upper/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "upper/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "upper/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "upper/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "upper/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "upper/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "upper/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "upper/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "upper/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "upper/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "upper/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "upper/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "856dcbfc7890862c67d52d22865b91ddcfb7d53ea49b0c2393032e0d0b0292bd",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "upper/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      },
+      "right": {
+        "name": "E1",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "reference/E1/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "reference/E1/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "nonattainment",
+      "dataset": "fixture",
+      "workload": "W1",
+      "family": "A9-A",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "DLI-best",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "never/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "never/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "never/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "never/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "never/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "never/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "never/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "never/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "never/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "never/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "never/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "never/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "never/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "never/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "never/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "never/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "never/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "never/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "never/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "never/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "never/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "never/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "never/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "never/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "never/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "never/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "never/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "never/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "never/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "never/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "never/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "never/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "never/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "never/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "never/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "never/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "never/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "never/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "never/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "never/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "never/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "dd957d79305255cf9fdbd1d8ed8c084005f811de93fec8a60f3aaea217365c62",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "never/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      },
+      "right": {
+        "name": "E1",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "reference/E1/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "reference/E1/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "killed",
+      "dataset": "fixture",
+      "workload": "W1",
+      "family": "A9-A",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "DLI-best",
+        "gate": "failed",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "killed/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "killed/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "killed/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "killed/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "killed/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "killed/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "killed/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "killed/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          }
+        ]
+      },
+      "right": {
+        "name": "E1",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "reference/E1/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "reference/E1/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "unindexed",
+      "dataset": "llama-128-ip",
+      "workload": "W2",
+      "family": "A9-B",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "DLI-best",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "improved/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      },
+      "right": {
+        "name": "HNSW",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "hnsw/HNSW/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "hnsw/HNSW/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "f16q",
+      "dataset": "llama-128-ip",
+      "workload": "W1",
+      "family": "A9-A",
+      "gold_variant": "f16_query",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "DLI-best",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "improved/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      },
+      "right": {
+        "name": "E1",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "reference/E1/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "reference/E1/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "missing",
+      "dataset": "fixture",
+      "workload": "W1",
+      "family": "A9-A",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "DLI-best",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "improved/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      },
+      "right": {
+        "name": "E1",
+        "gate": "missing",
+        "plan_sha256": "synthetic-plan",
+        "batches": [],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": []
+      }
+    },
+    {
+      "case_id": "cli_layout",
+      "dataset": "fixture",
+      "workload": "W1",
+      "family": "A9-C",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "C-CLI",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored",
+        "files": [
+          {
+            "path": "cli/C-CLI/rows.jsonl",
+            "sha256": "5de7cf02c432155772a067d3639b8bb495e4395a03b82b651ddd84bcde46be8c",
+            "kind": "work"
+          }
+        ]
+      },
+      "right": {
+        "name": "E1",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "reference/E1/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "reference/E1/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "reference/E1/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "reference/E1/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "reference/E1/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "reference/E1/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "reference/E1/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "reference/E1/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "reference/E1/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "reference/E1/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "reference/E1/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "reference/E1/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "reference/E1/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "reference/E1/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "reference/E1/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "reference/E1/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "reference/E1/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "reference/E1/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "reference/E1/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "reference/E1/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "reference/E1/run/batch_20/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "reference/E1/run/batch_20/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "equivalence",
+      "dataset": "fixture",
+      "workload": "W1",
+      "family": "A9-C",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "left": {
+        "name": "C-CLI",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored",
+        "files": [
+          {
+            "path": "cli/C-CLI/rows.jsonl",
+            "sha256": "5de7cf02c432155772a067d3639b8bb495e4395a03b82b651ddd84bcde46be8c",
+            "kind": "work"
+          }
+        ]
+      },
+      "right": {
+        "name": "CLI",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "improved/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "a75",
+      "dataset": "landmark-nomic-768-normalized",
+      "workload": "W1",
+      "family": "A9-B",
+      "gold_variant": "primary",
+      "plan_sha256": "synthetic-plan",
+      "a75": true,
+      "left": {
+        "name": "DLI-best",
+        "gate": "pass",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "improved/DLI-best/run/batch_00/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_00/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_01/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_02/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_03/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_04/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_05/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_06/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_07/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_08/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_09/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_10/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_11/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_12/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_13/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_14/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_15/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_16/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_17/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_18/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_19/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 19
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/rows.jsonl",
+            "sha256": "8d05aedcc7321b94a9a6f6e1bcbbf2148eb8ab53350a85e56a4c32c55091b6c3",
+            "kind": "work",
+            "batch": 20
+          },
+          {
+            "path": "improved/DLI-best/run/batch_20/timed_rows.jsonl",
+            "sha256": "0f31584682b615df8641424f585c837b391a34f74228e88808862d6776adf146",
+            "kind": "timed",
+            "batch": 20
+          }
+        ]
+      },
+      "right": {
+        "name": "S-LMI/4",
+        "gate": "partial",
+        "plan_sha256": "synthetic-plan",
+        "batches": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "query_ids": [
+          0,
+          1
+        ],
+        "grid": [
+          1000,
+          2000
+        ],
+        "panel": "test",
+        "work_field": "scored_total",
+        "files": [
+          {
+            "path": "a75/S-LMI_4/run/batch_00/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 0
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_00/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 0
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_01/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 1
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_01/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 1
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_02/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 2
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_02/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 2
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_03/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 3
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_03/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 3
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_04/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 4
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_04/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 4
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_05/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 5
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_05/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 5
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_06/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 6
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_06/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 6
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_07/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 7
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_07/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 7
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_08/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 8
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_08/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 8
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_09/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 9
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_09/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 9
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_10/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 10
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_10/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 10
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_11/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 11
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_11/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 11
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_12/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 12
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_12/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 12
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_13/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 13
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_13/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 13
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_14/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 14
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_14/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 14
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_15/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 15
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_15/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 15
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_16/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 16
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_16/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 16
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_17/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 17
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_17/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 17
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_18/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 18
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_18/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 18
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_19/rows.jsonl",
+            "sha256": "dba45afa3e4e0266b18d89020ac7eeecb1419491acfa5eb2d20e973a23454b3e",
+            "kind": "work",
+            "batch": 19
+          },
+          {
+            "path": "a75/S-LMI_4/run/batch_19/timed_rows.jsonl",
+            "sha256": "a7f00ee2338850c87fc1bd07758001fb0324a1bf448d16aaba0c23368a693340",
+            "kind": "timed",
+            "batch": 19
+          }
+        ]
+      }
+    }
+  ]
+}

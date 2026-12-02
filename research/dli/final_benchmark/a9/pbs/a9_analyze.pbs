@@ -1,0 +1,55 @@
+#!/bin/bash
+#PBS -N a9-analyze
+#PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=20gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#
+# A9 analysis, Qdrant side (a9/a9_analyze.py; PREREGISTRATION.md A9.5, A9.6b-d, A7.5), for the A9.6d agreement run.
+#   qsub -v IN=<staged dir> a9_analyze.pbs
+# IN holds source.bundle, native.commit, agreement_inputs.json (the frozen input list) and inputs.sha256.
+# The 7 datasets run as parallel processes (one thread each), then merge into one result. Nothing is printed
+# beyond the per-comparison log in the result directory.
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A9="$ROOT/a9-20261130"
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+OUT="$A9/analysis/a9-analysis-${EXPECTED_COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$A9/analysis"; mkdir "$OUT"
+exec > "$OUT/job.log" 2>&1
+W="$SCRATCHDIR/work"
+trap 'rm -rf "$W"' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID commit=$EXPECTED_COMMIT"
+
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+PY="$SISAP23_PYTHON_ENV/bin/python"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test "$(git -C "$W/qdrant" rev-parse HEAD)" = "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+FB="$W/qdrant/research/dli/final_benchmark"
+"$PY" -c 'import numpy; print("numpy", numpy.__version__)' | tee "$OUT/runtime.txt"
+"$PY" -I "$FB/test_analyze_final.py" > "$OUT/tests.log"
+"$PY" -I "$FB/a9/test_a9_analyze.py" >> "$OUT/tests.log"
+cp "$IN/agreement_inputs.json" "$OUT/"
+
+pids=()
+for ds in imagenet-align-640-normalized arxiv-nomic-768-normalized landmark-nomic-768-normalized \
+          coco-nomic-768-normalized dreams agnews-mxbai-1024-euclidean llama-128-ip; do
+  "$PY" -I "$FB/a9/a9_analyze.py" --inputs "$IN/agreement_inputs.json" --root "$ROOT" \
+      --plain-tail "$FB/derived/a9_plain_tail.json" --dataset "$ds" --out "$W/part-$ds.json" > "$OUT/log-$ds.jsonl" &
+  pids+=($!)
+done
+rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done
+[[ $rc = 0 ]] || { echo "a dataset part failed"; exit 1; }
+"$PY" -I "$FB/a9/a9_analyze.py" --merge "$W"/part-*.json --out "$OUT/a9_analysis.json"
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+echo "DONE $(date -u +%FT%TZ)"

@@ -1,0 +1,4 @@
+{"set": "test", "query": 0, "budget": 1000, "policy": "synthetic", "recall30_g1": 18, "scored_total": 8.0, "elapsed_ns": 800000}
+{"set": "test", "query": 1, "budget": 1000, "policy": "synthetic", "recall30_g1": 18, "scored_total": 8.0, "elapsed_ns": 800000}
+{"set": "test", "query": 0, "budget": 2000, "policy": "synthetic", "recall30_g1": 30, "scored_total": 24.0, "elapsed_ns": 800000}
+{"set": "test", "query": 1, "budget": 2000, "policy": "synthetic", "recall30_g1": 30, "scored_total": 24.0, "elapsed_ns": 800000}
