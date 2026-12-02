@@ -327,7 +327,7 @@ pub fn route_pinned_traced(
 ) -> OperationResult<NativeRouteResult> {
     route_pinned_selected(
         members, query, arity, budget, context, policy, None, materialize_limit, shortlist, trace,
-        None,
+        None, None,
     )
 }
 
@@ -342,6 +342,8 @@ pub struct FilteredRouteStats {
     pub routed_members: usize,
     pub surviving: usize,
     pub returned_hits: usize,
+    /// The last step visited every member and none took the routed plan (its result is exact).
+    pub exact_everywhere: bool,
 }
 
 /// Filtered DLI route (PREREGISTRATION.md A10.1, engineering item 1).
@@ -357,8 +359,11 @@ pub struct FilteredRouteStats {
 ///   the filter and scores the survivors.
 ///
 /// If fewer than `min(materialize_limit, live points)` filtered hits are found, the
-/// budget doubles and the whole step repeats, until the budget covers every posting
-/// and Plain point; that last step is exact filtered search over the pinned members.
+/// budget doubles and the step repeats, until the budget covers every posting and
+/// Plain point; that last step is exact filtered search over the pinned members.
+/// Exact results (Plain members, and learned members on the exact plan) do not depend on
+/// the budget: each is scored once per query and reused by later steps, and the route
+/// stops early when a step visited every member and none took the routed plan.
 /// The widening safeguard is the static LMI's, applied to the DLI budget. Scorer work
 /// is accumulated over all steps into `trace` (pass one to count work).
 #[allow(clippy::too_many_arguments)]
@@ -400,6 +405,9 @@ pub fn route_pinned_filtered_traced(
         final_budget: budget.max(1),
         ..Default::default()
     };
+    // Exact results of Plain members and of learned members on the exact plan: neither depends
+    // on the budget, so each is scored once per query and reused by later widening steps.
+    let mut exact_cache = HashMap::new();
     loop {
         let routed = route_pinned_selected(
             members,
@@ -413,12 +421,18 @@ pub fn route_pinned_filtered_traced(
             None,
             trace.as_deref_mut(),
             Some(filter),
+            Some(&mut exact_cache),
         )?;
         stats.exact_members += routed.filtered_exact_members;
         stats.routed_members += routed.filtered_routed_members;
         stats.surviving += routed.filtered_surviving;
         stats.returned_hits = routed.per_segment.iter().map(|(_, hits)| hits.len()).sum();
-        if stats.returned_hits >= needed || stats.final_budget >= ceiling {
+        // Every member visited and none routed: the step was exact filtered search, so
+        // widening cannot add a match (fewer than `needed` matches exist).
+        let exact_everywhere =
+            routed.filtered_routed_members == 0 && routed.per_segment.len() == members.len();
+        if stats.returned_hits >= needed || stats.final_budget >= ceiling || exact_everywhere {
+            stats.exact_everywhere = exact_everywhere;
             return Ok((routed, stats));
         }
         stats.final_budget = stats.final_budget.saturating_mul(2).min(ceiling);
@@ -454,6 +468,7 @@ pub fn route_pinned_calibrated(
         None,
         trace,
         None,
+        None,
     )
 }
 
@@ -473,6 +488,7 @@ fn route_pinned_selected(
     shortlist: Option<usize>,
     mut trace: Option<&mut RouteTrace>,
     filter: Option<&Filter>,
+    mut exact_cache: Option<&mut HashMap<Uuid, Vec<common::types::ScoredPointOffset>>>,
 ) -> OperationResult<NativeRouteResult> {
     let fail = |message: &str| OperationError::service_error(message.to_owned());
     if filter.is_some() && shortlist.is_some() {
@@ -638,7 +654,18 @@ fn route_pinned_selected(
         let index = data.vector_index.borrow();
         let access_before = access_trace.as_ref().and_then(|_| task_access_counters());
         let access_started = Instant::now();
-        let offsets = if level == 0 {
+        let cached = filter
+            .and(exact_cache.as_deref())
+            .and_then(|cache| cache.get(&segment.uuid))
+            .cloned();
+        let offsets = if let Some(offsets) = cached {
+            // A Plain member or an exact-plan member of an earlier widening step: its exact
+            // filtered result does not depend on the budget and is not scored again.
+            if level > 0 {
+                filtered_exact_members += 1;
+            }
+            offsets
+        } else if level == 0 {
             // Every selected vector is scored, but only potential global winners need materialization.
             let count = segment.id_tracker.borrow().available_point_count();
             buffer_point_estimate += count;
@@ -667,6 +694,9 @@ fn route_pinned_selected(
                 profile.plain_elapsed_ns += score_started.elapsed().as_nanos();
             }
             native_scorer_time += score_started.elapsed();
+            if let (Some(_), Some(cache)) = (filter, exact_cache.as_deref_mut()) {
+                cache.insert(segment.uuid, offsets.clone());
+            }
             offsets
         } else {
             let VectorIndexEnum::Lmi(lmi) = &*index else {
@@ -708,6 +738,9 @@ fn route_pinned_selected(
                     profile.filtered_exact_elapsed_ns += score_started.elapsed().as_nanos();
                 }
                 native_scorer_time += score_started.elapsed();
+                if let Some(cache) = exact_cache.as_deref_mut() {
+                    cache.insert(segment.uuid, offsets.clone());
+                }
                 offsets
             } else {
             posting_candidates += candidates.len();
@@ -2514,6 +2547,7 @@ mod tests {
         exact.sort_by(|x, y| y.0.total_cmp(&x.0));
 
         let mut widenings = Vec::new();
+        let mut plain_scored = Vec::new();
         for budget in [1, 2, 4, 100] {
             // A limit above the number of matches forces widening to the end: exact search.
             let mut trace = RouteTrace::default();
@@ -2531,6 +2565,11 @@ mod tests {
             );
             assert!(trace.scoring.plain_scored >= 1, "the buffer's match is scored");
             assert!(stats.exact_members + stats.routed_members > 0);
+            // Exact results are scored once per query, however many steps widen: the Plain
+            // scan costs the same at every budget, and exact-plan scoring never exceeds the
+            // 3 live matches in learned members (13, 22, 24).
+            plain_scored.push(trace.scoring.plain_scored);
+            assert!(trace.scoring.filtered_exact_scored <= 3, "budget {budget}: {stats:?} {:?}", trace.scoring);
             widenings.push(stats.widenings);
             match resolve_pinned_candidates(&members, routed, 30).unwrap() {
                 CandidateResolution::Resolved(hits) => {
@@ -2542,6 +2581,8 @@ mod tests {
             }
         }
         assert!(widenings.windows(2).all(|w| w[0] >= w[1]), "{widenings:?}");
+        assert!(widenings[0] > 0, "the smallest budget widens: {widenings:?}");
+        assert!(plain_scored.windows(2).all(|w| w[0] == w[1]), "{plain_scored:?}");
         // With a limit of 1, a full budget fills in one step, and the hit is the exact best match.
         let mut trace = RouteTrace::default();
         let (routed, stats) = route_pinned_filtered_traced(
@@ -2557,7 +2598,7 @@ mod tests {
         // The quantized shortlist is refused with a filter.
         assert!(route_pinned_selected(
             &members, &query, 2, 100, &context, RoutingPolicy::SlotWeighted, None, 30, Some(30), None,
-            Some(&filter),
+            Some(&filter), None,
         )
         .is_err());
     }
