@@ -707,5 +707,15 @@
    }
   ],
   "gate_check": "2026-12-02: COMPLETE.json, gates.json pass, oracle.json pass, commit, 21 rows in run/batches.jsonl, per job"
+ },
+ "a7_5_gate_check": {
+  "authorised": "author, 2026-12-02 ('yes submit it')",
+  "killed_job": "26183789.pbs-m1.metacentrum.cz",
+  "job": "26209089.pbs-m1.metacentrum.cz",
+  "pbs": "a9/pbs/a9_a75_gates.pbs (commit 5570b157c, sha256 e7009ebb584d2e12a09048b8ea39aa2ceab0712e38b6f9899f1135daef3a4563)",
+  "staging": "a9-20261130/pbs-a75-5570b157c; analysis code from a9-20261130/native-4d2f5d4081f8 at 4d2f5d408",
+  "what": "oracle on every stored sample (batch_00, batch_20) and analyze_final.gates on batches 0-19",
+  "walltime": "02:00:00",
+  "status": "submitted"
  }
 }
