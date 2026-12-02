@@ -1059,3 +1059,39 @@ Float32, from the group's MetaCentrum storage).
   - **Agreement check.** Before any A9 result is reported, both analyzers run on the same frozen input list (paths
     and sha256). They pass if every R and CI endpoint agrees to 1e-9 relative and every decision label is
     identical. A mismatch is reported and resolved by finding the defect, never by tuning.
+- **A9.6e (2026-12-02): the first agreement run failed; how it is resolved.** Authorised by the author ("yes write
+  A9.6e and push"). No threshold, estimand, gate or input changes.
+  - **The runs.** Both on the frozen input list (sha256 `78acc083…`), 10,000 resamples, seed 20261204, NumPy 1.26.4:
+    - **Qdrant side:** `a9/a9_analyze.py` at `82d5cff00`, job 26210329, exit 0;
+    - **independent side:** postgresql-learned-indexes `b09e652`, job 26210433, exit 0.
+  - **The comparison** (postgresql-learned-indexes `bc1169e`, `A9_AGREEMENT_2026-12-02.md`) **failed**:
+    - every R computed by both agrees (102 of 102);
+    - all 16 A9-A rows agree in every field;
+    - 74 of 150 rows agree in every field.
+  - **The causes,** each a departure of the independent analyzer from the frozen text:
+    1. **A per-query monotone-work check** in the independent estimator blocked all 34 comparisons against
+       S-LMI/4 (48 rows). Amendment A3 (A3.2–A3.3) explains these per-query drops as Qdrant's static-LMI widening
+       restart and allows them. Every A9 S-LMI/4 run passed its gates with 3–73 such points. W@0.90 is
+       interpolated on batch-mean curves and needs no per-query monotonicity.
+    2. **The resample stream.** A9.6d names `analyze_final.py` as the estimator. When a resample loses 0.90 in a
+       batch, `analyze_final.ratio` rejects it and draws nothing more for that resample. The independent
+       estimator drew every batch, so the two random streams diverged after the first rejection. On imagenet W2
+       against HNSW this gave the same R, different intervals, and 870 against 956 rejected work draws.
+       - **For latency,** `analyze_final.latency_at` holds the grid point fixed from the full panel, so a latency
+         resample is never rejected. The independent estimator rejected latency resamples whenever work lost
+         attainment.
+    3. **Wording only:**
+       - "descriptive" against "descriptive (attainment below 80%)";
+       - the A9-C flag "work only against HNSW: never reported on its own (section 5.2)", carried as a label on
+         one side only.
+  - **The resolution.**
+    - **The independent analyzer is aligned** with A3 and with `analyze_final.ratio`'s draw order and latency
+      rule, with a test for each. Its comparison normalises the two wordings.
+    - **The Qdrant analyzer is unchanged.**
+    - **The independent side reruns once** on the same frozen input list, and the comparison is repeated against
+      the unchanged Qdrant output, under the same pass rule (A9.6d).
+    - **No A9 result is reported** until that comparison passes. Any remaining mismatch is reported and resolved
+      the same way.
+  - **Limitation, stated.** The independent rerun follows sight of the Qdrant output, so it is no longer blind.
+    The pass rule is still an exact match to 1e-9 relative on every R and interval endpoint and identical decision
+    labels, which cannot be approached by tuning.
