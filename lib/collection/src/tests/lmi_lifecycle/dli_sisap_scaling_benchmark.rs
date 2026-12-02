@@ -2670,9 +2670,16 @@ async fn segment_topology(collection: &Collection) -> Vec<serde_json::Value> {
                 VectorIndexEnum::Lmi(lmi) => lmi.routing_state().map(|st| st.postings().len()),
                 _ => None,
             };
-            serde_json::json!({"uuid": segment.uuid, "appendable": segment.is_appendable(),
+            let mut record = serde_json::json!({"uuid": segment.uuid, "appendable": segment.is_appendable(),
                 "live": segment.available_point_count(), "deleted": segment.deleted_point_count(),
-                "learned_buckets": buckets})
+                "learned_buckets": buckets});
+            // A10.1: payload fields indexed in this segment (recorded only when there are any).
+            let mut indexed: Vec<String> = segment.get_indexed_fields().keys().map(|k| k.to_string()).collect();
+            if !indexed.is_empty() {
+                indexed.sort();
+                record["indexed_payload"] = indexed.into();
+            }
+            record
         })
         .collect();
     out.sort_by_key(|v| v["uuid"].as_str().unwrap_or_default().to_owned());
@@ -2731,6 +2738,83 @@ fn copy_dir(from: &Path, to: &Path) {
 /// `DLI_P3_STATIC_SERVE_NPROBE` sets the static model's serving nprobe (default 1; the replay
 /// sweeps nprobe itself); the DLI serving budget is `DLI_BENCH_BUDGET` (collection_config).
 #[allow(clippy::type_complexity)]
+/// A10.1 payload: per-row integer fields from the plan (`payload_fields`: key, file of n LE u16
+/// values indexed by row = id - 1, sha256). Empty for plans without payload.
+fn load_payload_fields(plan_dir: &Path, plan: &serde_json::Value) -> Vec<(String, Vec<u16>)> {
+    use sha2::{Digest, Sha256};
+    let rows = plan["rows"].as_u64().expect("plan rows") as usize;
+    plan["payload_fields"]
+        .as_array()
+        .map(|fields| {
+            fields
+                .iter()
+                .map(|f| {
+                    let key = f["key"].as_str().unwrap().to_owned();
+                    let bytes = std::fs::read(plan_dir.join(f["file"].as_str().unwrap())).unwrap();
+                    let hex: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
+                    assert_eq!(hex, f["sha256"].as_str().unwrap(), "payload field {key}: sha256");
+                    assert_eq!(bytes.len(), rows * 2, "payload field {key}: one u16 per row");
+                    let values = bytes.chunks_exact(2).map(|b| u16::from_le_bytes([b[0], b[1]])).collect();
+                    (key, values)
+                })
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// A10.1 set filter from the plan: `{"key": k, "lt": n}` keeps points whose integer field k < n.
+fn plan_filter(spec: &serde_json::Value) -> Option<segment::types::Filter> {
+    use segment::types::{Condition, FieldCondition, Filter, Range};
+    let f = spec.get("filter")?;
+    let key = f["key"].as_str().expect("filter key");
+    let lt = f["lt"].as_u64().expect("filter lt") as f64;
+    let range = Range { lt: Some(ordered_float::OrderedFloat(lt)), gt: None, gte: None, lte: None };
+    Some(Filter::new_must(Condition::Field(FieldCondition::new_range(key.parse().unwrap(), range))))
+}
+
+/// A10.1 harness payload: the loader checks sha256 and length, and the plan filter `r < lt` keeps
+/// exactly the points whose indexed integer payload is below `lt`.
+#[test]
+fn a10_payload_fields_and_plan_filter() {
+    use segment::data_types::vectors::{QueryVector, VectorInternal, only_default_vector};
+    use segment::entry::entry_point::{NonAppendableSegmentEntry, SegmentEntry};
+    use segment::segment_constructor::simple_segment_constructor::build_simple_segment;
+    use segment::types::{Distance, PayloadSchemaType, WithPayload, WithVector};
+    use sha2::{Digest, Sha256};
+    let _scope = common::ambient::unmeasured_guard(common::reason::reason("A10 payload test"));
+    let dir = tempfile::tempdir().unwrap();
+    let values: Vec<u16> = vec![5, 9_999, 0, 300, 299, 7_000];
+    let bytes: Vec<u8> = values.iter().flat_map(|v| v.to_le_bytes()).collect();
+    std::fs::write(dir.path().join("payload_r.u16"), &bytes).unwrap();
+    let hex: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
+    let plan = serde_json::json!({"rows": 6, "payload_fields": [{"key": "r", "file": "payload_r.u16", "sha256": hex}]});
+    let fields = load_payload_fields(dir.path(), &plan);
+    assert_eq!(fields, vec![("r".to_owned(), values.clone())]);
+    let bad = serde_json::json!({"rows": 6, "payload_fields": [{"key": "r", "file": "payload_r.u16", "sha256": "00"}]});
+    assert!(std::panic::catch_unwind(|| load_payload_fields(dir.path(), &bad)).is_err(), "a wrong sha256 must be refused");
+    assert!(plan_filter(&serde_json::json!({"queries": "q"})).is_none());
+    let filter = plan_filter(&serde_json::json!({"filter": {"key": "r", "lt": 300}})).unwrap();
+    let mut segment = build_simple_segment(dir.path(), 2, Distance::Cosine).unwrap();
+    segment
+        .create_field_index(1, &"r".parse().unwrap(), Some(&PayloadSchemaType::Integer.into()))
+        .unwrap();
+    for (row, v) in values.iter().enumerate() {
+        let id = row as u64 + 1;
+        segment.upsert_point(10 + id, id.into(), only_default_vector(&[1.0, row as f32])).unwrap();
+        let map: serde_json::Map<String, serde_json::Value> = [("r".to_owned(), (*v).into())].into_iter().collect();
+        segment.set_full_payload(20 + id, id.into(), &map.into()).unwrap();
+    }
+    let query = QueryVector::Nearest(VectorInternal::Dense(vec![1.0, 0.0]));
+    let found = segment
+        .search(segment::data_types::vectors::DEFAULT_VECTOR_NAME, &query, &WithPayload::from(false),
+            &WithVector::Bool(false), Some(&filter), 30, None)
+        .unwrap();
+    let mut ids: Vec<u64> = found.iter().map(|p| match p.id { segment::types::ExtendedPointId::NumId(n) => n, _ => 0 }).collect();
+    ids.sort_unstable();
+    // r < 300: rows 0 (5), 2 (0) and 4 (299), i.e. ids 1, 3 and 5; 300 itself is excluded.
+    assert_eq!(ids, vec![1, 3, 5]);
+}
+
 fn p3_setup() -> (CollectionConfigInternal, bool, Option<LmiConfig>, String, usize, usize, LmiConfig) {
     use crate::collection_manager::dli_schedule::MaintenancePolicy;
     let variant = std::env::var("DLI_P3_VARIANT").unwrap_or_else(|_| "none".into());
@@ -2902,6 +2986,20 @@ async fn dli_phase3_workload() {
     let root = tempfile::tempdir_in(&scratch).unwrap();
     let collection = create_collection_with_config("phase3", root.path(), config).await;
     let local = replica(&collection).await;
+    // A10.1: every payload field is indexed (integer) before batch 0, for every arm.
+    let payload_fields = load_payload_fields(&plan_dir, &plan);
+    for (key, _) in &payload_fields {
+        use common::ambient::{AmbientContext, AmbientFutureExt};
+        collection
+            .create_payload_index_with_wait(
+                key.parse().unwrap(),
+                segment::types::PayloadFieldSchema::FieldType(segment::types::PayloadSchemaType::Integer),
+                true,
+            )
+            .measured(AmbientContext::new())
+            .await
+            .expect("payload index");
+    }
     let mut corpus = std::fs::File::open(std::env::var("DLI_P3_CORPUS").unwrap()).unwrap();
     let mut read_rows = |ids: &[u32]| -> Vec<PointStructPersisted> {
         ids.iter()
@@ -2910,7 +3008,13 @@ async fn dli_phase3_workload() {
                 let mut bytes = vec![0u8; dim * 2];
                 corpus.seek(SeekFrom::Start((row * dim * 2) as u64)).unwrap();
                 corpus.read_exact(&mut bytes).unwrap();
-                point_from_row(0, id as u64, &bytes)
+                let mut point = point_from_row(0, id as u64, &bytes);
+                if !payload_fields.is_empty() {
+                    let map: serde_json::Map<String, serde_json::Value> =
+                        payload_fields.iter().map(|(k, v)| (k.clone(), v[row].into())).collect();
+                    point.payload = Some(map.into());
+                }
+                point
             })
             .collect()
     };
@@ -2990,6 +3094,14 @@ async fn dli_phase3_workload() {
                         &plan_dir.join(s["queries"].as_str().unwrap()),
                         &plan_dir.join(s["gold"].as_str().unwrap()),
                     );
+                    // A10.1 filtered sets carry their payload filter (gold padded to 30 with id 0).
+                    let set = match plan_filter(s) {
+                        Some(filter) => {
+                            assert!(!payload_fields.is_empty(), "set {name} has a filter but the plan has no payload");
+                            set.with_filter(filter)
+                        }
+                        None => set,
+                    };
                     // Final-benchmark plans (fb_plan.py) carry G1 tie sets; Phase 3 plans do not.
                     match (s["tie"].as_str(), s["tie_offsets"].as_str()) {
                         (Some(t), Some(o)) => set.with_ties(&plan_dir.join(t), &plan_dir.join(o)),
