@@ -1303,3 +1303,35 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
   reinterpreted after seeing the 1M counts.
 - **Family sizes.** F-A has 11 estimands instead of 12, F-B 44 instead of 48 (W2 loses one s for each comparison).
   Multiplicity corrections use these sizes.
+
+#### A10.8 DRAFT (2026-12-02, not frozen): the monotone-work gate under a filter
+- **Status.** Drafted at the author's request on 2026-12-02. It is frozen only by the author, and before any A10
+  test-panel result is read. Until then, the A10 jobs run the §6.6 gate unchanged and report its outcome.
+- **Why.** Under a filter, every learned arm has two physical plans, and the cost-based choice between them moves
+  with the knob:
+  - **Plan switch.** A learned member (DLI) or the segment (S-LMI) takes the exact plan once the estimated matches
+    fit in the postings the knob would read. The smoke run (26219235, validation panel) shows S-LMI4 scoring
+    94-148 vectors at nprobe 32 on the routed plan and 64-75 at nprobe 64 on the exact plan (W1 val_ind_0.003,
+    batch 4). This is Qdrant's static-LMI break-even rule, a production code path.
+  - **Widening restart.** A routed plan that finds fewer than 30 matches widens and scores again, as in A3.2, but
+    under a filter the first pass is not bounded by K: it scores the selected candidates that match.
+  - So work is not monotone in the knob by construction, for reasons A3.3 does not cover (its bound of K and its
+    n -> 2n step condition do not hold).
+- **The rule (filtered sets only, A10.1 and A10.6).** A drop in batch-mean work from knob i to knob i+1 is accepted
+  as a filtered plan transition when every query whose work falls on that step meets at least one of:
+  1. **Plan switch:** its exact-plan share is higher at knob i+1 than at knob i. The share is
+     `filtered_exact_plans` for S-LMI, and `filtered_route.exact_members / (filtered_route.widenings + 1)` for
+     E1 and DLI-best;
+  2. **Widening restart:** it widened at knob i (`widened > 0` for S-LMI, `filtered_route.widenings > 0` for E1
+     and DLI-best).
+  - Accepted drops are listed in `filtered_transition_points`, with the count of queries under each condition.
+    Any other drop fails the gate and is listed in `non_monotone_points`, as before.
+  - HNSW records no plan, so this rule never accepts an HNSW drop.
+  - The unfiltered gates, A3.3 and the s = 1 sets keep their rules (s = 1 has no plan switch: every point matches).
+- **What does not change.** W@0.90, its interpolation in knob order, the bootstrap and the decision rules (§4-§5).
+- **Disclosure, descriptive.** For every F-A and F-B estimand, the number of batches whose W@0.90 bracket (the two
+  knobs it interpolates between) contains an accepted transition, per arm.
+- **The direction of this change.** It applies to every learned arm: to S-LMI4, a baseline whose production plan
+  switch causes the drop, as well as to E1 and DLI-best. It moves no threshold and no estimand. It is drafted
+  before any test-panel row of a learned arm has been read: HNSW and S-LMI4 test jobs are running, and nobody has
+  opened their outputs.
