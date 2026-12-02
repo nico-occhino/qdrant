@@ -320,7 +320,7 @@
     "arm": "S-LMI4",
     "walltime": "24:00:00",
     "job": "26183789.pbs-m1.metacentrum.cz",
-    "status": "killed by walltime (exit -29, 24:01:12 of 24:00:00) during batch 20 of 21; batches 0-19 written; no COMPLETE.json, oracle or gates; A7.5: failed completeness gate, batches 0-19 incomplete, descriptive"
+    "status": "killed by walltime (exit -29, 24:01:12 of 24:00:00) during batch 20 of 21; batches 0-19 written; no COMPLETE.json, oracle or gates; A7.5: failed completeness gate, batches 0-19 incomplete, descriptive; batches 0-19 pass oracle and gates (A7.5 check 26209089), so they are reportable as incomplete, descriptive"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -716,6 +716,6 @@
   "staging": "a9-20261130/pbs-a75-5570b157c; analysis code from a9-20261130/native-4d2f5d4081f8 at 4d2f5d408",
   "what": "oracle on every stored sample (batch_00, batch_20) and analyze_final.gates on batches 0-19",
   "walltime": "02:00:00",
-  "status": "submitted"
+  "status": "completed (exit 0, 00:01:03): oracle pass (batch_00 1000/1000, batch_20 1000/1000); gates on batches 0-19 pass (ledger, completeness within scope, monotone work, known answer 1.0, timed matches work); killed-run.sha256 65 files"
  }
 }
