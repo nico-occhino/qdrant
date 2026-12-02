@@ -760,15 +760,20 @@
  },
  "descriptive": {
   "authorised": "author, 2026-12-02 ('prepare the descriptive job and submit it')",
-  "job": "26214346.pbs-m1.metacentrum.cz",
   "pbs": "a9/pbs/a9_descriptive.pbs",
-  "commit": "d4aa6b80c",
-  "staging": "a9-20261130/descriptive-in-d4aa6b80c4fa",
   "inputs": {
    "agreement_inputs.json": "78acc0832519d8cc5672d90495d71ae5a8f2dcfdc9c5c9cabbb523b64984ba8c"
   },
   "walltime": "06:00:00",
-  "status": "submitted",
-  "note": "A9.5 descriptive items, definitions A9.6f; decides nothing"
+  "status": "failed: crashed while loading inputs (no output): the killed A7.5 run has no SHA256SUMS; its checksums are in the A7.5 gate job killed-run.sha256 named by the input list",
+  "note": "A9.5 descriptive items, definitions A9.6f; decides nothing",
+  "attempts": [
+   {
+    "job": "26214346.pbs-m1.metacentrum.cz",
+    "commit": "d4aa6b80c",
+    "staging": "a9-20261130/descriptive-in-d4aa6b80c4fa",
+    "result": "crash before any computation; resubmitted once with the checksum lookup taken from the input list"
+   }
+  ]
  }
 }

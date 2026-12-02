@@ -43,16 +43,26 @@ def sha256_file(path, chunk=1 << 24):
             h.update(b)
 
 
-def checked(run_dir, rel):
-    """Return run_dir/rel after checking its sha256 against the run's SHA256SUMS (paths as listed there)."""
+def checked(inp, root, rel):
+    """Return the run's file `rel` (relative to the run directory) after checking its sha256 against the checksum
+    manifest the frozen input list names for it: the run's SHA256SUMS (paths relative to the run directory), or, for
+    the killed A7.5 arm, the A7.5 gate job's killed-run.sha256 (paths relative to run/)."""
+    run_dir = inp["path"].replace("$ROOT", root)
+    manifest = inp["checksum_path"].replace("$ROOT", root)
+    assert sha256_file(manifest) == inp["checksum_manifest_sha256"], manifest
+    base = "" if os.path.basename(manifest) == "SHA256SUMS" else "run/"
     sums = {}
-    for line in open(os.path.join(run_dir, "SHA256SUMS")):
+    for line in open(manifest):
         h, p = line.split(None, 1)
-        sums[p.strip().lstrip("*").removeprefix("./")] = h
-    assert rel in sums, (run_dir, rel)
+        sums[base + p.strip().lstrip("*").removeprefix("./")] = h
+    if rel not in sums:
+        return None
     path = os.path.join(run_dir, rel)
     assert sha256_file(path) == sums[rel], (run_dir, rel)
     return path
+
+
+FROZEN_HIDDEN = 128  # section 3.2 model rule; used only where summary.json was never written (the killed A7.5 arm)
 
 
 def learned_bytes(seg, d, h):
@@ -69,24 +79,31 @@ def hnsw_bytes(seg, m=M_HNSW):
 
 
 def native_run(inp, root, d):
-    run = inp["path"].replace("$ROOT", root)
     batches = set(inp["analysis_batches"])
-    rows = [json.loads(x) for x in open(checked(run, "run/batches.jsonl"))]
+    rows = [json.loads(x) for x in open(checked(inp, root, "run/batches.jsonl"))]
     use = [r for r in rows if r["batch"] in batches]
-    assert sorted(r["batch"] for r in use) == sorted(batches), run
-    summary = json.load(open(checked(run, "run/summary.json")))
+    assert sorted(r["batch"] for r in use) == sorted(batches), inp["path"]
+    summary_path = checked(inp, root, "run/summary.json")
+    summary = json.load(open(summary_path)) if summary_path else None
+    assert summary is not None or inp["admission"].startswith("incomplete"), inp["path"]
     last = max(use, key=lambda r: r["batch"])
-    if summary.get("system") == "hnsw":
-        topo = json.load(open(checked(run, f"run/batch_{last['batch']:02d}/topology.json")))
+    notes = []
+    if inp["arm"] == "HNSW":
+        assert summary["system"] == "hnsw"
+        topo = json.load(open(checked(inp, root, f"run/batch_{last['batch']:02d}/topology.json")))
         idx = sum(hnsw_bytes(s) for s in topo["segments"])
     else:
-        h = summary["model"]["hidden_dim"]
+        if summary is None:
+            h = FROZEN_HIDDEN
+            notes.append("summary.json never written (killed, A7.5): hidden width from the frozen model rule")
+        else:
+            h = summary["model"]["hidden_dim"]
         idx = sum(learned_bytes(s, d, h) for s in last["segments"])
     sec = [r["ingest_seconds"] for r in use]
     out = {"maintenance_seconds_total": sum(sec), "maintenance_seconds_per_batch": sum(sec) / len(sec),
            "maintenance_batches": len(sec), "final_batch": last["batch"], "final_live": last["live"],
            "index_overhead_bytes_estimate": idx, "index_overhead_bytes_per_live_point": idx / max(1, last["live"]),
-           "vector_storage_bytes": last["live"] * d * 2}
+           "vector_storage_bytes": last["live"] * d * 2, "notes": notes}
     if inp["arm"] == "S-LMI4":
         reb = [r["ingest_seconds"] for r in use if r.get("static_rebuild")]
         other = [r["ingest_seconds"] for r in use if not r.get("static_rebuild")]
@@ -97,11 +114,10 @@ def native_run(inp, root, d):
 
 
 def cli_run(inp, root, d):
-    run = inp["path"].replace("$ROOT", root)
     batches = set(inp["analysis_batches"])
-    rows = [json.loads(x) for x in open(checked(run, "batches.jsonl"))]
+    rows = [json.loads(x) for x in open(checked(inp, root, "batches.jsonl"))]
     use = [r for r in rows if r["batch"] in batches]
-    assert sorted(r["batch"] for r in use) == sorted(batches), run
+    assert sorted(r["batch"] for r in use) == sorted(batches), inp["path"]
     m = [r["maintenance"]["maintenance_seconds"] for r in use]
     ne = [r["batch_seconds"] - r["eval_seconds"] for r in use]
     last = max(use, key=lambda r: r["batch"])

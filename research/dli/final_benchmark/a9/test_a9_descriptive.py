@@ -68,14 +68,22 @@ def test_duplicates_and_live():
 
 def test_checked():
     with tempfile.TemporaryDirectory() as t:
-        (Path(t) / "run").mkdir()
-        f = Path(t) / "run" / "x.json"
+        run = Path(t) / "res"
+        (run / "run").mkdir(parents=True)
+        f = run / "run" / "x.json"
         f.write_text("{}")
-        (Path(t) / "SHA256SUMS").write_text(f"{hashlib.sha256(b'{}').hexdigest()}  ./run/x.json\n")
-        assert D.checked(t, "run/x.json").endswith("x.json")
+        h = hashlib.sha256(b"{}").hexdigest()
+        (run / "SHA256SUMS").write_text(f"{h}  ./run/x.json\n")
+        killed = Path(t) / "killed-run.sha256"           # paths relative to run/, as the A7.5 gate job wrote them
+        killed.write_text(f"{h}  ./x.json\n")
+        for man in (run / "SHA256SUMS", killed):
+            inp = {"path": "$ROOT/res", "checksum_path": "$ROOT/" + str(man.relative_to(t)),
+                   "checksum_manifest_sha256": hashlib.sha256(man.read_bytes()).hexdigest()}
+            assert D.checked(inp, t, "run/x.json").endswith("x.json")
+            assert D.checked(inp, t, "run/absent.json") is None
         f.write_text("{ }")
         try:
-            D.checked(t, "run/x.json")
+            D.checked(inp, t, "run/x.json")
         except AssertionError:
             return
         raise AssertionError("a changed file passed its checksum")
