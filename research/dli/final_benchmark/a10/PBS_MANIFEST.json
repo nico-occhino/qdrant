@@ -1,0 +1,39 @@
+{
+ "study": "A10 (PREREGISTRATION.md \u00a7A10): filter selectivity, memory budget, distributed scale",
+ "authorised": "author, 2026-12-02 ('continue with the planner payload files and filtered gold ... you can go on to the end monitoring jobs etc')",
+ "jobs": [
+  {
+   "job": "26219235.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 smoke (100K, validation panel)",
+   "commit": "4c4db9a5e",
+   "staging": "a10-20261202/smoke-in-4c4db9a5e2b2",
+   "status": "submitted"
+  },
+  {
+   "job": "26219254.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 plan W1",
+   "commit": "4c4db9a5e",
+   "status": "failed: a10_plan.py could not write into the copy of the read-only base plan (directory modes copied); nothing written; fixed in bdf1ab3f3"
+  },
+  {
+   "job": "26219256.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 plan W2",
+   "commit": "4c4db9a5e",
+   "status": "failed: same cause as 26219254"
+  },
+  {
+   "job": "26219636.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 plan W1 (resubmission after the fix)",
+   "commit": "bdf1ab3f3",
+   "staging": "a10-20261202/in-bdf1ab3f3717",
+   "status": "submitted"
+  },
+  {
+   "job": "26219637.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 plan W2 (resubmission after the fix)",
+   "commit": "bdf1ab3f3",
+   "staging": "a10-20261202/in-bdf1ab3f3717",
+   "status": "submitted"
+  }
+ ]
+}
