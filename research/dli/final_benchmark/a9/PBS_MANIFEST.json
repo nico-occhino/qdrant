@@ -757,5 +757,18 @@
   "result": "pass",
   "independent_report": "150 of 150 comparisons agree: 750 numeric values, 300 decisions, 150 labels, no mismatch",
   "qdrant_side_check": "2026-12-02: own script over a9_analysis.json and the independent normalized output: same 150 keys; 750/750 R and CI endpoints within 1e-9; 150/150 decisions, full label lists, resamples_not_reached, attained_share and upper-bound batches identical"
+ },
+ "descriptive": {
+  "authorised": "author, 2026-12-02 ('prepare the descriptive job and submit it')",
+  "job": "26214346.pbs-m1.metacentrum.cz",
+  "pbs": "a9/pbs/a9_descriptive.pbs",
+  "commit": "d4aa6b80c",
+  "staging": "a9-20261130/descriptive-in-d4aa6b80c4fa",
+  "inputs": {
+   "agreement_inputs.json": "78acc0832519d8cc5672d90495d71ae5a8f2dcfdc9c5c9cabbb523b64984ba8c"
+  },
+  "walltime": "06:00:00",
+  "status": "submitted",
+  "note": "A9.5 descriptive items, definitions A9.6f; decides nothing"
  }
 }
