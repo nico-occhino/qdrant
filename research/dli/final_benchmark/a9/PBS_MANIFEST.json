@@ -735,7 +735,27 @@
    "agreement_inputs.json": "78acc0832519d8cc5672d90495d71ae5a8f2dcfdc9c5c9cabbb523b64984ba8c"
   },
   "walltime": "08:00:00",
-  "status": "submitted",
-  "note": "Qdrant-side analyzer for the A9.6d agreement run; no result reported before agreement"
+  "status": "complete: exit 0, 23 min, tests ok, 150 comparisons, numpy 1.26.4",
+  "note": "Qdrant-side analyzer (A9.6d); unchanged through A9.6e",
+  "output": "a9-20261130/analysis/a9-analysis-82d5cff00ab4-26210329.pbs-m1.metacentrum.cz/a9_analysis.json",
+  "output_sha256": "4bea05cd9ecc7a251ef9e15bfce1169a8e00a175a9d4b4a04afbfee5fb0b685c"
+ },
+ "agreement": {
+  "rule": "A9.6d (identical labels and decisions; R and interval endpoints within 1e-9 relative)",
+  "first_run": {
+   "independent_job": "26210433.pbs-m1.metacentrum.cz",
+   "result": "failed",
+   "resolution": "A9.6e (acb9e878b)"
+  },
+  "rerun": {
+   "independent_job": "26211610.pbs-m1.metacentrum.cz",
+   "independent_commit": "postgresql-learned-indexes 6af6c08 (report 7083980)",
+   "independent_output": "postgresql-cli-replication-20261129/independent-a96e-rerun-20261202.8oftnmS6/result/independent_analysis.json",
+   "independent_output_sha256": "01a0c945a09e95c24cecc752365ac8e7df6c642be3a337d36c9520387865a93d",
+   "blind": false
+  },
+  "result": "pass",
+  "independent_report": "150 of 150 comparisons agree: 750 numeric values, 300 decisions, 150 labels, no mismatch",
+  "qdrant_side_check": "2026-12-02: own script over a9_analysis.json and the independent normalized output: same 150 keys; 750/750 R and CI endpoints within 1e-9; 150/150 decisions, full label lists, resamples_not_reached, attained_share and upper-bound batches identical"
  }
 }
