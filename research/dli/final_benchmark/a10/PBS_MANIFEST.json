@@ -103,6 +103,60 @@
    "kind": "A10.1 re-smoke E1 + DLI-best (100K, validation panel, batches 0-4) after the filtered-route fix, with in-job gates",
    "commit": "d3ba978b2",
    "staging": "a10-20261202/in-d3ba978b28ff",
+   "status": "COMPLETE (rc=1 only from the in-job pre-A10.8 gates on W1); smoke checks and 4 oracles pass. Re-checked with the frozen A10.8 gates (f7d4eb380): all 4 runs pass; one accepted plan switch (W1 val_cor_0.1 batch 0, 1000->2000, 3 queries) for E1 and DLI-best; the s=0.003 re-scoring drops are gone after the fix."
+  },
+  {
+   "job": "26235205.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F E1 W1 g1",
+   "commit": "f7d4eb380",
+   "staging": "a10-20261202/in-f7d4eb38073e",
+   "sets": "test_ind_1",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26235206.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F E1 W1 g2",
+   "commit": "f7d4eb380",
+   "staging": "a10-20261202/in-f7d4eb38073e",
+   "sets": "test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.1,test_cor_0.01",
+   "walltime": "20:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26235207.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F E1 W2 all",
+   "commit": "f7d4eb380",
+   "staging": "a10-20261202/in-f7d4eb38073e",
+   "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
+   "walltime": "16:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26235208.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F DLI-best W1 g1",
+   "commit": "f7d4eb380",
+   "staging": "a10-20261202/in-f7d4eb38073e",
+   "sets": "test_ind_1",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26235209.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F DLI-best W1 g2",
+   "commit": "f7d4eb380",
+   "staging": "a10-20261202/in-f7d4eb38073e",
+   "sets": "test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.1,test_cor_0.01",
+   "walltime": "20:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26235210.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F DLI-best W2 all",
+   "commit": "f7d4eb380",
+   "staging": "a10-20261202/in-f7d4eb38073e",
+   "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
+   "walltime": "16:00:00",
    "status": "submitted"
   }
  ],
