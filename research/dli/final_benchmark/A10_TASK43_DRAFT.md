@@ -1,7 +1,7 @@
 # A10 draft: filter selectivity, memory budget and distributed scale (supervisor Task 4.3)
 
-**Status: DRAFT (2026-12-02), not frozen.** No A10 code is written and no A10 data exist. Once the author freezes
-it, it is copied into `PREREGISTRATION.md` as A10, as A9 was.
+**Status: FROZEN (2026-12-02) as A10 in `PREREGISTRATION.md`.** This draft is kept for history; the frozen text
+there governs.
 
 ## A10.0 Why, and what it may claim
 - **The source.** The supervisor's Task 4.3 asks for a benchmark that varies:
