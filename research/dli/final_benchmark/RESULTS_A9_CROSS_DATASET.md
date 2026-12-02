@@ -107,8 +107,9 @@
 
 ¹ Work only against HNSW: never reported on its own (§5.2; A9-C has no latency).
 
-- **C-CLI is the cheapest learned index on every cosine dataset:** R(C-CLI, DLI-best) 0.12–0.52 and
-  R(C-CLI, CLI) 0.22–0.67, all *better*. It keeps its exploratory label.
+- **C-CLI is cheaper than both DLI-best and the standard CLI on every cosine dataset:** R(C-CLI, DLI-best)
+  0.12–0.52 and R(C-CLI, CLI) 0.22–0.67, all *better* (20 of 20 cells). Against S-LMI/4 it is *better* in 6 of
+  10 cells, *not decidable* in 3 and incomplete (A7.5) in 1. It keeps its exploratory label.
 - **The standard CLI is cheaper than DLI-best** in 9 of 10 cells (R 0.33–0.80); imagenet W1 is inconclusive
   (1.036 [1.013, 1.056]).
 - **Against S-LMI/4:** both CLIs are better wherever decided, except standard CLI on imagenet W1 (worse, 1.37).
