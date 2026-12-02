@@ -23,10 +23,13 @@ sys.path.insert(0, str(HERE.parent))
 import analyze_final as A  # noqa: E402
 
 GATE_ARM = {"S-LMI4": "S-LMI"}
+# (batch, set) -> the plan's k_eff. Timed rows (timed_rows.jsonl) do not carry k_eff; it is a property of the plan.
+PLAN_KEFF = {}
 
 
 def load_rows_keff(run_dir, name, policy, panel):
-    """As analyze_final.load_rows, with recall = recall30_g1 / k_eff; batches with k_eff = 0 are dropped."""
+    """As analyze_final.load_rows, with recall = recall30_g1 / k_eff; batches with k_eff = 0 are dropped.
+    k_eff comes from the row, else from the plan (PLAN_KEFF, set by `gates`), else 30."""
     out = {}
     for f in sorted(Path(run_dir).glob(f"batch_*/{name}")):
         t = int(f.parent.name.split("_")[1])
@@ -41,7 +44,8 @@ def load_rows_keff(run_dir, name, policy, panel):
         queries = sorted(cells[budgets[0]])
         for b in budgets:
             assert sorted(cells[b]) == queries, (f, b, "incomplete query set")
-        keff = {cells[b][q].get("k_eff", A.K) for b in budgets for q in queries}
+        default = PLAN_KEFF.get((t, panel), A.K)
+        keff = {cells[b][q].get("k_eff", default) for b in budgets for q in queries}
         assert len(keff) == 1, (f, panel, "k_eff differs within a batch", keff)
         k = keff.pop()
         if k == 0:
@@ -57,6 +61,8 @@ def load_rows_keff(run_dir, name, policy, panel):
 
 def gates(run_dir, plan_path, workload, arm, sets):
     plan = json.loads(Path(plan_path).read_text())
+    PLAN_KEFF.clear()
+    PLAN_KEFF.update({(m["index"], s): m["sets"][s]["k_eff"] for m in plan["batches"] for s in sets})
     A.load_rows = load_rows_keff  # the primary gates read rows through this module-level name
     g = A.gates({"workload": workload, "seed": plan["seed"], "arm": GATE_ARM.get(arm, arm), "dir": str(run_dir),
                  "plan": str(plan_path)}, sets)
