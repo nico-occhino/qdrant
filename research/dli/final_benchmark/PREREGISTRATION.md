@@ -1293,3 +1293,13 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
 - **The process base B (A10.2).** It is measured as the peak resident memory of a full-memory evaluation job on
   the smoke plan, not on the test panel. The three budgets are then fixed from it, and recorded as a dated note
   before any memory-budget evaluation job.
+
+#### A10.7a Dated note, 2026-12-02: s = 0.003 under W2 is dropped
+- **Recorded before any A10 test job.** The smoke job (26219235, commit 4c4db9a5e) built the 100K W2 smoke plan;
+  its `val_ind_0.003` set has between 19 and 39 live matches per batch (minimum 19, batch 5). That is fewer than 30,
+  so the A10.7 rule applies as frozen: **s = 0.003 is dropped under W2.** W1 keeps all six selectivities.
+- **Literal application.** The 1M test plans have at least 267 live matches for W2 s = 0.003 in every batch, so the
+  set would have been usable at full scale. The rule names the smoke plan, so it is applied as written and not
+  reinterpreted after seeing the 1M counts.
+- **Family sizes.** F-A has 11 estimands instead of 12, F-B 44 instead of 48 (W2 loses one s for each comparison).
+  Multiplicity corrections use these sizes.
