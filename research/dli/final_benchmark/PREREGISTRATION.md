@@ -1095,3 +1095,29 @@ Float32, from the group's MetaCentrum storage).
   - **Limitation, stated.** The independent rerun follows sight of the Qdrant output, so it is no longer blind.
     The pass rule is still an exact match to 1e-9 relative on every R and interval endpoint and identical decision
     labels, which cannot be approached by tuning.
+- **A9.6f (2026-12-02): definitions of the A9.5 descriptive items, fixed before they are computed.** Authorised by
+  the author ("prepare the descriptive job and submit it"). The A9 decisions are reported
+  (`RESULTS_A9_CROSS_DATASET.md`); these items were not yet computed, and they decide nothing. Code:
+  `a9/a9_descriptive.py`, tested in `a9/test_a9_descriptive.py`. Inputs: the primary runs of the frozen input list
+  (sha256 `78acc083…`), with each file read checked against its run's `SHA256SUMS`.
+  - **Maintenance** is as in `RESULTS_PRIMARY.md` §4.
+    - **Native arms:** `ingest_seconds` over the run's analysis batches (1–20; 1–19 for the A7.5 arm), per batch.
+      For S-LMI/4 it is also split into rebuild batches and the other batches.
+    - **CLI arms:** the CLI's `maintenance_seconds`, and the non-evaluation batch time.
+    - **Comparison across arm types:** CLI arms run in a different harness, so their maintenance is not set beside
+      the native arms' as equal.
+  - **Index overhead** is the `RESULTS_PRIMARY.md` §4 estimate, computed from the last analysis batch's topology.
+    - **What counts:** the MLP router, postings and offsets per learned segment, and HNSW links for segments whose
+      topology says `hnsw`.
+    - **What counts as zero:** plain and appendable segments.
+    - **CLI arms:** not estimated.
+  - **Difficulty** is VIBE's relative contrast at k = 100: `avg_distances / distances[:, 99]`, per test query, from
+    the VIBE source HDF5.
+    - **The query panel:** A9's test panel is the whole VIBE test set on every VIBE dataset.
+    - **What is reported:** the median and quantiles. It is undefined where either value is ≤ 0.
+    - **Not available:** DreaMS.
+    - **imagenet and arxiv:** VIBE's values are for the full dataset, not the 1M subset.
+  - **Duplicate share:** per batch, the number of test queries whose Float16 rounding is byte-identical to a live
+    row of `corpus.f16`.
+    - **The live set** is rebuilt from the plan and checked against its `live_sha256`.
+    - **Scaled copies** are not counted.
