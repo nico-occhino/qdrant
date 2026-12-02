@@ -765,7 +765,7 @@
    "agreement_inputs.json": "78acc0832519d8cc5672d90495d71ae5a8f2dcfdc9c5c9cabbb523b64984ba8c"
   },
   "walltime": "06:00:00",
-  "status": "resubmitted (26214503)",
+  "status": "complete (26214503)",
   "note": "A9.5 descriptive items, definitions A9.6f; decides nothing",
   "attempts": [
    {
@@ -778,8 +778,10 @@
     "job": "26214503.pbs-m1.metacentrum.cz",
     "commit": "7f7c5dedd",
     "staging": "a9-20261130/descriptive-in-7f7c5dedd2b3",
-    "result": "submitted"
+    "result": "complete: exit 0, 3 min, 9.6 GB, checksums ok"
    }
-  ]
+  ],
+  "output_sha256": "5004b57f40e6d33b268dfeb1dcc1e21845f03232e15bbee2ef9e835988a2483b",
+  "derived": "derived/primary_A9_descriptive.json"
  }
 }

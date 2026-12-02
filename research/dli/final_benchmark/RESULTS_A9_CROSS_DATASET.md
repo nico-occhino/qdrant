@@ -117,12 +117,104 @@
   coco W2, CLI on arxiv W2 and coco W2 (before A2: better, except C-CLI arxiv W1, inconclusive). imagenet is descriptive (HNSW attainment < 80%).
 - **landmark W1 against S-LMI/4 (A7.5, descriptive):** C-CLI 0.045, CLI 0.094.
 
-## 4. Not yet reported (A9.5 descriptive items)
-- maintenance seconds per batch and index overhead (as `RESULTS_PRIMARY.md` §4);
-- dataset difficulty (VIBE local relative contrast, where available);
-- the share of queries with an exact duplicate in the live set.
+## 4. Descriptive items (A9.5; definitions A9.6f)
+Computed by [`a9/a9_descriptive.py`](a9/a9_descriptive.py) at `7f7c5dedd` on MetaCentrum (job 26214503, exit 0; the first
+attempt 26214346 crashed while loading inputs and computed nothing). Output: [`derived/primary_A9_descriptive.json`](derived/primary_A9_descriptive.json)
+(sha256 `5004b57f…`). Inputs: the 76 primary runs of the frozen input list (`78acc083…`), each file checked against its
+run's checksum manifest. These items decide nothing.
 
-These are descriptive and decide nothing; they are added in a later version of this file.
+### 4.1 Difficulty and duplicate queries
+- **Relative contrast at k = 100 (RC@100)** is VIBE's difficulty measure: a query's average distance to the dataset
+  divided by its distance to its 100th neighbour, read from VIBE's own HDF5 fields. Lower is harder. imagenet's and
+  arxiv's values are for VIBE's full dataset, not the 1M subset used here.
+- **Duplicates:** test queries whose Float16 rounding is byte-identical to a corpus row, and how many of those rows
+  are live per batch (batches 1–20). Scaled copies are not counted.
+
+| Dataset | RC@100 median [p05, p95] | Queries with a byte-identical row (any batch) | Live per batch, W1 / W2 |
+|---|---|---|---|
+| imagenet | 1.24 [1.16, 1.30] | 0 of 1,000 | 0 / 0 |
+| arxiv | 2.21 [1.86, 2.93] | 0 of 1,000 | 0 / 0 |
+| landmark | 3.27 [2.11, 7.46] | 0 of 1,000 | 0 / 0 |
+| coco | 1.06 [1.05, 1.08] | 0 of 1,000 | 0 / 0 |
+| DreaMS | not available (not a VIBE dataset) | 0 of 1,000 | 0 / 0 |
+| agnews (L2) | 1.40 [1.29, 1.58] | 7 of 1,000 | 0–7 / 0–2 |
+| llama (IP) | not defined (999 of 1000 queries ≤ 0, inner product) | 0 of 1,000 | 0 / 0 |
+
+- **The hardest datasets by RC@100 are coco (1.07), imagenet (1.24) and agnews (1.40);** landmark (3.27) and arxiv
+  (2.21) are the easiest. This is an observation: the A9 decisions are not modelled on it.
+- **Only agnews has duplicate queries:** 7 of its 1,000 test queries have an identical corpus row, of which at most 7
+  (W1) and 2 (W2) are live in a batch. Every other dataset has none.
+
+### 4.2 Maintenance, seconds per batch (batches 1–20)
+Native arms: `ingest_seconds` (writes plus settle), as `RESULTS_PRIMARY.md` §4. S-LMI/4 also split into its rebuild
+batches (4, 8, 12, 16, 20) and the others. Jobs ran on different nodes, so arm-to-arm differences include node speed.
+
+| Dataset | W | E1 | DLI-best | HNSW | S-LMI/4 (rebuild / other batches) |
+|---|---|---|---|---|---|
+| imagenet | W1 | 11.7 | 12.8 | 6.7 | 486.9 (1946 / 0.6) |
+| imagenet | W2 | 5.4 | 6.8 | 14.8 | 166.5 (663 / 0.8) |
+| arxiv | W1 | 14.7 | 16.6 | 10.1 | 405.9 (1622 / 0.6) |
+| arxiv | W2 | 4.9 | 6.1 | 8.6 | 125.6 (501 / 0.6) |
+| landmark | W1 | 12.9 | 16.0 | 16.3 | 1999.2 (9492 / 1.1) ¹ |
+| landmark | W2 | 9.3 | 7.4 | 7.9 | 182.8 (729 / 0.8) |
+| coco | W1 | 2.2 | 1.7 | 2.8 | 568.8 (2275 / 0.2) |
+| coco | W2 | 1.3 | 2.6 | 2.5 | 23.6 (94 / 0.2) |
+| DreaMS | W1 | 5.7 | 4.6 | 4.8 | 564.3 (2256 / 0.5) |
+| DreaMS | W2 | 5.1 | 5.3 | 8.9 | 108.7 (433 / 0.5) |
+| agnews (L2) | W1 | 16.0 | 16.5 | 10.3 | 534.1 (2135 / 0.5) |
+| agnews (L2) | W2 | 3.7 | 4.7 | 8.6 | 202.2 (807 / 0.6) |
+| llama (IP) | W1 | 0.7 | 0.7 | 1.3 | 30.6 (122 / 0.1) |
+| llama (IP) | W2 | 0.8 | 0.9 | 2.1 | 0.6 (2 / 0.1) |
+
+¹ Killed arm (A7.5): batches 1–19; its rebuild average covers batches 4, 8, 12 and 16.
+
+CLI arms run in their own harness. Their maintenance (`maintenance_seconds`, the CLI's split/recluster/build step)
+and their non-evaluation batch time are shown separately and are not comparable column for column with the table
+above.
+
+| Dataset | W | C-CLI: maintenance / non-eval s | CLI: maintenance / non-eval s |
+|---|---|---|---|
+| imagenet | W1 | 87.9 / 122.6 | 306.4 / 310.9 |
+| imagenet | W2 | 21.0 / 41.0 | 11.2 / 12.9 |
+| arxiv | W1 | 105.8 / 153.6 | 24.1 / 27.4 |
+| arxiv | W2 | 1.6 / 13.3 | 1.3 / 3.2 |
+| landmark | W1 | 61.0 / 87.2 | 16.1 / 18.2 |
+| landmark | W2 | 0.8 / 7.7 | 0.8 / 2.1 |
+| coco | W1 | 13.1 / 16.9 | 3.3 / 3.8 |
+| coco | W2 | 0.3 / 1.5 | 0.4 / 0.8 |
+| DreaMS | W1 | 23.2 / 31.8 | 6.7 / 7.6 |
+| DreaMS | W2 | 1.9 / 6.0 | 0.7 / 1.6 |
+
+### 4.3 Index overhead at the last analysis batch, MiB (bytes per live point)
+An **estimate** from the recorded topology, as `RESULTS_PRIMARY.md` §4: MLP router, postings and offsets per learned
+segment; HNSW links (m = 16) per segment indexed as HNSW; 0 for plain and appendable segments. Vector storage
+(2d bytes per live point) is excluded. Not estimated for the CLI arms.
+
+| Dataset | W | E1 | DLI-best | HNSW | S-LMI/4 |
+|---|---|---|---|---|---|
+| imagenet | W1 | 5.3 (5.6) | 5.3 (5.6) | 133.8 (140.3) | 9.1 (9.6) |
+| imagenet | W2 | 1.4 (14.7) | 1.1 (11.6) | 13.4 (140.3) | 5.7 (59.7) |
+| arxiv | W1 | 5.5 (5.8) | 5.5 (5.8) | 132.4 (138.9) | 9.2 (9.6) |
+| arxiv | W2 | 1.5 (16.1) | 1.2 (12.9) | 12.9 (135.4) | 5.8 (60.3) |
+| landmark | W1 | 4.6 (6.3) | 4.6 (6.3) | 101.8 (140.3) | 7.8 (11.2) ¹ |
+| landmark | W2 | 1.3 (18.3) | 0.7 (9.9) | 10.2 (140.3) | 5.7 (78.1) |
+| coco | W1 | 1.9 (7.0) | 1.9 (7.0) | 37.8 (140.3) | 6.4 (24.0) |
+| coco | W2 | 0.5 (19.5) | 0.5 (18.1) | 3.8 (140.3) | 5.4 (202.3) |
+| DreaMS | W1 | 3.0 (6.2) | 3.0 (6.2) | 66.8 (140.3) | 7.4 (15.6) |
+| DreaMS | W2 | 0.8 (17.2) | 1.2 (26.1) | 6.7 (140.3) | 5.7 (119.5) |
+| agnews (L2) | W1 | 5.0 (6.8) | 5.0 (6.8) | 101.6 (138.5) | 8.4 (11.5) |
+| agnews (L2) | W2 | 1.6 (21.6) | 0.8 (11.5) | 9.4 (128.0) | 5.8 (78.9) |
+| llama (IP) | W1 | 1.2 (4.7) | 1.2 (4.7) | 32.8 (133.9) | 5.9 (23.9) |
+| llama (IP) | W2 | 0.2 (8.3) | 0.2 (6.8) | 0.0 (0.0) | 0.0 (0.0) |
+
+¹ Killed arm (A7.5), batch 19; hidden width from the frozen model rule (its `summary.json` was never written).
+
+- **HNSW's graph costs about 128–140 bytes per live point** on every dataset where it is indexed. E1 and DLI-best
+  cost 4.7–7.0 bytes per point under W1 and 6.8–26 under W2 (fewer live points carry the same router).
+- **llama W2:** HNSW and S-LMI/4 show 0 because neither is ever indexed there (A9.6b).
+- **S-LMI/4 maintenance is dominated by its rebuilds:** 94–2,275 s per rebuild batch on the completed runs where it
+  indexes (llama W2, never indexed: 2 s), against at most 1.1 s for its other batches; E1, DLI-best and HNSW stay at
+  0.7–16.6 s per batch.
 
 ## 5. Plain-tail fractions (A9.6b)
 Share of the live set in Qdrant's unindexed plain segment after each batch, for the static-arm runs labelled
