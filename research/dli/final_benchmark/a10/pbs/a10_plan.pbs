@@ -1,0 +1,61 @@
+#!/bin/bash
+#PBS -N a10-plan
+#PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#
+# A10.1 plans (PREREGISTRATION.md A10.1): the primary plan of seed 20261201 for WL (W1 insert_only or W2 constant_r),
+# verified and copied unchanged, plus payload fields and filtered G1 sets on the TEST panel (a10/a10_plan.py).
+# Authorised by the author on 2026-12-02 ("... you can go on to the end monitoring jobs").
+#   qsub -v IN=<staged dir>,WL=W1 a10_plan.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}" "${WL:?}"
+case "$WL" in W1|W2) ;; *) echo "WL is W1 or W2"; exit 2 ;; esac
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A10="$ROOT/a10-20261202"
+BASE="$ROOT/final-benchmark-20261126/plans/$WL-20261201"
+CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
+PREFIX_BYTES=1536000000
+PREFIX_SHA=6e1c72378fee6a1018b7c131d9f171e51dd6e167d81e25d62116fb5a229b1df2
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+PLANDIR="$A10/plans/$WL"
+OUT="$A10/plan-jobs/a10-plan-$WL-$PBS_JOBID"
+mkdir -p "$A10/plan-jobs"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+trap 'rm -rf "$W"' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID commit=$EXPECTED_COMMIT wl=$WL"
+grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
+[[ -e "$PLANDIR" ]] && { echo "plan $PLANDIR already exists; plans are immutable"; exit 4; }
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+PY="$SISAP23_PYTHON_ENV/bin/python"
+"$PY" -c "import numpy; print('numpy', numpy.__version__)" | tee "$OUT/runtime.txt"
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W/data"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+HERE="$W/qdrant/research/dli/final_benchmark"
+"$PY" -I "$HERE/test_fb_plan.py" > "$OUT/python-tests.log"
+"$PY" -I "$HERE/a10/test_a10_plan.py" >> "$OUT/python-tests.log"
+head -c "$PREFIX_BYTES" "$CORPUS" > "$W/data/vectors.f16"
+echo "$PREFIX_SHA  $W/data/vectors.f16" | sha256sum -c -
+sha256sum "$BASE/plan.json" | tee "$OUT/base-plan.json.sha256"
+/usr/bin/time -v "$PY" -I "$HERE/a10/a10_plan.py" --base "$BASE" --corpus "$W/data/vectors.f16" --out "$W/plan" \
+    --base-set test > "$OUT/a10-plan.log" 2>&1
+mkdir -p "$A10/plans"
+cp -r "$W/plan" "$PLANDIR.tmp-$PBS_JOBID"
+"$PY" -I -c "
+import json,sys,hashlib,pathlib
+d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))['files']
+bad=[f for f,h in m.items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
+assert not bad, bad; print('plan copy verified:', len(m), 'files')" "$PLANDIR.tmp-$PBS_JOBID" | tee "$OUT/plan-check.txt"
+mv "$PLANDIR.tmp-$PBS_JOBID" "$PLANDIR"
+chmod -R a-w "$PLANDIR"
+sha256sum "$PLANDIR/plan.json" | tee "$OUT/plan.json.sha256"
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+echo "DONE $(date -u +%FT%TZ)"
