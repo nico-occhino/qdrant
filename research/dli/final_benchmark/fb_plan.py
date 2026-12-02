@@ -82,8 +82,11 @@ def stored_queries(q):
     return qdrant_cosine_preprocess(np.asarray(q, dtype=np.float32)).astype(np.float64)
 
 
-def stored_top_ties(corpus, live_rows, queries, eps=EPS, chunk=65_536):
+def stored_top_ties(corpus, live_rows, queries, eps=EPS, chunk=65_536, prestored=False):
     """Stored-gold top-K, rank-K score and eps tie set per query, over `live_rows`.
+
+    With `prestored`, `corpus` already holds `stored_rows` of every row (A10 planning computes them once);
+    the default recomputes them per chunk, as every earlier plan did.
 
     `live_rows` are 0-based corpus rows, and the returned ids are rows. A running per-query bound,
     max(current K-th best, chunk K-th best) - eps, never exceeds the final s30 - eps, so pruning below it
@@ -96,7 +99,7 @@ def stored_top_ties(corpus, live_rows, queries, eps=EPS, chunk=65_536):
     thr = np.full(nq, -np.inf)
     for lo in range(0, len(live_rows), chunk):
         rows = live_rows[lo: lo + chunk]
-        s = q @ stored_rows(corpus[rows]).astype(np.float64).T
+        s = q @ (corpus[rows] if prestored else stored_rows(corpus[rows])).astype(np.float64).T
         kk = min(K, s.shape[1])
         kth = -np.partition(-s, kk - 1, axis=1)[:, kk - 1] if s.shape[1] >= K else np.full(nq, -np.inf)
         bound = np.maximum(thr, kth) - eps
