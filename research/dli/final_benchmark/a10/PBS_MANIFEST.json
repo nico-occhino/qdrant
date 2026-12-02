@@ -97,6 +97,13 @@
    "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
    "walltime": "14:00:00",
    "status": "submitted"
+  },
+  {
+   "job": "26226878.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 re-smoke E1 + DLI-best (100K, validation panel, batches 0-4) after the filtered-route fix, with in-job gates",
+   "commit": "d3ba978b2",
+   "staging": "a10-20261202/in-d3ba978b28ff",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
