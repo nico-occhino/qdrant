@@ -89,12 +89,20 @@ impl QuerySet {
         assert_eq!(*off.last().unwrap() as usize, ids.len(), "{}: tie offsets/ids mismatch", self.label);
         let ties: Vec<HashSet<u64>> =
             off.windows(2).map(|w| ids[w[0] as usize..w[1] as usize].iter().copied().collect()).collect();
-        // A tie set holds the stored gold (not the source gold), so only its size is checked here.
+        // A tie set holds the stored gold (not the source gold), so only its size is checked here:
+        // at least k_eff ids (30, or fewer on an A10.1 filtered set with fewer live matches).
         for (i, t) in ties.iter().enumerate() {
-            assert!(t.len() >= TOP, "{}: query {i} tie set smaller than top-{TOP}", self.label);
+            let k = self.k_eff(i);
+            assert!(t.len() >= k, "{}: query {i} tie set smaller than k_eff {k}", self.label);
         }
         self.ties = Some(ties);
         self
+    }
+
+    /// Gold neighbours that exist: 30, or min(30, live matches) on an A10.1 filtered set, whose
+    /// gold is padded to 30 with id 0 (never a point id).
+    pub(super) fn k_eff(&self, query: usize) -> usize {
+        self.gold[query].iter().filter(|&&id| id != 0).count()
     }
 
     fn recall30_g1(&self, query: usize, returned: &[u64]) -> Option<usize> {
@@ -373,6 +381,59 @@ fn run_route_with(
     }
 }
 
+/// A10.1: one filtered query on the DLI members through the production filtered route
+/// (`route_pinned_filtered_traced`), with scorer work traced over every widening step.
+struct FilteredEvaluated {
+    hits: Vec<u64>,
+    posting_entries: usize,
+    unique_offsets: usize,
+    dead_offsets: usize,
+    original_scored: usize,
+    plain_scored: usize,
+    exact_scored: usize,
+    buckets_per_level: HashMap<usize, usize>,
+    elapsed_ns: u128,
+}
+
+fn run_route_filtered(
+    members: &[(usize, &Segment)],
+    query: &[f32],
+    arity: usize,
+    budget: usize,
+    policy: RoutingPolicy,
+    filter: &segment::types::Filter,
+) -> (FilteredEvaluated, crate::collection_manager::dli_native_route::FilteredRouteStats) {
+    let started = std::time::Instant::now();
+    let context = VectorQueryContext::default();
+    let mut trace = RouteTrace::default();
+    let (routed, stats) = crate::collection_manager::dli_native_route::route_pinned_filtered_traced(
+        members, query, arity, budget, &context, policy, filter, TOP, Some(&mut trace),
+    )
+    .unwrap();
+    let mut buckets_per_level = HashMap::new();
+    for b in &routed.plan.buckets {
+        *buckets_per_level.entry(b.level).or_insert(0) += 1;
+    }
+    let (posting_entries, unique_offsets, dead_offsets) =
+        (routed.posting_candidates, routed.unique_posting_offsets, routed.dead_posting_offsets);
+    let hits = match resolve_pinned_candidates(members, routed, TOP).unwrap() {
+        CandidateResolution::Resolved(hits) => hits.into_iter().map(|h| num(h.id)).collect(),
+        CandidateResolution::ExactFallback(reason) => panic!("frozen static topology must resolve: {reason:?}"),
+    };
+    let e = FilteredEvaluated {
+        hits,
+        posting_entries,
+        unique_offsets,
+        dead_offsets,
+        original_scored: trace.scoring.original_scored,
+        plain_scored: trace.scoring.plain_scored,
+        exact_scored: trace.scoring.filtered_exact_scored,
+        buckets_per_level,
+        elapsed_ns: started.elapsed().as_nanos(),
+    };
+    (e, stats)
+}
+
 fn run_proportional(
     members: &[(usize, &Segment)],
     query: &[f32],
@@ -541,8 +602,22 @@ pub(super) struct FrontierRun<'a> {
 
 pub(super) fn run_frontier(run: &FrontierRun) {
     let FrontierRun { segments_dir, output, sets, budgets, policy_filter, query_cap, .. } = *run;
-    // The DLI work frontier is not yet wired for A10.1 filters; refuse rather than run unfiltered.
-    assert!(sets.iter().all(|s| s.filter.is_none()), "run_frontier: filtered sets are not supported yet");
+    // A10.1 filtered sets run the native policies only: the offline controls (`proportional`,
+    // `calibrated`, `static_flat`) have no filtered path, so asking for them is refused.
+    if sets.iter().any(|s| s.filter.is_some()) {
+        let names: Vec<&str> = policies()
+            .into_iter()
+            .filter(|(name, _)| policy_filter.is_none_or(|f| f.contains(*name)))
+            .map(|(name, _)| name)
+            .collect();
+        assert!(
+            policy_filter.is_some()
+                && policies().iter().all(|(n, p)| p.is_some() || !names.contains(n))
+                && !policy_filter.unwrap().contains("calibrated")
+                && !policy_filter.unwrap().contains("static_flat"),
+            "run_frontier: filtered sets need an explicit list of native policies, got {names:?}"
+        );
+    }
     let budgets = budgets.to_vec();
     assert!(!output.join("rows.jsonl").exists(), "refusing to overwrite");
     fs_err::create_dir_all(output).unwrap();
@@ -610,6 +685,34 @@ pub(super) fn run_frontier(run: &FrontierRun) {
 
     for set in sets {
         for (qi, (query, gold)) in set.queries.iter().zip(&set.gold).enumerate().take(query_cap) {
+            // A10.1: filtered sets take the filtered route; reference costs and miss attribution are
+            // defined for unfiltered gold only and are not computed.
+            if let Some(filter) = &set.filter {
+                for &budget in &budgets {
+                    for (name, policy) in policies()
+                        .into_iter()
+                        .filter(|(name, _)| policy_filter.is_none_or(|f| f.contains(*name)))
+                    {
+                        let policy = policy.expect("checked above: native policies only");
+                        let (e, stats) = run_route_filtered(&members, query, arity, budget, policy, filter);
+                        let recall = |k: usize| gold[..k].iter().filter(|id| e.hits[..k.min(e.hits.len())].contains(id)).count();
+                        let row = serde_json::json!({
+                            "set": set.label, "query": qi, "policy": name, "budget": budget, "filtered": true,
+                            "k_eff": set.k_eff(qi), "recall10": recall(10), "recall30": recall(30),
+                            "recall30_g1": set.recall30_g1(qi, &e.hits),
+                            "posting_entries": e.posting_entries, "unique_offsets": e.unique_offsets, "dead_offsets": e.dead_offsets,
+                            "original_scored": e.original_scored, "plain_scored": e.plain_scored,
+                            "filtered_exact_scored": e.exact_scored,
+                            "scored_total": e.original_scored + e.plain_scored + e.exact_scored,
+                            "buckets_per_level": e.buckets_per_level,
+                            "filtered_route": stats,
+                            "elapsed_ns": e.elapsed_ns,
+                        });
+                        writeln!(rows, "{row}").unwrap();
+                    }
+                }
+                continue;
+            }
             let owners: Vec<Owner> = gold.iter().map(|id| locate(&members, &index, *id)).collect();
             let rankings: Vec<Option<Vec<usize>>> = members
                 .iter()
@@ -750,7 +853,7 @@ pub(super) fn run_frontier(run: &FrontierRun) {
                 }
                 let row = serde_json::json!({
                     "set": set.label, "query": qi, "policy": name, "budget": budget,
-                    "recall10": recall(10), "recall30": recall(30),
+                    "k_eff": set.k_eff(qi), "recall10": recall(10), "recall30": recall(30),
                     "recall30_g1": set.recall30_g1(qi, &e.hits),
                     "posting_entries": e.posting_entries, "unique_offsets": e.unique_offsets, "dead_offsets": e.dead_offsets,
                     "original_scored": e.original_scored, "plain_scored": e.plain_scored,
@@ -1094,7 +1197,7 @@ pub(super) fn run_hnsw_frontier(segments_dir: &Path, output: &Path, sets: &[Quer
                 let recall = |k: usize| gold[..k].iter().filter(|id| ids[..k.min(ids.len())].contains(id)).count();
                 let row = serde_json::json!({
                     "set": set.label, "query": qi, "policy": if exact { "hnsw_exact" } else { "hnsw_ef" }, "budget": ef,
-                    "recall10": recall(10), "recall30": recall(30),
+                    "k_eff": set.k_eff(qi), "recall10": recall(10), "recall30": recall(30),
                     "recall30_g1": set.recall30_g1(qi, &ids),
                     "original_scored": graph_scored, "plain_scored": plain_scored,
                     "scored_total": graph_scored + plain_scored, "filtered": set.filter.is_some(),
@@ -1344,7 +1447,7 @@ pub(super) fn run_static_frontier(
                 let recall = |k: usize| gold[..k].iter().filter(|id| ids[..k.min(ids.len())].contains(id)).count();
                 let row = serde_json::json!({
                     "set": set.label, "query": qi, "policy": "static_nprobe", "budget": nprobe,
-                    "recall10": recall(10), "recall30": recall(30),
+                    "k_eff": set.k_eff(qi), "recall10": recall(10), "recall30": recall(30),
                     "recall30_g1": set.recall30_g1(qi, &ids),
                     "posting_entries": raw, "unique_offsets": unique, "dead_offsets": dead,
                     "original_scored": learned_scored, "plain_scored": plain_scored,
@@ -1508,4 +1611,24 @@ fn static_filtered_segment_plans_and_counts() {
     let plain = static_filtered_segment(&src, &query, &filter_of(&[2, 5, 7]), 1, &context, true);
     assert_eq!(plain.plain_scored, 3);
     assert_eq!(ids_of(&src, &plain), HashSet::from([2, 5, 7]));
+}
+
+/// A10.1 filtered gold is padded to 30 with id 0: k_eff counts the real neighbours, padding never
+/// matches a returned id, and a tie set only needs k_eff ids.
+#[test]
+fn filtered_gold_padding_sets_k_eff() {
+    let dir = tempfile::tempdir().unwrap();
+    let gold: Vec<u64> = (1..=12).chain(std::iter::repeat_n(0, 18)).collect();
+    let write = |name: &str, v: &[u64]| {
+        let p = dir.path().join(name);
+        fs_err::write(&p, v.iter().flat_map(|x| x.to_le_bytes()).collect::<Vec<u8>>()).unwrap();
+        p
+    };
+    let tie: Vec<u64> = (1..=12).collect();
+    let (t, o) = (write("f.tie.u64", &tie), write("f.tie_off.u64", &[0, 12]));
+    let set = QuerySet { label: "f".into(), queries: vec![vec![0.0; 768]], gold: vec![gold], ties: None, filter: None }
+        .with_ties(&t, &o);
+    assert_eq!(set.k_eff(0), 12);
+    let returned: Vec<u64> = (1..=12).chain(100..118).collect();
+    assert_eq!(set.recall30_g1(0, &returned), Some(12));
 }
