@@ -81,60 +81,89 @@ it, it is copied into `PREREGISTRATION.md` as A10, as A9 was.
   harness, not just the index. B is therefore measured first, and the budgets are set from it before any A10
   evaluation data.
 
-## A10.3 Distributed scale (D)
-- **The question.** How do work, latency and maintenance change when the same data are split over S shards, each
-  with its own index, with queries fanned out and merged?
-- **The setup.** One Qdrant collection with `shard_number` S ∈ {1, 2, 4, 8} local shards in one process on one
-  node.
-  - Points are placed by Qdrant's own hash.
-  - Each shard runs its own E1/DLI-best hierarchy (or HNSW, or S-LMI/4).
-  - **What is excluded:** network cost and replication. A real multi-node cluster is out of reach before the freeze
-    (Qdrant cluster mode needs Raft and peer networking between PBS nodes), and this is stated as a limit.
-- **Workload:** W1, 1 + 20 batches.
-- **The metric.** W@0.90 under G1, where work is the sum over shards. Also: latency of the fanned-out query,
-  maintenance seconds per batch (as §4) and per-shard maintenance.
-- **Estimands,** per S ∈ {2, 4, 8} against S = 1 for the same arm (Family D, §5.2 rule, work and latency):
+## A10.3 Distributed scale (D): a real multi-node cluster, behind a feasibility gate
+- **The question.** How do work, latency and maintenance change when the same data are split over S shards on S
+  nodes, each shard with its own index, with queries fanned out over the network and merged?
+- **The design (author's choice, 2026-12-02): a real Qdrant cluster.**
+  - Qdrant runs in distributed mode (Raft, peer-to-peer gRPC) on S PBS nodes of one multi-node job.
+  - The collection has S shards, one per node, with points placed by Qdrant's hash. Each shard runs its own
+    E1/DLI-best hierarchy (or HNSW).
+  - S ∈ {1, 2, 4}. S = 8 is added only if the gate below passes by 14 December with time to spare.
+  - Queries are sent to one node, which fans out to the others.
+- **What this needs, none of which exists today.** The DLI is reachable only from the in-process test harness:
+  1. **The server build:** the `qdrant` binary built with the research features (`dli-research`, `lmi-training`).
+  2. **Enabling DLI in a running server:** the coordinator is activated only by test code today
+     (`FINAL_IMPLEMENTATION_STATUS.md`). A10 adds a research-only collection setting that enables it at
+     collection creation.
+  3. **The budget through the API:** a research field in `SearchParams` carrying the DLI budget and policy,
+     passed through REST and through the internal gRPC that forwards a search to remote shards.
+  4. **The client driver:** a Python driver that replays the plan's batches over REST, queries at each budget and
+     writes the same `rows.jsonl` / `timed_rows.jsonl` as the harness. Work is the sum of the per-shard counters
+     returned in a research response field.
+  5. **Lifecycle:** no shard transfer or replication. Each shard is created on its node and stays there, so the
+     unproven close/reopen recovery is not on the path.
+- **The feasibility gate, frozen now.** By **14 December 2026**:
+  - a 2-node PBS job runs the research server;
+  - it creates a 2-shard DLI collection;
+  - it ingests the 100K smoke plan;
+  - at the exhaustive budget, its recall equals the in-process harness's on the same plan (G1 known answer 1.0);
+  - its summed work counter matches the in-process 2-shard total on the same queries.
+- **If the gate fails, or is not met by 14 December:** A10.3 falls back to the frozen local-shard design (below),
+  and the failure and its cause are reported. No further multi-node attempt is made before the freeze.
+- **Fallback, local shards on one node.** The in-process harness with `shard_number` S ∈ {1, 2, 4, 8} in one
+  process. Network cost is excluded, and this is stated as a limit.
+- **Workload, either way:** W1, 1 + 20 batches, primary plan stream.
+- **The metric.** W@0.90 under G1, with work summed over shards. Also: end-to-end latency at the client (multi-node)
+  or the fan-out latency (local), and maintenance seconds per batch, per shard and in total.
+- **Estimands,** per S > 1 against S = 1 for the same arm, in Family D with the §5.2 rule on work and latency:
   - R(arm at S, arm at 1) for DLI-best and HNSW;
   - also R(DLI-best, HNSW) at each S.
-  - **Family size, fixed now:** 3 S × (2 + 1) × 2 metrics = 18.
-- **Engineering:**
-  - `shard_number` as a harness parameter;
-  - check that the per-task work counter sums across shard tasks, and that per-shard DLI maintenance publishes
-    independently (`FINAL_IMPLEMENTATION_STATUS.md` lists a passing shard-optimizer suite);
-  - a 2-shard smoke run on 100K points.
-- **Jobs:** 2 arms × 3 S = 6, plus S-LMI/4 at S = 4 as a descriptive point: 7. S = 1 is the primary W1 run, which
-  is reused rather than rerun, because the code, plan and seed are the same.
-  - **The cross-node caveat:** if A10 code changes the binary, S = 1 is rerun too (2 jobs), so that every S runs
-    the same binary.
+  - **Family size, fixed now:** 3 values of S > 1 × (2 + 1) × 2 metrics = 18, whichever design runs. S = 8 cells
+    that are not run are reported as not run.
+  - **S = 1 runs under the same design** (the same server and driver, or the same harness build), never borrowed
+    from the primary.
+- **Jobs:** multi-node, (DLI-best, HNSW) × S ∈ {1, 2, 4} = 6 jobs of 1–4 nodes; local fallback, 2 × 4 = 8 jobs.
+  - **Node requests:** multi-node jobs request whole nodes of the same type (`cpu_vendor` fixed), so node speed does
+    not differ within a job.
 
 ## A10.4 Gates, analysis and agreement
 - **Gates** as §6 per job, plus the A10.1 filtered known answer.
 - **Analysis.** `analyze_final.py` unchanged, with the new families added as A9 did.
 - **Agreement.** The two-analyzer agreement (A9.6d) applies again before any A10 result is reported.
 
-## A10.5 Timeline and the freeze (decision needed)
+## A10.5 Timeline (author's decision, 2026-12-02: the results freeze moves to about 10 January 2027)
 
-| Step | Estimate |
-|---|---|
-| Engineering: filtered budget path (A10.1, item 1), payload, filtered gold, sharding parameter, reopen evaluation | 5–7 days |
-| Smoke runs (100K): F, M and D | 1–2 days |
-| Jobs: F 8 (some split), M 12, D 7–9 | 3–4 days of wall time |
-| Analysis and agreement | 2 days |
-| **Total** | **11–15 days**, so 13–17 December at the earliest |
+| Step | Estimate | Target |
+|---|---|---|
+| Engineering: filtered budget path, payload, filtered gold, reopen evaluation | 5–7 days | 9 Dec |
+| Multi-node engineering and its feasibility gate (A10.3, in parallel) | 7–10 days | gate by 14 Dec |
+| Smoke runs (100K): F, M and D | 1–2 days | 11–15 Dec |
+| Jobs: F 8 (some split), M 12, D 6–8 | 3–5 days of wall time | by 22 Dec |
+| Analysis and agreement | 2–3 days | by 31 Dec |
+| Slack: a failed gate, a second smoke run, the holidays | about 10 days | **freeze about 10 Jan** |
 
-- **The problem.** This ends at the 20 December freeze with no slack for a failed gate or a second smoke run.
-- **Options:**
-  - **(a)** Move the results freeze to about 10 January 2027. The thesis is due 10 March; that leaves 8 weeks to
-    write.
-  - **(b)** Keep 20 December and run A10 in priority order F, D, M; whatever is not complete is reported as
-    not run.
-  - **(c)** Keep 20 December and cut scope now: F on W1 only, D without S = 8, M at one budget.
+- **What still holds the old date:** the A9 descriptive items and Codex's review of the A9 document. They are
+  independent of A10 and finish before 20 December.
 
-## A10.6 Decisions for the author before the freeze
-1. **The freeze date:** (a), (b) or (c) above.
-2. **The corpus:** the primary's LAION 1M (recommended), or also an A9 dataset.
-3. **The 96 GB exception** for the memory-budget evaluation jobs only.
-4. **Distribution:** local shards on one node (recommended, with the stated limit), or an attempt at a real
-   multi-node cluster (adds an estimated 1 week and is not certain to work on PBS).
-5. **A correlated filter family** (filters aligned with the vector clusters, like the 2026-11-19 `slab` family):
-   exploratory addition, or not run.
+## A10.6 Decisions taken by the author (2026-12-02)
+1. **Freeze:** moved to about 10 January 2027.
+2. **The 96 GB exception:** granted for the memory-budget evaluation jobs only (A10.2); build jobs and all other
+   jobs keep 96 GB.
+3. **Distribution:** a real multi-node cluster, behind the A10.3 feasibility gate with its local-shard fallback.
+4. **Correlated filters:** added as an exploratory family (below), with no decisions.
+5. **The corpus:** the primary's LAION 1M (recommended; the author raised no objection).
+
+### Correlated filter family (exploratory)
+- **The definition.** r_c = the point's k-means cluster (k = 100, spherical, seed 20261211, fitted on batch 0) mapped
+  to a rank in a fixed random order of the clusters. Selectivity s keeps the clusters of lowest rank whose sizes
+  sum to about s of the corpus.
+- **Why exploratory.** The filtered set is then aligned with the routing, which is the realistic case for
+  category filters. It was not part of any frozen hypothesis, and the 2026-11-19 study also kept its correlated
+  family exploratory.
+- **Scope:** s ∈ {0.1, 0.01}, W1 only, every A10.1 arm, inside the same jobs (one more evaluation pass).
+- **Reporting:** descriptive only, R with 95% CIs, never a decision.
+
+## Still open before the freeze of A10
+- **The exact s grid and k_eff rule** for s = 0.003 under W2 (about 300 matches at 100K live points): kept, or cut
+  if a smoke run shows fewer than 30 matches in any batch.
+- **The B measurement** for A10.2, which sets the budgets before any evaluation job.
