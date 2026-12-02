@@ -1,0 +1,117 @@
+"""A10.1 gates for one filtered run (PREREGISTRATION.md A10.1 item 4 and A10.4: "Gates as §6 per job, plus the
+A10.1 filtered known answer").
+
+    a10_gates.py --run RUN_DIR --plan PLAN_JSON --workload W1 --arm E1|DLI-best|S-LMI4|HNSW --sets a,b,... --out G.json
+
+The primary gates (`analyze_final.gates`) run unchanged, on rows loaded by `load_rows_keff`: G1 recall of a query is
+recall30_g1 / k_eff (A10.1: k_eff = min(30, live matches)), and a batch whose filter has no live match (k_eff = 0)
+carries no recall and is left out of the recall-based gates. Added:
+  * completeness over every evaluated (batch, set): rows for every query and knob, k_eff in the rows = the plan's;
+  * the filtered known answer at the exhaustive knob, per batch and set, recall = 1 for every query (k_eff > 0);
+  * payload indexes: every recorded segment lists both `r` and `rc` as indexed.
+"""
+import argparse
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import analyze_final as A  # noqa: E402
+
+GATE_ARM = {"S-LMI4": "S-LMI"}
+
+
+def load_rows_keff(run_dir, name, policy, panel):
+    """As analyze_final.load_rows, with recall = recall30_g1 / k_eff; batches with k_eff = 0 are dropped."""
+    out = {}
+    for f in sorted(Path(run_dir).glob(f"batch_*/{name}")):
+        t = int(f.parent.name.split("_")[1])
+        cells = defaultdict(dict)
+        for line in open(f):
+            r = json.loads(line)
+            if r["policy"] == policy and r["set"] == panel:
+                cells[r["budget"]][r["query"]] = r
+        if not cells:
+            continue
+        budgets = sorted(cells)
+        queries = sorted(cells[budgets[0]])
+        for b in budgets:
+            assert sorted(cells[b]) == queries, (f, b, "incomplete query set")
+        keff = {cells[b][q].get("k_eff", A.K) for b in budgets for q in queries}
+        assert len(keff) == 1, (f, panel, "k_eff differs within a batch", keff)
+        k = keff.pop()
+        if k == 0:
+            continue
+        g1 = np.array([[cells[b][q]["recall30_g1"] for b in budgets] for q in queries], dtype=float)
+        out[t] = {"budgets": budgets, "recall": g1 / k, "k_eff": k,
+                  "work": np.array([[cells[b][q].get("scored_total", np.nan) for b in budgets] for q in queries],
+                                   dtype=float),
+                  "latency": np.array([[cells[b][q].get("elapsed_ns", np.nan) for b in budgets] for q in queries],
+                                      dtype=float)}
+    return out
+
+
+def gates(run_dir, plan_path, workload, arm, sets):
+    plan = json.loads(Path(plan_path).read_text())
+    A.load_rows = load_rows_keff  # the primary gates read rows through this module-level name
+    g = A.gates({"workload": workload, "seed": plan["seed"], "arm": GATE_ARM.get(arm, arm), "dir": str(run_dir),
+                 "plan": str(plan_path)}, sets)
+    policy = A.ARM_POLICY[GATE_ARM.get(arm, arm)]
+    missing, keff_bad, known_fail, known_checked = [], 0, 0, 0
+    for meta in plan["batches"]:
+        b = meta["index"]
+        f = Path(run_dir) / f"batch_{b:02d}" / "rows.jsonl"
+        got = defaultdict(dict)
+        if f.exists():
+            for line in open(f):
+                r = json.loads(line)
+                if r["set"] in sets:
+                    got[(r["set"], r["policy"], r["budget"])][r["query"]] = r
+        for s in sets:
+            e = meta["sets"][s]
+            keys = [k for k in got if k[0] == s and k[1] == policy]
+            if not keys or any(len(got[k]) != e["n"] for k in keys):
+                missing.append([b, s])
+                continue
+            keff_bad += sum(r["k_eff"] != e["k_eff"] for k in keys for r in got[k].values())
+            ex = [k for k in got if k[0] == s and k[1] == "hnsw_exact"] if arm == "HNSW" else [max(keys, key=lambda k: k[2])]
+            for k in ex:
+                for r in got[k].values():
+                    known_checked += 1
+                    known_fail += int(r["recall30_g1"] != e["k_eff"])
+    unindexed = 0
+    for rec in (json.loads(x) for x in open(Path(run_dir) / "batches.jsonl")):
+        unindexed += sum(not {"r", "rc"} <= set(s.get("indexed_payload", [])) for s in rec["segments"])
+    g["completeness"] = not missing and g["ledger"]
+    g["a10_missing_batch_sets"] = missing
+    g["a10_k_eff_consistent"] = keff_bad == 0
+    g["a10_known_answer_checked"] = known_checked
+    g["a10_known_answer"] = known_checked > 0 and known_fail == 0
+    g["a10_known_answer_failures"] = known_fail
+    g["a10_payload_indexed"] = unindexed == 0
+    g["a10_unindexed_segment_records"] = unindexed
+    g["pass"] = all(v for k, v in g.items() if isinstance(v, bool) and k != "pass")
+    return g
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--run", required=True)
+    p.add_argument("--plan", required=True)
+    p.add_argument("--workload", required=True)
+    p.add_argument("--arm", required=True)
+    p.add_argument("--sets", required=True)
+    p.add_argument("--out", required=True)
+    a = p.parse_args()
+    g = gates(a.run, a.plan, a.workload, a.arm, a.sets.split(","))
+    Path(a.out).write_text(json.dumps(g, indent=1))
+    print(json.dumps({k: v for k, v in g.items() if not isinstance(v, list)}))
+    sys.exit(0 if g["pass"] else 1)
+
+
+if __name__ == "__main__":
+    main()
