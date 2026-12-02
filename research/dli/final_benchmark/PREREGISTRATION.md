@@ -1304,9 +1304,11 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
 - **Family sizes.** F-A has 11 estimands instead of 12, F-B 44 instead of 48 (W2 loses one s for each comparison).
   Multiplicity corrections use these sizes.
 
-#### A10.8 DRAFT (2026-12-02, not frozen): the monotone-work gate under a filter
-- **Status.** Drafted at the author's request on 2026-12-02. It is frozen only by the author, and before any A10
-  test-panel result is read. Until then, the A10 jobs run the §6.6 gate unchanged and report its outcome.
+#### A10.8 The monotone-work gate under a filter (FROZEN by the author, 2026-12-02)
+- **Status.** Drafted at the author's request and frozen by the author on 2026-12-02 ("freeze A10.8"), before any
+  A10 test-panel row was read. Jobs already running (HNSW 26226683-85, S-LMI4 26226699-702) evaluate the §6.6
+  gate unchanged inside the job; for the A10 analysis, every A10 run's gates are re-evaluated with this rule
+  (`a10_gates.py`) on the kept rows.
 - **Why.** Under a filter, every learned arm has two physical plans, and the cost-based choice between them moves
   with the knob:
   - **Plan switch.** A learned member (DLI) or the segment (S-LMI) takes the exact plan once the estimated matches
