@@ -88,6 +88,9 @@ def test_end_to_end():
                             "--rows", str(n), "--scenario", scenario, "--seed", "11", "--batches", "3",
                             "--out", str(base), "--query-floor", str(n), "--test-queries", "12",
                             "--val-queries", "6", "--calib-queries", "4"], check=True, capture_output=True)
+            # Published plans are read-only, files and directories (fb.pbs: chmod -R a-w).
+            for f in sorted(base.rglob("*"), reverse=True) + [base]:
+                f.chmod(0o555 if f.is_dir() else 0o444)
             out = tmp / f"a10-{scenario}"
             A.main(["--base", str(base), "--corpus", str(tmp / "c.f16"), "--out", str(out), "--base-set", "val"])
             bplan = json.loads((base / "plan.json").read_text())

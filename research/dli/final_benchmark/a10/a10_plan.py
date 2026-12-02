@@ -118,9 +118,10 @@ def main(argv=None):
     base = verify_plan(a.base)
     base_sha = F.P.sha256_file(a.base / "plan.json")
     shutil.copytree(a.base, a.out)
+    # Published base plans are read-only (files and directories); the copy must be writable.
+    a.out.chmod(0o755)
     for f in a.out.rglob("*"):
-        if f.is_file():
-            f.chmod(0o644)
+        f.chmod(0o755 if f.is_dir() else 0o644)
     n = base["rows"]
     mm = np.memmap(a.corpus, dtype="<f2", mode="r")
     assert mm.size % F.DIM == 0 and mm.size // F.DIM >= n
