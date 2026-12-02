@@ -61,12 +61,49 @@
    "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
    "walltime": "08:00:00",
    "status": "submitted"
+  },
+  {
+   "job": "26226699.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F S-LMI4 W1 g1",
+   "commit": "bdf1ab3f3",
+   "staging": "a10-20261202/in-bdf1ab3f3717",
+   "sets": "test_ind_1",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26226700.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F S-LMI4 W1 g2",
+   "commit": "bdf1ab3f3",
+   "staging": "a10-20261202/in-bdf1ab3f3717",
+   "sets": "test_ind_0.3,test_ind_0.1,test_cor_0.1",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26226701.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F S-LMI4 W1 g3",
+   "commit": "bdf1ab3f3",
+   "staging": "a10-20261202/in-bdf1ab3f3717",
+   "sets": "test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.01",
+   "walltime": "24:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26226702.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F S-LMI4 W2 all",
+   "commit": "bdf1ab3f3",
+   "staging": "a10-20261202/in-bdf1ab3f3717",
+   "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
+   "walltime": "14:00:00",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
   "date": "2026-12-02",
   "what": "a10_gates.py (commit bdf1ab3f3) on the 8 smoke runs, plans cut to the 5 run batches",
   "result": "W2: all 4 arms pass. W1: timed_matches_work fails for every arm, only in the k_eff = 26 cell (val_ind_0.003, batch 0): timed rows carry no k_eff (fixed in 6ccad8f19; cannot occur on the 1M plans, where every k_eff is 30). monotone_work fails for E1, DLI-best (filtered DLI widening re-scores the exact-plan members every round) and S-LMI4 (one drop beyond the A3 tolerance); HNSW passes.",
-  "action": "HNSW submitted; learned arms held until the filtered-route widening is fixed and re-smoked"
+  "action": "HNSW and S-LMI4 submitted; E1 and DLI-best held until the filtered DLI route re-scoring defect is fixed and re-smoked",
+  "s_lmi_note": "S-LMI4 monotone failure (W1 val_ind_0.003 batch 4, nprobe 32 -> 64) is Qdrant's static-LMI break-even plan switch: at nprobe <= 32 the routed plan widens (up to 13 times) and scores ~94-148 survivors; at 64 the exact plan scores the 64-75 matches. Production code path, not a harness defect; the frozen work metric is kept. Submitted unchanged; any monotone-gate failure is reported for the author's decision."
  }
 }
