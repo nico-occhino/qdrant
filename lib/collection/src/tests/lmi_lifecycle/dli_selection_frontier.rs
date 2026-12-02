@@ -67,9 +67,18 @@ pub(super) struct QuerySet {
     /// stored-representation score is within eps of the stored-gold rank-30 score. `None` for
     /// plans without stored gold; rows then carry `recall30_g1: null`.
     pub(super) ties: Option<Vec<HashSet<u64>>>,
+    /// A10.1 filtered sets: every query of the set carries this payload filter, and `gold` / `ties`
+    /// are over the live points that match it. `None` for every unfiltered set.
+    pub(super) filter: Option<segment::types::Filter>,
 }
 
 impl QuerySet {
+    /// Marks the set as filtered (A10.1): each arm searches with `filter`.
+    pub(super) fn with_filter(mut self, filter: segment::types::Filter) -> Self {
+        self.filter = Some(filter);
+        self
+    }
+
     /// Attaches the planner's CSR tie sets (`<set>.tie.u64`, `<set>.tie_off.u64`, n + 1 offsets).
     pub(super) fn with_ties(mut self, tie: &Path, offsets: &Path) -> Self {
         let read_u64 = |p: &Path| -> Vec<u64> {
@@ -119,6 +128,7 @@ pub(super) fn read_set(label: &str, queries: &Path, gold: &Path) -> QuerySet {
         queries,
         gold,
         ties: None,
+        filter: None,
     }
 }
 
@@ -531,6 +541,8 @@ pub(super) struct FrontierRun<'a> {
 
 pub(super) fn run_frontier(run: &FrontierRun) {
     let FrontierRun { segments_dir, output, sets, budgets, policy_filter, query_cap, .. } = *run;
+    // The DLI work frontier is not yet wired for A10.1 filters; refuse rather than run unfiltered.
+    assert!(sets.iter().all(|s| s.filter.is_none()), "run_frontier: filtered sets are not supported yet");
     let budgets = budgets.to_vec();
     assert!(!output.join("rows.jsonl").exists(), "refusing to overwrite");
     fs_err::create_dir_all(output).unwrap();
@@ -816,10 +828,19 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
         TimedSystem::Static => vec![("static_nprobe".into(), None)],
         TimedSystem::Hnsw => vec![("hnsw_ef".into(), None)],
     };
-    let search = |query: &[f32], policy: Option<RoutingPolicy>, knob: usize| -> Vec<u64> {
+    let search = |query: &[f32], policy: Option<RoutingPolicy>, knob: usize, filter: Option<&segment::types::Filter>| -> Vec<u64> {
         match system {
             TimedSystem::Dli { .. } => {
-                let routed = route_pinned_traced(&members, query, arity, knob, &context, policy.unwrap(), TOP, None, None).unwrap();
+                let routed = match filter {
+                    None => route_pinned_traced(&members, query, arity, knob, &context, policy.unwrap(), TOP, None, None).unwrap(),
+                    Some(filter) => {
+                        crate::collection_manager::dli_native_route::route_pinned_filtered_traced(
+                            &members, query, arity, knob, &context, policy.unwrap(), filter, TOP, None,
+                        )
+                        .unwrap()
+                        .0
+                    }
+                };
                 match resolve_pinned_candidates(&members, routed, TOP).unwrap() {
                     CandidateResolution::Resolved(hits) => hits.into_iter().map(|h| num(h.id)).collect(),
                     CandidateResolution::ExactFallback(reason) => panic!("frozen topology must resolve: {reason:?}"),
@@ -830,6 +851,12 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
                 let routed = QueryVector::Nearest(VectorInternal::Dense(distance().preprocess_vector::<f32>(query.to_vec())));
                 let mut hits: Vec<(f32, u64)> = Vec::new();
                 for (_, segment) in &members {
+                    if let (Some(filter), TimedSystem::Static) = (filter, system) {
+                        let f = static_filtered_segment(segment, &original, filter, knob, &context, false);
+                        let tracker = segment.id_tracker.borrow();
+                        hits.extend(f.hits.into_iter().map(|h| (h.score, num(tracker.external_id(h.idx).expect("live offset")))));
+                        continue;
+                    }
                     let data = &segment.vector_data[DEFAULT_VECTOR_NAME];
                     let index = data.vector_index.borrow();
                     let state = match (&*index, system) {
@@ -855,7 +882,7 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
                         drop(index);
                         let params = SearchParams { hnsw_ef: Some(knob), ..Default::default() };
                         let found = segment
-                            .search(DEFAULT_VECTOR_NAME, &original, &WithPayload::from(false), &WithVector::Bool(false), None, TOP, Some(&params))
+                            .search(DEFAULT_VECTOR_NAME, &original, &WithPayload::from(false), &WithVector::Bool(false), filter, TOP, Some(&params))
                             .unwrap();
                         hits.extend(found.into_iter().map(|p| (p.score, num(p.id))));
                     }
@@ -870,7 +897,7 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
         for query in set.queries.iter().take(query_cap) {
             for (_, policy) in &labels {
                 for &knob in knobs {
-                    std::hint::black_box(search(query, *policy, knob));
+                    std::hint::black_box(search(query, *policy, knob, set.filter.as_ref()));
                 }
             }
         }
@@ -881,7 +908,7 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
             for (name, policy) in &labels {
                 for &knob in knobs {
                     let started = std::time::Instant::now();
-                    let ids = std::hint::black_box(search(query, *policy, knob));
+                    let ids = std::hint::black_box(search(query, *policy, knob, set.filter.as_ref()));
                     let elapsed_ns = started.elapsed().as_nanos();
                     let recall30 = gold[..TOP].iter().filter(|id| ids.contains(id)).count();
                     let row = serde_json::json!({"set": set.label, "query": qi, "policy": name, "budget": knob,
@@ -1049,8 +1076,9 @@ pub(super) fn run_hnsw_frontier(segments_dir: &Path, output: &Path, sets: &[Quer
                 let mut hits: Vec<(f32, u64)> = Vec::new();
                 for segment in &loaded {
                     let guard = TaskScoringProfileGuard::begin();
+                    // A10.1: Qdrant's own filtered search (payload-index plan switch, filterable HNSW).
                     let found = segment
-                        .search(DEFAULT_VECTOR_NAME, &original, &WithPayload::from(false), &WithVector::Bool(false), None, TOP, Some(&params))
+                        .search(DEFAULT_VECTOR_NAME, &original, &WithPayload::from(false), &WithVector::Bool(false), set.filter.as_ref(), TOP, Some(&params))
                         .unwrap();
                     let scored = scoring_task_success_snapshot() as usize;
                     drop(guard);
@@ -1069,7 +1097,7 @@ pub(super) fn run_hnsw_frontier(segments_dir: &Path, output: &Path, sets: &[Quer
                     "recall10": recall(10), "recall30": recall(30),
                     "recall30_g1": set.recall30_g1(qi, &ids),
                     "original_scored": graph_scored, "plain_scored": plain_scored,
-                    "scored_total": graph_scored + plain_scored,
+                    "scored_total": graph_scored + plain_scored, "filtered": set.filter.is_some(),
                     "elapsed_ns": started.elapsed().as_nanos(),
                 });
                 writeln!(rows, "{row}").unwrap();
@@ -1077,6 +1105,94 @@ pub(super) fn run_hnsw_frontier(segments_dir: &Path, output: &Path, sets: &[Quer
         }
         println!("HNSW_FRONTIER_SET_DONE set={} queries={}", set.label, set.queries.len());
     }
+}
+
+/// What one filtered static-arm segment search did (A10.1).
+#[derive(Default)]
+pub(super) struct SegmentFiltered {
+    pub(super) hits: Vec<common::types::ScoredPointOffset>,
+    /// Routed plan: scored surviving candidates, summed over its widening steps.
+    pub(super) routed_scored: usize,
+    /// Exact plan of a learned segment: every matching point scored (Plain filtered path).
+    pub(super) exact_scored: usize,
+    /// Plain (unindexed) segment: its matching points, all scored.
+    pub(super) plain_scored: usize,
+    pub(super) raw: usize,
+    pub(super) unique: usize,
+    pub(super) surviving: usize,
+    pub(super) widened: usize,
+    pub(super) exact_plan: bool,
+}
+
+/// Static LMI under a filter (A10.1, S-LMI/4 arm): the learned segment's own filtered search with
+/// its starting probe width taken from the request (`FilterProbePolicy::FixedProbe { nprobe }`):
+/// the break-even rule at that probe volume chooses exact or routed, and the routed plan widens
+/// by doubling until `min(top, live)` hits. A Plain segment scores every live point that matches.
+/// With `count`, exact-plan work is read from the per-task scorer counter (counters off for the
+/// timed replay).
+pub(super) fn static_filtered_segment(
+    segment: &Segment,
+    original: &segment::data_types::vectors::QueryVector,
+    filter: &segment::types::Filter,
+    nprobe: usize,
+    context: &VectorQueryContext,
+    count: bool,
+) -> SegmentFiltered {
+    use segment::index::candidate_scoring::score_candidates_quantized_profiled;
+    use segment::index::hnsw_index::point_scorer::{TaskScoringProfileGuard, scoring_task_success_snapshot};
+    use segment::index::lmi_index::filtered::{FilterProbePolicy, FilteredSearchMode};
+    use segment::vector_storage::VectorStorageRead as _;
+    let data = &segment.vector_data[DEFAULT_VECTOR_NAME];
+    let index = data.vector_index.borrow();
+    let mut out = SegmentFiltered::default();
+    if let VectorIndexEnum::Lmi(lmi) = &*index
+        && lmi.routing_state().is_some()
+    {
+        let guard = count.then(TaskScoringProfileGuard::begin);
+        let mode = FilteredSearchMode::Policy(FilterProbePolicy::FixedProbe { nprobe });
+        let (hits, record) = lmi.filtered_search_research(original, filter, TOP, &mode, context).unwrap();
+        let task = if count { scoring_task_success_snapshot() as usize } else { 0 };
+        drop(guard);
+        match record.routed {
+            Some(routed) => {
+                out.routed_scored = routed.cumulative.scored;
+                out.raw = routed.cumulative.raw_offsets;
+                out.unique = routed.cumulative.unique_candidates;
+                out.surviving = routed.cumulative.surviving;
+                out.widened = routed.widenings;
+            }
+            None => {
+                out.exact_plan = true;
+                out.exact_scored = task;
+            }
+        }
+        out.hits = hits;
+        return out;
+    }
+    drop(index);
+    let tracker = segment.id_tracker.borrow();
+    let storage = data.vector_storage.borrow();
+    let matching: Vec<u32> = segment
+        .payload_index
+        .borrow()
+        .with_view(|view| -> segment::common::operation_error::OperationResult<Vec<u32>> {
+            use common::condition_checker::ConditionChecker as _;
+            use segment::index::PayloadIndexRead as _;
+            let checker = view.filter_context(filter)?;
+            let mut kept = Vec::new();
+            for offset in 0..storage.total_vector_count() as u32 {
+                if checker.check(offset)? {
+                    kept.push(offset);
+                }
+            }
+            Ok(kept)
+        })
+        .unwrap();
+    let (found, stats) =
+        score_candidates_quantized_profiled(original, &matching, TOP, &*tracker, &*storage, None, context).unwrap();
+    out.plain_scored = stats.scored_vectors;
+    out.hits = found;
+    out
 }
 
 pub(super) fn run_static_frontier(
@@ -1147,7 +1263,24 @@ pub(super) fn run_static_frontier(
                 let (mut learned_scored, mut plain_scored, mut raw, mut unique, mut dead) = (0, 0, 0, 0, 0);
                 let mut widened = 0usize;
                 let mut hits: Vec<(f32, u64)> = Vec::new();
+                let (mut exact_scored, mut surviving, mut exact_plans) = (0usize, 0usize, 0usize);
                 for segment in &loaded {
+                    if let Some(filter) = &set.filter {
+                        let f = static_filtered_segment(segment, &original, filter, nprobe, &context, true);
+                        learned_scored += f.routed_scored;
+                        exact_scored += f.exact_scored;
+                        plain_scored += f.plain_scored;
+                        raw += f.raw;
+                        unique += f.unique;
+                        surviving += f.surviving;
+                        widened += f.widened;
+                        exact_plans += usize::from(f.exact_plan);
+                        let tracker = segment.id_tracker.borrow();
+                        for hit in f.hits {
+                            hits.push((hit.score, num(tracker.external_id(hit.idx).expect("scored offset is live"))));
+                        }
+                        continue;
+                    }
                     let data = &segment.vector_data[DEFAULT_VECTOR_NAME];
                     let index = data.vector_index.borrow();
                     let tracker = segment.id_tracker.borrow();
@@ -1215,7 +1348,9 @@ pub(super) fn run_static_frontier(
                     "recall30_g1": set.recall30_g1(qi, &ids),
                     "posting_entries": raw, "unique_offsets": unique, "dead_offsets": dead,
                     "original_scored": learned_scored, "plain_scored": plain_scored,
-                    "scored_total": learned_scored + plain_scored, "widened": widened,
+                    "filtered_exact_scored": exact_scored, "filtered_surviving": surviving,
+                    "filtered_exact_plans": exact_plans, "filtered": set.filter.is_some(),
+                    "scored_total": learned_scored + plain_scored + exact_scored, "widened": widened,
                     "elapsed_ns": started.elapsed().as_nanos(),
                 });
                 writeln!(rows, "{row}").unwrap();
@@ -1243,6 +1378,7 @@ fn g1_recall_counts_tied_copies_and_caps_at_top() {
         queries: vec![vec![0.0; 768]; 2],
         gold: vec![(1..=30).collect(), (101..=130).collect()],
         ties: None,
+        filter: None,
     }
     .with_ties(&tie, &offsets);
     // A tied copy (31) returned in place of gold id 30 counts; an outside id (999) does not.
@@ -1258,7 +1394,7 @@ fn g1_recall_counts_tied_copies_and_caps_at_top() {
     let exact: Vec<u64> = (101..=130).collect();
     assert_eq!(set.recall30_g1(1, &exact), Some(30));
     // Plans without tie sets give None.
-    let plain = QuerySet { label: "p".into(), queries: vec![vec![0.0; 768]], gold: vec![(1..=30).collect()], ties: None };
+    let plain = QuerySet { label: "p".into(), queries: vec![vec![0.0; 768]], gold: vec![(1..=30).collect()], ties: None, filter: None };
     assert_eq!(plain.recall30_g1(0, &exact), None);
 }
 
@@ -1310,4 +1446,66 @@ fn ivf_centroid_ranking_rejects_a_wrong_pick() {
     let rows = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.6, 0.8, 0.0], [0.0, 0.0, 1.0]];
     let centroid = router_fixture(vec![unit_linear(&rows, 0.0)]);
     assert_centroid_ranking(&centroid, &[0.5, 0.8, 0.1], &[3, 1, 0]);
+}
+
+/// A10.1, static arm: a learned segment takes the exact plan when the filter's matches fit in the
+/// probe volume at the requested nprobe, and the routed plan (widened to fill) otherwise; a Plain
+/// segment scores exactly its matches. Every returned point matches; work counts only matches.
+#[test]
+fn static_filtered_segment_plans_and_counts() {
+    use segment::data_types::vectors::{QueryVector, VectorInternal, only_default_vector};
+    use segment::entry::entry_point::SegmentEntry;
+    use segment::segment_constructor::simple_segment_constructor::build_simple_segment;
+    use segment::types::{Condition, Filter, HasIdCondition, PointIdType};
+    let _scope = common::ambient::unmeasured_guard(common::reason::reason("A10 static filtered test"));
+    let root = tempfile::tempdir().unwrap();
+    let staging = tempfile::tempdir().unwrap();
+    let rows: Vec<(u64, [f32; 2])> = (0..8)
+        .map(|i| {
+            let a = std::f32::consts::TAU * i as f32 / 8.0;
+            (i + 1, [a.cos(), a.sin()])
+        })
+        .collect();
+    let mut src = build_simple_segment(root.path(), 2, Distance::Cosine).unwrap();
+    for (id, v) in &rows {
+        src.upsert_point(*id, (*id).into(), only_default_vector(v)).unwrap();
+    }
+    let mut config = src.config().clone();
+    config.vector_data.get_mut(DEFAULT_VECTOR_NAME).unwrap().index = Indexes::LmiTrained(LmiConfig {
+        n_buckets: 2, sample_size: 8, hidden_dim: 4, epochs: 1, batch_size: 4, routing_batch_size: 4,
+        kmeans_iterations: 2, nprobe: 1, seed: 7, reuse_router: None,
+    });
+    let mut builder = SegmentBuilder::new(staging.path(), &config, &HnswGlobalConfig::default(), FeatureFlags::default()).unwrap();
+    builder.update(&[&src], &AtomicBool::new(false)).unwrap();
+    let learned = builder.build_for_test(root.path());
+    let filter_of = |ids: &[u64]| {
+        Filter::new_must(Condition::HasId(HasIdCondition::from(
+            ids.iter().map(|&i| PointIdType::from(i)).collect::<ahash::AHashSet<_>>(),
+        )))
+    };
+    let query = QueryVector::Nearest(VectorInternal::Dense(vec![1.0, 0.0]));
+    let context = VectorQueryContext::default();
+    let ids_of = |segment: &Segment, f: &SegmentFiltered| -> HashSet<u64> {
+        let tracker = segment.id_tracker.borrow();
+        f.hits.iter().map(|h| num(tracker.external_id(h.idx).unwrap())).collect()
+    };
+    // Probe volume at nprobe 1 is 8 * 1 / 2 = 4: two matches take the exact plan.
+    let small = static_filtered_segment(&learned, &query, &filter_of(&[3, 6]), 1, &context, true);
+    assert!(small.exact_plan);
+    assert_eq!(small.exact_scored, 2);
+    assert_eq!(small.routed_scored, 0);
+    assert_eq!(ids_of(&learned, &small), HashSet::from([3, 6]));
+    // Six matches exceed it: routed, widened until min(30, live) is reached, hence exact.
+    let wide: Vec<u64> = vec![1, 2, 3, 4, 6, 8];
+    let big = static_filtered_segment(&learned, &query, &filter_of(&wide), 1, &context, true);
+    assert!(!big.exact_plan);
+    assert_eq!(ids_of(&learned, &big), wide.iter().copied().collect());
+    assert!(big.routed_scored >= wide.len() && big.routed_scored == big.surviving);
+    // Counters off (timed replay): same result.
+    let timed = static_filtered_segment(&learned, &query, &filter_of(&wide), 1, &context, false);
+    assert_eq!(ids_of(&learned, &timed), wide.iter().copied().collect());
+    // A Plain segment scores exactly its live matches.
+    let plain = static_filtered_segment(&src, &query, &filter_of(&[2, 5, 7]), 1, &context, true);
+    assert_eq!(plain.plain_scored, 3);
+    assert_eq!(ids_of(&src, &plain), HashSet::from([2, 5, 7]));
 }
