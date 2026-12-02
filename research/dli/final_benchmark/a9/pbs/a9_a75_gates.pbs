@@ -1,0 +1,72 @@
+#!/bin/bash
+#PBS -N a9-a75-gates
+#PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=50gb:cpu_vendor=amd
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#
+# A7.5 gate check for the killed A9 arm 26183789 (landmark-nomic-768-normalized W1 S-LMI4; walltime, in batch 20).
+# Authorised by the author on 2026-12-02 ("yes submit it"). Reads the killed run read-only; writes a new directory.
+#
+# Runs the job's own analysis code, from the staged bundle at the commit the arm ran (4d2f5d408):
+#   1. the stored-vector oracle (a9_oracle_check.py), unchanged, on every stored sample the run wrote
+#      (batch_00 and batch_20: the batch-20 sample is the storage read back after the rebuild, written before the kill);
+#   2. the primary gates (analyze_final.gates, arm S-LMI) restricted to batches 0-19: the run directory without
+#      batch_20 and a plan.json cut to its first 20 batches. Completeness over the full plan fails by definition (A7.5).
+#
+#   qsub a9_a75_gates.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A9="$ROOT/a9-20261130"
+IN="$A9/native-4d2f5d4081f8"
+KILLED=26183789
+DATASET=landmark-nomic-768-normalized
+SRC=$(ls -d "$A9/results/a9-primary-$DATASET-W1-S-LMI4-$KILLED".pbs-m1*)
+PLAN="$A9/plans/$DATASET-W1"
+OUT="$A9/results/a9-a75gates-$DATASET-W1-S-LMI4-$KILLED-$PBS_JOBID"
+mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+trap 'rm -rf "$W"' EXIT
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID killed=$KILLED commit=$EXPECTED_COMMIT"
+
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+PY="$SISAP23_PYTHON_ENV/bin/python"
+
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+FB="$W/qdrant/research/dli/final_benchmark"
+
+# Provenance of what is read.
+( cd "$SRC/run" && find . -type f -print0 | sort -z | xargs -0 sha256sum ) > "$OUT/killed-run.sha256"
+sha256sum "$PLAN/plan.json" > "$OUT/plan.json.sha256"
+test "$(wc -l < "$SRC/run/batches.jsonl")" -eq 20
+
+# 1. Oracle, unchanged.
+"$PY" -I "$FB/a9/a9_oracle_check.py" --plan "$PLAN" --corpus "$A9/data/$DATASET/corpus.f16" --run "$SRC/run" \
+    --out "$OUT/oracle.json" > /dev/null && echo "oracle pass" || echo "oracle FAIL"
+
+# 2. Gates on batches 0-19.
+mkdir -p "$W/run"
+cp "$SRC/run/batches.jsonl" "$W/run/"
+for b in $(seq -w 0 19); do cp -r "$SRC/run/batch_$b" "$W/run/"; done
+"$PY" -I -c "
+import json,sys; p=json.load(open(sys.argv[1])); p['batches']=p['batches'][:20]; json.dump(p,open(sys.argv[2],'w'))
+" "$PLAN/plan.json" "$W/plan20.json"
+"$PY" -I -c "
+import json,sys; sys.path.insert(0,sys.argv[1]); import analyze_final as A
+run={'workload':'W1','seed':20261206,'arm':'S-LMI','dir':sys.argv[2],'plan':sys.argv[3]}
+g=A.gates(run, ['test']); g['scope']='batches 0-19 of 21 (A7.5); full-plan completeness fails: killed in batch 20'
+json.dump(g, open(sys.argv[4],'w'), indent=1); print(json.dumps(g))
+" "$FB" "$W/run" "$W/plan20.json" "$OUT/gates_batches_0_19.json"
+
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+echo "DONE $(date -u +%FT%TZ)"
