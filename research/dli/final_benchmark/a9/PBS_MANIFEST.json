@@ -717,5 +717,11 @@
   "what": "oracle on every stored sample (batch_00, batch_20) and analyze_final.gates on batches 0-19",
   "walltime": "02:00:00",
   "status": "completed (exit 0, 00:01:03): oracle pass (batch_00 1000/1000, batch_20 1000/1000); gates on batches 0-19 pass (ledger, completeness within scope, monotone work, known answer 1.0, timed matches work); killed-run.sha256 65 files"
+ },
+ "agreement_inputs": {
+  "source": "postgresql-learned-indexes research/cli-postgresql-20261128 b09e652, docs/research/a9_independent/AGREEMENT_INPUTS_DRAFT.json",
+  "sha256": "78acc0832519d8cc5672d90495d71ae5a8f2dcfdc9c5c9cabbb523b64984ba8c",
+  "inputs": 84,
+  "verified": "Claude, 2026-12-02: job set = the two manifests minus 26183810; dataset, workload, arm, plan variant (f16_query = f16q) and analysis batches (1-20; 26183789: 1-19) match; source manifest hashes match 148345db9 and dcaf397f7; recomputed on MetaCentrum, every plan.json sha256, archived plan.json.sha256 and checksum-manifest sha256 matches (0 mismatches). No result field read."
  }
 }
