@@ -15,7 +15,7 @@ use segment::id_tracker::IdTrackerRead;
 use segment::index::candidate_scoring::{score_candidates, score_candidates_with_quantization};
 use segment::index::{VectorIndexEnum, VectorIndexRead};
 use segment::segment::Segment;
-use segment::types::{Distance, PointIdType, ScoredPoint, WithPayload, WithVector};
+use segment::types::{Distance, Filter, PointIdType, ScoredPoint, WithPayload, WithVector};
 use shard::search_result_aggregator::BatchResultAggregator;
 use uuid::Uuid;
 
@@ -57,6 +57,12 @@ pub struct NativeRouteResult {
     pub quantization_degraded_members: usize,
     /// Live point count, which can exceed the number of vectors in the buffer.
     pub buffer_point_estimate: usize,
+    /// Filtered routes only (zero otherwise): learned members served by the exact plan
+    /// and by routed intersection, and the unique selected learned candidates that
+    /// matched the filter (and were therefore scored).
+    pub filtered_exact_members: usize,
+    pub filtered_routed_members: usize,
+    pub filtered_surviving: usize,
     pub per_segment: Vec<(Uuid, Vec<ScoredPoint>)>,
 }
 
@@ -70,6 +76,10 @@ pub struct LearnedScoringProfile {
     pub original_elapsed_ns: u128,
     pub plain_elapsed_ns: u128,
     pub shortlist_offsets: usize,
+    /// Filtered routes: successful scorer inputs of learned members served by the exact
+    /// plan (every matching point scored through the Plain filtered path).
+    pub filtered_exact_scored: usize,
+    pub filtered_exact_elapsed_ns: u128,
 }
 
 /// Reasons this bounded check cannot establish native visibility. The caller
@@ -317,7 +327,103 @@ pub fn route_pinned_traced(
 ) -> OperationResult<NativeRouteResult> {
     route_pinned_selected(
         members, query, arity, budget, context, policy, None, materialize_limit, shortlist, trace,
+        None,
     )
+}
+
+/// What the filtered route did across its widening steps.
+#[derive(Default, Debug, Clone, Copy, serde::Serialize)]
+pub struct FilteredRouteStats {
+    pub initial_budget: usize,
+    pub final_budget: usize,
+    pub widenings: usize,
+    /// Summed over every step (each step routes and scores afresh).
+    pub exact_members: usize,
+    pub routed_members: usize,
+    pub surviving: usize,
+    pub returned_hits: usize,
+}
+
+/// Filtered DLI route (PREREGISTRATION.md A10.1, engineering item 1).
+///
+/// The request's `budget` is the starting width, exactly as in the unfiltered route:
+/// buckets are selected by the same policy and budget, without looking at the filter.
+/// Then, per member:
+/// * a Plain member scores its matching points (the Plain filtered path);
+/// * a learned member takes the exact plan (score every matching point, no routing)
+///   when the payload estimate of its matches is at most the postings this plan
+///   selected in it (the static LMI break-even rule, with the member's planned
+///   volume as the threshold); otherwise it intersects its selected candidates with
+///   the filter and scores the survivors.
+///
+/// If fewer than `min(materialize_limit, live points)` filtered hits are found, the
+/// budget doubles and the whole step repeats, until the budget covers every posting
+/// and Plain point; that last step is exact filtered search over the pinned members.
+/// The widening safeguard is the static LMI's, applied to the DLI budget. Scorer work
+/// is accumulated over all steps into `trace` (pass one to count work).
+#[allow(clippy::too_many_arguments)]
+pub fn route_pinned_filtered_traced(
+    members: &[(usize, &Segment)],
+    query: &[f32],
+    arity: usize,
+    budget: usize,
+    context: &VectorQueryContext,
+    policy: RoutingPolicy,
+    filter: &Filter,
+    materialize_limit: usize,
+    mut trace: Option<&mut RouteTrace>,
+) -> OperationResult<(NativeRouteResult, FilteredRouteStats)> {
+    let live: usize = members
+        .iter()
+        .map(|(_, segment)| segment.available_point_count())
+        .sum();
+    let needed = materialize_limit.min(live);
+    // Every posting entry plus every Plain point: a budget this large selects everything.
+    let ceiling: usize = members
+        .iter()
+        .map(|&(level, segment)| {
+            if level == 0 {
+                return segment.id_tracker.borrow().available_point_count();
+            }
+            let index = segment.vector_data[DEFAULT_VECTOR_NAME].vector_index.borrow();
+            match &*index {
+                VectorIndexEnum::Lmi(lmi) => lmi
+                    .routing_state()
+                    .map_or(0, |state| state.postings().point_count()),
+                _ => 0,
+            }
+        })
+        .sum::<usize>()
+        .max(1);
+    let mut stats = FilteredRouteStats {
+        initial_budget: budget.max(1),
+        final_budget: budget.max(1),
+        ..Default::default()
+    };
+    loop {
+        let routed = route_pinned_selected(
+            members,
+            query,
+            arity,
+            stats.final_budget,
+            context,
+            policy,
+            None,
+            materialize_limit,
+            None,
+            trace.as_deref_mut(),
+            Some(filter),
+        )?;
+        stats.exact_members += routed.filtered_exact_members;
+        stats.routed_members += routed.filtered_routed_members;
+        stats.surviving += routed.filtered_surviving;
+        stats.returned_hits = routed.per_segment.iter().map(|(_, hits)| hits.len()).sum();
+        if stats.returned_hits >= needed || stats.final_budget >= ceiling {
+            return Ok((routed, stats));
+        }
+        stats.final_budget = stats.final_budget.saturating_mul(2).min(ceiling);
+        stats.widenings += 1;
+    }
 }
 
 /// Calibrated level-aware allocation (Phase 3 Part B, E1L) on the same routing,
@@ -347,6 +453,7 @@ pub fn route_pinned_calibrated(
         materialize_limit,
         None,
         trace,
+        None,
     )
 }
 
@@ -365,8 +472,12 @@ fn route_pinned_selected(
     materialize_limit: usize,
     shortlist: Option<usize>,
     mut trace: Option<&mut RouteTrace>,
+    filter: Option<&Filter>,
 ) -> OperationResult<NativeRouteResult> {
     let fail = |message: &str| OperationError::service_error(message.to_owned());
+    if filter.is_some() && shortlist.is_some() {
+        return Err(fail("filtered DLI route does not support the quantized shortlist"));
+    }
     let temperature = match policy {
         RoutingPolicy::TemperatureDensity { temperature_milli } => {
             if !(100..=10000).contains(&temperature_milli) {
@@ -500,6 +611,9 @@ fn route_pinned_selected(
     let mut dead_posting_offsets = 0usize;
     let mut buffer_point_estimate = 0usize;
     let mut quantization_degraded_members = 0usize;
+    let mut filtered_exact_members = 0usize;
+    let mut filtered_routed_members = 0usize;
+    let mut filtered_surviving = 0usize;
     // Thread-local attribution is sound here because the whole route executes
     // synchronously on this one blocking task; the guard is dropped (and the
     // flag cleared) on every return path, including `?` and unwinding.
@@ -535,7 +649,7 @@ fn route_pinned_selected(
             let offsets = index
                 .search(
                     &[&query_vector],
-                    None,
+                    filter,
                     count.min(materialize_limit),
                     None,
                     context,
@@ -563,6 +677,39 @@ fn route_pinned_selected(
             for &bucket in buckets {
                 candidates.extend_from_slice(state.postings().get(bucket).expect("planned bucket"));
             }
+            // Filtered route: the static LMI break-even rule, with this member's planned
+            // posting volume as the threshold (A10.1). The exact plan reads no postings.
+            let exact_plan = match filter {
+                None => false,
+                Some(filter) => {
+                    let tracker = segment.id_tracker.borrow();
+                    let storage = data.vector_storage.borrow();
+                    let decision = segment.payload_index.borrow().with_view(|view| {
+                        segment::index::lmi_index::filtered::choose_filtered_plan_with_threshold(
+                            &view, filter, &*tracker, &*storage, candidates.len(),
+                        )
+                    })?;
+                    decision.plan == segment::index::lmi_index::FilteredPlan::ExactMatches
+                }
+            };
+            if let (true, Some(filter)) = (exact_plan, filter) {
+                filtered_exact_members += 1;
+                let top = segment.id_tracker.borrow().available_point_count().min(materialize_limit);
+                let score_started = Instant::now();
+                let task_scored_before = learned_scoring
+                    .as_ref()
+                    .map(|_| segment::index::hnsw_index::point_scorer::scoring_task_success_snapshot());
+                let offsets = lmi.exact_filtered_search(&query_vector, filter, top, context)?;
+                if let (Some(profile), Some(before)) = (learned_scoring.as_mut(), task_scored_before) {
+                    profile.filtered_exact_scored += usize::try_from(
+                        segment::index::hnsw_index::point_scorer::scoring_task_success_snapshot().saturating_sub(before),
+                    )
+                    .unwrap_or(usize::MAX);
+                    profile.filtered_exact_elapsed_ns += score_started.elapsed().as_nanos();
+                }
+                native_scorer_time += score_started.elapsed();
+                offsets
+            } else {
             posting_candidates += candidates.len();
             candidates.sort_unstable();
             candidates.dedup();
@@ -582,6 +729,25 @@ fn route_pinned_selected(
                             || storage.is_deleted_vector(offset)
                     })
                     .count();
+            }
+            // Routed intersection: only selected candidates that match the filter are scored.
+            if let Some(filter) = filter {
+                filtered_routed_members += 1;
+                candidates = segment.payload_index.borrow().with_view(
+                    |view| -> OperationResult<Vec<_>> {
+                        use common::condition_checker::ConditionChecker as _;
+                        use segment::index::PayloadIndexRead as _;
+                        let checker = view.filter_context(filter)?;
+                        let mut kept = Vec::with_capacity(candidates.len());
+                        for &offset in &candidates {
+                            if checker.check(offset)? {
+                                kept.push(offset);
+                            }
+                        }
+                        Ok(kept)
+                    },
+                )?;
+                filtered_surviving += candidates.len();
             }
             let score_started = Instant::now();
             let rerank_candidates;
@@ -637,6 +803,7 @@ fn route_pinned_selected(
             )? };
             native_scorer_time += score_started.elapsed();
             offsets
+            }
         };
         if let Some(path) = &access_trace {
             let wall_nanos = access_started.elapsed().as_nanos();
@@ -691,6 +858,9 @@ fn route_pinned_selected(
         learned_scoring: None,
         quantization_degraded_members,
         buffer_point_estimate,
+        filtered_exact_members,
+        filtered_routed_members,
+        filtered_surviving,
         per_segment,
     })
 }
@@ -2289,6 +2459,107 @@ mod tests {
             };
             assert!((hit.score - expected).abs() < 1e-5);
         }
+    }
+
+    /// A10.1: the filtered route returns only matching points, widens until it fills,
+    /// ends in exact filtered search, scores only matches, and starts at the request's
+    /// budget (so a larger budget never needs more widening steps).
+    #[test]
+    fn filtered_route_is_exact_when_widened_and_scores_only_matches() {
+        let _scope = common::ambient::unmeasured_guard(common::reason::reason("DLI native route"));
+        let root = tempfile::tempdir().unwrap();
+        let rows = [
+            (11, [1., 0.]),
+            (12, [0.8, 0.6]),
+            (13, [0., 1.]),
+            (14, [-0.6, 0.8]),
+            (21, [-1., 0.]),
+            (22, [-0.8, -0.6]),
+            (23, [0., -1.]),
+            (24, [0.6, -0.8]),
+        ];
+        let mut a = trained(root.path(), &rows[..4], 17);
+        let b = trained(root.path(), &rows[4..], 29);
+        let mut buffer = build_simple_segment(root.path(), 2, Distance::Cosine).unwrap();
+        a.delete_point(100, 12_u64.into()).unwrap();
+        buffer
+            .upsert_point(101, 31_u64.into(), only_default_vector(&[0.6, 0.8]))
+            .unwrap();
+        buffer
+            .upsert_point(102, 32_u64.into(), only_default_vector(&[-0.6, -0.8]))
+            .unwrap();
+        let members = [(1, &a), (2, &b), (0, &buffer)];
+        let context = VectorQueryContext::default();
+        // 12 is deleted; 13 sits in `a`, 22 and 24 in `b`, 31 in the buffer.
+        let allowed: HashSet<u64> = [12, 13, 22, 24, 31].into();
+        let filter = segment::types::Filter::new_must(segment::types::Condition::HasId(
+            segment::types::HasIdCondition::from(
+                allowed.iter().map(|&id| PointIdType::from(id)).collect::<ahash::AHashSet<_>>(),
+            ),
+        ));
+        let live_matches: HashSet<u64> = [13, 22, 24, 31].into();
+        let id = |p: &ScoredPoint| match p.id {
+            PointIdType::NumId(n) => n,
+            other => panic!("unexpected id {other:?}"),
+        };
+        let query = [0.6_f32, 0.8];
+        // Exact filtered order by cosine against the query.
+        let mut exact: Vec<(f32, u64)> = rows
+            .iter()
+            .map(|(i, v)| (*i, *v))
+            .chain([(31, [0.6, 0.8]), (32, [-0.6, -0.8])])
+            .filter(|(i, _)| live_matches.contains(i))
+            .map(|(i, v)| ((v[0] * query[0] + v[1] * query[1]) / (v[0].hypot(v[1])), i))
+            .collect();
+        exact.sort_by(|x, y| y.0.total_cmp(&x.0));
+
+        let mut widenings = Vec::new();
+        for budget in [1, 2, 4, 100] {
+            // A limit above the number of matches forces widening to the end: exact search.
+            let mut trace = RouteTrace::default();
+            let (routed, stats) = route_pinned_filtered_traced(
+                &members, &query, 2, budget, &context, RoutingPolicy::SlotWeighted, &filter, 30,
+                Some(&mut trace),
+            )
+            .unwrap();
+            let got: HashSet<u64> = routed.per_segment.iter().flat_map(|(_, h)| h.iter().map(id)).collect();
+            assert_eq!(got, live_matches, "budget {budget}: exact filtered set after widening");
+            assert_eq!(stats.initial_budget, budget);
+            assert_eq!(
+                trace.scoring.original_scored, stats.surviving,
+                "budget {budget}: routed members score exactly the surviving candidates"
+            );
+            assert!(trace.scoring.plain_scored >= 1, "the buffer's match is scored");
+            assert!(stats.exact_members + stats.routed_members > 0);
+            widenings.push(stats.widenings);
+            match resolve_pinned_candidates(&members, routed, 30).unwrap() {
+                CandidateResolution::Resolved(hits) => {
+                    let order: Vec<u64> = hits.iter().map(id).collect();
+                    let want: Vec<u64> = exact.iter().map(|(_, i)| *i).collect();
+                    assert_eq!(order, want, "budget {budget}: exact filtered order");
+                }
+                CandidateResolution::ExactFallback(reason) => panic!("unexpected fallback {reason:?}"),
+            }
+        }
+        assert!(widenings.windows(2).all(|w| w[0] >= w[1]), "{widenings:?}");
+        // With a limit of 1, a full budget fills in one step, and the hit is the exact best match.
+        let mut trace = RouteTrace::default();
+        let (routed, stats) = route_pinned_filtered_traced(
+            &members, &query, 2, 100, &context, RoutingPolicy::SlotWeighted, &filter, 1,
+            Some(&mut trace),
+        )
+        .unwrap();
+        assert_eq!(stats.widenings, 0);
+        let CandidateResolution::Resolved(hits) = resolve_pinned_candidates(&members, routed, 1).unwrap() else {
+            panic!("unexpected fallback")
+        };
+        assert_eq!(hits.iter().map(id).collect::<Vec<_>>(), vec![exact[0].1]);
+        // The quantized shortlist is refused with a filter.
+        assert!(route_pinned_selected(
+            &members, &query, 2, 100, &context, RoutingPolicy::SlotWeighted, None, 30, Some(30), None,
+            Some(&filter),
+        )
+        .is_err());
     }
 
     #[test]

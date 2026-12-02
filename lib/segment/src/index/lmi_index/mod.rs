@@ -375,6 +375,25 @@ impl LmiIndex {
             .map(Some)
     }
 
+    /// Exact filtered search over this segment: score every live point that matches
+    /// `filter` (the Plain filtered path) and skip routing. A caller that has already
+    /// chosen the exact plan for this segment (the DLI collection route, which sets the
+    /// break-even from its own budget) uses this instead of `search()`, whose planner
+    /// would decide again against the configured `nprobe`.
+    pub fn exact_filtered_search(
+        &self,
+        query: &QueryVector,
+        filter: &Filter,
+        top: usize,
+        query_context: &VectorQueryContext,
+    ) -> OperationResult<Vec<ScoredPointOffset>> {
+        Ok(self
+            .plain
+            .search(&[query], Some(filter), top, None, query_context)?
+            .pop()
+            .unwrap_or_default())
+    }
+
     /// Research entry point: one filtered query under an explicit mode, with
     /// its plan and candidate accounting. `FilteredSearchMode::Baseline` runs
     /// the same decision and search code as the production `search()`.
