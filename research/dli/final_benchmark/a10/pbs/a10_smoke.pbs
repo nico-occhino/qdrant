@@ -1,0 +1,135 @@
+#!/bin/bash
+#PBS -N a10-smoke
+#PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd
+#PBS -l walltime=10:00:00
+#PBS -j oe
+#
+# A10.1 smoke run (PREREGISTRATION.md A10.1, A10.7). Authorised by the author on 2026-12-02 ("continue with the
+# planner payload files and filtered gold ... you can go on to the end monitoring jobs").
+# 100K plans of the primary stream (seed 20261201; W1 insert_only, W2 constant_r), filtered sets on the VALIDATION
+# panel (`val`, 64 queries), never the test panel. Arms E1, DLI-best, S-LMI4, HNSW as A9.4, batches 0-4.
+# Its outputs are checks, not results.
+#   qsub -v IN=<staged dir> a10_smoke.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A10="$ROOT/a10-20261202"
+BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
+CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
+CORPUS_SHA=f5868d6e002a6e73aea47491ee040a70a151406fe9e4552292428e2bfe0616e5
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+N=100000; BATCHES=20; MAXB=5; SEED=20261201
+OUT="$A10/smoke/a10-smoke-${EXPECTED_COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$A10/smoke"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+trap 'rm -rf "$W"' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID commit=$EXPECTED_COMMIT"
+{ lscpu; free -g; df -h "$SCRATCHDIR"; } > "$OUT/hardware.txt"
+grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
+
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+sisap23_check_build_environment > "$OUT/toolchain.txt"
+PY="$SISAP23_PYTHON_ENV/bin/python"
+"$PY" -c "import numpy; print('numpy', numpy.__version__)" | tee -a "$OUT/toolchain.txt"
+
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W/data" "$W/run"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test "$(git -C "$W/qdrant" rev-parse HEAD)" = "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+HERE="$W/qdrant/research/dli/final_benchmark"
+"$PY" -I "$HERE/test_fb_plan.py" > "$OUT/python-tests.log"
+"$PY" -I "$HERE/a10/test_a10_plan.py" >> "$OUT/python-tests.log"
+"$PY" -I "$HERE/test_oracle_check.py" >> "$OUT/python-tests.log"
+
+echo "PLANS $(date -u +%FT%TZ)"
+cp "$CORPUS" "$W/data/corpus.f16"
+echo "$CORPUS_SHA  $W/data/corpus.f16" | sha256sum -c -
+for WL in W1 W2; do
+  SC=$([[ $WL = W1 ]] && echo insert_only || echo constant_r)
+  "$PY" -I "$HERE/fb_plan.py" --corpus "$W/data/corpus.f16" --rows "$N" --scenario "$SC" --batches "$BATCHES" \
+      --seed "$SEED" --out "$W/base-$WL" > "$OUT/base-plan-$WL.log" 2>&1
+  "$PY" -I "$HERE/a10/a10_plan.py" --base "$W/base-$WL" --corpus "$W/data/corpus.f16" --out "$OUT/plan-$WL" \
+      --base-set val > "$OUT/a10-plan-$WL.log" 2>&1
+done
+
+echo "BUILD $(date -u +%FT%TZ)"
+tar -C "$W" -xf "$IN/vendor.tar"
+mkdir -p "$W/qdrant/.cargo"
+sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
+cd "$W/qdrant"
+SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
+CACHE="$BINCACHE/$SRC_KEY"
+echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
+if [[ -f "$CACHE/collection.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); then
+  BIN="$CACHE/collection"; echo "binary from cache $CACHE" | tee -a "$OUT/source-key.txt"
+else
+  export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
+  /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
+      --features 'testing,lmi-training,dli-research' --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+  BIN=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
+  mkdir -p "$CACHE.tmp-$PBS_JOBID"
+  cp "$BIN" "$CACHE.tmp-$PBS_JOBID/collection"
+  ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
+  printf '{"built_by_job":"%s","commit":"%s","source_key":"%s","host":"%s","utc":"%s"}\n' \
+    "$PBS_JOBID" "$EXPECTED_COMMIT" "$SRC_KEY" "$(hostname)" "$(date -u +%FT%TZ)" > "$CACHE.tmp-$PBS_JOBID/provenance.json"
+  [[ -e "$CACHE" ]] || mv "$CACHE.tmp-$PBS_JOBID" "$CACHE"
+  rm -rf "$CACHE.tmp-$PBS_JOBID"
+fi
+sha256sum "$BIN" | tee "$OUT/binary.sha256"
+"$BIN" --exact collection_manager::dli_native_route::tests::filtered_route_is_exact_when_widened_and_scores_only_matches \
+    tests::lmi_lifecycle::dli_selection_frontier::static_filtered_segment_plans_and_counts \
+    tests::lmi_lifecycle::dli_selection_frontier::filtered_gold_padding_sets_k_eff \
+    tests::lmi_lifecycle::dli_sisap_scaling_benchmark::a10_payload_fields_and_plan_filter \
+    tests::lmi_lifecycle::dli_selection_frontier::g1_recall_counts_tied_copies_and_caps_at_top \
+    tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_best_maintenance_and_proportional_serving_in_configured_collection \
+    > "$OUT/unit-tests.log" 2>&1
+grep -q "test result: ok. 6 passed" "$OUT/unit-tests.log"
+
+DLI_BUDGETS=1000,2000,3500,5000,7000,10000,14000,20000,28000,40000,50000,56000,80000,113000,160000,226000,320000,2000000
+HNSW_EFS=30,45,64,90,128,181,256,362,512,724,1024,1448,2048
+nprobes() { local b=$1 p=1 out=""; while (( p < b )); do out+="$p,"; p=$((p*2)); done; echo "${out}$b"; }
+rc_all=0
+for WL in W1 W2; do
+  SETS=$("$PY" -I -c "import json,sys; p=json.load(open(sys.argv[1])); print(','.join(['val']+sorted(n for n,e in p['batches'][0]['sets'].items() if 'filter' in e)))" "$OUT/plan-$WL/plan.json")
+  for ARM in E1 DLI-best S-LMI4 HNSW; do
+    echo "RUN $WL $ARM $(date -u +%FT%TZ)"
+    R="$OUT/run-$WL-$ARM"; mkdir -p "$R/run" "$W/run/$WL-$ARM/scratch"
+    ENVS=(DLI_ARM=E1 DLI_P3_PLAN="$OUT/plan-$WL" DLI_P3_CORPUS="$W/data/corpus.f16" DLI_P3_OUTPUT="$R/run"
+          DLI_P3_SCRATCH="$W/run/$WL-$ARM/scratch" DLI_P3_SETS="$SETS" DLI_P3_STATIC_BATCHES= DLI_P3_TIMED=1
+          DLI_P3_MAX_BATCHES=$MAXB DLI_BENCH_HEAD="$EXPECTED_COMMIT" DLI_BENCH_PUBLICATION_TIMEOUT_S=14400
+          QDRANT_DLI_BUILD_CPUS="$NCPUS" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000)
+    case "$ARM" in
+      E1)       ENVS+=(DLI_P3_SYSTEM=dli DLI_P3_VARIANT=none DLI_FRONTIER_BUDGETS=$DLI_BUDGETS
+                       DLI_FRONTIER_POLICIES=mdn_code DLI_P3_TIMED_POLICIES=mdn_code) ;;
+      DLI-best) ENVS+=(DLI_P3_SYSTEM=dli DLI_P3_VARIANT=dlibest DLI_FRONTIER_BUDGETS=$DLI_BUDGETS
+                       DLI_FRONTIER_POLICIES=proportional_native DLI_P3_TIMED_POLICIES=proportional_native) ;;
+      S-LMI4)   ENVS+=(DLI_P3_SYSTEM=static DLI_P3_STATIC_BUCKETS=10000 DLI_P3_STATIC_SEGMENTS=1
+                       DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_STATIC_NPROBES="$(nprobes 10000)"
+                       DLI_P3_STATIC_REBUILD_EVERY=4 LMI_RESEARCH_ROUTER=mlp) ;;
+      HNSW)     ENVS+=(DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
+                       DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS) ;;
+    esac
+    printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$R/run-env.txt"
+    if env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
+        tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload --nocapture > "$R/run.log" 2>&1; then
+      "$PY" -I "$HERE/oracle_check.py" --corpus "$W/data/corpus.f16" --run "$R/run" --out "$R/oracle.json" > /dev/null \
+        && echo "oracle pass $WL $ARM" || { echo "oracle FAIL $WL $ARM"; rc_all=1; }
+    else
+      echo "run FAILED $WL $ARM"; rc_all=1
+    fi
+    rm -rf "$W/run/$WL-$ARM"
+  done
+done
+
+echo "CHECKS $(date -u +%FT%TZ)"
+"$PY" -I "$HERE/a10/a10_smoke_check.py" --root "$OUT" --out "$OUT/checks.json" || rc_all=1
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+echo "DONE $(date -u +%FT%TZ) rc=$rc_all"
+exit $rc_all
