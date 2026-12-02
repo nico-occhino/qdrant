@@ -1,0 +1,4873 @@
+{
+ "what": "A9.6b Rule 1: per-batch plain (unindexed) share of the live set for the static arms S-LMI/4 and HNSW",
+ "sources": {
+  "S-LMI4": "run/batches.jsonl segments: a segment with learned_buckets = null is plain",
+  "HNSW": "run/batch_NN/topology.json segments: index = \"plain\""
+ },
+ "notes": [
+  "No work, recall or latency field was read.",
+  "S-LMI/4 keeps new rows in its appendable plain segment between rebuilds by design (rebuilt after batches 0, 4, ..., 20); plain_fraction_max_at_rebuild isolates what a rebuild leaves unindexed, the A9.6b finding.",
+  "HNSW plain rows are the appendable tail not yet optimized plus any segment below indexing_threshold (20,000 KB).",
+  "Job 26183789 (landmark W1 S-LMI/4) was killed by walltime in batch 20 (A7.5); batches 0-19 only.",
+  "The A9.6b label applies only to llama-128-ip and coco-nomic-768-normalized; the other datasets are listed for contrast."
+ ],
+ "runs": [
+  {
+   "dataset": "agnews-mxbai-1024-euclidean",
+   "workload": "W1",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183812",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 111560,
+     "plain": 9622,
+     "plain_fraction": 0.08625
+    },
+    {
+     "batch": 2,
+     "live": 146182,
+     "plain": 4622,
+     "plain_fraction": 0.031618
+    },
+    {
+     "batch": 3,
+     "live": 180804,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 4,
+     "live": 215426,
+     "plain": 9622,
+     "plain_fraction": 0.044665
+    },
+    {
+     "batch": 5,
+     "live": 250048,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 6,
+     "live": 284670,
+     "plain": 4622,
+     "plain_fraction": 0.016236
+    },
+    {
+     "batch": 7,
+     "live": 319292,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 8,
+     "live": 353914,
+     "plain": 4622,
+     "plain_fraction": 0.01306
+    },
+    {
+     "batch": 9,
+     "live": 388536,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 10,
+     "live": 423158,
+     "plain": 4622,
+     "plain_fraction": 0.010923
+    },
+    {
+     "batch": 11,
+     "live": 457780,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 12,
+     "live": 492402,
+     "plain": 9622,
+     "plain_fraction": 0.019541
+    },
+    {
+     "batch": 13,
+     "live": 527024,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 14,
+     "live": 561646,
+     "plain": 4622,
+     "plain_fraction": 0.008229
+    },
+    {
+     "batch": 15,
+     "live": 596268,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 630890,
+     "plain": 9622,
+     "plain_fraction": 0.015251
+    },
+    {
+     "batch": 17,
+     "live": 665512,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 18,
+     "live": 700134,
+     "plain": 9622,
+     "plain_fraction": 0.013743
+    },
+    {
+     "batch": 19,
+     "live": 734756,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 769382,
+     "plain": 9626,
+     "plain_fraction": 0.012511
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.013601,
+    "plain_fraction_max": 0.08625
+   }
+  },
+  {
+   "dataset": "agnews-mxbai-1024-euclidean",
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183813",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 111560,
+     "plain": 34622,
+     "plain_fraction": 0.310344,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 146182,
+     "plain": 69244,
+     "plain_fraction": 0.473683,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 180804,
+     "plain": 103866,
+     "plain_fraction": 0.574467,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 215426,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 250048,
+     "plain": 34622,
+     "plain_fraction": 0.138461,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 284670,
+     "plain": 69244,
+     "plain_fraction": 0.243243,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 319292,
+     "plain": 103866,
+     "plain_fraction": 0.325301,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 353914,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 388536,
+     "plain": 34622,
+     "plain_fraction": 0.089109,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 423158,
+     "plain": 69244,
+     "plain_fraction": 0.163636,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 457780,
+     "plain": 103866,
+     "plain_fraction": 0.226891,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 492402,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 527024,
+     "plain": 34622,
+     "plain_fraction": 0.065693,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 561646,
+     "plain": 69244,
+     "plain_fraction": 0.123288,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 596268,
+     "plain": 103866,
+     "plain_fraction": 0.174193,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 630890,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 665512,
+     "plain": 34622,
+     "plain_fraction": 0.052023,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 700134,
+     "plain": 69244,
+     "plain_fraction": 0.098901,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 734756,
+     "plain": 103866,
+     "plain_fraction": 0.141361,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 769382,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.16003,
+    "plain_fraction_max": 0.574467,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "agnews-mxbai-1024-euclidean",
+   "workload": "W2",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183816",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 76938,
+     "plain": 6606,
+     "plain_fraction": 0.085861
+    },
+    {
+     "batch": 2,
+     "live": 76938,
+     "plain": 6587,
+     "plain_fraction": 0.085614
+    },
+    {
+     "batch": 3,
+     "live": 76938,
+     "plain": 6712,
+     "plain_fraction": 0.087239
+    },
+    {
+     "batch": 4,
+     "live": 76938,
+     "plain": 6688,
+     "plain_fraction": 0.086927
+    },
+    {
+     "batch": 5,
+     "live": 76938,
+     "plain": 6738,
+     "plain_fraction": 0.087577
+    },
+    {
+     "batch": 6,
+     "live": 76938,
+     "plain": 6715,
+     "plain_fraction": 0.087278
+    },
+    {
+     "batch": 7,
+     "live": 76938,
+     "plain": 6669,
+     "plain_fraction": 0.08668
+    },
+    {
+     "batch": 8,
+     "live": 76938,
+     "plain": 6636,
+     "plain_fraction": 0.086251
+    },
+    {
+     "batch": 9,
+     "live": 76938,
+     "plain": 6589,
+     "plain_fraction": 0.08564
+    },
+    {
+     "batch": 10,
+     "live": 76938,
+     "plain": 6597,
+     "plain_fraction": 0.085744
+    },
+    {
+     "batch": 11,
+     "live": 76938,
+     "plain": 6611,
+     "plain_fraction": 0.085926
+    },
+    {
+     "batch": 12,
+     "live": 76938,
+     "plain": 6585,
+     "plain_fraction": 0.085588
+    },
+    {
+     "batch": 13,
+     "live": 76938,
+     "plain": 6702,
+     "plain_fraction": 0.087109
+    },
+    {
+     "batch": 14,
+     "live": 76938,
+     "plain": 3147,
+     "plain_fraction": 0.040903
+    },
+    {
+     "batch": 15,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 76938,
+     "plain": 6664,
+     "plain_fraction": 0.086615
+    },
+    {
+     "batch": 17,
+     "live": 76938,
+     "plain": 6577,
+     "plain_fraction": 0.085484
+    },
+    {
+     "batch": 18,
+     "live": 76938,
+     "plain": 6701,
+     "plain_fraction": 0.087096
+    },
+    {
+     "batch": 19,
+     "live": 76938,
+     "plain": 6747,
+     "plain_fraction": 0.087694
+    },
+    {
+     "batch": 20,
+     "live": 76938,
+     "plain": 6703,
+     "plain_fraction": 0.087122
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.079917,
+    "plain_fraction_max": 0.087694
+   }
+  },
+  {
+   "dataset": "agnews-mxbai-1024-euclidean",
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183817",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 76938,
+     "plain": 23889,
+     "plain_fraction": 0.310497,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 76938,
+     "plain": 40406,
+     "plain_fraction": 0.525176,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 76938,
+     "plain": 51709,
+     "plain_fraction": 0.672087,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 76938,
+     "plain": 23934,
+     "plain_fraction": 0.311082,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 76938,
+     "plain": 40406,
+     "plain_fraction": 0.525176,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 76938,
+     "plain": 51730,
+     "plain_fraction": 0.67236,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 76938,
+     "plain": 23873,
+     "plain_fraction": 0.310289,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 76938,
+     "plain": 40288,
+     "plain_fraction": 0.523642,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 76938,
+     "plain": 51576,
+     "plain_fraction": 0.670358,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 76938,
+     "plain": 23948,
+     "plain_fraction": 0.311264,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 76938,
+     "plain": 40414,
+     "plain_fraction": 0.52528,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 76938,
+     "plain": 51751,
+     "plain_fraction": 0.672633,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 76938,
+     "plain": 23769,
+     "plain_fraction": 0.308937,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 76938,
+     "plain": 40262,
+     "plain_fraction": 0.523304,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 76938,
+     "plain": 51666,
+     "plain_fraction": 0.671528,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 76938,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.376681,
+    "plain_fraction_max": 0.672633,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "arxiv-nomic-768-normalized",
+   "workload": "W1",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183780",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 100000,
+     "plain": 10000,
+     "plain_fraction": 0.1
+    },
+    {
+     "batch": 1,
+     "live": 145000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 2,
+     "live": 190000,
+     "plain": 10000,
+     "plain_fraction": 0.052632
+    },
+    {
+     "batch": 3,
+     "live": 235000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 4,
+     "live": 280000,
+     "plain": 10000,
+     "plain_fraction": 0.035714
+    },
+    {
+     "batch": 5,
+     "live": 325000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 6,
+     "live": 370000,
+     "plain": 10000,
+     "plain_fraction": 0.027027
+    },
+    {
+     "batch": 7,
+     "live": 415000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 8,
+     "live": 460000,
+     "plain": 10000,
+     "plain_fraction": 0.021739
+    },
+    {
+     "batch": 9,
+     "live": 505000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 10,
+     "live": 550000,
+     "plain": 10000,
+     "plain_fraction": 0.018182
+    },
+    {
+     "batch": 11,
+     "live": 595000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 12,
+     "live": 640000,
+     "plain": 10000,
+     "plain_fraction": 0.015625
+    },
+    {
+     "batch": 13,
+     "live": 685000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 14,
+     "live": 730000,
+     "plain": 10000,
+     "plain_fraction": 0.013699
+    },
+    {
+     "batch": 15,
+     "live": 775000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 820000,
+     "plain": 10000,
+     "plain_fraction": 0.012195
+    },
+    {
+     "batch": 17,
+     "live": 865000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 18,
+     "live": 910000,
+     "plain": 10000,
+     "plain_fraction": 0.010989
+    },
+    {
+     "batch": 19,
+     "live": 955000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 1000000,
+     "plain": 10000,
+     "plain_fraction": 0.01
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.01089,
+    "plain_fraction_max": 0.052632
+   }
+  },
+  {
+   "dataset": "arxiv-nomic-768-normalized",
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183781",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 145000,
+     "plain": 45000,
+     "plain_fraction": 0.310345,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 190000,
+     "plain": 90000,
+     "plain_fraction": 0.473684,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 235000,
+     "plain": 135000,
+     "plain_fraction": 0.574468,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 280000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 325000,
+     "plain": 45000,
+     "plain_fraction": 0.138462,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 370000,
+     "plain": 90000,
+     "plain_fraction": 0.243243,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 415000,
+     "plain": 135000,
+     "plain_fraction": 0.325301,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 460000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 505000,
+     "plain": 45000,
+     "plain_fraction": 0.089109,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 550000,
+     "plain": 90000,
+     "plain_fraction": 0.163636,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 595000,
+     "plain": 135000,
+     "plain_fraction": 0.226891,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 640000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 685000,
+     "plain": 45000,
+     "plain_fraction": 0.065693,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 730000,
+     "plain": 90000,
+     "plain_fraction": 0.123288,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 775000,
+     "plain": 135000,
+     "plain_fraction": 0.174194,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 820000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 865000,
+     "plain": 45000,
+     "plain_fraction": 0.052023,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 910000,
+     "plain": 90000,
+     "plain_fraction": 0.098901,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 955000,
+     "plain": 135000,
+     "plain_fraction": 0.141361,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 1000000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.16003,
+    "plain_fraction_max": 0.574468,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "arxiv-nomic-768-normalized",
+   "workload": "W2",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183784",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 100000,
+     "plain": 3478,
+     "plain_fraction": 0.03478
+    },
+    {
+     "batch": 2,
+     "live": 100000,
+     "plain": 6948,
+     "plain_fraction": 0.06948
+    },
+    {
+     "batch": 3,
+     "live": 100000,
+     "plain": 3459,
+     "plain_fraction": 0.03459
+    },
+    {
+     "batch": 4,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 100000,
+     "plain": 3424,
+     "plain_fraction": 0.03424
+    },
+    {
+     "batch": 6,
+     "live": 100000,
+     "plain": 6808,
+     "plain_fraction": 0.06808
+    },
+    {
+     "batch": 7,
+     "live": 100000,
+     "plain": 3414,
+     "plain_fraction": 0.03414
+    },
+    {
+     "batch": 8,
+     "live": 100000,
+     "plain": 6921,
+     "plain_fraction": 0.06921
+    },
+    {
+     "batch": 9,
+     "live": 100000,
+     "plain": 3439,
+     "plain_fraction": 0.03439
+    },
+    {
+     "batch": 10,
+     "live": 100000,
+     "plain": 6930,
+     "plain_fraction": 0.0693
+    },
+    {
+     "batch": 11,
+     "live": 100000,
+     "plain": 3420,
+     "plain_fraction": 0.0342
+    },
+    {
+     "batch": 12,
+     "live": 100000,
+     "plain": 6909,
+     "plain_fraction": 0.06909
+    },
+    {
+     "batch": 13,
+     "live": 100000,
+     "plain": 3430,
+     "plain_fraction": 0.0343
+    },
+    {
+     "batch": 14,
+     "live": 100000,
+     "plain": 6861,
+     "plain_fraction": 0.06861
+    },
+    {
+     "batch": 15,
+     "live": 100000,
+     "plain": 3518,
+     "plain_fraction": 0.03518
+    },
+    {
+     "batch": 16,
+     "live": 100000,
+     "plain": 3449,
+     "plain_fraction": 0.03449
+    },
+    {
+     "batch": 17,
+     "live": 100000,
+     "plain": 6856,
+     "plain_fraction": 0.06856
+    },
+    {
+     "batch": 18,
+     "live": 100000,
+     "plain": 3445,
+     "plain_fraction": 0.03445
+    },
+    {
+     "batch": 19,
+     "live": 100000,
+     "plain": 6870,
+     "plain_fraction": 0.0687
+    },
+    {
+     "batch": 20,
+     "live": 100000,
+     "plain": 3449,
+     "plain_fraction": 0.03449
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.046514,
+    "plain_fraction_max": 0.06948
+   }
+  },
+  {
+   "dataset": "arxiv-nomic-768-normalized",
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183785",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 100000,
+     "plain": 31061,
+     "plain_fraction": 0.31061,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 100000,
+     "plain": 52604,
+     "plain_fraction": 0.52604,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 100000,
+     "plain": 67253,
+     "plain_fraction": 0.67253,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 100000,
+     "plain": 31048,
+     "plain_fraction": 0.31048,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 100000,
+     "plain": 52391,
+     "plain_fraction": 0.52391,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 100000,
+     "plain": 67222,
+     "plain_fraction": 0.67222,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 100000,
+     "plain": 30864,
+     "plain_fraction": 0.30864,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 100000,
+     "plain": 52314,
+     "plain_fraction": 0.52314,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 100000,
+     "plain": 67064,
+     "plain_fraction": 0.67064,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 100000,
+     "plain": 30904,
+     "plain_fraction": 0.30904,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 100000,
+     "plain": 52356,
+     "plain_fraction": 0.52356,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 100000,
+     "plain": 67087,
+     "plain_fraction": 0.67087,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 100000,
+     "plain": 31071,
+     "plain_fraction": 0.31071,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 100000,
+     "plain": 52492,
+     "plain_fraction": 0.52492,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 100000,
+     "plain": 67161,
+     "plain_fraction": 0.67161,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.376446,
+    "plain_fraction_max": 0.67253,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "coco-nomic-768-normalized",
+   "workload": "W1",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183796",
+   "a9_6b_label": "partially unindexed",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 28236,
+     "plain": 13236,
+     "plain_fraction": 0.468763
+    },
+    {
+     "batch": 1,
+     "live": 40942,
+     "plain": 7706,
+     "plain_fraction": 0.188217
+    },
+    {
+     "batch": 2,
+     "live": 53648,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 3,
+     "live": 66354,
+     "plain": 12706,
+     "plain_fraction": 0.191488
+    },
+    {
+     "batch": 4,
+     "live": 79060,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 91766,
+     "plain": 12706,
+     "plain_fraction": 0.138461
+    },
+    {
+     "batch": 6,
+     "live": 104472,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 7,
+     "live": 117178,
+     "plain": 12706,
+     "plain_fraction": 0.108433
+    },
+    {
+     "batch": 8,
+     "live": 129884,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 9,
+     "live": 142590,
+     "plain": 12706,
+     "plain_fraction": 0.089109
+    },
+    {
+     "batch": 10,
+     "live": 155296,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 11,
+     "live": 168002,
+     "plain": 12706,
+     "plain_fraction": 0.07563
+    },
+    {
+     "batch": 12,
+     "live": 180708,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 193414,
+     "plain": 12706,
+     "plain_fraction": 0.065693
+    },
+    {
+     "batch": 14,
+     "live": 206120,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 15,
+     "live": 218826,
+     "plain": 12706,
+     "plain_fraction": 0.058064
+    },
+    {
+     "batch": 16,
+     "live": 231532,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 17,
+     "live": 244238,
+     "plain": 12706,
+     "plain_fraction": 0.052023
+    },
+    {
+     "batch": 18,
+     "live": 256944,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 19,
+     "live": 269650,
+     "plain": 12706,
+     "plain_fraction": 0.04712
+    },
+    {
+     "batch": 20,
+     "live": 282360,
+     "plain": 0,
+     "plain_fraction": 0.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.050712,
+    "plain_fraction_max": 0.191488
+   }
+  },
+  {
+   "dataset": "coco-nomic-768-normalized",
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183797",
+   "a9_6b_label": "partially unindexed",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 28236,
+     "plain": 13236,
+     "plain_fraction": 0.468763,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 40942,
+     "plain": 25942,
+     "plain_fraction": 0.633628,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 53648,
+     "plain": 38648,
+     "plain_fraction": 0.7204,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 66354,
+     "plain": 51354,
+     "plain_fraction": 0.77394,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 79060,
+     "plain": 12706,
+     "plain_fraction": 0.160713,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 91766,
+     "plain": 25412,
+     "plain_fraction": 0.276922,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 104472,
+     "plain": 38118,
+     "plain_fraction": 0.364863,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 117178,
+     "plain": 50824,
+     "plain_fraction": 0.433733,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 129884,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 142590,
+     "plain": 12706,
+     "plain_fraction": 0.089109,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 155296,
+     "plain": 25412,
+     "plain_fraction": 0.163636,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 168002,
+     "plain": 38118,
+     "plain_fraction": 0.22689,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 180708,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 193414,
+     "plain": 12706,
+     "plain_fraction": 0.065693,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 206120,
+     "plain": 25412,
+     "plain_fraction": 0.123287,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 218826,
+     "plain": 38118,
+     "plain_fraction": 0.174193,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 231532,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 244238,
+     "plain": 12706,
+     "plain_fraction": 0.052023,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 256944,
+     "plain": 25412,
+     "plain_fraction": 0.098901,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 269650,
+     "plain": 38118,
+     "plain_fraction": 0.141361,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 282360,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.224965,
+    "plain_fraction_max": 0.77394,
+    "plain_fraction_max_at_rebuild": 0.160713
+   }
+  },
+  {
+   "dataset": "coco-nomic-768-normalized",
+   "workload": "W2",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183800",
+   "a9_6b_label": "partially unindexed",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 28236,
+     "plain": 13236,
+     "plain_fraction": 0.468763
+    },
+    {
+     "batch": 1,
+     "live": 28236,
+     "plain": 5271,
+     "plain_fraction": 0.186677
+    },
+    {
+     "batch": 2,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 3,
+     "live": 28236,
+     "plain": 8715,
+     "plain_fraction": 0.308649
+    },
+    {
+     "batch": 4,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 28236,
+     "plain": 8735,
+     "plain_fraction": 0.309357
+    },
+    {
+     "batch": 6,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 7,
+     "live": 28236,
+     "plain": 8776,
+     "plain_fraction": 0.310809
+    },
+    {
+     "batch": 8,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 9,
+     "live": 28236,
+     "plain": 8772,
+     "plain_fraction": 0.310667
+    },
+    {
+     "batch": 10,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 11,
+     "live": 28236,
+     "plain": 8727,
+     "plain_fraction": 0.309074
+    },
+    {
+     "batch": 12,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 28236,
+     "plain": 8761,
+     "plain_fraction": 0.310278
+    },
+    {
+     "batch": 14,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 15,
+     "live": 28236,
+     "plain": 8850,
+     "plain_fraction": 0.31343
+    },
+    {
+     "batch": 16,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 17,
+     "live": 28236,
+     "plain": 8763,
+     "plain_fraction": 0.310348
+    },
+    {
+     "batch": 18,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 19,
+     "live": 28236,
+     "plain": 8805,
+     "plain_fraction": 0.311836
+    },
+    {
+     "batch": 20,
+     "live": 28236,
+     "plain": 0,
+     "plain_fraction": 0.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.149056,
+    "plain_fraction_max": 0.31343
+   }
+  },
+  {
+   "dataset": "coco-nomic-768-normalized",
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183801",
+   "a9_6b_label": "partially unindexed",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 28236,
+     "plain": 13236,
+     "plain_fraction": 0.468763,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 28236,
+     "plain": 17789,
+     "plain_fraction": 0.630011,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 28236,
+     "plain": 21017,
+     "plain_fraction": 0.744333,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 28236,
+     "plain": 23259,
+     "plain_fraction": 0.823736,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 28236,
+     "plain": 8754,
+     "plain_fraction": 0.31003,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 28236,
+     "plain": 14769,
+     "plain_fraction": 0.523056,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 28236,
+     "plain": 18979,
+     "plain_fraction": 0.672156,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 28236,
+     "plain": 21862,
+     "plain_fraction": 0.77426,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 28236,
+     "plain": 8763,
+     "plain_fraction": 0.310348,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 28236,
+     "plain": 14756,
+     "plain_fraction": 0.522595,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 28236,
+     "plain": 18917,
+     "plain_fraction": 0.66996,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 28236,
+     "plain": 21812,
+     "plain_fraction": 0.772489,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 28236,
+     "plain": 8778,
+     "plain_fraction": 0.31088,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 28236,
+     "plain": 14774,
+     "plain_fraction": 0.523233,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 28236,
+     "plain": 18883,
+     "plain_fraction": 0.668756,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 28236,
+     "plain": 21843,
+     "plain_fraction": 0.773587,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 28236,
+     "plain": 8756,
+     "plain_fraction": 0.310101,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 28236,
+     "plain": 14764,
+     "plain_fraction": 0.522879,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 28236,
+     "plain": 18941,
+     "plain_fraction": 0.67081,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 28236,
+     "plain": 21862,
+     "plain_fraction": 0.77426,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 28236,
+     "plain": 8730,
+     "plain_fraction": 0.30918,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.580833,
+    "plain_fraction_max": 0.823736,
+    "plain_fraction_max_at_rebuild": 0.31088
+   }
+  },
+  {
+   "dataset": "dreams",
+   "workload": "W1",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183804",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 72355,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 2,
+     "live": 94810,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 3,
+     "live": 117265,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 4,
+     "live": 139720,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 162175,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 6,
+     "live": 184630,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 7,
+     "live": 207085,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 8,
+     "live": 229540,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 9,
+     "live": 251995,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 10,
+     "live": 274450,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 11,
+     "live": 296905,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 12,
+     "live": 319360,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 341815,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 14,
+     "live": 364270,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 15,
+     "live": 386725,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 409180,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 17,
+     "live": 431635,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 18,
+     "live": 454090,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 19,
+     "live": 476545,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 499000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.0,
+    "plain_fraction_max": 0.0
+   }
+  },
+  {
+   "dataset": "dreams",
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183805",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 72355,
+     "plain": 22455,
+     "plain_fraction": 0.310345,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 94810,
+     "plain": 44910,
+     "plain_fraction": 0.473684,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 117265,
+     "plain": 67365,
+     "plain_fraction": 0.574468,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 139720,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 162175,
+     "plain": 22455,
+     "plain_fraction": 0.138462,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 184630,
+     "plain": 44910,
+     "plain_fraction": 0.243243,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 207085,
+     "plain": 67365,
+     "plain_fraction": 0.325301,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 229540,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 251995,
+     "plain": 22455,
+     "plain_fraction": 0.089109,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 274450,
+     "plain": 44910,
+     "plain_fraction": 0.163636,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 296905,
+     "plain": 67365,
+     "plain_fraction": 0.226891,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 319360,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 341815,
+     "plain": 22455,
+     "plain_fraction": 0.065693,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 364270,
+     "plain": 44910,
+     "plain_fraction": 0.123288,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 386725,
+     "plain": 67365,
+     "plain_fraction": 0.174194,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 409180,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 431635,
+     "plain": 22455,
+     "plain_fraction": 0.052023,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 454090,
+     "plain": 44910,
+     "plain_fraction": 0.098901,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 476545,
+     "plain": 67365,
+     "plain_fraction": 0.141361,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 499000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.16003,
+    "plain_fraction_max": 0.574468,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "dreams",
+   "workload": "W2",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183808",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 2,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 3,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 4,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 6,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 7,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 8,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 9,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 10,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 11,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 12,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 14,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 15,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 17,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 18,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 19,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.0,
+    "plain_fraction_max": 0.0
+   }
+  },
+  {
+   "dataset": "dreams",
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183809",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 49900,
+     "plain": 15559,
+     "plain_fraction": 0.311804,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 49900,
+     "plain": 26293,
+     "plain_fraction": 0.526914,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 49900,
+     "plain": 33689,
+     "plain_fraction": 0.67513,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 49900,
+     "plain": 15527,
+     "plain_fraction": 0.311162,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 49900,
+     "plain": 26140,
+     "plain_fraction": 0.523848,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 49900,
+     "plain": 33459,
+     "plain_fraction": 0.670521,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 49900,
+     "plain": 15382,
+     "plain_fraction": 0.308257,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 49900,
+     "plain": 26076,
+     "plain_fraction": 0.522565,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 49900,
+     "plain": 33478,
+     "plain_fraction": 0.670902,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 49900,
+     "plain": 15404,
+     "plain_fraction": 0.308697,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 49900,
+     "plain": 26131,
+     "plain_fraction": 0.523667,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 49900,
+     "plain": 33523,
+     "plain_fraction": 0.671804,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 49900,
+     "plain": 15544,
+     "plain_fraction": 0.311503,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 49900,
+     "plain": 26219,
+     "plain_fraction": 0.525431,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 49900,
+     "plain": 33545,
+     "plain_fraction": 0.672244,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 49900,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.376722,
+    "plain_fraction_max": 0.67513,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "imagenet-align-640-normalized",
+   "workload": "W1",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183772",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 145000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 2,
+     "live": 190000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 3,
+     "live": 235000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 4,
+     "live": 280000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 325000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 6,
+     "live": 370000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 7,
+     "live": 415000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 8,
+     "live": 460000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 9,
+     "live": 505000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 10,
+     "live": 550000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 11,
+     "live": 595000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 12,
+     "live": 640000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 685000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 14,
+     "live": 730000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 15,
+     "live": 775000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 820000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 17,
+     "live": 865000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 18,
+     "live": 910000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 19,
+     "live": 955000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 1000000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.0,
+    "plain_fraction_max": 0.0
+   }
+  },
+  {
+   "dataset": "imagenet-align-640-normalized",
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183773",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 145000,
+     "plain": 45000,
+     "plain_fraction": 0.310345,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 190000,
+     "plain": 90000,
+     "plain_fraction": 0.473684,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 235000,
+     "plain": 135000,
+     "plain_fraction": 0.574468,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 280000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 325000,
+     "plain": 45000,
+     "plain_fraction": 0.138462,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 370000,
+     "plain": 90000,
+     "plain_fraction": 0.243243,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 415000,
+     "plain": 135000,
+     "plain_fraction": 0.325301,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 460000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 505000,
+     "plain": 45000,
+     "plain_fraction": 0.089109,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 550000,
+     "plain": 90000,
+     "plain_fraction": 0.163636,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 595000,
+     "plain": 135000,
+     "plain_fraction": 0.226891,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 640000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 685000,
+     "plain": 45000,
+     "plain_fraction": 0.065693,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 730000,
+     "plain": 90000,
+     "plain_fraction": 0.123288,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 775000,
+     "plain": 135000,
+     "plain_fraction": 0.174194,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 820000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 865000,
+     "plain": 45000,
+     "plain_fraction": 0.052023,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 910000,
+     "plain": 90000,
+     "plain_fraction": 0.098901,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 955000,
+     "plain": 135000,
+     "plain_fraction": 0.141361,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 1000000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.16003,
+    "plain_fraction_max": 0.574468,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "imagenet-align-640-normalized",
+   "workload": "W2",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183776",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 2,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 3,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 4,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 6,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 7,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 8,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 9,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 10,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 11,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 12,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 14,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 15,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 17,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 18,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 19,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.0,
+    "plain_fraction_max": 0.0
+   }
+  },
+  {
+   "dataset": "imagenet-align-640-normalized",
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183777",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 100000,
+     "plain": 31061,
+     "plain_fraction": 0.31061,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 100000,
+     "plain": 52604,
+     "plain_fraction": 0.52604,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 100000,
+     "plain": 67253,
+     "plain_fraction": 0.67253,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 100000,
+     "plain": 31048,
+     "plain_fraction": 0.31048,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 100000,
+     "plain": 52391,
+     "plain_fraction": 0.52391,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 100000,
+     "plain": 67222,
+     "plain_fraction": 0.67222,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 100000,
+     "plain": 30864,
+     "plain_fraction": 0.30864,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 100000,
+     "plain": 52314,
+     "plain_fraction": 0.52314,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 100000,
+     "plain": 67064,
+     "plain_fraction": 0.67064,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 100000,
+     "plain": 30904,
+     "plain_fraction": 0.30904,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 100000,
+     "plain": 52356,
+     "plain_fraction": 0.52356,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 100000,
+     "plain": 67087,
+     "plain_fraction": 0.67087,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 100000,
+     "plain": 31071,
+     "plain_fraction": 0.31071,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 100000,
+     "plain": 52492,
+     "plain_fraction": 0.52492,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 100000,
+     "plain": 67161,
+     "plain_fraction": 0.67161,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 100000,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.376446,
+    "plain_fraction_max": 0.67253,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "landmark-nomic-768-normalized",
+   "workload": "W1",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183788",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 110309,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 2,
+     "live": 144543,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 3,
+     "live": 178777,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 4,
+     "live": 213011,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 247245,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 6,
+     "live": 281479,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 7,
+     "live": 315713,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 8,
+     "live": 349947,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 9,
+     "live": 384181,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 10,
+     "live": 418415,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 11,
+     "live": 452649,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 12,
+     "live": 486883,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 521117,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 14,
+     "live": 555351,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 15,
+     "live": 589585,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 623819,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 17,
+     "live": 658053,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 18,
+     "live": 692287,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 19,
+     "live": 726521,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 760757,
+     "plain": 0,
+     "plain_fraction": 0.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.0,
+    "plain_fraction_max": 0.0
+   }
+  },
+  {
+   "dataset": "landmark-nomic-768-normalized",
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183789",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 110309,
+     "plain": 34234,
+     "plain_fraction": 0.310346,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 144543,
+     "plain": 68468,
+     "plain_fraction": 0.473686,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 178777,
+     "plain": 102702,
+     "plain_fraction": 0.57447,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 213011,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 247245,
+     "plain": 34234,
+     "plain_fraction": 0.138462,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 281479,
+     "plain": 68468,
+     "plain_fraction": 0.243244,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 315713,
+     "plain": 102702,
+     "plain_fraction": 0.325302,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 349947,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 384181,
+     "plain": 34234,
+     "plain_fraction": 0.089109,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 418415,
+     "plain": 68468,
+     "plain_fraction": 0.163637,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 452649,
+     "plain": 102702,
+     "plain_fraction": 0.226891,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 486883,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 521117,
+     "plain": 34234,
+     "plain_fraction": 0.065694,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 555351,
+     "plain": 68468,
+     "plain_fraction": 0.123288,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 589585,
+     "plain": 102702,
+     "plain_fraction": 0.174194,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 623819,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 658053,
+     "plain": 34234,
+     "plain_fraction": 0.052023,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 692287,
+     "plain": 68468,
+     "plain_fraction": 0.098901,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 726521,
+     "plain": 102702,
+     "plain_fraction": 0.141361,
+     "static_rebuild": false
+    }
+   ],
+   "summary": {
+    "batches_1_20": 19,
+    "plain_fraction_mean": 0.168453,
+    "plain_fraction_max": 0.57447,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "landmark-nomic-768-normalized",
+   "workload": "W2",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183792",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 1,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 2,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 3,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 4,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 5,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 6,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 7,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 8,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 9,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 10,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 11,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 12,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 14,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 15,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 16,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 17,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 18,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 19,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.0,
+    "plain_fraction_max": 0.0
+   }
+  },
+  {
+   "dataset": "landmark-nomic-768-normalized",
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183793",
+   "a9_6b_label": null,
+   "batches": [
+    {
+     "batch": 0,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 76075,
+     "plain": 23627,
+     "plain_fraction": 0.310575,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 76075,
+     "plain": 40129,
+     "plain_fraction": 0.527493,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 76075,
+     "plain": 51204,
+     "plain_fraction": 0.673073,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 76075,
+     "plain": 23486,
+     "plain_fraction": 0.308722,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 76075,
+     "plain": 39865,
+     "plain_fraction": 0.524022,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 76075,
+     "plain": 51136,
+     "plain_fraction": 0.672179,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 76075,
+     "plain": 23571,
+     "plain_fraction": 0.309839,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 76075,
+     "plain": 39821,
+     "plain_fraction": 0.523444,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 76075,
+     "plain": 51101,
+     "plain_fraction": 0.671719,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 76075,
+     "plain": 23509,
+     "plain_fraction": 0.309024,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 76075,
+     "plain": 39834,
+     "plain_fraction": 0.523615,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 76075,
+     "plain": 51131,
+     "plain_fraction": 0.672113,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 76075,
+     "plain": 23448,
+     "plain_fraction": 0.308222,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 76075,
+     "plain": 39807,
+     "plain_fraction": 0.52326,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 76075,
+     "plain": 51055,
+     "plain_fraction": 0.671114,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 76075,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.376421,
+    "plain_fraction_max": 0.673073,
+    "plain_fraction_max_at_rebuild": 0.0
+   }
+  },
+  {
+   "dataset": "llama-128-ip",
+   "workload": "W1",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183820",
+   "a9_6b_label": "partially unindexed",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 1,
+     "live": 37253,
+     "plain": 37253,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 2,
+     "live": 48814,
+     "plain": 48814,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 3,
+     "live": 60375,
+     "plain": 60375,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 4,
+     "live": 71936,
+     "plain": 71936,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 5,
+     "live": 83497,
+     "plain": 1561,
+     "plain_fraction": 0.018695
+    },
+    {
+     "batch": 6,
+     "live": 95058,
+     "plain": 13122,
+     "plain_fraction": 0.138042
+    },
+    {
+     "batch": 7,
+     "live": 106619,
+     "plain": 24683,
+     "plain_fraction": 0.231507
+    },
+    {
+     "batch": 8,
+     "live": 118180,
+     "plain": 36244,
+     "plain_fraction": 0.306685
+    },
+    {
+     "batch": 9,
+     "live": 129741,
+     "plain": 47805,
+     "plain_fraction": 0.368465
+    },
+    {
+     "batch": 10,
+     "live": 141302,
+     "plain": 59366,
+     "plain_fraction": 0.420136
+    },
+    {
+     "batch": 11,
+     "live": 152863,
+     "plain": 70927,
+     "plain_fraction": 0.463991
+    },
+    {
+     "batch": 12,
+     "live": 164424,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 175985,
+     "plain": 11561,
+     "plain_fraction": 0.065693
+    },
+    {
+     "batch": 14,
+     "live": 187546,
+     "plain": 23122,
+     "plain_fraction": 0.123287
+    },
+    {
+     "batch": 15,
+     "live": 199107,
+     "plain": 34683,
+     "plain_fraction": 0.174193
+    },
+    {
+     "batch": 16,
+     "live": 210668,
+     "plain": 46244,
+     "plain_fraction": 0.219511
+    },
+    {
+     "batch": 17,
+     "live": 222229,
+     "plain": 57805,
+     "plain_fraction": 0.260115
+    },
+    {
+     "batch": 18,
+     "live": 233790,
+     "plain": 69366,
+     "plain_fraction": 0.296702
+    },
+    {
+     "batch": 19,
+     "live": 245351,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 256921,
+     "plain": 11570,
+     "plain_fraction": 0.045033
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.356603,
+    "plain_fraction_max": 1.0
+   }
+  },
+  {
+   "dataset": "llama-128-ip",
+   "workload": "W1",
+   "arm": "HNSW",
+   "plan_variant": "f16q",
+   "job": "26199813",
+   "a9_6b_label": "partially unindexed",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 1,
+     "live": 37253,
+     "plain": 37253,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 2,
+     "live": 48814,
+     "plain": 48814,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 3,
+     "live": 60375,
+     "plain": 60375,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 4,
+     "live": 71936,
+     "plain": 71936,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 5,
+     "live": 83497,
+     "plain": 1561,
+     "plain_fraction": 0.018695
+    },
+    {
+     "batch": 6,
+     "live": 95058,
+     "plain": 13122,
+     "plain_fraction": 0.138042
+    },
+    {
+     "batch": 7,
+     "live": 106619,
+     "plain": 24683,
+     "plain_fraction": 0.231507
+    },
+    {
+     "batch": 8,
+     "live": 118180,
+     "plain": 36244,
+     "plain_fraction": 0.306685
+    },
+    {
+     "batch": 9,
+     "live": 129741,
+     "plain": 47805,
+     "plain_fraction": 0.368465
+    },
+    {
+     "batch": 10,
+     "live": 141302,
+     "plain": 59366,
+     "plain_fraction": 0.420136
+    },
+    {
+     "batch": 11,
+     "live": 152863,
+     "plain": 70927,
+     "plain_fraction": 0.463991
+    },
+    {
+     "batch": 12,
+     "live": 164424,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 13,
+     "live": 175985,
+     "plain": 11561,
+     "plain_fraction": 0.065693
+    },
+    {
+     "batch": 14,
+     "live": 187546,
+     "plain": 23122,
+     "plain_fraction": 0.123287
+    },
+    {
+     "batch": 15,
+     "live": 199107,
+     "plain": 34683,
+     "plain_fraction": 0.174193
+    },
+    {
+     "batch": 16,
+     "live": 210668,
+     "plain": 46244,
+     "plain_fraction": 0.219511
+    },
+    {
+     "batch": 17,
+     "live": 222229,
+     "plain": 57805,
+     "plain_fraction": 0.260115
+    },
+    {
+     "batch": 18,
+     "live": 233790,
+     "plain": 69366,
+     "plain_fraction": 0.296702
+    },
+    {
+     "batch": 19,
+     "live": 245351,
+     "plain": 0,
+     "plain_fraction": 0.0
+    },
+    {
+     "batch": 20,
+     "live": 256921,
+     "plain": 11570,
+     "plain_fraction": 0.045033
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.356603,
+    "plain_fraction_max": 1.0
+   }
+  },
+  {
+   "dataset": "llama-128-ip",
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183821",
+   "a9_6b_label": "partially unindexed",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 37253,
+     "plain": 37253,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 48814,
+     "plain": 48814,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 60375,
+     "plain": 60375,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 71936,
+     "plain": 71936,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 83497,
+     "plain": 83497,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 95058,
+     "plain": 95058,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 106619,
+     "plain": 106619,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 118180,
+     "plain": 11561,
+     "plain_fraction": 0.097825,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 129741,
+     "plain": 23122,
+     "plain_fraction": 0.178217,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 141302,
+     "plain": 34683,
+     "plain_fraction": 0.245453,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 152863,
+     "plain": 46244,
+     "plain_fraction": 0.302519,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 164424,
+     "plain": 57805,
+     "plain_fraction": 0.351561,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 175985,
+     "plain": 69366,
+     "plain_fraction": 0.394159,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 187546,
+     "plain": 80927,
+     "plain_fraction": 0.431505,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 199107,
+     "plain": 92488,
+     "plain_fraction": 0.464514,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 210668,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 222229,
+     "plain": 11561,
+     "plain_fraction": 0.052023,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 233790,
+     "plain": 23122,
+     "plain_fraction": 0.098901,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 245351,
+     "plain": 34683,
+     "plain_fraction": 0.141361,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 256921,
+     "plain": 46253,
+     "plain_fraction": 0.180028,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.496903,
+    "plain_fraction_max": 1.0,
+    "plain_fraction_max_at_rebuild": 1.0
+   }
+  },
+  {
+   "dataset": "llama-128-ip",
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "plan_variant": "f16q",
+   "job": "26199814",
+   "a9_6b_label": "partially unindexed",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 37253,
+     "plain": 37253,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 48814,
+     "plain": 48814,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 60375,
+     "plain": 60375,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 71936,
+     "plain": 71936,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 83497,
+     "plain": 83497,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 95058,
+     "plain": 95058,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 106619,
+     "plain": 106619,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 118180,
+     "plain": 11561,
+     "plain_fraction": 0.097825,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 129741,
+     "plain": 23122,
+     "plain_fraction": 0.178217,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 141302,
+     "plain": 34683,
+     "plain_fraction": 0.245453,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 152863,
+     "plain": 46244,
+     "plain_fraction": 0.302519,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 164424,
+     "plain": 57805,
+     "plain_fraction": 0.351561,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 175985,
+     "plain": 69366,
+     "plain_fraction": 0.394159,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 187546,
+     "plain": 80927,
+     "plain_fraction": 0.431505,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 199107,
+     "plain": 92488,
+     "plain_fraction": 0.464514,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 210668,
+     "plain": 0,
+     "plain_fraction": 0.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 222229,
+     "plain": 11561,
+     "plain_fraction": 0.052023,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 233790,
+     "plain": 23122,
+     "plain_fraction": 0.098901,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 245351,
+     "plain": 34683,
+     "plain_fraction": 0.141361,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 256921,
+     "plain": 46253,
+     "plain_fraction": 0.180028,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 0.496903,
+    "plain_fraction_max": 1.0,
+    "plain_fraction_max_at_rebuild": 1.0
+   }
+  },
+  {
+   "dataset": "llama-128-ip",
+   "workload": "W2",
+   "arm": "HNSW",
+   "plan_variant": null,
+   "job": "26183824",
+   "a9_6b_label": "static arm unindexed (exact scan)",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 1,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 2,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 3,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 4,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 5,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 6,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 7,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 8,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 9,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 10,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 11,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 12,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 13,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 14,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 15,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 16,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 17,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 18,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 19,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 20,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 1.0,
+    "plain_fraction_max": 1.0
+   }
+  },
+  {
+   "dataset": "llama-128-ip",
+   "workload": "W2",
+   "arm": "HNSW",
+   "plan_variant": "f16q",
+   "job": "26199817",
+   "a9_6b_label": "static arm unindexed (exact scan)",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 1,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 2,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 3,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 4,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 5,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 6,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 7,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 8,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 9,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 10,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 11,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 12,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 13,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 14,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 15,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 16,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 17,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 18,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 19,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    },
+    {
+     "batch": 20,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 1.0,
+    "plain_fraction_max": 1.0
+   }
+  },
+  {
+   "dataset": "llama-128-ip",
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "plan_variant": null,
+   "job": "26183825",
+   "a9_6b_label": "static arm unindexed (exact scan)",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 1.0,
+    "plain_fraction_max": 1.0,
+    "plain_fraction_max_at_rebuild": 1.0
+   }
+  },
+  {
+   "dataset": "llama-128-ip",
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "plan_variant": "f16q",
+   "job": "26199818",
+   "a9_6b_label": "static arm unindexed (exact scan)",
+   "batches": [
+    {
+     "batch": 0,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 1,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 2,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 3,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 4,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 5,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 6,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 7,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 8,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 9,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 10,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 11,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 12,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 13,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 14,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 15,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 16,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    },
+    {
+     "batch": 17,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 18,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 19,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": false
+    },
+    {
+     "batch": 20,
+     "live": 25692,
+     "plain": 25692,
+     "plain_fraction": 1.0,
+     "static_rebuild": true
+    }
+   ],
+   "summary": {
+    "batches_1_20": 20,
+    "plain_fraction_mean": 1.0,
+    "plain_fraction_max": 1.0,
+    "plain_fraction_max_at_rebuild": 1.0
+   }
+  }
+ ]
+}

@@ -168,7 +168,7 @@
     "arm": "E1",
     "walltime": "24:00:00",
     "job": "26183770.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "imagenet-align-640-normalized",
@@ -176,7 +176,7 @@
     "arm": "DLI-best",
     "walltime": "24:00:00",
     "job": "26183771.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "imagenet-align-640-normalized",
@@ -184,7 +184,7 @@
     "arm": "HNSW",
     "walltime": "24:00:00",
     "job": "26183772.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "imagenet-align-640-normalized",
@@ -192,7 +192,7 @@
     "arm": "S-LMI4",
     "walltime": "24:00:00",
     "job": "26183773.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "imagenet-align-640-normalized",
@@ -200,7 +200,7 @@
     "arm": "E1",
     "walltime": "12:00:00",
     "job": "26183774.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "imagenet-align-640-normalized",
@@ -208,7 +208,7 @@
     "arm": "DLI-best",
     "walltime": "12:00:00",
     "job": "26183775.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "imagenet-align-640-normalized",
@@ -216,7 +216,7 @@
     "arm": "HNSW",
     "walltime": "12:00:00",
     "job": "26183776.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "imagenet-align-640-normalized",
@@ -224,7 +224,7 @@
     "arm": "S-LMI4",
     "walltime": "12:00:00",
     "job": "26183777.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "arxiv-nomic-768-normalized",
@@ -232,7 +232,7 @@
     "arm": "E1",
     "walltime": "24:00:00",
     "job": "26183778.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "arxiv-nomic-768-normalized",
@@ -240,7 +240,7 @@
     "arm": "DLI-best",
     "walltime": "24:00:00",
     "job": "26183779.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "arxiv-nomic-768-normalized",
@@ -248,7 +248,7 @@
     "arm": "HNSW",
     "walltime": "24:00:00",
     "job": "26183780.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "arxiv-nomic-768-normalized",
@@ -256,7 +256,7 @@
     "arm": "S-LMI4",
     "walltime": "24:00:00",
     "job": "26183781.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "arxiv-nomic-768-normalized",
@@ -264,7 +264,7 @@
     "arm": "E1",
     "walltime": "12:00:00",
     "job": "26183782.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "arxiv-nomic-768-normalized",
@@ -272,7 +272,7 @@
     "arm": "DLI-best",
     "walltime": "12:00:00",
     "job": "26183783.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "arxiv-nomic-768-normalized",
@@ -280,7 +280,7 @@
     "arm": "HNSW",
     "walltime": "12:00:00",
     "job": "26183784.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "arxiv-nomic-768-normalized",
@@ -288,7 +288,7 @@
     "arm": "S-LMI4",
     "walltime": "12:00:00",
     "job": "26183785.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -296,7 +296,7 @@
     "arm": "E1",
     "walltime": "24:00:00",
     "job": "26183786.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -304,7 +304,7 @@
     "arm": "DLI-best",
     "walltime": "24:00:00",
     "job": "26183787.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -312,7 +312,7 @@
     "arm": "HNSW",
     "walltime": "24:00:00",
     "job": "26183788.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -320,7 +320,7 @@
     "arm": "S-LMI4",
     "walltime": "24:00:00",
     "job": "26183789.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "killed by walltime (exit -29, 24:01:12 of 24:00:00) during batch 20 of 21; batches 0-19 written; no COMPLETE.json, oracle or gates; A7.5: failed completeness gate, batches 0-19 incomplete, descriptive"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -328,7 +328,7 @@
     "arm": "E1",
     "walltime": "12:00:00",
     "job": "26183790.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -336,7 +336,7 @@
     "arm": "DLI-best",
     "walltime": "12:00:00",
     "job": "26183791.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -344,7 +344,7 @@
     "arm": "HNSW",
     "walltime": "12:00:00",
     "job": "26183792.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "landmark-nomic-768-normalized",
@@ -352,7 +352,7 @@
     "arm": "S-LMI4",
     "walltime": "12:00:00",
     "job": "26183793.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "coco-nomic-768-normalized",
@@ -360,7 +360,7 @@
     "arm": "E1",
     "walltime": "24:00:00",
     "job": "26183794.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "coco-nomic-768-normalized",
@@ -368,7 +368,7 @@
     "arm": "DLI-best",
     "walltime": "24:00:00",
     "job": "26183795.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "coco-nomic-768-normalized",
@@ -376,7 +376,7 @@
     "arm": "HNSW",
     "walltime": "24:00:00",
     "job": "26183796.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "coco-nomic-768-normalized",
@@ -384,7 +384,7 @@
     "arm": "S-LMI4",
     "walltime": "24:00:00",
     "job": "26183797.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "coco-nomic-768-normalized",
@@ -392,7 +392,7 @@
     "arm": "E1",
     "walltime": "12:00:00",
     "job": "26183798.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "coco-nomic-768-normalized",
@@ -400,7 +400,7 @@
     "arm": "DLI-best",
     "walltime": "12:00:00",
     "job": "26183799.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "coco-nomic-768-normalized",
@@ -408,7 +408,7 @@
     "arm": "HNSW",
     "walltime": "12:00:00",
     "job": "26183800.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "coco-nomic-768-normalized",
@@ -416,7 +416,7 @@
     "arm": "S-LMI4",
     "walltime": "12:00:00",
     "job": "26183801.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "dreams",
@@ -424,7 +424,7 @@
     "arm": "E1",
     "walltime": "24:00:00",
     "job": "26183802.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "dreams",
@@ -432,7 +432,7 @@
     "arm": "DLI-best",
     "walltime": "24:00:00",
     "job": "26183803.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "dreams",
@@ -440,7 +440,7 @@
     "arm": "HNSW",
     "walltime": "24:00:00",
     "job": "26183804.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "dreams",
@@ -448,7 +448,7 @@
     "arm": "S-LMI4",
     "walltime": "24:00:00",
     "job": "26183805.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "dreams",
@@ -456,7 +456,7 @@
     "arm": "E1",
     "walltime": "12:00:00",
     "job": "26183806.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "dreams",
@@ -464,7 +464,7 @@
     "arm": "DLI-best",
     "walltime": "12:00:00",
     "job": "26183807.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "dreams",
@@ -472,7 +472,7 @@
     "arm": "HNSW",
     "walltime": "12:00:00",
     "job": "26183808.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "dreams",
@@ -480,7 +480,7 @@
     "arm": "S-LMI4",
     "walltime": "12:00:00",
     "job": "26183809.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -496,7 +496,7 @@
     "arm": "DLI-best",
     "walltime": "24:00:00",
     "job": "26183811.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -504,7 +504,7 @@
     "arm": "HNSW",
     "walltime": "24:00:00",
     "job": "26183812.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -512,7 +512,7 @@
     "arm": "S-LMI4",
     "walltime": "24:00:00",
     "job": "26183813.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -520,7 +520,7 @@
     "arm": "E1",
     "walltime": "12:00:00",
     "job": "26183814.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -528,7 +528,7 @@
     "arm": "DLI-best",
     "walltime": "12:00:00",
     "job": "26183815.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -536,7 +536,7 @@
     "arm": "HNSW",
     "walltime": "12:00:00",
     "job": "26183816.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -544,7 +544,7 @@
     "arm": "S-LMI4",
     "walltime": "12:00:00",
     "job": "26183817.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -552,7 +552,7 @@
     "arm": "E1",
     "walltime": "24:00:00",
     "job": "26183818.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -560,7 +560,7 @@
     "arm": "DLI-best",
     "walltime": "24:00:00",
     "job": "26183819.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -568,7 +568,7 @@
     "arm": "HNSW",
     "walltime": "24:00:00",
     "job": "26183820.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -576,7 +576,7 @@
     "arm": "S-LMI4",
     "walltime": "24:00:00",
     "job": "26183821.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -584,7 +584,7 @@
     "arm": "E1",
     "walltime": "12:00:00",
     "job": "26183822.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -592,7 +592,7 @@
     "arm": "DLI-best",
     "walltime": "12:00:00",
     "job": "26183823.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -600,7 +600,7 @@
     "arm": "HNSW",
     "walltime": "12:00:00",
     "job": "26183824.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -608,7 +608,7 @@
     "arm": "S-LMI4",
     "walltime": "12:00:00",
     "job": "26183825.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "agnews-mxbai-1024-euclidean",
@@ -616,10 +616,11 @@
     "arm": "E1",
     "walltime": "24:00:00",
     "job": "26190059.pbs-m1.metacentrum.cz",
-    "status": "submitted (A9.6a rerun of 26183810, once, unchanged)"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    }
   ],
-  "pending": "CLI-best (and CLI if C-CLI is chosen, A9.4b) after the A8 selection"
+  "pending": "none; all 57 primary jobs final (2026-12-02): 55 complete with gates pass, 26183810 failed (A9.6a, replaced by 26190059), 26183789 killed by walltime (A7.5)",
+  "gate_check": "2026-12-02: COMPLETE.json, gates.json pass, oracle.json pass, commit, 21 rows in run/batches.jsonl, per job"
  },
  "sensitivity_f16q": {
   "authorised": "author, 2026-12-01 ('yes write A9.6c and submit the 8 llama jobs')",
@@ -639,7 +640,7 @@
     "plan_variant": "f16q",
     "walltime": "24:00:00",
     "job": "26199811.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -648,7 +649,7 @@
     "plan_variant": "f16q",
     "walltime": "24:00:00",
     "job": "26199812.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -657,7 +658,7 @@
     "plan_variant": "f16q",
     "walltime": "24:00:00",
     "job": "26199813.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -666,7 +667,7 @@
     "plan_variant": "f16q",
     "walltime": "24:00:00",
     "job": "26199814.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -675,7 +676,7 @@
     "plan_variant": "f16q",
     "walltime": "12:00:00",
     "job": "26199815.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -684,7 +685,7 @@
     "plan_variant": "f16q",
     "walltime": "12:00:00",
     "job": "26199816.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -693,7 +694,7 @@
     "plan_variant": "f16q",
     "walltime": "12:00:00",
     "job": "26199817.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    },
    {
     "dataset": "llama-128-ip",
@@ -702,8 +703,9 @@
     "plan_variant": "f16q",
     "walltime": "12:00:00",
     "job": "26199818.pbs-m1.metacentrum.cz",
-    "status": "submitted"
+    "status": "completed (exit 0), gates pass, oracle pass, 21 batches"
    }
-  ]
+  ],
+  "gate_check": "2026-12-02: COMPLETE.json, gates.json pass, oracle.json pass, commit, 21 rows in run/batches.jsonl, per job"
  }
 }
