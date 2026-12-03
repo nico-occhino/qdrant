@@ -1,4 +1,4 @@
-# Development journal: learned indexes inside Qdrant (September – November 2026)
+# Development journal: learned indexes inside Qdrant (September – December 2026)
 
 *Thesis: Integration and Evaluation of Learned Indexes in Vector Database Systems (MUNI research traineeship).*
 
@@ -39,6 +39,14 @@ their tracks:
 12. [Part XI: nearest-neighbour-supervised routing (19–20 November)](#part-xi-nearest-neighbour-supervised-routing-1920-november)
 13. [Part XII: repository consolidation and upstream sync (20 November)](#part-xii-repository-consolidation-and-upstream-sync-20-november)
 13b. [Part XIII: the Emma path, Sommerová-faithful DLI (20–22 November)](#part-xiii-the-emma-path-sommerová-faithful-dli-in-native-qdrant-2022-november)
+13c. [Part XIV: Phase 3 results (23–25 November)](#part-xiv-phase-3-results-the-dli-under-deletes-drift-and-consolidation-2325-november)
+13d. [Part XV: from Phase 3 to DLI-best (23–26 November)](#part-xv-from-phase-3-to-dli-best-2326-november)
+13e. [Part XVI: the final benchmark (26 November – 1 December)](#part-xvi-the-final-benchmark-26-november--1-december)
+13f. [Part XVII: the CLI arms (A8)](#part-xvii-the-cli-arms-a8-30-november--1-december)
+13g. [Part XVIII: the cross-dataset study (A9)](#part-xviii-the-cross-dataset-study-a9-29-november--2-december)
+13h. [Part XIX: comparison with the prior FI MU theses](#part-xix-comparison-with-the-prior-fi-mu-theses-29-november--1-december)
+13i. [Part XX: Task 4.3, filtering, memory and distribution (A10)](#part-xx-task-43-filtering-memory-and-distribution-a10-23-december)
+13j. [Part XXI: the PostgreSQL track since 22 November](#part-xxi-the-postgresql-track-since-22-november-codex)
 14. [Cross-cutting lessons](#14-cross-cutting-lessons)
 15. [Register of negative results and dead ends](#15-register-of-negative-results-and-dead-ends)
 16. [Documentation audit: sources, gaps and inconsistencies](#16-documentation-audit)
@@ -66,6 +74,18 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
   single static LMI over the same data. The extra work is caused by the unpartitioned insertion buffer and the
   allocation policy, not by the independent level models.
 
+**Update, as of 3 December 2026** (Parts XIV–XXI).
+- **DLI-best,** Sommerová's DLI plus vacuum, consolidation and proportional allocation, needs 7–35% less work than her
+  E1 in the preregistered primary (11 of 12 decisions supported, replicated on W2 and W3), but on other datasets only
+  in 6 of 14 cells (A9).
+- **At matched recall a dynamic learned index is not competitive:** DLI-best needs 4–17× the work of a static LMI
+  rebuilt per batch, 9–35× IVF's and about 27× HNSW's graph on insert-only data. What it buys is maintenance 55–200×
+  cheaper than rebuilding and an index of 5–8 B per point (HNSW about 140 B).
+- **The CLI arms** beat both DLI variants everywhere and still need more work than the rebuilt static baselines; a
+  centroid-routed CLI beats the MLP-routed one in every cell.
+- **Task 4.3 (A10):** filtered-search jobs are nearly complete; a real multi-node Qdrant cluster with the DLI on every
+  shard passes its local tests; the memory-budget study has not started.
+
 **Timeline.**
 
 | Dates (2026) | Track | What happened | Outcome |
@@ -83,6 +103,12 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 19 Nov | Filtering | Adaptive filtered search plus a preregistered probing study | B0 stays; calibration fixes the recall cliff |
 | 19–20 Nov | Supervised routing | Neighbour-supervised routers over IVF-8192 | **Negative** (gate failed) |
 | 20 Nov | Repository | 18 worktrees and 23 branches consolidated into `main` plus tags; synced to v1.20.2 | Clean baseline |
+| 20–22 Nov | Emma path | Sommerová-faithful DLI (E1) at 1M and 10M; Phase 3 preregistered | E1 2.4× matched static work |
+| 23–25 Nov | Phase 3 | Deletes, shift, consolidation, calibrated allocation at 1M | Vacuum fixes deletes; reuse fails under drift; consolidation −16% |
+| 23–26 Nov | DLI-best | Policy replay, allocation tie-break, integration pilot, static-vs-DLI pilots | DLI-best fixed; G1 gold |
+| 26 Nov – 1 Dec | Final benchmark | Preregistered primary, 5 workloads, 2 seeds, 5 arms + CLI (A8) | DLI-best beats E1; loses to static, IVF, HNSW at matched recall |
+| 29 Nov – 2 Dec | A9 | Seven more datasets, two-analyzer agreement | DLI-best > E1 in 6 of 14 cells |
+| 2–3 Dec | A10 (Task 4.3) | Filtered search (13 jobs), multi-node engineering | In progress |
 
 ---
 
@@ -840,6 +866,346 @@ The collection DLI suite went from 46 to 51 tests.
 
 ---
 
+## Part XIV: Phase 3 results, the DLI under deletes, drift and consolidation (23–25 November)
+
+*Added 2026-12-03. Sources: `RESULTS_PHASE3_DELETES.md`, `RESULTS_PHASE3_SHIFT.md`, `RESULTS_PHASE3_PARTB.md` and
+`SHIFT_MECHANISM.md` (branch `research/dli-emma-path-20261120`), and
+`research/dli/emma_path/PHASE3_PRIMARY_JOB_AUDIT_2026-11-23.md`.*
+
+**Setup.** The frozen Phase 3 preregistration (freeze `6538a4483`, run from `f370a0ef0`, with the same compiled
+source). N = 1M SISAP23 rows, seed 20261121, 1 + 20 batches, test panel of 1,000 queries, B* = 50,000. The 1M
+corpus is a prefix of the SISAP23 10M. One replicate; the CIs cover query sampling only.
+
+### Deletes (H6, H6b, H7): soft deletes are the Qdrant-specific cost
+Six scenarios (Heavy, Medium and Constant deletes, random (R) or oldest-first (O)). Arms E1, E1G (Sommerová's
+Greedy rebuild) and E1V (vacuum above 20% dead postings). All six jobs (25859938–43) exited 0 and matched the
+plan's live-set ledger in every batch.
+
+| | Scenario | Contrast | Δ R@30 (pp) [95% CI] | Outcome |
+|---|---|---|---|---|
+| H6 | Constant-R | E1V − E1 | **+1.20** [1.15, 1.24] | supported |
+| H6b | Medium-R | E1G − E1 | +0.11 [0.08, 0.15] | not supported (< 1 pp) |
+| H7 | Medium-O | E1G − E1 | +0.04 [0.03, 0.04] | supported: equivalent within ±1 pp (TOST) |
+
+- **Mechanism.** In Constant-R about 31% of the postings selected at B* are dead under E1; vacuuming cuts that to
+  7%, for 41 extra publications (241 against 200).
+- **Greedy rebuild is nearly inert in Qdrant:** it triggers on *live* occupancy, which soft deletes barely lower
+  (the design flaw found in preflight 1, confirmed at 1M).
+- **Oldest-first deletes** empty the deepest level first, so a rebuild has nothing to fix (H7, as Sommerová's
+  temporal argument predicts).
+
+### Shift (H5, H12): router reuse fails under drift
+Job 25859944, 10 spherical-k-means clusters in nearest-chain order; panels MQ (drifting cluster), IDS
+(in-distribution) and OOD (withheld cluster).
+
+| Arm | MQ mean R@30 | Batch 9 | Last | IDS | OOD | Training s | Ingestion s |
+|---|---|---|---|---|---|---|---|
+| E1 (router reuse) | 0.805 | 0.618 | 0.810 | 0.881 | 0.784 | 185 | 243 |
+| E1R (always retrain) | **0.919** | 0.883 | 0.967 | 0.954 | 0.869 | 716 | 784 |
+| E1C (consolidation ρ = 0.25) | 0.838 | 0.617 | 0.916 | 0.900 | 0.824 | 167 | 233 |
+
+- **H5 supported:** E1R − E1 = **+11.44 pp** [11.20, 11.68]; Sommerová's analogous contrast was 8.4 pp.
+- **Mechanism (`SHIFT_MECHANISM.md`, corrected the same day).** A reused router packs the new clusters into a few
+  oversized buckets (the largest level-2 bucket 10–16× the mean, against about 2× with retraining), so a fixed
+  budget buys a few huge buckets.
+- **H12 (descriptive) came out opposite to the expectation:** E1C − E1 = +3.32 pp [3.15, 3.49].
+  - **First explanation, withdrawn:** "E1C retrains more often on a more recent sample". The ledgers show E1C reuses
+    155 routers against E1's 159.
+  - **The cause is granularity:** after batch 11, consolidation moves the newest clusters into the 1,000-bucket
+    level instead of a 100-bucket one.
+- **Independent audit** (`PHASE3_PRIMARY_JOB_AUDIT_2026-11-23.md`): every ledger matched the plan, and recall
+  recomputed from 180,000 rows reproduces the means above.
+
+### Part B (H9, H10): consolidation and calibrated allocation, insert-only
+Job 25859945. The descriptive arm E1C50 could not finish in the 24 h walltime and was cancelled by the author after
+E1C completed, so there is no in-job analysis; the analysis was run offline with the frozen `analyze_phase3.py`.
+
+| | Ratio of W@0.90 to E1 [95% CI] | Preregistered bar | Outcome |
+|---|---|---|---|
+| H9: E1C (consolidation) | **0.841** [0.831, 0.852] | ≤ 0.80 | not supported (a real 16% gain, below the bar) |
+| H10: E1L (calibrated allocation) | **0.929** [0.921, 0.936] | ≤ 0.90 | not supported (a real 7% gain) |
+| E1CL (both, descriptive) | 0.799 [0.789, 0.810] | — | descriptive |
+
+- **Snapshot dependence.** The per-batch E1C / E1 ratio ranges from 0.46 to 1.73; E1C is worse in 4 of 21 batches.
+  A single-snapshot comparison could have reported anything from "halves the work" to "costs 73% more".
+- **H5 on insert-only:** +0.54 pp. Router reuse is almost free on uniform data and costs 11.4 pp under drift, for
+  the same 3.6–3.9× training. This is the case for retraining *only when drift is detected*.
+
+---
+
+## Part XV: from Phase 3 to DLI-best (23–26 November)
+
+*Sources: `research/dli/policy_replay/`, `research/dli/allocation_tiebreak/`, `research/dli/dli_best/`,
+`research/dli/static_qdrant_vs_dli/`.*
+
+### Policy replay: `proportional` against `mdn_code` (frozen `3c0ae9b9a`; final 24 November)
+The same Phase 3 snapshots replayed with population-proportional allocation. R = W(prop) / W(mdn).
+
+| Workload / panel | R [95% CI] | Decision |
+|---|---|---|
+| Insert-only | 0.908 [0.900, 0.915] | proportional better |
+| Constant-R | 0.784 [0.776, 0.792] | proportional better |
+| Shift mq | 1.023 [1.015, 1.031] | equivalent (±5%) |
+| Shift ids | 0.887 [0.874, 0.901] | proportional better |
+| Shift ood | 0.693 [0.688, 0.700] | proportional better |
+
+- **Frozen rule:** better or equivalent in all five and better in at least one → **`proportional`**.
+- **Failure and rerun.** Shift ood job 25888671 failed at batch 18 on a harness race (`copy_dir` met a file that
+  vanished during the frozen-copy step); per the stopping rule it was rerun unchanged (25908996) and passed.
+- **Reproduction check (S5):** `mdn_code` rows reproduce the Phase 3 E1 rows at 99.85–100% of cells; the tiny
+  per-cell differences point to node-dependent floating point in builds (inferred, not verified).
+
+### The allocation tie-break (frozen `e8f168ed0`; final 25 November)
+On DLI-best's topology (E1 + consolidation), calibrated against proportional: R = 1.0375 [1.027, 1.047],
+**equivalent**, so the frozen rule keeps `proportional`. Calibrated allocation's earlier 7% gain was over `mdn_code`,
+not over proportional; population allocation already captures it, without a calibration panel.
+
+**DLI-best is therefore fixed** (`research/dli/emma_path/DLI_BEST_RULE.md`, branch `research/dli-emma-path-20261120`): E1 + vacuum (> 20% dead) +
+consolidation ρ = 0.25 + proportional allocation, served natively (`proportional_native`).
+
+### The DLI-best integration pilot (jobs 25942585–87; 26 November)
+- **Passed:** ledger, native = offline control (0 work mismatches in all three workloads), mechanisms active.
+- **Failed criterion 3 (known answer ≥ 0.995)** on insert-only and shift, for every policy including E1's own.
+  - **The cause is the gold definition, not DLI-best:** the gold scored raw Float16 rows in Float64, while Qdrant
+    stores each Cosine vector normalised and cast to f16, so a few points near rank 30 swap order.
+  - **The author's decision (26 Nov):** record the pilot as not accepted on criterion 3, with the cause; fix the gold
+    in the final benchmark. This produced **G1 gold** (stored representation, with tie sets), used from then on.
+- **Descriptive:** DLI-best needed 9–39% less work than E1.
+
+### Static Qdrant LMI against the DLI (pilots 1 and 2; 22–23 November)
+Arms D (E1), S1 (Qdrant's static-LMI lifecycle, 1 segment, 1,000 buckets), S4 and SG (granularity-matched).
+Validation panels only; not accepted.
+- **Pilot 2:** W_D / W_S1 = 4.25 (W1), 2.88 (W2), 6.13 (W3), 7.91 (W4), but against the granularity-matched SG:
+  2.31, 2.33, **0.79**, 0.96. In every workload the arm with finer buckets needed less work: **partition granularity
+  explains the S-versus-D gap**; no clean lifecycle effect either way.
+- **Known-answer failure on shift**, explained on 23 Nov: exact-duplicate ties at rank 30 (88–230 byte-identical
+  rows at the cutoff) and f16 storage rounding. A tie-aware gate was proposed; it became G1.
+- **Its role:** the study ended at the pilots. Its arms and lessons moved into the final benchmark (S-LMI is "arm S
+  of the static-vs-DLI study"), and its result is the benchmark's stated prior: E1 needs 2.3–4.3× more work than the
+  static lifecycle.
+- A concurrent-service phase (`dli_service_workload`: open-loop readers, a paced writer, background maintenance)
+  was built at the same time (`940bdf5a9`) and has not been used in a reported result.
+
+---
+
+## Part XVI: the final benchmark (26 November – 1 December)
+
+*Sources: `research/dli/final_benchmark/PREREGISTRATION.md` (§1–§13, amendments A1–A7), `FREEZE.md`,
+`RESULTS_SELECTION_W1.md`, `RESULTS_SELECTION_STAGE2.md`, `RESULTS_PRIMARY.md`.*
+
+### Design (frozen 2026-11-26, `a3b37046d`)
+- **Question.** In native Qdrant, under growth, deletes and drift, how does a learned dynamic index (DLI-best) compare
+  with E1, HNSW, IVF and Qdrant's static-LMI lifecycle?
+- **Workloads:** W1 insert-only, W2 constant size with 100% deletes, W3 shift (mq, ids, ood panels); W4 (10%
+  deletes) and W5 (50%) added by A6. LAION 1M, 1 + 20 batches, primary seed 20261201 and replication seed 20261205.
+- **The metric, W@0.90:** vectors scored to reach mean Recall@30 = 0.90 under **G1 gold**, at the first measured
+  crossing; latency at that point. R(X, Y) = mean_t W_X / mean_t W_Y, from a batch-stratified paired query bootstrap
+  (10,000 resamples, seed 20261204).
+- **Families.** A: DLI-best against E1, supported if R ≤ 0.90 and the CI upper bound < 1. B: against each baseline,
+  better / equivalent / worse at a 0.95 / 1.05 margin. A2: when an arm's cheapest grid point already reaches 0.90,
+  its W is an upper bound, and a decision stands only if it cannot flip.
+- **Gates per job:** ledger, completeness, monotone work, known answer at the exhaustive knob, timed rows = work rows,
+  native = control (DLI-best), and an oracle check.
+- **Tools:** `fb_plan.py` (plans and G1 gold), `oracle_check.py`, `analyze_final.py` (estimator), `pbs/fb.pbs`.
+
+### Selection pilots (validation panels only)
+- **Stage 1 (W1):** S-LMI and IVF at 250 / 1,000 / 3,162 / 10,000 buckets, HNSW m ∈ {16, 32}. Both static arms chose
+  **10,000 buckets** (the largest candidate; the grid was not extended, A1.2), HNSW **m = 16** (A3).
+  - **Failure:** the first DLI-best job (26011819) died with EBADF writing `batches.jsonl` after batch 16; rerun
+    26027409 passed (A1.1).
+  - **Amendment A3.3, the widening restart.** The 10,000-bucket static runs failed the monotone-work gate: when the
+    probed buckets hold fewer than 30 points, Qdrant's `widen_until_filled` doubles nprobe and rescores from scratch,
+    so work(n) can exceed work(2n). All 486 per-query drops were 1–29 vectors at nprobe 1–4. The gate now accepts
+    such drops for S-LMI and IVF only. It admits a stronger baseline, so it cannot favour DLI-best.
+- **Stage 2 (W2, W3):** every gate passed. HNSW is `upper_bound` in many uniform batches (ef cannot go below k = 30).
+
+### Primary results (complete 2026-12-01; 40 arms, 39 pass every gate)
+**Family A, DLI-best / E1:**
+
+| Workload | Seed 20261201 | Seed 20261205 | Decision |
+|---|---|---|---|
+| W1 | 0.774 [0.766, 0.783] | 0.775 | supported (a re-run, see below) |
+| W2 | 0.650 [0.643, 0.658] | 0.648 | supported, replicated |
+| W3 mq | 0.933 | 0.835 | split |
+| W3 ids | 0.890 | 0.733 | supported, replicated |
+| W3 ood | 0.843 | 0.653 | supported, replicated |
+| W4 / W5 | 0.796 / 0.826 | — | supported (one seed) |
+
+**Family B, work ratio of DLI-best to each baseline (all "worse"):** S-LMI rebuilt per batch 4.0–17×, IVF 9–35×,
+HNSW m = 16 27× on W1. Latency is worse in every comparison but one unreplicated cell.
+
+**Findings, corrections and failures:**
+- **W1's two seeds are one plan** (corrected 30 Nov): the insert-only stream ignores the seed, so W1's "replication"
+  measures run-to-run variation only. W2 and W3 are true replications.
+- **HNSW's unindexed tail** (found 1 Dec): HNSW's rising work under deletes (≈600 → 4,100–5,900) is entirely Qdrant
+  leaving up to ~10,000 recent points in a plain segment below the indexing threshold. The graph's own work stays
+  at ≈530–650. "A graph degrading under tombstones" was withdrawn; both readings are reported (system-level,
+  preregistered; graph-only, descriptive: DLI-best ≈ 25–31× HNSW's graph work under deletes).
+- **Maintenance and size** (descriptive): the DLI arms maintain themselves in 6–17 s per batch against 470–2,750 s
+  for the rebuilt S-LMI and IVF (55–200×), and their estimated index overhead is 5–8 B per live point against
+  HNSW's ≈140 B.
+- **The failed arm:** W3 IVF seed 20261205 was killed at its 64 h walltime in the last batch's latency replay
+  (A7.5: reported as a failed gate, its comparisons descriptive only).
+- **What the primary shows:** DLI-best is a real, replicated improvement on Sommerová's E1 (7–35% less work), but a
+  dynamic learned index is not competitive at matched recall with a rebuilt static LMI, IVF or HNSW. What it buys is
+  cheap maintenance and a small index.
+
+---
+
+## Part XVII: the CLI arms (A8, 30 November – 1 December)
+
+*Sources: `PREREGISTRATION.md` §A8, `RESULTS_A8_CLI.md`; CLI code on branch `research/cli-20261128`.*
+
+- **What CLI is.** The learned index of the third FI MU thesis (Jakubík), spec v3 frozen at `2261ddded`: MLP routing,
+  entropy and growth triggers, DEDRIFT, replay of ⌊0.02 · live⌋. **CLI-I** uses an 8× imbalance trigger instead of
+  entropy; **C-CLI** (exploratory) routes by nearest centroid over the same buckets. All at b_max = 500.
+- **Architecture (Stage B).** CLI is hosted in the LMI shell of a Qdrant appendable Float16 Cosine segment
+  (`lib/segment/src/index/lmi_index/cli_host.rs`) and driven by `lib/segment/tests/cli_stage_b.rs`. Qdrant's
+  collection, WAL and optimizer layers are not exercised; latency is not compared. The Stage A/B equivalence gate of
+  the CLI pilot failed (attributed to training randomness, not shown to be zero) and is declared.
+- **Runs:** 36 jobs (W3 split into one job per panel to stay under 24 h); all gates passed. 204 decisions.
+- **Results:**
+  - every CLI arm beats E1 and DLI-best in every cell (CLI / DLI-best 0.24–0.83, largest gain under drift);
+  - every CLI arm needs more work than the rebuilt S-LMI (CLI 2.6–4.2×; C-CLI 1.04–2.1×) and IVF;
+  - **C-CLI beats CLI in all 12 cells** (R 0.34–0.60): in Qdrant at b_max = 500, CLI's router is its main cost;
+  - imbalance against entropy triggering is mixed.
+
+---
+
+## Part XVIII: the cross-dataset study (A9, 29 November – 2 December)
+
+*Sources: `PREREGISTRATION.md` §A9 (A9.1–A9.8), `a9/A9_ENGINEERING.md`, `RESULTS_A9_CROSS_DATASET.md`.*
+
+- **Datasets:** imagenet-align-640 (anchor), three drawn from the VIBE pool (arxiv, landmark, coco, all nomic-768,
+  coco as OOD), DreaMS (domain), agnews-mxbai-1024 (Euclidean) and llama-128 (inner product). One seed.
+- **Arms:** E1, DLI-best, HNSW m = 16, **S-LMI/4** (static LMI rebuilt every 4 batches, replacing per-batch S-LMI and
+  IVF), and on the cosine datasets C-CLI and the standard CLI.
+- **Engineering (`A9_ENGINEERING.md`):** dataset preparation and draws, per-dataset plans (`a9_plan.py`), Euclidean
+  and inner-product DLI behind `LMI_RESEARCH_METRICS=1`, an f16-query sensitivity variant for llama (A9.6c).
+- **Two-analyzer agreement (A9.6d–e).** The PostgreSQL-side analyzer (Codex) first disagreed on 76 rows, all from
+  departures on its side; after alignment its rerun (job 26211610) agrees with ours on all 750 R and interval values
+  (to 1e-9) and all 150 decisions. The rerun was not blind, which is stated.
+- **Failures:** landmark W1 S-LMI/4 was killed by its 24 h walltime in batch 20 (A7.5, descriptive over batches
+  1–19); agnews W1 E1 failed in its harness and was resubmitted once (A9.6a); the descriptive job 26214346 crashed
+  loading inputs (the killed run has no `SHA256SUMS`) and its fix ran as 26214503.
+- **Results:**
+  - **A9-A, DLI-best / E1:** supported in 6 of 14 cells (arxiv W1/W2, landmark W2, DreaMS W2, agnews W1/W2); not on
+    imagenet, coco or llama (llama not decidable under A2).
+  - **A9-B:** against HNSW, worse wherever decided (R 1.14–44.3); against S-LMI/4, better on work in most cells
+    (R 0.15–0.53) but worse on imagenet, and mixed on latency.
+  - **A9-C:** C-CLI is cheaper than DLI-best and the standard CLI on every cosine dataset (20 of 20 cells); the
+    standard CLI beats DLI-best in 9 of 10.
+- **What is not claimed:** no pooled estimate and no generalisation beyond each dataset.
+- **Independent review (Codex, 2 Dec):** the C-CLI wording was overbroad against S-LMI/4 and was fixed
+  (`1c984f8dd`); a later audit recomputed the plain-tail shares (32 runs, 639 batches, no mismatch) and the rounded
+  display values (all agree).
+
+---
+
+## Part XIX: comparison with the prior FI MU theses (29 November – 1 December)
+
+*Source: `research/dli/final_benchmark/COMPARISON_WITH_PRIOR_THESES.md`.*
+
+- **Method.** Sommerová and Plhák report recall at a fixed 50K budget; this thesis holds recall fixed (W@0.90) and
+  compares work, with CIs and replication.
+- **Agreements:** a rebuilt static LMI searches more efficiently than DLI; IVF beats DLI on search quality; HNSW is
+  the fastest searcher on insert-only data; DLI is fragile under shift and OOD.
+- **Partial agreement, corrected:** Sommerová's Faiss HNSW degrades under deletes; our Qdrant HNSW graph does not,
+  and the system-level rise is Qdrant's unindexed tail (Part XVI). The engines delete differently.
+- **New here:** DLI-best's replicated improvement on E1; matched-recall gaps of 4–35×; a delete-rate sweep; two
+  native integrations (Qdrant and PostgreSQL, agreeing to ≤ 0.1 pp with shared routers and topology).
+
+---
+
+## Part XX: Task 4.3, filtering, memory and distribution (A10, 2–3 December)
+
+*Sources: `PREREGISTRATION.md` §A10 (A10.0–A10.8), `A10_TASK43_DRAFT.md`, `a10/`, `a10/A10_3_ENGINEERING.md`,
+`a10/PBS_MANIFEST.json`.*
+
+### Decisions (author, 2 December)
+- Results freeze moved from 20 December to **about 10 January 2027**; thesis deadline unchanged (10 March).
+- A10.2 memory-budget evaluation jobs may request less than 96 GB (the cap is the variable).
+- Distributed scale on a **real multi-node Qdrant cluster**, behind a feasibility gate due 14 December; otherwise the
+  frozen local-shard fallback.
+- A correlated filter family as exploratory.
+
+### A10.1 filter selectivity: design and architecture
+- **Filter:** payload r = splitmix64(point id) mod 10,000 (independent of the vector); selectivity s ∈ {1, 0.3, 0.1,
+  0.03, 0.01, 0.003} as r < 10,000·s; every arm gets an integer payload index on r. **Correlated family:** rc = rank
+  of the point's k-means cluster (k = 100, seed 20261211), s ∈ {0.1, 0.01}, W1 only.
+- **Filtered gold:** G1 over the live points that match; k_eff = min(30, matches), padded with id 0.
+- **Planner** `a10/a10_plan.py` (payload files, filtered sets, gold) and its known-answer tests.
+- **The filtered DLI route** (`route_pinned_filtered_traced`, `dli_native_route.rs`): the budget picks buckets as
+  unfiltered; per learned member, the exact plan (score every match) when the estimated matches fit the member's
+  planned postings, else routed intersection (score only selected candidates that match); Plain members scan their
+  matches; the budget doubles until min(30, live) hits are found, ending in exact filtered search.
+- **S-LMI** uses Qdrant's static filtered path at a fixed nprobe; **HNSW** uses Qdrant's filterable HNSW.
+
+### What the smoke run and a gate dry run found
+- **Smoke 26219235** (100K, validation panel, batches 0–4, all arms): every check passed.
+- **A10.7a (recorded before any test job):** the 100K smoke plan's W2 s = 0.003 set has as few as 19 live matches,
+  fewer than 30, so **s = 0.003 is dropped under W2**, applied literally although the 1M plans have ≥ 267. Families
+  become F-A 11, F-B 44.
+- **A gate dry run on the smoke runs** (before any long job) found three things:
+  1. a gate-script bug: timed rows carry no k_eff (fixed; it cannot fire at 1M, where every k_eff is 30);
+  2. **a defect in the filtered DLI route:** each widening step re-scored the same exact matches, so a smaller
+     starting budget cost more work (130 → 104 → 78 → 52 → 26 with 26 matches). Fixed in `d3ba978b2`: exact results
+     are scored once per query, and the route stops when a step was exact everywhere;
+  3. **S-LMI's work is non-monotone by design:** Qdrant's break-even rule switches from the routed plan (94–148
+     vectors at nprobe ≤ 32) to the exact plan (64–75 at nprobe 64).
+- **A10.8 (drafted and frozen by the author on 2 Dec, before any test row was read):** under a filter, a work drop is
+  accepted when every query whose work falls either switched toward the exact plan or widened at the lower knob;
+  W@0.90 and the decision rules are unchanged. It applies to every learned arm, including the S-LMI4 baseline.
+  With it, all smoke runs and the re-smoke (26226878, the fixed route) pass with no unexplained drop.
+
+### A10.1 jobs (13)
+- HNSW (3) and S-LMI4 (4) from `bdf1ab3f3`; E1 and DLI-best (3 each) from `f7d4eb380` (the fixed route and A10.8
+  gates).
+- **As of 3 Dec:** 11 of 13 complete with every in-job gate passing (S-LMI4 passed even the pre-A10.8 monotone gate
+  at 1M).
+- **A sizing failure:** E1 W1 g2 (26235206) cannot finish in its 20 h on a slow zenon node, because the 1M filtered
+  sets cost as much per batch as the unfiltered one, while the smoke run suggested cost proportional to
+  selectivity. It was not extended (24 h rule) and was replaced by two jobs split by its measured per-set cost
+  (26248905/06, `test_ind_0.3` = 49%), avoiding zenon. E1 W1 g1 is projected at 23–23.5 h against 24 h.
+
+### A10.3 multi-node: architecture (2–3 Dec)
+- **Server build:** `qdrant --features dli-research`.
+- **Collection setting:** `CreateCollection.dli_experimental` (JSON text, validated, carried by Raft; every new shard
+  activates the DLI).
+- **Per-request budget:** `SearchParams.dli_budget`, through REST and the internal gRPC that forwards searches to
+  remote shards; the policy stays a collection setting.
+- **Work in the response:** `HwMetric::DliScored` → `usage.hardware.dli_scored`, summed by Qdrant over local and
+  remote shards; it counts the learned route's scored vectors and, for the one tolerated fallback (no learned level
+  yet), the exact search's.
+- **Per-shard DLI telemetry** (publications, errors, learned queries, fallback reasons) for the driver.
+- **Several DLI shards:** the one-shard restriction was relaxed to replication factor 1 (every shard has its own
+  hierarchy).
+- **Driver** `a10/a10_3_driver.py` (REST) and **in-process reference** `dli_a10_3_reference` (S local shards) follow
+  the same protocol (one update per buffer-capacity chunk, settle every shard, live-set digest per batch).
+- **Local tests (synthetic plan, pipeline checks):** the 2-shard reference is reproducible across processes (240 of
+  240 rows equal); a local 2-node cluster, queried through one node, equals the reference on all 240 rows, work and
+  recall alike.
+- **Next:** the multi-node PBS job and the frozen 2-node gate on the 100K smoke plan.
+- **A10.2 (memory budget)** is not started.
+
+---
+
+## Part XXI: the PostgreSQL track since 22 November (Codex)
+
+*Reported by the PostgreSQL agent; sources in `postgresql-cli-20261128` (`docs/research/`). Summarised here; the
+PostgreSQL repository is the record.*
+
+- **Independent analyzer for A9** (A9.6d–e): agreement with the Qdrant analyzer on every value and decision after
+  alignment.
+- **R3 Shift, IDS and OOD panels** (`R3_SHIFT_IDS_OOD_RESULTS.md`, descriptive under the frozen protocol): E1R over
+  E1 at the nominal 50K budget gains +7.36 pp [7.15, 7.56] (IDS) and +7.15 pp [6.95, 7.36] (OOD), and needs
+  0.462× and 0.628× the work at matched recall. The full independent validator rerun on the eight archives is pending.
+- **Constant-R runner amendment** (one audited cleanup retry, parity and correctness gates kept): approved by the
+  author on 2 Dec; a pre-data correctness gate must pass before the three primary windows.
+- **Task 4.3 draft** for PostgreSQL, aligned with the shared A10 plans (A10.7a applied).
+
+---
+
 ## 14. Cross-cutting lessons
 
 ### Scientific method
@@ -866,10 +1232,25 @@ The collection DLI suite went from 46 to 51 tests.
    - in-process against REST latency;
    - debug against release.
 
+8. **Check the gold before the system** (added 3 Dec). Known-answer failures in the DLI-best pilot and the static-vs-DLI
+   pilot 2 were the gold's fault (raw Float16 in Float64 against Qdrant's normalised f16, and exact-duplicate ties),
+   not the index's. G1 gold (stored representation, tie sets) fixed it for every later study.
+9. **Look for the mechanism before believing a trend** (added 3 Dec). HNSW's "degradation under deletes" was
+   Qdrant's unindexed tail; consolidation's shift gain was granularity, not fresher routers. Both first
+   explanations were withdrawn in writing.
+10. **A gate amendment must not favour the tested method** (added 3 Dec). A3.3 (widening restarts) and A10.8
+    (filtered plan transitions) both admit baseline behaviour and are applied to every arm.
+
 ### Systems engineering
 1. **Separate the gates.** PBS "completed", process exit 0, artifact published and scientifically accepted are four
    different things.
 2. **Visibility is not durability.** A search seeing a point does not mean it is flushed (the 1,679 missing points).
+3. **Dry-run the gates on smoke data before long jobs** (added 3 Dec). In A10 this caught a gate bug, a route defect
+   and a design-level non-monotonicity before any 1M job of the affected arms.
+4. **Smoke timings do not scale linearly to full size** (added 3 Dec). At 1M the filtered sets cost about as much per
+   batch as the unfiltered one, and zenon nodes run about 2× slower; one A10 job could not finish and was split.
+5. **Make research behaviour visible in the product's own channels** (added 3 Dec). A10.3 reports work through
+   Qdrant's hardware-usage accumulator, which already crosses shards and nodes, instead of a side channel.
 3. **Fail closed.** No silent fills, no relaxed gates, no wait loops that cannot fail, no indefinite optimizer retries.
 4. **Evidence is read-only.** Diagnose on verified copies (byte-for-byte inventories), never on the original.
 5. **Provenance.** Hash inputs, scripts, binaries and outputs; record the source SHA the job *actually ran*.
@@ -920,6 +1301,17 @@ The collection DLI suite went from 46 to 51 tests.
 | 21 Nov | ±0.5 pp equivalence margin for Phase 3 | Infeasible at the observed per-query noise (≈ 4,000 queries needed) | Margin widened to ±1 pp with TOST |
 | 22 Nov | Phase 3 primary budget B* = 0.5% of N | Buffer-dominated: identical arms at B* in preflight 25842074 | B* = 10·b |
 | 22 Nov | Sommerová's Greedy rebuild as the Qdrant delete fix | Nearly inert (live-count trigger vs soft deletes) | Vacuum arm E1V added |
+| 23 Nov | Greedy rebuild under Medium-R deletes (H6b) | +0.11 pp, not supported | Vacuum (H6, +1.20 pp) is the delete fix |
+| 23 Nov | Router reuse under drift (H5) | E1 loses 11.4 pp to always-retrain | Reuse is only free on uniform data |
+| 23 Nov | "Consolidation helps shift because it retrains more" | Withdrawn: it reuses more; the cause is granularity | Mechanism checked against ledgers |
+| 24 Nov | Consolidation ≥ 20% less work (H9) | 15.9% (0.841 [0.831, 0.852]), not supported | Kept in DLI-best as a real gain |
+| 24 Nov | Calibrated allocation ≥ 10% (H10) | 7.1%, not supported; equivalent to proportional on DLI-best | Proportional chosen, no calibration panel |
+| 26 Nov | DLI-best pilot known answer ≥ 0.995 | Failed for every policy: gold definition | G1 gold |
+| 1 Dec | DLI-best against static and graph baselines at matched recall | 4–35× the work of S-LMI, IVF; ≈27× HNSW (W1) | Dynamic learned indexes not competitive at matched recall |
+| 1 Dec | "HNSW degrades under deletes" | Withdrawn: Qdrant's unindexed tail | Report system-level and graph-only |
+| 2 Dec | DLI-best ≥ 10% cheaper than E1 on other datasets (A9-A) | Supported in 6 of 14 cells | No generalisation claimed |
+| 2 Dec | Filtered DLI route as first written | Re-scored exact matches every widening step | Fixed before the 1M jobs |
+| 3 Dec | A10 job sizing from the 100K smoke run | E1 W1 g2 could not finish in 20 h | Split by measured per-set cost |
 | Sep–Oct | L2P prototype routing; statistical router | Discussed, not implemented | A statistical router stays the natural control for any future router |
 
 ---
@@ -978,6 +1370,9 @@ The collection DLI suite went from 46 to 51 tests.
 | Filtering | `main` (`exp/2026-11-19-filter-probing-300k`) | `research/lmi/filtering/` | `research-admin/experiments/2026-11-19-lmi-adaptive-filtering/` |
 | Supervised routing | `main` (`exp/2026-11-20-supervised-routing`) | `research/lmi/supervised_routing/` | `research-admin/experiments/2026-11-19-static-supervised-routing/` |
 | Emma path (DLI) | branch `research/dli-emma-path-20261120` | `research/dli/emma_path/` | MetaCentrum `dli-emma-path-20261120/results/`; Windows `Research-Results/2026-11-20-dli-emma-path/`; staging `research-admin/experiments/2026-11-20-dli-emma-path/` |
+| Policy replay, tie-break, DLI-best pilot, static-vs-DLI | branch `research/final-benchmark-20261126` | `research/dli/{policy_replay,allocation_tiebreak,dli_best,static_qdrant_vs_dli}/` | MetaCentrum `$ROOT/dli-emma-path-20261120/results/`; Windows `Research-Results/2026-11-2[2-5]-*` |
+| Final benchmark, A8, A9 | branch `research/final-benchmark-20261126` (CLI: `research/cli-20261128`) | `research/dli/final_benchmark/` (`derived/` holds the small analysis JSONs) | MetaCentrum `$ROOT/final-benchmark-20261126/`, `$ROOT/a9-20261130/`; analysed on MetaCentrum, only derived JSON kept locally |
+| A10 (Task 4.3) | branch `research/final-benchmark-20261126` | `research/dli/final_benchmark/a10/` | MetaCentrum `$ROOT/a10-20261202/` (plans, smoke, results); not copied locally |
 
 ### External-disk backup (20 November)
 
@@ -1006,6 +1401,13 @@ you can see what an archive holds without connecting the disk.
 against Sommerová's reported results; CLI; and finally external API tests across Plain, HNSW, LMI, DLI and CLI with
 filtering, against one `main` build.
 
+
+**Next priorities (updated 3 December).** Results freeze about 10 January 2027; submission 10 March 2027.
+- A10.1: the last E1 jobs, then the A10 analysis with the frozen estimator and A10.8 gates, and two-analyzer
+  agreement (Codex's independent analyzer).
+- A10.3: the multi-node PBS job and the 2-node feasibility gate by 14 December, else the local-shard fallback.
+- A10.2: the memory-budget engineering (process base B on the smoke plan, then the capped evaluation).
+- PostgreSQL (Codex): the Constant-R pre-data gate and primaries, the R3 validator rerun, the A10 mirror.
 
 **Next priorities (updated 22 November, evening).** The thesis is submitted on 10 March 2027, and the author writes it;
 agents advise.
