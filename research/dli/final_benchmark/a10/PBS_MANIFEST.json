@@ -383,7 +383,14 @@
    "commit": "8c36b568b",
    "staging": "a10-20261202/in-8c36b568b90a",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "FAILED (exit 1) at the last line only: admission 14/14 pass (gates/admission.json {\"failed\": []}); W1 and W2 analyses and the merge completed; the SHA256SUMS line named admission.json at the top level, but the job writes it to gates/ (script fixed afterwards, no rerun). Checksums taken on 2026-12-03 from the untouched output directory.",
+   "sha256": {
+    "primary_A10_F.json": "7c6c48d8c3ff567a36f46d4536bda52e59bbf1ea2182d79d17daa89f7dd2d64a",
+    "part-W1.json": "70ec9678ee43ce27639596c31f2cc5e22032406fe9fb94defb15ef93f996abf0",
+    "part-W2.json": "895e8a24afb6d0cc1b3d6ba798263d10c1965aaa23e9a95845e4c435f3668a0a",
+    "gates/admission.json": "12b3f69ebdaee6ae4691671207816ce7ffc5107c3d4c46ac21d21867584dc27e"
+   },
+   "result_status": "held until the independent analyzer agrees (A9.6d)"
   }
  ],
  "gate_dry_run": {

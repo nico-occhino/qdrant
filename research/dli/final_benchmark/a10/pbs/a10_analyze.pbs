@@ -65,5 +65,5 @@ for WL in W1 W2; do
 done
 for p in "${PIDS[@]}"; do wait "$p"; done   # a failed part stops the job
 "$PY" -I "$H/a10_analyze.py" --merge "$OUT/part-W1.json" "$OUT/part-W2.json" --out "$OUT/primary_A10_F.json"
-( cd "$OUT" && sha256sum primary_A10_F.json part-W1.json part-W2.json admission.json > SHA256SUMS )
+( cd "$OUT" && sha256sum primary_A10_F.json part-W1.json part-W2.json gates/admission.json > SHA256SUMS )
 echo "COMPLETE $(date -u +%FT%TZ)"
