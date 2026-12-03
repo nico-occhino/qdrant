@@ -1,0 +1,19 @@
+{
+ "c1_delta_r50k_max": 0.013541666666666674,
+ "c1_pass": true,
+ "c2_w090_ratio_b_over_a": 1.184571790385427,
+ "c2_pass": false,
+ "c3_final_buckets": [
+  3450,
+  3259
+ ],
+ "c3_path_agreement": [
+  19,
+  19
+ ],
+ "c3_pass": false,
+ "c4_reloads": [],
+ "c4_pass": false,
+ "batches": 20,
+ "pass": false
+}

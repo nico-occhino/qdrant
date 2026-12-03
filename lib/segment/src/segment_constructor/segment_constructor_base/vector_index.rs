@@ -73,12 +73,15 @@ pub(crate) fn open_vector_index(
             quantized_vectors,
             payload_index,
         )),
-        Indexes::Lmi {} => VectorIndexEnum::Lmi(LmiIndex::new(
-            id_tracker,
-            vector_storage,
-            quantized_vectors,
-            payload_index,
-        )),
+        Indexes::Lmi {} => {
+            #[allow(unused_mut)]
+            let mut index = LmiIndex::new(id_tracker, vector_storage, quantized_vectors, payload_index);
+            // CLI Stage B: a shell that hosted CLI reloads its persisted state (rejecting a torn one).
+            #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+            index.cli_open(path.join("cli"))?;
+            let _ = &path;
+            VectorIndexEnum::Lmi(index)
+        }
         Indexes::LmiTrained(config) => VectorIndexEnum::Lmi(LmiIndex::open_trained(
             path,
             vector_config,

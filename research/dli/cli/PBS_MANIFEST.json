@@ -1,0 +1,782 @@
+{
+ "study": "research/dli/cli selection pilot (CLI_PILOT_PREREGISTRATION.md, frozen at 21cf4eaa1)",
+ "authorised": "author, 2026-11-28 ('freeze spec v3, push, and start the CLI selection pilot')",
+ "staging": {
+  "dir": "/storage/budejovice1/home/nico/lmi-metacentrum/cli-20261128/native-21cf4eaa1b88",
+  "commit": "21cf4eaa1b8847091f1675c8981126086dab5edf",
+  "source_bundle_sha256": "fceb502fa2422092c66f42c899f36353cfeab00d13ac8fce18906270658357f8",
+  "cli_pbs_sha256": "0318ea80ac6b2730b8436971d253c2c798cf1cbac48f7e95f3dab002c227ec7b",
+  "vendor": "copied from final-benchmark native-30271d364902 (Cargo.lock unchanged), hashes verified"
+ },
+ "jobs": [
+  {
+   "job": "26082635.pbs-m1.metacentrum.cz",
+   "workload": "W1",
+   "b_max": 500,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  },
+  {
+   "job": "26082637.pbs-m1.metacentrum.cz",
+   "workload": "W1",
+   "b_max": 1000,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  },
+  {
+   "job": "26082639.pbs-m1.metacentrum.cz",
+   "workload": "W1",
+   "b_max": 2000,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  },
+  {
+   "job": "26082640.pbs-m1.metacentrum.cz",
+   "workload": "W2",
+   "b_max": 500,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  },
+  {
+   "job": "26082642.pbs-m1.metacentrum.cz",
+   "workload": "W2",
+   "b_max": 1000,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  },
+  {
+   "job": "26082643.pbs-m1.metacentrum.cz",
+   "workload": "W2",
+   "b_max": 2000,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  },
+  {
+   "job": "26082645.pbs-m1.metacentrum.cz",
+   "workload": "W3",
+   "b_max": 500,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  },
+  {
+   "job": "26082646.pbs-m1.metacentrum.cz",
+   "workload": "W3",
+   "b_max": 1000,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  },
+  {
+   "job": "26082648.pbs-m1.metacentrum.cz",
+   "workload": "W3",
+   "b_max": 2000,
+   "seed": 20261202,
+   "walltime": "24:00:00",
+   "submitted_utc": "2026-11-28",
+   "status": "submitted"
+  }
+ ],
+ "ccli_pilot": {
+  "addendum": "CLI_PILOT_PREREGISTRATION.md \u00a77 (A1), commit 878a8b3c7",
+  "authorised": "author, 2026-11-28 ('submit the sweep and centroid pilot')",
+  "staging": {
+   "dir": "/storage/budejovice1/home/nico/lmi-metacentrum/cli-20261128/native-878a8b3c78ef",
+   "commit": "878a8b3c78eff7d26364ee8956aa257db699c778",
+   "source_bundle_sha256": "b61bfdd23b0b5010202676296e2f8ac7e9f2f3b658afae579c7da57454bad378",
+   "cli_pbs_sha256": "245d46d5546de45eaf1f0acf958f861fa1502776ae5077546371bab8ce095974"
+  },
+  "jobs": [
+   {
+    "job": "26086853.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 500,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26086854.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 1000,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26086855.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 2000,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26086856.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 500,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26086857.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 1000,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26086858.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 2000,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26086859.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 500,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26086860.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 1000,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   },
+   {
+    "job": "26086861.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 2000,
+    "routing": "centroid",
+    "walltime": "24:00:00",
+    "status": "submitted"
+   }
+  ]
+ },
+ "stage_b_pilot": {
+  "decision": "CLI_PILOT_PREREGISTRATION.md \u00a713 (author: repeat), commit f60ef596d",
+  "staging": {
+   "dir": "/storage/budejovice1/home/nico/lmi-metacentrum/cli-20261128/native-f60ef596d1c9",
+   "commit": "f60ef596d1c92d2a7395e06e8d65eea7341b3f9b",
+   "source_bundle_sha256": "b08a1cc45e45a1dffe67be94abb672cb1c7b892e1f0a97ae3c86b55401e50b3c",
+   "cli_pbs_sha256": "a604f4075311faa33742dc473c9fa4ec4e1ec9ebfcd901a8c2f5700295855d8d"
+  },
+  "jobs": [
+   {
+    "job": "26132003.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 500,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   },
+   {
+    "job": "26132004.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 1000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   },
+   {
+    "job": "26132005.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "b_max": 2000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   },
+   {
+    "job": "26132006.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 500,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   },
+   {
+    "job": "26132007.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 1000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   },
+   {
+    "job": "26132008.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "b_max": 2000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   },
+   {
+    "job": "26132009.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 500,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   },
+   {
+    "job": "26132010.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 1000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   },
+   {
+    "job": "26132011.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "b_max": 2000,
+    "stage": "B",
+    "walltime": "24:00:00",
+    "status": "completed, gates pass (\u00a714)"
+   }
+  ],
+  "analysis": {
+   "file": "evidence/pilot-stageb-final.json",
+   "sha256": "41a18a76c92841483a41bda8539e43fbaddd51c6feb3c6d42aaed3a895f18bb4",
+   "choice_b_max": 500
+  }
+ },
+ "primary_A8": {
+  "authorised": "author, 2026-11-30 ('freeze and submit')",
+  "prereg": "final_benchmark/PREREGISTRATION.md A8 (331ce6256)",
+  "staging": {
+   "dir": "cli-20261128/native-a768b01c50fb",
+   "commit": "a768b01c50fb",
+   "source_bundle_sha256": "65fb808124ae5668e7d5818fe037b0f3023a4285fcf5e70125ff7098f24dea33",
+   "cli_primary_pbs_sha256": "afcc72058cb9c6e654315f7b776a27fe666b790883174134af26291ab0d4ae5a"
+  },
+  "submitted_utc": "2026-11-30T13:47:18Z",
+  "b_max": 500,
+  "jobs": [
+   {
+    "job": "26159196.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "seed": 20261201,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159197.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "seed": 20261205,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159198.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "seed": 20261201,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159199.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "seed": 20261205,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159200.pbs-m1.metacentrum.cz",
+    "workload": "W4",
+    "seed": 20261201,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159202.pbs-m1.metacentrum.cz",
+    "workload": "W5",
+    "seed": 20261201,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159203.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "mq"
+   },
+   {
+    "job": "26159204.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ids"
+   },
+   {
+    "job": "26159205.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ood"
+   },
+   {
+    "job": "26159206.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "mq"
+   },
+   {
+    "job": "26159207.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ids"
+   },
+   {
+    "job": "26159208.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ood"
+   },
+   {
+    "job": "26159210.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "seed": 20261201,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159211.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "seed": 20261205,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159212.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "seed": 20261201,
+    "arm": "CLI-I",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159213.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "seed": 20261205,
+    "arm": "CLI-I",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159214.pbs-m1.metacentrum.cz",
+    "workload": "W4",
+    "seed": 20261201,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159215.pbs-m1.metacentrum.cz",
+    "workload": "W5",
+    "seed": 20261201,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159216.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "mq"
+   },
+   {
+    "job": "26159217.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ids"
+   },
+   {
+    "job": "26159218.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ood"
+   },
+   {
+    "job": "26159219.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "mq"
+   },
+   {
+    "job": "26159220.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ids"
+   },
+   {
+    "job": "26159221.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "CLI-I",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ood"
+   },
+   {
+    "job": "26159222.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "seed": 20261201,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159223.pbs-m1.metacentrum.cz",
+    "workload": "W1",
+    "seed": 20261205,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159224.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "seed": 20261201,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159225.pbs-m1.metacentrum.cz",
+    "workload": "W2",
+    "seed": 20261205,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159226.pbs-m1.metacentrum.cz",
+    "workload": "W4",
+    "seed": 20261201,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159227.pbs-m1.metacentrum.cz",
+    "workload": "W5",
+    "seed": 20261201,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass"
+   },
+   {
+    "job": "26159228.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "mq"
+   },
+   {
+    "job": "26159229.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ids"
+   },
+   {
+    "job": "26159230.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261201,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ood"
+   },
+   {
+    "job": "26159231.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "mq"
+   },
+   {
+    "job": "26159232.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ids"
+   },
+   {
+    "job": "26159233.pbs-m1.metacentrum.cz",
+    "workload": "W3",
+    "seed": 20261205,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), COMPLETE, gates pass",
+    "panel": "ood"
+   }
+  ]
+ },
+ "a9_cli": {
+  "authorised": "author, 2026-12-01 ('yes submit the 56 now and CLI-best after')",
+  "prereg": "final_benchmark/PREREGISTRATION.md A9.4, A9.4b and the A9 note of 2026-12-01 (b16249a43): CLI-best = C-CLI, so standard CLI also runs",
+  "staging": {
+   "dir": "cli-20261128/native-38ee122659ec",
+   "commit": "38ee122659ec84661e9511c3f031486b7a032074",
+   "source_bundle_sha256": "476107e48ec97a0625870e8696af11ff5c2cb9069ecd654c8de59e79a8d93139",
+   "cli_primary_pbs_sha256": "c85650bd51983e29b5615f83381f8d9840ee5d7beb974a43bbc5f09abc483f86",
+   "vendor_tar_sha256": "554f10d86a8cc4efc0b7c58dda7433ffc5bb05a475ab39a0a94e75e89f27c133 (same Cargo.lock as A8)"
+  },
+  "submitted_utc": "2026-12-01T10:58Z",
+  "b_max": 500,
+  "jobs": [
+   {
+    "job": "26185782.pbs-m1.metacentrum.cz",
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185783.pbs-m1.metacentrum.cz",
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185784.pbs-m1.metacentrum.cz",
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185785.pbs-m1.metacentrum.cz",
+    "dataset": "imagenet-align-640-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185786.pbs-m1.metacentrum.cz",
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185787.pbs-m1.metacentrum.cz",
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185788.pbs-m1.metacentrum.cz",
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185789.pbs-m1.metacentrum.cz",
+    "dataset": "arxiv-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185790.pbs-m1.metacentrum.cz",
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185791.pbs-m1.metacentrum.cz",
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185792.pbs-m1.metacentrum.cz",
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185793.pbs-m1.metacentrum.cz",
+    "dataset": "landmark-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185794.pbs-m1.metacentrum.cz",
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185795.pbs-m1.metacentrum.cz",
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185796.pbs-m1.metacentrum.cz",
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185797.pbs-m1.metacentrum.cz",
+    "dataset": "coco-nomic-768-normalized",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185798.pbs-m1.metacentrum.cz",
+    "dataset": "dreams",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185799.pbs-m1.metacentrum.cz",
+    "dataset": "dreams",
+    "workload": "W1",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "24:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185800.pbs-m1.metacentrum.cz",
+    "dataset": "dreams",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "C-CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   },
+   {
+    "job": "26185801.pbs-m1.metacentrum.cz",
+    "dataset": "dreams",
+    "workload": "W2",
+    "seed": 20261206,
+    "arm": "CLI",
+    "walltime": "12:00:00",
+    "status": "completed (exit 0), gates pass, 21 batches"
+   }
+  ],
+  "gate_check": "2026-12-02: COMPLETE.json, analysis.json gates pass for every run, commit, 21 rows in batches.jsonl, per job"
+ }
+}

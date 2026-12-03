@@ -1,0 +1,134 @@
+#!/bin/bash
+#PBS -N clip
+#PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=60gb:cpu_vendor=amd
+#PBS -j oe
+#
+# CLI primary, Stage B (final-benchmark PREREGISTRATION.md A8, frozen 2026-11-30). One job per
+# (workload, seed, arm). Test panels only. Refuses to run unless the staged commit carries the frozen A8.
+#   qsub -l walltime=24:00:00 (12:00:00 for W2) -v WORKLOAD=W1..W5,SEED=20261201|20261205,ARM=CLI|CLI-I|C-CLI,IN=<staged dir>[,PANEL=mq|ids|ood] cli_primary.pbs
+# W3 runs one job per panel (A8.3): PANEL is required for W3 and refused otherwise.
+# A9 CLI-best (final-benchmark PREREGISTRATION.md A9.4): add DATASET=<A9 cosine dataset>; WORKLOAD W1|W2, SEED 20261206.
+#   The plan and corpus come from the A9 store (a9-20261130/plans, /data), written by a9.pbs MODE=prepare.
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${WORKLOAD:?}" "${SEED:?}" "${ARM:?}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+FB="$ROOT/final-benchmark-20261126"
+CR="$ROOT/cli-20261128"
+BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
+CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
+PREFIX_BYTES=1536000000
+PREFIX_SHA=6e1c72378fee6a1018b7c131d9f171e51dd6e167d81e25d62116fb5a229b1df2
+BMAX=500
+case "$WORKLOAD" in
+  W1) SCENARIO=insert_only; SETS=test ;;
+  W2) SCENARIO=constant_r;  SETS=test ;;
+  W3) SCENARIO=shift;       case "${PANEL:-}" in mq|ids|ood) SETS=$PANEL ;; *) echo "W3 needs PANEL=mq|ids|ood (A8.3)"; exit 2 ;; esac ;;
+  W4) SCENARIO=heavy_r;     SETS=test ;;
+  W5) SCENARIO=medium_r;    SETS=test ;;
+  *) echo "unknown WORKLOAD"; exit 2 ;;
+esac
+[[ $WORKLOAD != W3 && -n "${PANEL:-}" ]] && { echo "PANEL is for W3 only"; exit 2; }
+if [[ -n "${DATASET:-}" ]]; then
+  case "$DATASET" in imagenet-align-640-normalized|arxiv-nomic-768-normalized|landmark-nomic-768-normalized|coco-nomic-768-normalized|dreams) ;;
+    *) echo "CLI-best runs on the A9 cosine datasets only"; exit 2 ;; esac
+  [[ $WORKLOAD = W1 || $WORKLOAD = W2 ]] && [[ $SEED = 20261206 ]] || { echo "A9: W1/W2 with plan seed 20261206"; exit 2; }
+fi
+case "$SEED" in 20261206) [[ -n "${DATASET:-}" ]] || { echo "seed 20261206 is A9's"; exit 2; } ;; 20261201) ;; 20261205) [[ $WORKLOAD = W4 || $WORKLOAD = W5 ]] && { echo "W4/W5 run on seed 20261201 only (A6)"; exit 2; } ;; *) echo "not a primary seed"; exit 2 ;; esac
+case "$ARM" in CLI) ROUTING=mlp; SIGNAL=entropy ;; CLI-I) ROUTING=mlp; SIGNAL=imbalance ;; C-CLI) ROUTING=centroid; SIGNAL=entropy ;; *) echo "unknown ARM"; exit 2 ;; esac
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+LABEL="primary-$WORKLOAD-$SEED-$ARM$([[ $WORKLOAD = W3 ]] && echo "-$PANEL" || true)"
+[[ -n "${DATASET:-}" ]] && LABEL="a9-$DATASET-$WORKLOAD-$ARM"
+OUT="$CR/results/cli-$LABEL-$PBS_JOBID"
+mkdir -p "$CR/results"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+phase=start
+finish() {
+  rc=$?
+  if [[ $rc -ne 0 ]]; then
+    printf '{"job":"%s","label":"%s","phase":"%s","exit":%d,"utc":"%s"}\n' "$PBS_JOBID" "$LABEL" "$phase" "$rc" "$(date -u +%FT%TZ)" > "$OUT/FAILED.json"
+    for f in "$W"/out/*.jsonl "$W"/run.log; do [[ -f "$f" ]] && cp -n "$f" "$OUT/partial-$(basename "$f")" || true; done
+  fi
+  rm -rf "$W"
+  exit $rc
+}
+trap finish EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID label=$LABEL commit=$EXPECTED_COMMIT"
+{ lscpu; free -g; df -h "$SCRATCHDIR"; } > "$OUT/hardware.txt"
+phase=verify_inputs
+( cd "$IN" && sha256sum -c inputs.sha256 )
+phase=environment
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+sisap23_check_build_environment | tee "$OUT/toolchain.txt"
+PY="$SISAP23_PYTHON_ENV/bin/python"
+phase=stage
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W/data"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test "$(git -C "$W/qdrant" rev-parse HEAD)" = "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+HERE="$W/qdrant/research/dli/cli"
+grep -q "^### A8 " "$W/qdrant/research/dli/final_benchmark/PREREGISTRATION.md" || { echo "A8 is not frozen in the staged commit"; exit 2; }
+"$PY" -I "$HERE/test_analyze_pilot.py" > "$OUT/python-tests.log"
+if [[ -n "${DATASET:-}" ]]; then
+  A9="$ROOT/a9-20261130"
+  grep -q "^### A9 " "$W/qdrant/research/dli/final_benchmark/PREREGISTRATION.md" || { echo "A9 is not frozen in the staged commit"; exit 2; }
+  cp "$A9/data/$DATASET/corpus.f16" "$W/data/vectors.f16"
+  cp -r "$A9/plans/$DATASET-$WORKLOAD" "$W/plan"; chmod -R u+w "$W/plan"
+else
+  head -c "$PREFIX_BYTES" "$CORPUS" > "$W/data/vectors.f16"
+  echo "$PREFIX_SHA  $W/data/vectors.f16" | sha256sum -c -
+  cp -r "$FB/plans/$WORKLOAD-$SEED" "$W/plan"; chmod -R u+w "$W/plan"
+fi
+"$PY" -I -c "
+import json,sys,hashlib,pathlib
+d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
+bad=[f for f,h in m['files'].items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
+assert not bad, bad; assert m['seed']==int(sys.argv[2]) and m['scenario']==sys.argv[3], 'plan identity'
+print('plan verified:', len(m['files']), 'files, seed', m['seed'], m['scenario'])" "$W/plan" "$SEED" "$SCENARIO" | tee "$OUT/plan-check.txt"
+sha256sum "$W/plan/plan.json" | tee "$OUT/plan.json.sha256"
+phase=build
+tar -C "$W" -xf "$IN/vendor.tar"
+mkdir -p "$W/qdrant/.cargo"
+sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
+cd "$W/qdrant"
+SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
+CACHE="$BINCACHE/$SRC_KEY-cli-b"
+echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
+if [[ -f "$CACHE/bins.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet bins.sha256 ); then
+  mkdir -p "$W/bin"; cp "$CACHE"/cli_stage_a "$CACHE"/cli_stage_b "$CACHE"/cli_segment "$W/bin/"; echo "binaries from cache" | tee -a "$OUT/source-key.txt"
+else
+  export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
+  /usr/bin/time -v cargo test --locked --offline --profile perf -p segment --features testing,lmi-training,cli-research \
+      --test cli_stage_a --test cli_stage_b --test cli_segment --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+  mkdir -p "$W/bin" "$CACHE.tmp-$PBS_JOBID"
+  for t in cli_stage_a cli_stage_b cli_segment; do cp "$(ls -t "$W/target/perf/deps"/$t-* | grep -v '\.d$' | head -1)" "$W/bin/$t"; done
+  cp "$W/bin"/* "$CACHE.tmp-$PBS_JOBID/"; ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum cli_stage_a cli_stage_b cli_segment > bins.sha256 )
+  [[ -e "$CACHE" ]] || mv "$CACHE.tmp-$PBS_JOBID" "$CACHE"
+fi
+( cd "$W/bin" && sha256sum * ) | tee "$OUT/binary.sha256"
+BIN="$W/bin/cli_stage_b"
+{ QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 "$W/bin/cli_stage_a" --exact cli_core_synthetic_loop
+  QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 "$W/bin/cli_stage_a" --exact cli_core_snapshot_restore_twin
+  QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 "$W/bin/cli_segment"; } > "$OUT/unit-tests.log" 2>&1
+[[ $(grep -c "test result: ok" "$OUT/unit-tests.log") -eq 3 ]]
+phase=run
+QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 CLI_PLAN="$W/plan" CLI_CORPUS="$W/data/vectors.f16" CLI_SET="$SETS" CLI_OUT="$W/out" \
+  CLI_WORK="$W/segwork" CLI_ROUTING=$ROUTING CLI_SIGNAL=$SIGNAL CLI_BMAX="$BMAX" CLI_THREADS="$NCPUS" OMP_NUM_THREADS="$NCPUS" \
+  /usr/bin/time -v "$BIN" --ignored --exact cli_stage_b_plan --nocapture > "$W/run.log" 2>&1
+cp "$W/run.log" "$W/out/rows.jsonl" "$W/out/batches.jsonl" "$OUT/"
+phase=analysis
+GATE_OK=1
+"$PY" -I "$HERE/analyze_pilot.py" --run "$WORKLOAD:$ARM=$OUT" --out "$OUT/analysis.json" > "$OUT/analysis.txt" || GATE_OK=0
+"$PY" -I -c "import json,sys; r=json.load(open(sys.argv[1])); sys.exit(0 if all(v['gates']['pass'] for v in r['runs'].values()) else 1)" "$OUT/analysis.json" || GATE_OK=0
+phase=persist
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+( cd "$OUT" && sha256sum -c --quiet SHA256SUMS )
+[[ $GATE_OK = 1 ]] || { phase=gates_failed; echo "a gate failed; data kept"; exit 1; }
+printf '{"job":"%s","label":"%s","commit":"%s","utc":"%s","status":"COMPLETED (not ACCEPTED until reviewed)"}\n' "$PBS_JOBID" "$LABEL" "$EXPECTED_COMMIT" "$(date -u +%FT%TZ)" > "$OUT/COMPLETE.json"
+phase=done
+echo "COMPLETE $(date -u +%FT%TZ)"

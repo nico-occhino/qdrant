@@ -3,6 +3,12 @@
 
 #[cfg(feature = "lmi-training")]
 mod build;
+#[cfg(feature = "cli-research")]
+pub mod cli;
+#[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+pub mod cli_core;
+#[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+pub mod cli_host;
 mod build_plan;
 mod config;
 pub mod filtered;
@@ -94,6 +100,9 @@ pub struct LmiIndex {
     routing_state: Option<LmiRoutingState>,
     routing_distance: Option<Distance>,
     state_files: Vec<PathBuf>,
+    /// CLI Stage B: Jakubík's CLI hosted in this shell (see `cli_host`).
+    #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+    cli: Option<cli_host::CliHost>,
 }
 
 impl LmiIndex {
@@ -132,7 +141,63 @@ impl LmiIndex {
             routing_state: None,
             routing_distance: None,
             state_files: Vec::new(),
+            #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+            cli: None,
         }
+    }
+
+    /// CLI Stage B: build CLI over this shell's visible points (the first plan batch) and host it here.
+    #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+    pub fn cli_attach(
+        &mut self,
+        dir: PathBuf,
+        params: cli_core::CliParams,
+        dim: usize,
+    ) -> OperationResult<cli_core::MaintenanceRecord> {
+        if self.routing_state.is_some() || self.cli.is_some() {
+            return Err(OperationError::service_error("CLI attaches only to an untrained LMI shell"));
+        }
+        let tracker = self.id_tracker.borrow();
+        let (host, rec) = cli_host::CliHost::attach(dir, params, dim, &tracker, &self.vector_storage)?;
+        drop(tracker);
+        self.cli = Some(host);
+        Ok(rec)
+    }
+
+    /// CLI Stage B: load a persisted CLI state from `dir`, if present (segment open).
+    #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+    pub fn cli_open(&mut self, dir: PathBuf) -> OperationResult<()> {
+        self.cli = cli_host::CliHost::open(dir, &self.vector_storage)?;
+        Ok(())
+    }
+
+    /// CLI Stage B: one maintenance step. The caller holds the segment write lock and then flushes with force.
+    #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+    pub fn cli_maintain(&mut self) -> OperationResult<cli_core::MaintenanceRecord> {
+        let tracker = self.id_tracker.borrow();
+        let storage = self.vector_storage.borrow();
+        let host = self.cli.as_mut().ok_or_else(|| OperationError::service_error("no CLI attached"))?;
+        host.maintain(&tracker, &storage)
+    }
+
+    /// CLI Stage B: budgeted search over visible points (spec §1): per budget, vectors scored and the top k.
+    #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+    pub fn cli_search(&self, query: &[f32], budgets: &[usize], k: usize) -> Option<Vec<(usize, Vec<(u32, f32)>)>> {
+        let host = self.cli.as_ref()?;
+        let tracker = self.id_tracker.borrow();
+        let storage = self.vector_storage.borrow();
+        Some(host.search(query, budgets, k, &tracker, &storage))
+    }
+
+    #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+    pub fn cli_host(&self) -> Option<&cli_host::CliHost> {
+        self.cli.as_ref()
+    }
+
+    /// The CLI state to persist at a segment flush (captured with the flush's other state).
+    #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+    pub fn cli_flush_payload(&self) -> Option<(PathBuf, u64, Vec<u8>)> {
+        self.cli.as_ref().map(|h| h.flush_payload())
     }
 
     pub(crate) fn open_trained(
@@ -534,6 +599,34 @@ impl VectorIndexRead for LmiIndex {
         params: Option<&SearchParams>,
         query_context: &VectorQueryContext,
     ) -> OperationResult<Vec<Vec<ScoredPointOffset>>> {
+        // CLI Stage B: unfiltered dense nearest queries use CLI's whole-bucket soft budget (spec §1). The research
+        // mapping takes the budget from `hnsw_ef` (default 50,000) and is declared; exact and filtered requests stay
+        // on the plain path.
+        #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+        if filter.is_none()
+            && self.cli.is_some()
+            && !params.is_some_and(|p| p.exact)
+            && vectors.iter().all(|q| matches!(q, QueryVector::Nearest(VectorInternal::Dense(_))))
+        {
+            let budget = params.and_then(|p| p.hnsw_ef).unwrap_or(50_000).max(top);
+            return Ok(vectors
+                .iter()
+                .map(|q| {
+                    let QueryVector::Nearest(VectorInternal::Dense(v)) = q else { unreachable!() };
+                    let mut x = v.clone();
+                    let n = x.iter().map(|a| a * a).sum::<f32>().sqrt();
+                    if n > 0.0 {
+                        x.iter_mut().for_each(|a| *a /= n);
+                    }
+                    let res = self.cli_search(&x, &[budget], top).unwrap();
+                    res.into_iter()
+                        .next()
+                        .map(|(_, hits)| hits.into_iter().map(|(idx, score)| ScoredPointOffset { idx, score }).collect())
+                        .unwrap_or_default()
+                })
+                .collect());
+        }
+        let _ = (&query_context,);
         if let Some(filter) = filter
             && let Some(state) = &self.routing_state
             && self.learned_eligible(vectors, params)
@@ -718,12 +811,20 @@ impl VectorIndexRead for LmiIndex {
     }
 
     fn is_index(&self) -> bool {
+        #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+        if self.cli.is_some() {
+            return true;
+        }
         self.routing_state.is_some()
     }
 }
 
 impl VectorIndex for LmiIndex {
     fn files(&self) -> Vec<PathBuf> {
+        #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+        if let Some(h) = &self.cli {
+            return h.files();
+        }
         self.state_files.clone()
     }
 
@@ -741,7 +842,15 @@ impl VectorIndex for LmiIndex {
                 "Trained LMI requires segment rebuild for vector updates",
             ));
         }
-        self.plain.update_vector(id, vector)
+        let present = vector.is_some();
+        self.plain.update_vector(id, vector)?;
+        // CLI Stage B: route the stored vector (after the plain index has written it to storage).
+        #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+        if let Some(h) = self.cli.as_mut() {
+            h.upsert(id, present);
+        }
+        let _ = present;
+        Ok(())
     }
 
     fn update_vector_raw(
@@ -754,6 +863,13 @@ impl VectorIndex for LmiIndex {
                 "Trained LMI requires segment rebuild for vector updates",
             ));
         }
-        self.plain.update_vector_raw(id, vector)
+        let present = vector.is_some();
+        self.plain.update_vector_raw(id, vector)?;
+        #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+        if let Some(h) = self.cli.as_mut() {
+            h.upsert(id, present);
+        }
+        let _ = present;
+        Ok(())
     }
 }
