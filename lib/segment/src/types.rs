@@ -720,6 +720,13 @@ pub struct SearchParams {
     #[validate(nested)]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub idf: Option<IdfParams>,
+
+    /// Research builds only (PREREGISTRATION.md A10.3): the temporal DLI candidate budget for this
+    /// request. Ignored unless the collection runs the experimental DLI.
+    #[serde(default)]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[validate(range(min = 1))]
+    pub dli_budget: Option<usize>,
 }
 
 /// Population over which IDF statistics are computed for scoring — the *IDF

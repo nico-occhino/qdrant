@@ -77,6 +77,8 @@ fn create_collection_request() -> CreateCollection {
         uuid: None,
         metadata: None,
         created_at: None,
+        #[cfg(feature = "dli-research")]
+        dli_experimental: None,
     }
 }
 
@@ -112,6 +114,8 @@ fn collection_config(params: CollectionParams) -> CollectionConfigInternal {
         uuid: None,
         metadata: None,
         created_at: None,
+        #[cfg(feature = "dli-research")]
+        dli_experimental: None,
     }
 }
 

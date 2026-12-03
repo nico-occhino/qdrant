@@ -50,6 +50,8 @@ impl TableOfContent {
             uuid,
             metadata,
             created_at,
+            #[cfg(feature = "dli-research")]
+            dli_experimental,
         } = operation;
 
         {
@@ -207,6 +209,10 @@ impl TableOfContent {
             uuid,
             metadata,
             created_at,
+            #[cfg(feature = "dli-research")]
+            dli_experimental: crate::content_manager::collection_meta_ops::parse_dli_experimental(
+                dli_experimental.as_deref(),
+            )?,
         };
 
         // No shard key mapping on creation, shard keys are set up after creating the collection

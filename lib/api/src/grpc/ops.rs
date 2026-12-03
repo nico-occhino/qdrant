@@ -29,6 +29,7 @@ impl HardwareUsage {
             remote_io_non_cached_read,
             updated_bytes,
             updated_indexed_bytes,
+            dli_scored,
         } = other;
 
         self.cpu = add_opt(self.cpu, cpu);
@@ -43,6 +44,7 @@ impl HardwareUsage {
             add_opt(self.remote_io_non_cached_read, remote_io_non_cached_read);
         self.updated_bytes = add_opt(self.updated_bytes, updated_bytes);
         self.updated_indexed_bytes = add_opt(self.updated_indexed_bytes, updated_indexed_bytes);
+        self.dli_scored = add_opt(self.dli_scored, dli_scored);
     }
 
     pub fn is_empty(&self) -> bool {
@@ -58,6 +60,7 @@ impl HardwareUsage {
             remote_io_non_cached_read,
             updated_bytes,
             updated_indexed_bytes,
+            dli_scored,
         } = *self;
 
         is_zero_opt(cpu)
@@ -71,6 +74,7 @@ impl HardwareUsage {
             && is_zero_opt(remote_io_non_cached_read)
             && is_zero_opt(updated_bytes)
             && is_zero_opt(updated_indexed_bytes)
+            && is_zero_opt(dli_scored)
     }
 
     pub fn into_non_empty(self) -> Option<Self> {

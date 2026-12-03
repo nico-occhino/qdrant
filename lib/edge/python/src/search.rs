@@ -141,6 +141,7 @@ impl PySearchParams {
             indexed_only,
             acorn: acorn.map(AcornSearchParams::from),
             idf: idf.map(IdfParams::from),
+            dli_budget: None,
         })
     }
 
@@ -189,6 +190,7 @@ impl PySearchParams {
             indexed_only: _,
             acorn: _,
             idf: _,
+            dli_budget: _, // research builds only (A10.3); no Python getter
         } = self.0;
     }
 }

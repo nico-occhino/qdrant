@@ -198,6 +198,11 @@ pub struct CreateCollection {
     /// Strict-mode config.
     #[validate(nested)]
     pub strict_mode_config: Option<StrictModeConfig>,
+    /// Research builds only (`dli-research`, PREREGISTRATION.md A10.3): the collection's temporal DLI
+    /// configuration (`DliExperimentalConfig`) as JSON text. Every shard activates the DLI when it is created.
+    #[cfg(feature = "dli-research")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dli_experimental: Option<String>,
     #[serde(default)]
     #[schemars(skip)]
     pub uuid: Option<Uuid>,
@@ -610,6 +615,8 @@ impl From<CollectionConfigInternal> for CreateCollection {
             uuid,
             metadata,
             created_at,
+            #[cfg(feature = "dli-research")]
+            dli_experimental,
         } = value;
 
         let CollectionParams {
@@ -644,6 +651,23 @@ impl From<CollectionConfigInternal> for CreateCollection {
             uuid,
             metadata,
             created_at,
+            #[cfg(feature = "dli-research")]
+            dli_experimental: dli_experimental
+                .map(|config| serde_json::to_string(&config).expect("DLI config serializes")),
         }
     }
+}
+
+/// Parse and validate the research DLI configuration of a create-collection operation (A10.3).
+#[cfg(feature = "dli-research")]
+pub fn parse_dli_experimental(
+    json: Option<&str>,
+) -> Result<Option<collection::config::DliExperimentalConfig>, StorageError> {
+    let Some(json) = json else { return Ok(None) };
+    let config: collection::config::DliExperimentalConfig = serde_json::from_str(json)
+        .map_err(|err| StorageError::bad_request(format!("Invalid dli_experimental: {err}")))?;
+    config
+        .validate()
+        .map_err(|err| StorageError::bad_request(format!("Invalid dli_experimental: {err}")))?;
+    Ok(Some(config))
 }

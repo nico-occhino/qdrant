@@ -41,6 +41,7 @@ impl MetricsProvider for HardwareTelemetry {
             remote_io_non_cached_read: _,
             updated_bytes: _,
             updated_indexed_bytes: _,
+            dli_scored: _, // research builds only (A10.3); not exported as a metric
         } = HardwareUsage::default();
 
         metrics.push_metric(metric_family(

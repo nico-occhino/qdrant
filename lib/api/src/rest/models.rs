@@ -102,6 +102,9 @@ pub struct HardwareUsage {
     pub updated_bytes: Option<usize>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub updated_indexed_bytes: Option<usize>,
+    /// Research builds (A10.3): vectors scored by the temporal DLI's learned route.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dli_scored: Option<usize>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]

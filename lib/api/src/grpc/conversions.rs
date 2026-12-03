@@ -1107,8 +1107,10 @@ impl TryFrom<SearchParams> for segment::types::SearchParams {
             indexed_only,
             acorn,
             idf,
+            dli_budget,
         } = params;
         Ok(Self {
+            dli_budget: dli_budget.map(|x| x as usize),
             hnsw_ef: hnsw_ef.map(|x| x as usize),
             exact: exact.unwrap_or(false),
             quantization: quantization.map(QuantizationSearchParams::into),
@@ -1128,8 +1130,10 @@ impl From<segment::types::SearchParams> for SearchParams {
             indexed_only,
             acorn,
             idf,
+            dli_budget,
         } = params;
         Self {
+            dli_budget: dli_budget.map(|x| x as u64),
             hnsw_ef: hnsw_ef.map(|x| x as u64),
             exact: Some(exact),
             quantization: quantization.map(Into::into),
@@ -3618,6 +3622,7 @@ impl From<HardwareData> for HardwareUsage {
             remote_io_non_cached_read: m(HwMetric::RemoteIoNonCachedRead),
             updated_bytes: None,
             updated_indexed_bytes: None,
+            dli_scored: m(HwMetric::DliScored),
         }
     }
 }
@@ -3636,6 +3641,7 @@ impl From<HardwareUsage> for HardwareData {
             remote_io_non_cached_read,
             updated_bytes: _,
             updated_indexed_bytes: _,
+            dli_scored,
         } = value;
 
         let m = |value: Option<u64>| value.unwrap_or_default() as usize;
@@ -3650,6 +3656,7 @@ impl From<HardwareUsage> for HardwareData {
             HwMetric::VectorIoWrite => m(vector_io_write),
             HwMetric::RemoteIoCachedRead => m(remote_io_cached_read),
             HwMetric::RemoteIoNonCachedRead => m(remote_io_non_cached_read),
+            HwMetric::DliScored => m(dli_scored),
         })
     }
 }

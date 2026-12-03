@@ -709,7 +709,21 @@ impl ShardReplicaSet {
     }
 
     #[cfg(all(test, feature = "dli-research"))]
-    pub async fn local_dli_search_counts_for_test(&self) -> Option<(u64, u64)> {
+pub async fn local_dli_fallback_reasons_for_test(
+        &self,
+    ) -> Option<std::collections::HashMap<&'static str, u64>> {
+        use crate::shards::shard::Shard;
+        let local = self.local.read().await;
+        let Some(Shard::Local(local)) = local.as_ref() else {
+            return None;
+        };
+        let search = local.dli_research.read().clone()?;
+        let reasons = search.fallback_reasons.lock().clone();
+        Some(reasons)
+    }
+
+    #[cfg(all(test, feature = "dli-research"))]
+        pub async fn local_dli_search_counts_for_test(&self) -> Option<(u64, u64)> {
         use crate::shards::shard::Shard;
         let local = self.local.read().await;
         let Some(Shard::Local(local)) = local.as_ref() else {

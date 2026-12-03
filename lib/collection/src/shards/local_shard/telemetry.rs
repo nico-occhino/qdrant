@@ -113,6 +113,8 @@ impl LocalShard {
             async_scorer: Some(get_async_scorer()),
             indexed_only_excluded_vectors: (!index_only_excluded_vectors.is_empty())
                 .then_some(index_only_excluded_vectors),
+            #[cfg(feature = "dli-research")]
+            dli: self.dli_telemetry(),
             update_queue: Some(self.local_update_queue_info().await),
         })
     }
@@ -178,5 +180,28 @@ impl LocalShard {
             })
         });
         AbortOnDropHandle::new(stats).await?
+    }
+}
+
+#[cfg(feature = "dli-research")]
+impl LocalShard {
+    /// A10.3: maintenance diagnostics and search counters of the configured DLI, if any.
+    fn dli_telemetry(&self) -> Option<crate::shards::telemetry::DliShardTelemetry> {
+        use std::sync::atomic::Ordering::Relaxed;
+        let maintenance = self.update_tracker.dli_maintenance.read().clone()?;
+        let (scheduled, published, generation, running, errors) = maintenance.diagnostics();
+        let search = self.dli_research.read().clone();
+        Some(crate::shards::telemetry::DliShardTelemetry {
+            scheduled,
+            published,
+            generation,
+            running,
+            errors,
+            learned_queries: search.as_ref().map_or(0, |s| s.learned_queries.load(Relaxed)),
+            exact_fallbacks: search.as_ref().map_or(0, |s| s.exact_fallbacks.load(Relaxed)),
+            fallback_reasons: search.as_ref().map_or_else(Default::default, |s| {
+                s.fallback_reasons.lock().iter().map(|(k, v)| ((*k).to_owned(), *v)).collect()
+            }),
+        })
     }
 }

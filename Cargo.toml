@@ -40,6 +40,8 @@ deb = []
 staging = ["collection/staging", "storage/staging", "shard/staging"]
 # Edge-follower verification in the model_testing binary (see lib/collection model_testing).
 edge-verify = ["collection/edge-verify"]
+# Research build (A10.3): the temporal DLI in a running server, settable at collection creation.
+dli-research = ["storage/dli-research", "collection/dli-research"]
 
 [dev-dependencies]
 serde_urlencoded = "0.7"

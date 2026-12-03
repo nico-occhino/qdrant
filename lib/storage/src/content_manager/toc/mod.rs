@@ -898,6 +898,7 @@ impl TableOfContent {
                     remote_io_non_cached_read: m(HwMetric::RemoteIoNonCachedRead),
                     updated_bytes: None,
                     updated_indexed_bytes: None,
+                    dli_scored: m(HwMetric::DliScored),
                 };
                 (key, hw_usage)
             })

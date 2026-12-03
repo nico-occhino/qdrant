@@ -429,6 +429,11 @@ impl std::fmt::Debug for DliMaintenance {
 impl DliMaintenance {
     #[cfg(test)]
     pub fn diagnostics_for_test(&self) -> (usize, usize, usize, bool, Vec<String>) {
+        self.diagnostics()
+    }
+
+    /// (scheduled, published, generation, running, optimizer errors); A10.3 telemetry.
+    pub fn diagnostics(&self) -> (usize, usize, usize, bool, Vec<String>) {
         (
             self.scheduled.load(Ordering::Acquire),
             self.published.load(Ordering::Acquire),

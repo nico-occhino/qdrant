@@ -44,8 +44,10 @@ impl LocalShard {
 
         config.validate()?;
         let collection = self.collection_config.read().await;
-        let supported = collection.params.shard_number.get() == 1
-            && collection.params.replication_factor.get() == 1
+        // A10.3: every shard runs its own hierarchy (maintenance, search config and descriptor are
+        // per LocalShard), so several shards are supported; replicas (and with them shard transfer and
+        // replica recovery) are not.
+        let supported = collection.params.replication_factor.get() == 1
             && collection.quantization_config.is_none()
             && collection.params.sparse_vectors.is_none()
             && matches!(
@@ -60,7 +62,7 @@ impl LocalShard {
             );
         if !supported {
             return Err(CollectionError::bad_input(
-                "Experimental DLI currently requires one local shard/replica, one dense Float16 cosine vector and no quantization or sparse vectors".to_owned(),
+                "Experimental DLI currently requires replication factor 1, one dense Float16 cosine vector and no quantization or sparse vectors".to_owned(),
             ));
         }
         // DLI maintenance owns the physical topology of every member. Native

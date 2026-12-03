@@ -16,6 +16,8 @@ pub enum HwMetric {
     VectorIoWrite = 6,
     RemoteIoCachedRead = 7,
     RemoteIoNonCachedRead = 8,
+    /// Research builds (A10.3): vectors scored by the temporal DLI's learned route.
+    DliScored = 9,
 }
 
 impl HwMetric {

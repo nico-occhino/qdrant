@@ -75,6 +75,33 @@ pub struct LocalShardTelemetry {
     /// Update queue status
     #[serde(skip_serializing_if = "Option::is_none")]
     pub update_queue: Option<ShardUpdateQueueInfo>,
+    /// Research builds only (A10.3): the temporal DLI's maintenance and search state.
+    #[cfg(feature = "dli-research")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dli: Option<DliShardTelemetry>,
+}
+
+/// Research builds only (PREREGISTRATION.md A10.3): what a client driver needs to wait for DLI maintenance and to
+/// check that every query took the learned route.
+#[cfg(feature = "dli-research")]
+#[derive(Serialize, Clone, Debug, JsonSchema, Anonymize, Default)]
+pub struct DliShardTelemetry {
+    #[anonymize(false)]
+    pub scheduled: usize,
+    #[anonymize(false)]
+    pub published: usize,
+    #[anonymize(false)]
+    pub generation: usize,
+    #[anonymize(false)]
+    pub running: bool,
+    #[anonymize(false)]
+    pub errors: Vec<String>,
+    #[anonymize(false)]
+    pub learned_queries: u64,
+    #[anonymize(false)]
+    pub exact_fallbacks: u64,
+    #[anonymize(false)]
+    pub fallback_reasons: HashMap<String, u64>,
 }
 
 #[derive(Serialize, Clone, Debug, JsonSchema, Anonymize, Default)]

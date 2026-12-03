@@ -3520,3 +3520,244 @@ async fn dli_service_workload() {
         Err(_) => panic!("collection still shared"),
     }
 }
+
+/// A collection with `shards` local shards (0..shards) on peer 1, every replica Active (A10.3 reference and
+/// local-shard fallback).
+async fn create_sharded_collection(
+    name: &str,
+    root: &Path,
+    config: CollectionConfigInternal,
+    shards: u32,
+) -> Collection {
+    let data = root.join("storage");
+    let snapshots = root.join("snapshots");
+    std::fs::create_dir_all(&data).unwrap();
+    std::fs::create_dir_all(&snapshots).unwrap();
+    let collection = Collection::new(
+        name.to_owned(),
+        1,
+        &data,
+        &snapshots,
+        &config,
+        Arc::new(SharedStorageConfig::default()),
+        CollectionShardDistribution {
+            shards: (0..shards).map(|s| (s, HashSet::from([1]))).collect(),
+        },
+        None,
+        ChannelService::default(),
+        dummy_on_replica_failure(),
+        dummy_request_shard_transfer(),
+        dummy_abort_shard_transfer(),
+        None,
+        None,
+        ResourceBudget::default(),
+        None,
+    )
+    .await
+    .unwrap();
+    for s in 0..shards {
+        collection.set_shard_replica_state(s, 1, ReplicaState::Active, None).await.unwrap();
+    }
+    collection
+}
+
+/// A10.3 in-process reference (PREREGISTRATION.md A10.3: the gate's "in-process 2-shard total", and the local-shard
+/// fallback design). The same DLI configuration as `dli_phase3_workload` (`p3_setup`, DLI system only) with
+/// `shard_number` = DLI_P3_SHARDS, all shards in this process. It mirrors `a10_3_driver.py` step by step:
+/// * `collection_config.json` is the configuration, for the driver to create the identical server collection;
+/// * updates go through the collection (points placed by Qdrant's hash): each buffer-capacity insert chunk and each
+///   10,000-id delete chunk is one update, then every shard's DLI maintenance settles;
+/// * the live set over all shards must equal the plan's;
+/// * every query of each set (DLI_P3_SETS) at each budget (DLI_FRONTIER_BUDGETS) goes through `Collection::search`
+///   with `params.dli_budget`, so the same LocalShard DLI path as the server runs; `scored_total` is the request's
+///   `HwMetric::DliScored`, summed over the shards; no query may fall back to exact search.
+#[tokio::test(flavor = "multi_thread", worker_threads = 8)]
+#[ignore = "A10.3 reference; requires DLI_P3_PLAN, DLI_P3_CORPUS, DLI_P3_OUTPUT, DLI_P3_SCRATCH, DLI_P3_SHARDS"]
+async fn dli_a10_3_reference() {
+    use std::io::{Read, Seek, SeekFrom, Write};
+
+    use common::ambient::hw::HwMetric;
+    use common::ambient::{AmbientContext, AmbientFutureExt};
+    use segment::types::ExtendedPointId;
+    use std::collections::HashMap;
+
+    let _scope = common::ambient::test_guard();
+    let plan_dir = PathBuf::from(std::env::var("DLI_P3_PLAN").unwrap());
+    let output = PathBuf::from(std::env::var("DLI_P3_OUTPUT").unwrap());
+    let scratch = PathBuf::from(std::env::var("DLI_P3_SCRATCH").unwrap());
+    let shards: u32 = std::env::var("DLI_P3_SHARDS").expect("DLI_P3_SHARDS").parse().unwrap();
+    assert!(!output.join("batches.jsonl").exists(), "refusing to overwrite");
+    std::fs::create_dir_all(&output).unwrap();
+    let plan: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(plan_dir.join("plan.json")).unwrap()).unwrap();
+    let dim = plan["dim"].as_u64().map_or(DIMENSIONS, |d| d as usize);
+    super::dli_selection_frontier::set_geometry(dim, Distance::Cosine);
+    let (mut config, static_system, _, arm_label, buffer_capacity, _, _) = p3_setup();
+    assert!(!static_system, "the A10.3 reference runs the DLI system");
+    config.params.shard_number = NonZeroU32::new(shards).unwrap();
+    let dump = serde_json::json!({
+        "vectors": config.params.vectors,
+        "hnsw_config": config.hnsw_config,
+        "optimizers_config": config.optimizer_config,
+        "wal_config": config.wal_config,
+        "dli_experimental": serde_json::to_string(config.dli_experimental.as_ref().unwrap()).unwrap(),
+    });
+    std::fs::write(output.join("collection_config.json"), serde_json::to_vec_pretty(&dump).unwrap()).unwrap();
+    let budgets: Vec<usize> = env_list("DLI_FRONTIER_BUDGETS").expect("DLI_FRONTIER_BUDGETS").iter()
+        .map(|s| s.parse().unwrap()).collect();
+    let sets = env_list("DLI_P3_SETS").unwrap_or_else(|| vec!["val".into()]);
+    let max_batches = std::env::var("DLI_P3_MAX_BATCHES").map_or(usize::MAX, |v| v.parse().unwrap());
+
+    let root = tempfile::tempdir_in(&scratch).unwrap();
+    let collection = create_sharded_collection("a10d", root.path(), config, shards).await;
+    let replicas: Vec<_> = collection.shards_holder().read().await.all_shards().cloned().collect();
+    let settle_all = || async {
+        for replica in &replicas {
+            settle_dli_maintenance(replica, Duration::from_secs(4 * 3600)).await;
+        }
+    };
+    let update = |op: CollectionUpdateOperations| async {
+        collection
+            .update_from_client_simple(op, true, None, crate::operations::point_ops::WriteOrdering::default())
+            .measured(AmbientContext::new())
+            .await
+            .unwrap()
+    };
+    let mut corpus = std::fs::File::open(std::env::var("DLI_P3_CORPUS").unwrap()).unwrap();
+    let mut read_rows = |ids: &[u32]| -> Vec<PointStructPersisted> {
+        ids.iter()
+            .map(|&id| {
+                let mut bytes = vec![0u8; dim * 2];
+                corpus.seek(SeekFrom::Start(((id as usize - 1) * dim * 2) as u64)).unwrap();
+                corpus.read_exact(&mut bytes).unwrap();
+                point_from_row(0, id as u64, &bytes)
+            })
+            .collect()
+    };
+    let read_u32 = |path: PathBuf| -> Vec<u32> {
+        std::fs::read(path).unwrap().chunks_exact(4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect()
+    };
+    let id_of = |p: &segment::types::ScoredPoint| match p.id {
+        ExtendedPointId::NumId(n) => n,
+        other => panic!("unexpected id {other:?}"),
+    };
+    let mut log = std::fs::File::create(output.join("batches.jsonl")).unwrap();
+    for batch in plan["batches"].as_array().unwrap().iter().take(max_batches) {
+        let index = batch["index"].as_u64().unwrap() as usize;
+        let dir = plan_dir.join(format!("batch_{index:02}"));
+        let started = Instant::now();
+        for chunk in read_u32(dir.join("insert.u32")).chunks(buffer_capacity) {
+            update(CollectionUpdateOperations::PointOperation(PointOperations::UpsertPoints(
+                PointInsertOperationsInternal::PointsList(read_rows(chunk)),
+            )))
+            .await;
+            settle_all().await;
+        }
+        for chunk in read_u32(dir.join("delete.u32")).chunks(10_000) {
+            update(CollectionUpdateOperations::PointOperation(PointOperations::DeletePoints {
+                ids: chunk.iter().map(|&i| (i as u64).into()).collect(),
+            }))
+            .await;
+            settle_all().await;
+        }
+        let writes_seconds = started.elapsed().as_secs_f64();
+        // Live set over every shard.
+        let mut ids: Vec<u32> = Vec::new();
+        for replica in &replicas {
+            let holder = replica.local_segments_for_test().await.unwrap();
+            for (_, member) in holder.read().iter_original() {
+                for id in member.read().iter_points() {
+                    match id {
+                        ExtendedPointId::NumId(n) => ids.push(u32::try_from(n).unwrap()),
+                        other => panic!("unexpected id {other:?}"),
+                    }
+                }
+            }
+        }
+        ids.sort_unstable();
+        let before = ids.len();
+        ids.dedup();
+        assert_eq!(ids.len(), before, "a point is live twice");
+        let digest = {
+            use sha2::{Digest, Sha256};
+            let bytes: Vec<u8> = ids.iter().flat_map(|i| i.to_le_bytes()).collect();
+            Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect::<String>()
+        };
+        assert_eq!(ids.len() as u64, batch["live_count"].as_u64().unwrap(), "batch {index} live count");
+        assert_eq!(digest, batch["live_sha256"].as_str().unwrap(), "batch {index} live set");
+
+        // Fallbacks by reason, summed over shards. Only `no_learned_member` (the shard has no learned level yet) and
+        // `no_learned_bucket` (the budget selects only the Plain buffer) are allowed; their exact search is work.
+        let reasons = || async {
+            let mut total: HashMap<&'static str, u64> = HashMap::new();
+            for replica in &replicas {
+                for (k, v) in replica.local_dli_fallback_reasons_for_test().await.expect("DLI shard") {
+                    *total.entry(k).or_default() += v;
+                }
+            }
+            total
+        };
+        let reasons_before = reasons().await;
+        let out = output.join(format!("batch_{index:02}"));
+        std::fs::create_dir_all(&out).unwrap();
+        let mut rows = std::fs::File::create(out.join("rows.jsonl")).unwrap();
+        let eval_started = Instant::now();
+        for set in &sets {
+            let spec = &batch["sets"][set];
+            let panel = super::dli_selection_frontier::read_set(
+                set,
+                &plan_dir.join(spec["queries"].as_str().unwrap()),
+                &plan_dir.join(spec["gold"].as_str().unwrap()),
+            )
+            .with_ties(&plan_dir.join(spec["tie"].as_str().unwrap()), &plan_dir.join(spec["tie_offsets"].as_str().unwrap()));
+            let ties = panel.ties.as_ref().unwrap();
+            for (qi, (q, gold)) in panel.queries.iter().zip(&panel.gold).enumerate() {
+                for &budget in &budgets {
+                    let request = CoreSearchRequest {
+                        query: QueryEnum::Nearest(NamedQuery::default_dense(q.clone())),
+                        filter: None,
+                        params: Some(segment::types::SearchParams { dli_budget: Some(budget), ..Default::default() }),
+                        limit: 30,
+                        offset: 0,
+                        with_payload: None,
+                        with_vector: None,
+                        score_threshold: None,
+                    };
+                    let ctx = AmbientContext::new();
+                    let t0 = Instant::now();
+                    let hits = collection
+                        .search(request, None, None, &ShardSelectorInternal::All, None)
+                        .measured(ctx.clone())
+                        .await
+                        .expect("reference search");
+                    let elapsed = t0.elapsed().as_nanos();
+                    let returned: Vec<u64> = hits.iter().map(id_of).collect();
+                    writeln!(rows, "{}", serde_json::json!({
+                        "set": set, "query": qi, "policy": "reference", "budget": budget, "k_eff": 30,
+                        "recall30": gold[..30].iter().filter(|g| returned.contains(g)).count(),
+                        "recall30_g1": super::dli_selection_frontier::recall_g1(&returned, &ties[qi]),
+                        "scored_total": ctx.hw_data()[HwMetric::DliScored], "elapsed_ns": elapsed,
+                    }))
+                    .unwrap();
+                }
+            }
+        }
+        let reasons_after = reasons().await;
+        let delta: HashMap<&str, u64> = reasons_after
+            .iter()
+            .map(|(k, v)| (*k, v - reasons_before.get(k).copied().unwrap_or(0)))
+            .filter(|(_, v)| *v > 0)
+            .collect();
+        assert!(
+            delta.keys().all(|k| matches!(*k, "no_learned_member" | "no_learned_bucket")),
+            "batch {index}: a query left the learned route: {delta:?}"
+        );
+        writeln!(log, "{}", serde_json::json!({
+            "batch": index, "arm": arm_label, "shards": shards, "live": ids.len(), "live_sha256": digest,
+            "writes_seconds": writes_seconds, "eval_seconds": eval_started.elapsed().as_secs_f64(),
+            "fallbacks": delta,
+        }))
+        .unwrap();
+        println!("A10_3_REFERENCE batch={index} live={} writes_s={writes_seconds:.1}", ids.len());
+    }
+}

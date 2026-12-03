@@ -279,6 +279,11 @@ impl SegmentsSearcher {
         let started = Instant::now();
         let request_id = uuid::Uuid::new_v4().to_string();
         let profile_enabled = config.profile_scoring.load(Ordering::Relaxed);
+        // A10.3: a request with a research budget reports its work (`HwMetric::DliScored`), learned or exact.
+        let budget_requested = batch_request
+            .searches
+            .iter()
+            .any(|r| r.params.as_ref().is_some_and(|p| p.dli_budget.is_some()));
         let rejection_reason = std::sync::Arc::new(parking_lot::Mutex::new(None));
         // Request-local, uncontended: written by the attempt task, read after it joins.
         let attempt_record =
@@ -326,13 +331,20 @@ impl SegmentsSearcher {
                         .with_vector
                         .as_ref()
                         .is_some_and(|vector| vector.is_enabled())
-                    || request
-                        .params
-                        .as_ref()
-                        .is_some_and(|params| *params != Default::default())
+                    || request.params.as_ref().is_some_and(|params| {
+                        // A10.3: only the research budget may be set; any other parameter is unsupported.
+                        segment::types::SearchParams { dli_budget: None, ..params.clone() }
+                            != Default::default()
+                    })
                 {
                     reject!("unsupported_query");
                 }
+                // A10.3: the request's budget, else the shard's configured budget.
+                let budget = request
+                    .params
+                    .as_ref()
+                    .and_then(|params| params.dli_budget)
+                    .unwrap_or_else(|| attempt_config.candidate_budget.load(Ordering::Relaxed));
                 let Some(limit) = request.limit.checked_add(request.offset) else {
                     reject!("unsupported_query")
                 };
@@ -394,7 +406,8 @@ impl SegmentsSearcher {
                     members.push((level, &**segment));
                 }
                 if !members.iter().any(|(level, _)| *level > 0) {
-                    reject!("topology");
+                    // Only the Plain buffer exists yet (A10.3 labels it apart from real topology mismatches).
+                    reject!("no_learned_member");
                 }
                 #[cfg(test)]
                 if let Some(hook) = attempt_config.test_guard_hook.lock().as_ref() {
@@ -410,13 +423,16 @@ impl SegmentsSearcher {
                 }
                 let segment_context = attempt_context.get_segment_query_context();
                 let vector_context = segment_context.get_vector_context(DEFAULT_VECTOR_NAME, None);
-                let mut trace = profile_enabled
+                // A10.3: a request with a research budget is always traced, so its learned-route
+                // work can be reported in the response (`HwMetric::DliScored`).
+                let budget_requested = request.params.as_ref().is_some_and(|p| p.dli_budget.is_some());
+                let mut trace = (profile_enabled || budget_requested)
                     .then(crate::collection_manager::dli_native_route::RouteTrace::default);
                 let routed = match crate::collection_manager::dli_native_route::route_pinned_traced(
                     &members,
                     query,
                     attempt_config.arity,
-                    attempt_config.candidate_budget.load(Ordering::Relaxed),
+                    budget,
                     &vector_context,
                     *attempt_config.routing_policy.read(),
                     if attempt_config.materialize_topk.load(Ordering::Relaxed) {
@@ -558,6 +574,15 @@ impl SegmentsSearcher {
                         (Err("resolution_error"), "error")
                     }
                 };
+                if let (Some(trace), Ok(_)) = (trace.as_ref(), &outcome) {
+                    // A10.3 work: every vector the learned route scored (the harness's scored_total).
+                    common::ambient::hw::HwMetric::DliScored.bump(
+                        trace.scoring.original_scored
+                            + trace.scoring.plain_scored
+                            + trace.scoring.quantized_scored
+                            + trace.scoring.filtered_exact_scored,
+                    );
+                }
                 if let (Some(trace), Some(mut summary)) = (trace.take(), attempt_summary) {
                     summary["resolution_ns"] = serde_json::json!(resolution_elapsed.as_nanos());
                     summary["attempt_resolution"] = serde_json::json!(attempt_resolution);
@@ -639,7 +664,8 @@ impl SegmentsSearcher {
         config.exact_fallbacks.fetch_add(1, Ordering::Relaxed);
         let exact_request = Arc::new(exact_request);
         let fallback_started = Instant::now();
-        let exact_profile = profile_enabled.then(|| Arc::new(NativeExactSearchProfile::default()));
+        let exact_profile = (profile_enabled || budget_requested)
+            .then(|| Arc::new(NativeExactSearchProfile::default()));
         let results = if let Some(profile) = exact_profile.as_ref() {
             Self::search_captured_profiled(
                 captured,
@@ -670,6 +696,12 @@ impl SegmentsSearcher {
         }
         match results {
             Ok(results) => {
+                if let (true, Some(profile)) = (budget_requested, exact_profile.as_ref()) {
+                    // A10.3 work of an exact fallback: every vector the native exact search scored.
+                    common::ambient::hw::HwMetric::DliScored.bump(
+                        usize::try_from(profile.scored_vectors.load(Ordering::Relaxed)).unwrap_or(usize::MAX),
+                    );
+                }
                 let returned = results.iter().map(Vec::len).sum::<usize>();
                 persist(emit(
                     "exact_fallback",

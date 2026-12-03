@@ -662,6 +662,8 @@ mod internal_conversions {
                 async_scorer: _,  // not included in grpc
                 indexed_only_excluded_vectors,
                 update_queue: _, // not included in grpc
+                #[cfg(feature = "dli-research")]
+                    dli: _, // not included in grpc
             } = value;
 
             grpc::LocalShardTelemetry {
@@ -823,6 +825,8 @@ mod internal_conversions {
                 segments: None,      // Not included in grpc
                 async_scorer: None,  // Not included in grpc
                 optimizations: None, // Not included in grpc
+                #[cfg(feature = "dli-research")]
+                dli: None, // Not included in grpc
                 indexed_only_excluded_vectors: (!indexed_only_excluded_vectors.is_empty()).then(
                     || {
                         indexed_only_excluded_vectors

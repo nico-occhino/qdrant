@@ -66,6 +66,8 @@ impl DummyShard {
             async_scorer: None,
             indexed_only_excluded_vectors: None,
             update_queue: None,
+            #[cfg(feature = "dli-research")]
+            dli: None,
         }
     }
 

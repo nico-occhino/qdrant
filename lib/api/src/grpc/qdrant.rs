@@ -6287,6 +6287,10 @@ pub struct SearchParams {
     #[prost(message, optional, tag = "6")]
     #[validate(nested)]
     pub idf: ::core::option::Option<IdfParams>,
+    /// Research builds only (A10.3): the temporal DLI candidate budget for this request.
+    /// Ignored unless the collection runs the experimental DLI.
+    #[prost(uint64, optional, tag = "7")]
+    pub dli_budget: ::core::option::Option<u64>,
 }
 #[allow(clippy::all)]
 #[derive(validator::Validate)]
@@ -8322,6 +8326,9 @@ pub struct HardwareUsage {
     pub updated_bytes: ::core::option::Option<u64>,
     #[prost(uint64, optional, tag = "11")]
     pub updated_indexed_bytes: ::core::option::Option<u64>,
+    /// Research builds (A10.3): vectors scored by the temporal DLI's learned route.
+    #[prost(uint64, optional, tag = "12")]
+    pub dli_scored: ::core::option::Option<u64>,
 }
 #[allow(clippy::all)]
 #[derive(serde::Serialize)]

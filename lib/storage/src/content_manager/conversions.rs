@@ -138,6 +138,8 @@ impl TryFrom<grpc::CreateCollection> for CollectionMetaOperations {
                     Some(json::proto_to_payloads(metadata)?)
                 },
                 created_at: None,
+                #[cfg(feature = "dli-research")]
+                dli_experimental: None,
             },
         )?;
         Ok(CollectionMetaOperations::CreateCollection(op))

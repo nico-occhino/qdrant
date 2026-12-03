@@ -77,6 +77,8 @@ pub async fn handle_existing_collections(
             uuid,
             metadata,
             created_at,
+            #[cfg(feature = "dli-research")]
+            dli_experimental,
         } = config;
 
         let shards_number = params.shard_number.get();
@@ -102,6 +104,9 @@ pub async fn handle_existing_collections(
                 uuid,
                 metadata,
                 created_at,
+                #[cfg(feature = "dli-research")]
+                dli_experimental: dli_experimental
+                    .map(|config| serde_json::to_string(&config).expect("DLI config serializes")),
             },
         )
         .expect("Failed to create collection operation");
