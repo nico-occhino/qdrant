@@ -1,0 +1,229 @@
+#!/bin/bash
+#PBS -N a10-2
+#PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd
+#PBS -j oe
+#
+# A10.2 memory budget (PREREGISTRATION.md A10.2, A10.7). One script, three steps (STEP):
+#   base   On the 100K smoke plan (W1, validation panel `val`, never the test panel): for each arm, build with full
+#          memory to batch 20 and keep the snapshot, fix the knob, evict the snapshot from the page cache, run the
+#          full-memory evaluation and record its peak resident memory. B = the largest of the three (A10.7); it is
+#          recorded as a dated note before any capped evaluation job.
+#   build  ARM on the primary W1 plan (seed 20261201, 1M live at batch 20), test panel: full memory, evaluate batch 20
+#          only, keep its flushed snapshot on storage, fix the arm's W@0.90 grid point (`a10_2_tools.py knob`), and
+#          measure the footprint F (bytes of the snapshot: vectors plus index on disk).
+#   eval   ARM at one budget (the PBS memory limit, submitted as B + f·F): copy the snapshot to scratch, evict it from
+#          the page cache, then 3 timed passes at the knob (cold pass 1, warm pass 3), major faults, peak RSS; the
+#          answers must equal the build's timed replay (`a10_2_tools.py compare`).
+# Arms (A10.2): DLI-best, HNSW (m = 16, graph on disk) and S-LMI4, configured as in a10_f.pbs.
+# Authorised by the author on 2026-12-03 ("start A10.2 engineering"); job submissions are recorded in the manifest.
+#   qsub -v IN=<staged>,STEP=base a10_2.pbs
+#   qsub -v IN=<staged>,STEP=build,ARM=DLI-best -l walltime=24:00:00 a10_2.pbs
+#   qsub -v IN=<staged>,STEP=eval,ARM=HNSW,BUDGET=b050,BUILD=<build dir> -l select=1:ncpus=8:mem=<MB>mb:... a10_2.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}" "${STEP:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A10="$ROOT/a10-20261202"
+M="$A10/a10_2"
+BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
+CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
+PRIMARY_PLAN="$ROOT/final-benchmark-20261126/plans/W1-20261201"
+SMOKE_PLAN="$A10/smoke/a10-smoke-4c4db9a5e2b2-26219235.pbs-m1.metacentrum.cz/plan-W1"
+PREFIX_BYTES=1536000000
+PREFIX_SHA=6e1c72378fee6a1018b7c131d9f171e51dd6e167d81e25d62116fb5a229b1df2
+BATCH=20
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+case "$STEP" in
+  base) LABEL="base" ;;
+  build) : "${ARM:?}"; LABEL="build-$ARM" ;;
+  eval) : "${ARM:?}" "${BUDGET:?}" "${BUILD:?}"; LABEL="eval-$ARM-$BUDGET" ;;
+  *) echo "unknown STEP $STEP"; exit 2 ;;
+esac
+OUT="$M/$LABEL-$PBS_JOBID"
+mkdir -p "$M"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+phase=start
+finish() {
+  rc=$?
+  [[ $rc -ne 0 ]] && printf '{"job":"%s","label":"%s","phase":"%s","exit":%d,"utc":"%s"}\n' \
+    "$PBS_JOBID" "$LABEL" "$phase" "$rc" "$(date -u +%FT%TZ)" > "$OUT/FAILED.json"
+  rm -rf "$W"
+  exit $rc
+}
+trap finish EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID label=$LABEL commit=$EXPECTED_COMMIT"
+{ lscpu; free -g; df -h "$SCRATCHDIR"; } > "$OUT/hardware.txt"
+# The memory limit this job really runs under (cgroup v2, or v1 as a fallback).
+cg=$(awk -F: '$2=="" || $2 ~ /memory/ {print $3; exit}' /proc/self/cgroup)
+{ echo "cgroup $cg"; cat "/sys/fs/cgroup$cg/memory.max" 2>/dev/null || cat "/sys/fs/cgroup/memory$cg/memory.limit_in_bytes" 2>/dev/null || echo unknown; } \
+  > "$OUT/memory-limit.txt"
+grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
+
+phase=verify_inputs
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+sisap23_check_build_environment > "$OUT/toolchain.txt"
+PY="$SISAP23_PYTHON_ENV/bin/python"
+
+phase=stage
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W/data" "$W/run/scratch"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+HERE="$W/qdrant/research/dli/final_benchmark"
+TOOLS="$HERE/a10/a10_2_tools.py"
+"$PY" -I "$HERE/a10/test_a10_2_tools.py" > "$OUT/python-tests.log"
+verify_plan() { "$PY" -I -c "
+import json,sys,hashlib,pathlib
+d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
+bad=[f for f,h in m['files'].items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
+assert not bad, bad
+assert len(m['batches'])==21, len(m['batches'])
+print('plan verified:', len(m['files']), 'files, rows', m['rows'])" "$1"; }
+
+phase=binary
+cd "$W/qdrant"
+SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
+CACHE="$BINCACHE/$SRC_KEY"
+echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
+if [[ -f "$CACHE/collection.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); then
+  BIN="$CACHE/collection"; echo "binary from cache" | tee -a "$OUT/source-key.txt"
+else
+  tar -C "$W" -xf "$IN/vendor.tar"
+  mkdir -p "$W/qdrant/.cargo"
+  sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
+  export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
+  /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
+      --features 'testing,lmi-training,dli-research' --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+  BIN=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
+  mkdir -p "$CACHE.tmp-$PBS_JOBID"; cp "$BIN" "$CACHE.tmp-$PBS_JOBID/collection"
+  ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
+  [[ -e "$CACHE" ]] || mv "$CACHE.tmp-$PBS_JOBID" "$CACHE"; rm -rf "$CACHE.tmp-$PBS_JOBID"
+  rm -rf "$W/vendor" "$W/target"
+fi
+sha256sum "$BIN" | tee "$OUT/binary.sha256"
+cd "$W"
+
+DLI_BUDGETS=1000,2000,3500,5000,7000,10000,14000,20000,28000,40000,50000,56000,80000,113000,160000,226000,320000,2000000
+HNSW_EFS=30,45,64,90,128,181,256,362,512,724,1024,1448,2048
+nprobes() { local b=$1 p=1 out=""; while (( p < b )); do out+="$p,"; p=$((p*2)); done; echo "${out}$b"; }
+arm_env() { # ARM -> ENVS (system and knob grid), POLICY, SYSTEM
+  case "$1" in
+    DLI-best) ENVS+=(DLI_P3_SYSTEM=dli DLI_P3_VARIANT=dlibest DLI_FRONTIER_BUDGETS=$DLI_BUDGETS
+                     DLI_FRONTIER_POLICIES=proportional_native DLI_P3_TIMED_POLICIES=proportional_native)
+              POLICY=proportional_native; SYSTEM=dli ;;
+    S-LMI4)   ENVS+=(DLI_P3_SYSTEM=static DLI_P3_STATIC_BUCKETS=10000 DLI_P3_STATIC_SEGMENTS=1
+                     DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_STATIC_NPROBES="$(nprobes 10000)"
+                     DLI_P3_STATIC_REBUILD_EVERY=4 LMI_RESEARCH_ROUTER=mlp)
+              POLICY=static_nprobe; SYSTEM=static ;;
+    HNSW)     ENVS+=(DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
+                     DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS DLI_P3_HNSW_ON_DISK=1)
+              POLICY=hnsw_ef; SYSTEM=hnsw ;;
+    *) echo "unknown ARM $1"; exit 2 ;;
+  esac
+}
+build_arm() { # ARM PLAN CORPUS SET KEEP_DIR RUN_DIR
+  ENVS=(DLI_ARM=E1 DLI_P3_PLAN="$2" DLI_P3_CORPUS="$3" DLI_P3_OUTPUT="$6" DLI_P3_SCRATCH="$W/run/scratch"
+        DLI_P3_SETS="$4" DLI_P3_EVAL=$BATCH DLI_P3_STATIC_BATCHES= DLI_P3_TIMED=1 DLI_P3_KEEP_COPY_DIR="$5"
+        DLI_BENCH_HEAD="$EXPECTED_COMMIT" DLI_BENCH_PUBLICATION_TIMEOUT_S=14400 QDRANT_DLI_BUILD_CPUS="$NCPUS"
+        QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000)
+  arm_env "$1"
+  printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$6.env.txt"
+  env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
+      tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload --nocapture > "$6.log" 2>&1
+  rm -rf "$W/run/scratch"; mkdir -p "$W/run/scratch"
+  "$PY" -I "$TOOLS" knob --rows "$6/batch_$BATCH/rows.jsonl" --policy "$POLICY" --set "$4" --out "$6/knob.json"
+}
+evict() { "$PY" -I -c "
+import os,sys
+n=0
+for root,_,files in os.walk(sys.argv[1]):
+    for f in files:
+        fd=os.open(os.path.join(root,f), os.O_RDONLY)
+        try: os.posix_fadvise(fd,0,0,os.POSIX_FADV_DONTNEED); n+=1
+        finally: os.close(fd)
+print('evicted', n, 'files')" "$1"; }
+eval_arm() { # ARM SNAPSHOT PLAN SET KNOB OUT
+  arm_env "$1"
+  evict "$2"
+  env DLI_A10_2_COPY="$2" DLI_P3_PLAN="$3" DLI_P3_OUTPUT="$6" DLI_P3_SYSTEM="$SYSTEM" DLI_A10_2_BATCH=$BATCH \
+      DLI_A10_2_KNOB="$5" DLI_P3_SETS="$4" DLI_P3_TIMED_POLICIES="$POLICY" \
+      /usr/bin/time -v "$BIN" --ignored --exact tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_a10_2_memory_eval \
+      --nocapture > "$6.log" 2>&1
+  grep "Maximum resident set size" "$6.log" | tee "$6.maxrss.txt"
+}
+
+case "$STEP" in
+base)
+  phase=base
+  head -c 153600000 "$CORPUS" > "$W/data/corpus.f16"
+  cp -r "$SMOKE_PLAN" "$W/plan"; chmod -R u+w "$W/plan"; verify_plan "$W/plan" | tee "$OUT/plan-check.txt"
+  for ARM in DLI-best S-LMI4 HNSW; do
+    echo "BASE $ARM $(date -u +%FT%TZ)"
+    build_arm "$ARM" "$W/plan" "$W/data/corpus.f16" val "$W/snap-$ARM" "$OUT/build-$ARM"
+    KNOB=$("$PY" -c "import json,sys; print(json.load(open(sys.argv[1]))['knob'])" "$OUT/build-$ARM/knob.json")
+    eval_arm "$ARM" "$W/snap-$ARM" "$W/plan" val "$KNOB" "$OUT/eval-$ARM"
+    "$PY" -I "$TOOLS" compare --timed "$OUT/build-$ARM/batch_$BATCH/timed_rows.jsonl" --memory "$OUT/eval-$ARM/memory_rows.jsonl" \
+        --policy "$POLICY" --knob "$KNOB" --out "$OUT/eval-$ARM/compare.json"
+    rm -rf "$W/snap-$ARM"
+  done
+  "$PY" -I -c "
+import json,re,sys,pathlib
+o=pathlib.Path(sys.argv[1]); arms={}
+for a in ('DLI-best','S-LMI4','HNSW'):
+    t=(o/f'eval-{a}.maxrss.txt').read_text(); kib=int(re.search(r'(\d+)',t).group(1))
+    arms[a]={'peak_rss_kib_time':kib,'peak_rss_kib_vmhwm':json.load(open(o/f'eval-{a}/memory_passes.json'))['peak_rss_kib']}
+b=max(v['peak_rss_kib_time'] for v in arms.values())
+json.dump({'rule':'A10.7: B = peak resident memory of a full-memory evaluation on the smoke plan; the largest of the three arms',
+           'arms':arms,'B_kib':b}, open(o/'base.json','w'), indent=1)
+print('B_kib', b, arms)" "$OUT"
+  ;;
+build)
+  phase=build
+  head -c "$PREFIX_BYTES" "$CORPUS" > "$W/data/vectors.f16"
+  echo "$PREFIX_SHA  $W/data/vectors.f16" | sha256sum -c -
+  cp -r "$PRIMARY_PLAN" "$W/plan"; chmod -R u+w "$W/plan"; verify_plan "$W/plan" | tee "$OUT/plan-check.txt"
+  SNAP="$M/snapshots/$ARM-$PBS_JOBID"
+  mkdir -p "$M/snapshots"
+  build_arm "$ARM" "$W/plan" "$W/data/vectors.f16" test "$SNAP" "$OUT/run"
+  "$PY" -I -c "
+import json,os,sys
+total=0; files=0
+for root,_,fs in os.walk(sys.argv[1]):
+    for f in fs: total+=os.path.getsize(os.path.join(root,f)); files+=1
+json.dump({'snapshot':sys.argv[1],'F_bytes':total,'files':files}, open(sys.argv[2],'w'), indent=1)
+print('F_bytes', total, 'files', files)" "$SNAP" "$OUT/footprint.json"
+  chmod -R a-w "$SNAP"
+  ;;
+eval)
+  phase=eval
+  SNAP=$("$PY" -c "import json,sys; print(json.load(open(sys.argv[1]))['snapshot'])" "$BUILD/footprint.json")
+  KNOB=$("$PY" -c "import json,sys; print(json.load(open(sys.argv[1]))['knob'])" "$BUILD/run/knob.json")
+  echo "snapshot $SNAP knob $KNOB" | tee "$OUT/inputs.txt"
+  cp -r "$SNAP" "$W/snap"; chmod -R u+w "$W/snap"
+  # The plan files of the snapshot batch only (queries, gold, ties of `test`), not the whole plan.
+  "$PY" -I -c "
+import json,shutil,sys,pathlib
+src=pathlib.Path(sys.argv[1]); dst=pathlib.Path(sys.argv[2]); m=json.load(open(src/'plan.json'))
+dst.mkdir()
+s=m['batches'][int(sys.argv[3])]['sets']['test']
+for k in ('queries','gold','tie','tie_offsets'):
+    (dst/s[k]).parent.mkdir(parents=True, exist_ok=True); shutil.copy(src/s[k], dst/s[k])
+shutil.copy(src/'plan.json', dst/'plan.json')" "$PRIMARY_PLAN" "$W/plan" "$BATCH"
+  eval_arm "$ARM" "$W/snap" "$W/plan" test "$KNOB" "$OUT/eval"
+  "$PY" -I "$TOOLS" compare --timed "$BUILD/run/batch_$BATCH/timed_rows.jsonl" --memory "$OUT/eval/memory_rows.jsonl" \
+      --policy "$POLICY" --knob "$KNOB" --out "$OUT/compare.json"
+  "$PY" -I "$TOOLS" summary --memory "$OUT/eval/memory_rows.jsonl" --passes "$OUT/eval/memory_passes.json" --out "$OUT/summary.json"
+  ;;
+esac
+
+phase=persist
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+printf '{"job":"%s","label":"%s","commit":"%s","utc":"%s","status":"COMPLETE"}\n' \
+  "$PBS_JOBID" "$LABEL" "$EXPECTED_COMMIT" "$(date -u +%FT%TZ)" > "$OUT/COMPLETE.json"
+phase=done
+echo "COMPLETE $(date -u +%FT%TZ)"

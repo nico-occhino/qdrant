@@ -2864,6 +2864,10 @@ fn p3_setup() -> (CollectionConfigInternal, bool, Option<LmiConfig>, String, usi
         config.hnsw_config.m = env_usize("DLI_P3_HNSW_M");
         config.hnsw_config.ef_construct =
             std::env::var("DLI_P3_HNSW_EF_CONSTRUCT").map_or(100, |v| v.parse().expect("DLI_P3_HNSW_EF_CONSTRUCT"));
+        // A10.2: the HNSW graph on disk (memory placement `cold`), like the vectors.
+        if std::env::var("DLI_P3_HNSW_ON_DISK").as_deref() == Ok("1") {
+            config.hnsw_config.memory = Some(segment::types::Memory::Cold);
+        }
         config.optimizer_config.default_segment_number = env_usize("DLI_P3_STATIC_SEGMENTS");
         config.optimizer_config.indexing_threshold = Some(env_usize("DLI_P3_STATIC_INDEXING_KB"));
         config.optimizer_config.max_optimization_threads = Some(1);
@@ -3155,13 +3159,13 @@ async fn dli_phase3_workload() {
             record["frontier_seconds"] = frontier_started.elapsed().as_secs_f64().into();
             // I6 timed replay (PREREGISTRATION.md §4): same copy, production search paths, no tracing.
             if std::env::var("DLI_P3_TIMED").as_deref() == Ok("1") {
-                use super::dli_selection_frontier::{TimedSystem, native_policy, run_timed};
+                use super::dli_selection_frontier::{TimedMode, TimedSystem, native_policy, run_timed};
                 let timed_started = Instant::now();
                 let out = output.join(format!("batch_{index:02}"));
                 if hnsw_system {
-                    run_timed(&copy, &out, &sets, &TimedSystem::Hnsw, &hnsw_efs, query_cap);
+                    run_timed(&copy, &out, &sets, &TimedSystem::Hnsw, &hnsw_efs, query_cap, TimedMode::Primary);
                 } else if static_system {
-                    run_timed(&copy, &out, &sets, &TimedSystem::Static, &static_nprobes, query_cap);
+                    run_timed(&copy, &out, &sets, &TimedSystem::Static, &static_nprobes, query_cap, TimedMode::Primary);
                 } else {
                     let timed: Vec<(String, crate::collection_manager::dli_bucket_plan::RoutingPolicy)> = env_list("DLI_P3_TIMED_POLICIES")
                         .expect("DLI_P3_TIMED_POLICIES (native policies to time)")
@@ -3171,9 +3175,18 @@ async fn dli_phase3_workload() {
                             (n, p)
                         })
                         .collect();
-                    run_timed(&copy, &out, &sets, &TimedSystem::Dli { policies: &timed }, &budgets, query_cap);
+                    run_timed(&copy, &out, &sets, &TimedSystem::Dli { policies: &timed }, &budgets, query_cap, TimedMode::Primary);
                 }
                 record["timed_seconds"] = timed_started.elapsed().as_secs_f64().into();
+            }
+            // A10.2 build job: keep the last evaluated batch's flushed copy (the snapshot the memory-budget
+            // evaluation reopens). Every earlier copy is still removed.
+            if let Some(keep) = std::env::var_os("DLI_P3_KEEP_COPY_DIR") {
+                let last = eval.as_ref().map_or(batches.len().min(max_batches) - 1, |e| *e.iter().max().unwrap());
+                if index == last {
+                    copy_dir(&copy, Path::new(&keep));
+                    record["kept_copy"] = serde_json::json!(keep.to_string_lossy());
+                }
             }
             fs_err::remove_dir_all(&copy).unwrap();
         }
@@ -3760,4 +3773,64 @@ async fn dli_a10_3_reference() {
         .unwrap();
         println!("A10_3_REFERENCE batch={index} live={} writes_s={writes_seconds:.1}", ids.len());
     }
+}
+
+/// A10.2 memory-budget evaluation (PREREGISTRATION.md A10.2): reopen a kept snapshot (a build job's
+/// `DLI_P3_KEEP_COPY_DIR`, the flushed copy of one batch) and replay one set at the arm's frozen unlimited-memory
+/// W@0.90 knob through the arm's production search path (`run_timed`, memory mode): no warm-up, DLI_A10_2_PASSES
+/// (default 3) timed passes, rows tagged by pass, major page faults per pass and the process's peak RSS.
+/// The memory cap is the PBS job's limit; cache eviction before the process starts is the job's.
+///
+/// Env: DLI_A10_2_COPY (snapshot), DLI_P3_PLAN, DLI_P3_OUTPUT, DLI_P3_SYSTEM (dli | static | hnsw),
+/// DLI_A10_2_BATCH (plan batch of the snapshot), DLI_A10_2_KNOB (budget, nprobe or ef), DLI_P3_SETS (default
+/// `test`), and for dli DLI_P3_TIMED_POLICIES (one native policy).
+#[test]
+#[ignore = "A10.2 memory-budget evaluation; requires DLI_A10_2_COPY, DLI_P3_PLAN, DLI_P3_OUTPUT, DLI_P3_SYSTEM, DLI_A10_2_BATCH, DLI_A10_2_KNOB"]
+fn dli_a10_2_memory_eval() {
+    use super::dli_selection_frontier::{TimedMode, TimedSystem, native_policy, read_set, run_timed};
+    let _scope = common::ambient::test_guard();
+    let env = |name: &str| std::env::var(name).unwrap_or_else(|_| panic!("{name} required"));
+    let copy = PathBuf::from(env("DLI_A10_2_COPY"));
+    let plan_dir = PathBuf::from(env("DLI_P3_PLAN"));
+    let output = PathBuf::from(env("DLI_P3_OUTPUT"));
+    let batch: usize = env("DLI_A10_2_BATCH").parse().unwrap();
+    let knob: usize = env("DLI_A10_2_KNOB").parse().unwrap();
+    let passes: usize = std::env::var("DLI_A10_2_PASSES").map_or(3, |v| v.parse().unwrap());
+    let plan: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(plan_dir.join("plan.json")).unwrap()).unwrap();
+    let dim = plan["dim"].as_u64().map_or(DIMENSIONS, |d| d as usize);
+    super::dli_selection_frontier::set_geometry(dim, Distance::Cosine);
+    let meta = &plan["batches"][batch];
+    assert_eq!(meta["index"].as_u64(), Some(batch as u64), "plan batch");
+    let sets: Vec<_> = env_list("DLI_P3_SETS")
+        .unwrap_or_else(|| vec!["test".into()])
+        .into_iter()
+        .map(|name| {
+            let s = &meta["sets"][&name];
+            assert!(s.get("filter").is_none(), "A10.2 replays unfiltered sets");
+            read_set(&name, &plan_dir.join(s["queries"].as_str().unwrap()), &plan_dir.join(s["gold"].as_str().unwrap()))
+                .with_ties(&plan_dir.join(s["tie"].as_str().unwrap()), &plan_dir.join(s["tie_offsets"].as_str().unwrap()))
+        })
+        .collect();
+    let policies: Vec<(String, crate::collection_manager::dli_bucket_plan::RoutingPolicy)>;
+    let system = match env("DLI_P3_SYSTEM").as_str() {
+        "dli" => {
+            policies = env_list("DLI_P3_TIMED_POLICIES")
+                .expect("DLI_P3_TIMED_POLICIES")
+                .into_iter()
+                .map(|n| {
+                    let p = native_policy(&n).unwrap_or_else(|| panic!("{n} has no native search path"));
+                    (n, p)
+                })
+                .collect();
+            assert_eq!(policies.len(), 1, "one policy per memory-budget evaluation");
+            TimedSystem::Dli { policies: &policies }
+        }
+        "static" => TimedSystem::Static,
+        "hnsw" => TimedSystem::Hnsw,
+        other => panic!("DLI_P3_SYSTEM must be dli, static or hnsw, got {other}"),
+    };
+    let started = Instant::now();
+    run_timed(&copy, &output, &sets, &system, &[knob], usize::MAX, TimedMode::Memory { passes });
+    println!("A10_2_EVAL batch={batch} knob={knob} passes={passes} seconds={:.1}", started.elapsed().as_secs_f64());
 }

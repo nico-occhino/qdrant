@@ -891,16 +891,50 @@ pub(super) enum TimedSystem<'a> {
     Hnsw,
 }
 
+/// How `run_timed` measures.
+pub(super) enum TimedMode {
+    /// Final benchmark I6: one untimed warm pass, then one timed pass (`timed_rows.jsonl`).
+    Primary,
+    /// A10.2 memory budget: no warm pass; `passes` timed passes in order (`memory_rows.jsonl`, each row tagged with
+    /// its pass). Pass 1 is cold when the job evicted the copy's files from the page cache before the process
+    /// started; the last pass is warm. Major page faults of the process are recorded per pass (`memory_passes.json`).
+    Memory { passes: usize },
+}
+
+/// Major page faults of this process so far (`/proc/self/stat`, field 12).
+pub(super) fn major_faults() -> u64 {
+    let stat = fs_err::read_to_string("/proc/self/stat").unwrap();
+    // The command name (field 2) is parenthesised and may contain spaces; count fields after it.
+    let after = &stat[stat.rfind(')').unwrap() + 2..];
+    after.split_whitespace().nth(9).unwrap().parse().unwrap()
+}
+
+/// Peak resident set size of this process in KiB (`VmHWM` in `/proc/self/status`).
+pub(super) fn peak_rss_kib() -> u64 {
+    let status = fs_err::read_to_string("/proc/self/status").unwrap();
+    status
+        .lines()
+        .find_map(|l| l.strip_prefix("VmHWM:"))
+        .and_then(|v| v.split_whitespace().next())
+        .unwrap()
+        .parse()
+        .unwrap()
+}
+
 /// Timed replay (final benchmark I6, PREREGISTRATION.md §4): on the same flushed copy as the
 /// work replay, drive each arm's production search path with tracing and counters off. One
 /// untimed pass over every (query, knob) warms caches, then a timed pass measures each query end
 /// to end (all segments plus merge) on this one thread. Recall is computed after the clock stops,
 /// as a consistency check against the work replay. Rows go to `timed_rows.jsonl`.
-pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], system: &TimedSystem, knobs: &[usize], query_cap: usize) {
+pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], system: &TimedSystem, knobs: &[usize], query_cap: usize, mode: TimedMode) {
     use segment::data_types::vectors::{QueryVector, VectorInternal};
     use segment::index::candidate_scoring::score_candidates_generic;
     use segment::types::{SearchParams, WithPayload, WithVector};
-    assert!(!output.join("timed_rows.jsonl").exists(), "refusing to overwrite");
+    let rows_name = match mode {
+        TimedMode::Primary => "timed_rows.jsonl",
+        TimedMode::Memory { .. } => "memory_rows.jsonl",
+    };
+    assert!(!output.join(rows_name).exists(), "refusing to overwrite");
     fs_err::create_dir_all(output).unwrap();
     let load = |uuid: Uuid| {
         let path = segments_dir.join("segments").join(uuid.to_string());
@@ -995,33 +1029,56 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
             }
         }
     };
-    // Warm pass: every (query, policy, knob) once, untimed.
-    for set in sets {
-        for query in set.queries.iter().take(query_cap) {
-            for (_, policy) in &labels {
-                for &knob in knobs {
-                    std::hint::black_box(search(query, *policy, knob, set.filter.as_ref()));
+    let passes = match mode {
+        TimedMode::Primary => {
+            // Warm pass: every (query, policy, knob) once, untimed.
+            for set in sets {
+                for query in set.queries.iter().take(query_cap) {
+                    for (_, policy) in &labels {
+                        for &knob in knobs {
+                            std::hint::black_box(search(query, *policy, knob, set.filter.as_ref()));
+                        }
+                    }
+                }
+            }
+            1
+        }
+        TimedMode::Memory { passes } => passes,
+    };
+    let mut rows = fs_err::File::create(output.join(rows_name)).unwrap();
+    let mut pass_log = Vec::new();
+    for pass in 1..=passes {
+        let faults_before = major_faults();
+        let pass_started = std::time::Instant::now();
+        for set in sets {
+            for (qi, (query, gold)) in set.queries.iter().zip(&set.gold).enumerate().take(query_cap) {
+                for (name, policy) in &labels {
+                    for &knob in knobs {
+                        let started = std::time::Instant::now();
+                        let ids = std::hint::black_box(search(query, *policy, knob, set.filter.as_ref()));
+                        let elapsed_ns = started.elapsed().as_nanos();
+                        let recall30 = gold[..TOP].iter().filter(|id| ids.contains(id)).count();
+                        let mut row = serde_json::json!({"set": set.label, "query": qi, "policy": name, "budget": knob,
+                            "elapsed_ns": elapsed_ns, "recall30": recall30, "recall30_g1": set.recall30_g1(qi, &ids)});
+                        if matches!(mode, TimedMode::Memory { .. }) {
+                            row["pass"] = pass.into();
+                        }
+                        writeln!(rows, "{row}").unwrap();
+                    }
                 }
             }
         }
+        pass_log.push(serde_json::json!({"pass": pass, "seconds": pass_started.elapsed().as_secs_f64(),
+            "major_faults": major_faults() - faults_before}));
     }
-    let mut rows = fs_err::File::create(output.join("timed_rows.jsonl")).unwrap();
-    for set in sets {
-        for (qi, (query, gold)) in set.queries.iter().zip(&set.gold).enumerate().take(query_cap) {
-            for (name, policy) in &labels {
-                for &knob in knobs {
-                    let started = std::time::Instant::now();
-                    let ids = std::hint::black_box(search(query, *policy, knob, set.filter.as_ref()));
-                    let elapsed_ns = started.elapsed().as_nanos();
-                    let recall30 = gold[..TOP].iter().filter(|id| ids.contains(id)).count();
-                    let row = serde_json::json!({"set": set.label, "query": qi, "policy": name, "budget": knob,
-                        "elapsed_ns": elapsed_ns, "recall30": recall30, "recall30_g1": set.recall30_g1(qi, &ids)});
-                    writeln!(rows, "{row}").unwrap();
-                }
-            }
-        }
+    if matches!(mode, TimedMode::Memory { .. }) {
+        fs_err::write(
+            output.join("memory_passes.json"),
+            serde_json::to_vec_pretty(&serde_json::json!({"passes": pass_log, "peak_rss_kib": peak_rss_kib()})).unwrap(),
+        )
+        .unwrap();
     }
-    println!("TIMED_REPLAY_DONE sets={} knobs={} policies={}", sets.len(), knobs.len(), labels.len());
+    println!("TIMED_REPLAY_DONE sets={} knobs={} policies={} passes={passes}", sets.len(), knobs.len(), labels.len());
 }
 
 /// Stored-vector oracle sample (final benchmark I5, PREREGISTRATION.md §2.3): from a flushed shard
