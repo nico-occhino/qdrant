@@ -42,7 +42,7 @@
    "staging": "a10-20261202/in-bdf1ab3f3717",
    "sets": "test_ind_1",
    "walltime": "22:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26226684.pbs-m1.metacentrum.cz",
@@ -51,7 +51,7 @@
    "staging": "a10-20261202/in-bdf1ab3f3717",
    "sets": "test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.1,test_cor_0.01",
    "walltime": "22:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26226685.pbs-m1.metacentrum.cz",
@@ -60,7 +60,7 @@
    "staging": "a10-20261202/in-bdf1ab3f3717",
    "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
    "walltime": "08:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26226699.pbs-m1.metacentrum.cz",
@@ -69,7 +69,7 @@
    "staging": "a10-20261202/in-bdf1ab3f3717",
    "sets": "test_ind_1",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26226700.pbs-m1.metacentrum.cz",
@@ -78,7 +78,7 @@
    "staging": "a10-20261202/in-bdf1ab3f3717",
    "sets": "test_ind_0.3,test_ind_0.1,test_cor_0.1",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26226701.pbs-m1.metacentrum.cz",
@@ -87,7 +87,7 @@
    "staging": "a10-20261202/in-bdf1ab3f3717",
    "sets": "test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.01",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26226702.pbs-m1.metacentrum.cz",
@@ -96,7 +96,7 @@
    "staging": "a10-20261202/in-bdf1ab3f3717",
    "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
    "walltime": "14:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26226878.pbs-m1.metacentrum.cz",
@@ -112,7 +112,7 @@
    "staging": "a10-20261202/in-f7d4eb38073e",
    "sets": "test_ind_1",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "running on zenon5; at 15h45m 16 of 21 batches, projected ~23-23.5 h against 24 h walltime (tight)"
   },
   {
    "job": "26235206.pbs-m1.metacentrum.cz",
@@ -121,7 +121,7 @@
    "staging": "a10-20261202/in-f7d4eb38073e",
    "sets": "test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.1,test_cor_0.01",
    "walltime": "20:00:00",
-   "status": "submitted"
+   "status": "running on zenon7 (slow node); at 15h46m it had finished 14 of 21 batches at ~1.45 h each, projected ~26 h against its 20 h walltime: it cannot finish. Not extended (24 h rule). Its partial rows are kept and not used; replaced by 26248905 (g2a) and 26248906 (g2b)."
   },
   {
    "job": "26235207.pbs-m1.metacentrum.cz",
@@ -130,7 +130,7 @@
    "staging": "a10-20261202/in-f7d4eb38073e",
    "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
    "walltime": "16:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26235208.pbs-m1.metacentrum.cz",
@@ -139,7 +139,7 @@
    "staging": "a10-20261202/in-f7d4eb38073e",
    "sets": "test_ind_1",
    "walltime": "24:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26235209.pbs-m1.metacentrum.cz",
@@ -148,7 +148,7 @@
    "staging": "a10-20261202/in-f7d4eb38073e",
    "sets": "test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.1,test_cor_0.01",
    "walltime": "20:00:00",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
   },
   {
    "job": "26235210.pbs-m1.metacentrum.cz",
@@ -157,6 +157,26 @@
    "staging": "a10-20261202/in-f7d4eb38073e",
    "sets": "test_ind_1,test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01",
    "walltime": "16:00:00",
+   "status": "COMPLETE (in-job gates passed; COMPLETE.json)"
+  },
+  {
+   "job": "26248905.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F E1 W1 g2a (replaces 26235206 g2, split by its measured per-set query time: test_ind_0.3 = 49%)",
+   "commit": "f7d4eb380",
+   "staging": "a10-20261202/in-f7d4eb38073e",
+   "sets": "test_ind_0.3",
+   "walltime": "24:00:00",
+   "select": "cl_zenon=False",
+   "status": "submitted"
+  },
+  {
+   "job": "26248906.pbs-m1.metacentrum.cz",
+   "kind": "A10.1 F E1 W1 g2b (replaces 26235206 g2, split by its measured per-set query time: test_ind_0.3 = 49%)",
+   "commit": "f7d4eb380",
+   "staging": "a10-20261202/in-f7d4eb38073e",
+   "sets": "test_ind_0.1,test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.1,test_cor_0.01",
+   "walltime": "24:00:00",
+   "select": "cl_zenon=False",
    "status": "submitted"
   }
  ],
