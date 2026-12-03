@@ -1,0 +1,173 @@
+#!/bin/bash
+#PBS -N a10-3-gate
+#PBS -l select=2:ncpus=8:mem=96gb:scratch_ssd=50gb:cpu_vendor=amd
+#PBS -l place=scatter:excl:group=cluster
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#
+# A10.3 feasibility gate (PREREGISTRATION.md A10.3, frozen; due 2026-12-14). Two whole nodes of one cluster.
+#  1. Build (or take from the cache) the collection test binary and the research server (`--features dli-research`).
+#  2. In-process reference on the first node: `dli_a10_3_reference`, DLI-best, 2 local shards, the 100K smoke plan
+#     (W1, 1 + 20 batches, published by smoke job 26219235), the validation panel `val`, the full DLI budget grid.
+#  3. A 2-node research cluster (Raft): one `qdrant` per node, the second started on its node through `pbsdsh`; the
+#     collection gets 2 shards, one per peer; `a10_3_driver.py` replays the same plan through node 1 over REST.
+#  4. `a10_3_gate_check.py`: (a) G1 known answer 1.0 at the exhaustive budget in both runs, (b) the cluster's summed
+#     `dli_scored` equals the in-process 2-shard total for every query there. The whole grid is reported.
+# Its outputs are a gate, not results (validation panel). Authorised by the author on 2026-12-03 ("continue with the
+# multi-node PBS job").
+#   qsub -v IN=<staged dir> a10_3_gate.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A10="$ROOT/a10-20261202"
+BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
+CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
+SMOKE_PLAN="$A10/smoke/a10-smoke-4c4db9a5e2b2-26219235.pbs-m1.metacentrum.cz/plan-W1"
+N=100000; DIM=768
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+OUT="$A10/gate-a10-3/gate-${EXPECTED_COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$A10/gate-a10-3"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+phase=start
+HOSTS=($(sort -u "$PBS_NODEFILE"))
+finish() {
+  rc=$?
+  for h in "${HOSTS[@]}"; do pbsdsh -h "$h" -- /bin/bash -c "pkill -f '$OUT/bin/qdrant' || true" >/dev/null 2>&1 || true; done
+  if [[ $rc -ne 0 ]]; then
+    printf '{"job":"%s","phase":"%s","exit":%d,"utc":"%s"}\n' "$PBS_JOBID" "$phase" "$rc" "$(date -u +%FT%TZ)" > "$OUT/FAILED.json"
+  fi
+  rm -rf "$W"
+  exit $rc
+}
+trap finish EXIT
+echo "START $(date -u +%FT%TZ) job=$PBS_JOBID commit=$EXPECTED_COMMIT hosts=${HOSTS[*]}"
+[[ ${#HOSTS[@]} -eq 2 ]] || { echo "need 2 distinct hosts, got ${HOSTS[*]}"; exit 3; }
+for h in "${HOSTS[@]}"; do pbsdsh -h "$h" -- /bin/bash -c "hostname; lscpu | grep -E 'Model name|^CPU\(s\)'; free -g | head -2" ; done > "$OUT/hardware.txt" 2>&1
+grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
+
+phase=verify_inputs
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+sisap23_check_build_environment > "$OUT/toolchain.txt"
+PY="$SISAP23_PYTHON_ENV/bin/python"
+
+phase=stage
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W/data" "$W/ref-scratch"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+HERE="$W/qdrant/research/dli/final_benchmark"
+"$PY" -I "$HERE/a10/test_a10_3_gate_check.py" > "$OUT/python-tests.log"
+head -c $((N * DIM * 2)) "$CORPUS" > "$W/data/corpus.f16"
+cp -r "$SMOKE_PLAN" "$W/plan"; chmod -R u+w "$W/plan"
+"$PY" -I -c "
+import json,sys,hashlib,pathlib
+d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
+bad=[f for f,h in m['files'].items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
+assert not bad, bad
+assert m['rows']==$N and len(m['batches'])==21, (m['rows'], len(m['batches']))
+print('plan verified:', len(m['files']), 'files')" "$W/plan" | tee "$OUT/plan-check.txt"
+
+phase=build
+tar -C "$W" -xf "$IN/vendor.tar"
+mkdir -p "$W/qdrant/.cargo"
+sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
+cd "$W/qdrant"
+SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
+echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
+export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
+TEST_CACHE="$BINCACHE/$SRC_KEY"
+if [[ -f "$TEST_CACHE/collection.sha256" ]] && ( cd "$TEST_CACHE" && sha256sum -c --quiet collection.sha256 ); then
+  BIN="$TEST_CACHE/collection"; echo "test binary from cache" | tee -a "$OUT/source-key.txt"
+else
+  /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
+      --features 'testing,lmi-training,dli-research' --no-run > "$OUT/build-test.stdout" 2> "$OUT/build-test.stderr"
+  BIN=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
+  mkdir -p "$TEST_CACHE.tmp-$PBS_JOBID"; cp "$BIN" "$TEST_CACHE.tmp-$PBS_JOBID/collection"
+  ( cd "$TEST_CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
+  [[ -e "$TEST_CACHE" ]] || mv "$TEST_CACHE.tmp-$PBS_JOBID" "$TEST_CACHE"; rm -rf "$TEST_CACHE.tmp-$PBS_JOBID"
+fi
+SERVER_CACHE="$BINCACHE/$SRC_KEY-server"
+if [[ -f "$SERVER_CACHE/qdrant.sha256" ]] && ( cd "$SERVER_CACHE" && sha256sum -c --quiet qdrant.sha256 ); then
+  echo "server binary from cache" | tee -a "$OUT/source-key.txt"
+else
+  /usr/bin/time -v cargo build --locked --offline --profile perf --bin qdrant --features dli-research \
+      > "$OUT/build-server.stdout" 2> "$OUT/build-server.stderr"
+  mkdir -p "$SERVER_CACHE.tmp-$PBS_JOBID"; cp "$W/target/perf/qdrant" "$SERVER_CACHE.tmp-$PBS_JOBID/qdrant"
+  ( cd "$SERVER_CACHE.tmp-$PBS_JOBID" && sha256sum qdrant > qdrant.sha256 )
+  [[ -e "$SERVER_CACHE" ]] || mv "$SERVER_CACHE.tmp-$PBS_JOBID" "$SERVER_CACHE"; rm -rf "$SERVER_CACHE.tmp-$PBS_JOBID"
+fi
+# The server runs from shared storage, so both nodes execute the same file.
+mkdir -p "$OUT/bin"; cp "$SERVER_CACHE/qdrant" "$OUT/bin/qdrant"
+sha256sum "$BIN" "$OUT/bin/qdrant" | tee "$OUT/binary.sha256"
+"$BIN" --exact collection_manager::dli_native_route::tests::filtered_route_is_exact_when_widened_and_scores_only_matches \
+    > "$OUT/unit-tests.log" 2>&1
+grep -q "test result: ok. 1 passed" "$OUT/unit-tests.log"
+
+DLI_BUDGETS=1000,2000,3500,5000,7000,10000,14000,20000,28000,40000,50000,56000,80000,113000,160000,226000,320000,2000000
+phase=reference
+echo "REFERENCE $(date -u +%FT%TZ)"
+env DLI_ARM=E1 DLI_P3_SYSTEM=dli DLI_P3_VARIANT=dlibest DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$W/data/corpus.f16" \
+    DLI_P3_OUTPUT="$OUT/reference" DLI_P3_SCRATCH="$W/ref-scratch" DLI_P3_SHARDS=2 DLI_P3_SETS=val \
+    DLI_FRONTIER_BUDGETS=$DLI_BUDGETS QDRANT_DLI_BUILD_CPUS="$NCPUS" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 \
+    /usr/bin/time -v "$BIN" --ignored --exact tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_a10_3_reference \
+    --nocapture > "$OUT/reference.log" 2>&1
+rm -rf "$W/ref-scratch"
+
+phase=cluster
+echo "CLUSTER $(date -u +%FT%TZ)"
+# One start script for both nodes: the build environment (libtorch on shared storage), research settings, storage on
+# the node's own scratch directory.
+cat > "$OUT/start-node.sh" <<EOS
+#!/bin/bash
+set -euo pipefail
+host=\$(hostname -f)
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh" >/dev/null 2>&1
+sisap23_export_build_environment >/dev/null 2>&1
+sisap23_load_build_modules >/dev/null 2>&1 || true
+dir="$SCRATCHDIR/qdrant-node"
+mkdir -p "\$dir"
+cd "\$dir"
+export QDRANT__CLUSTER__ENABLED=true QDRANT__SERVICE__HARDWARE_REPORTING=true QDRANT__SERVICE__MAX_REQUEST_SIZE_MB=512 \\
+       QDRANT__TELEMETRY_DISABLED=true QDRANT__STORAGE__STORAGE_PATH="\$dir/storage" \\
+       QDRANT__STORAGE__SNAPSHOTS_PATH="\$dir/snapshots" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 \\
+       QDRANT_DLI_BUILD_CPUS=$NCPUS QDRANT__LOG_LEVEL=INFO
+exec "$OUT/bin/qdrant" --uri "http://\$host:6335" "\$@" > "$OUT/node-\$(hostname -s).log" 2>&1
+EOS
+chmod +x "$OUT/start-node.sh"
+H1=$(pbsdsh -h "${HOSTS[0]}" -- /bin/hostname -f); H2=$(pbsdsh -h "${HOSTS[1]}" -- /bin/hostname -f)
+pbsdsh -h "${HOSTS[0]}" -- "$OUT/start-node.sh" &
+wait_ready() { for i in $(seq 120); do curl -sf "http://$1:6333/readyz" >/dev/null && return 0; sleep 2; done; return 1; }
+wait_ready "$H1"
+pbsdsh -h "${HOSTS[1]}" -- "$OUT/start-node.sh" --bootstrap "http://$H1:6335" &
+wait_ready "$H2"
+for i in $(seq 60); do
+  peers=$(curl -s "http://$H1:6333/cluster" | "$PY" -c "import json,sys; print(len(json.load(sys.stdin)['result']['peers']))")
+  [[ "$peers" == 2 ]] && break; sleep 2
+done
+curl -s "http://$H1:6333/cluster" > "$OUT/cluster.json"
+[[ "$peers" == 2 ]] || { echo "cluster did not form: $peers peers"; exit 4; }
+"$PY" -I "$HERE/a10/a10_3_driver.py" --url "http://$H1:6333" --nodes "http://$H1:6333,http://$H2:6333" \
+    --plan "$W/plan" --corpus "$W/data/corpus.f16" --config "$OUT/reference/collection_config.json" \
+    --out "$OUT/cluster" --shards 2 --sets val --budgets "$DLI_BUDGETS" > "$OUT/driver.log" 2>&1
+curl -s "http://$H1:6333/collections/a10d/cluster" > "$OUT/collection-cluster.json"
+"$PY" -I -c "
+import json,sys; r=json.load(open(sys.argv[1]))['result']
+assert len(r['local_shards'])==1 and len(r['remote_shards'])==1, r
+print('shards: local', [s['shard_id'] for s in r['local_shards']], 'remote', [s['shard_id'] for s in r['remote_shards']])" \
+    "$OUT/collection-cluster.json" | tee "$OUT/placement.txt"
+
+phase=gate
+"$PY" -I "$HERE/a10/a10_3_gate_check.py" --reference "$OUT/reference" --cluster "$OUT/cluster" --out "$OUT/gate.json"
+
+phase=persist
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log ! -path './bin/*' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+printf '{"job":"%s","commit":"%s","utc":"%s","status":"GATE PASSED (not ACCEPTED until reviewed)"}\n' \
+  "$PBS_JOBID" "$EXPECTED_COMMIT" "$(date -u +%FT%TZ)" > "$OUT/COMPLETE.json"
+phase=done
+echo "COMPLETE $(date -u +%FT%TZ)"
