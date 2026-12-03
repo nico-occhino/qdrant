@@ -3836,3 +3836,229 @@ fn dli_a10_2_memory_eval() {
     run_timed(&copy, &output, &sets, &system, &[knob], usize::MAX, TimedMode::Memory { passes });
     println!("A10_2_EVAL batch={batch} knob={knob} passes={passes} seconds={:.1}", started.elapsed().as_secs_f64());
 }
+
+/// CLI Stage C workload (research/dli/cli/CLI_STAGE_C.md): Stage B's protocol through an ordinary collection.
+/// One CLI collection (`cli_experimental`, one shard) replays a final-benchmark plan: per batch, the inserts and
+/// deletes go through the collection's update path (WAL, updater), then one explicit maintenance step (the first
+/// builds the CLI), then the live set is checked against the plan. Every query of each set (DLI_P3_SETS) at each
+/// budget (DLI_FRONTIER_BUDGETS) goes through `Collection::search` with `dli_budget`; `scored_total` is the request's
+/// `HwMetric::DliScored` (rows policy `cli_budget`, `rows.jsonl`). With DLI_P3_TIMED=1 an untimed warm pass and a
+/// timed pass follow (`timed_rows.jsonl`), the other arms' latency form.
+///
+/// Env: CLI_BMAX (500), CLI_ROUTING (mlp | centroid), CLI_SIGNAL (entropy | imbalance), CLI_THREADS (8), CLI_SEED (42),
+/// DLI_P3_PLAN, DLI_P3_CORPUS, DLI_P3_OUTPUT, DLI_P3_SCRATCH, DLI_P3_SETS (val), DLI_FRONTIER_BUDGETS,
+/// DLI_P3_MAX_BATCHES, DLI_P3_TIMED.
+#[cfg(feature = "cli-research")]
+#[tokio::test(flavor = "multi_thread", worker_threads = 8)]
+#[ignore = "CLI Stage C workload; requires DLI_P3_PLAN, DLI_P3_CORPUS, DLI_P3_OUTPUT, DLI_P3_SCRATCH"]
+async fn cli_collection_workload() {
+    use std::collections::HashMap;
+    use std::io::{Read, Seek, SeekFrom, Write};
+
+    use common::ambient::hw::HwMetric;
+    use common::ambient::{AmbientContext, AmbientFutureExt};
+    use segment::index::lmi_index::cli::DriftSignal;
+    use segment::index::lmi_index::cli_core::{CliParams, RoutingKind};
+    use segment::types::ExtendedPointId;
+
+    let _scope = common::ambient::test_guard();
+    let env = |name: &str| std::env::var(name).unwrap_or_else(|_| panic!("{name} required"));
+    let plan_dir = PathBuf::from(env("DLI_P3_PLAN"));
+    let output = PathBuf::from(env("DLI_P3_OUTPUT"));
+    let scratch = PathBuf::from(env("DLI_P3_SCRATCH"));
+    assert!(!output.join("batches.jsonl").exists(), "refusing to overwrite");
+    std::fs::create_dir_all(&output).unwrap();
+    let plan: serde_json::Value = serde_json::from_slice(&std::fs::read(plan_dir.join("plan.json")).unwrap()).unwrap();
+    assert_eq!(plan["metric"].as_str().unwrap_or("cosine"), "cosine", "CLI runs on cosine plans only");
+    let dim = plan["dim"].as_u64().map_or(DIMENSIONS, |d| d as usize);
+    super::dli_selection_frontier::set_geometry(dim, Distance::Cosine);
+    let routing = match std::env::var("CLI_ROUTING").as_deref().unwrap_or("mlp") {
+        "mlp" => RoutingKind::Mlp,
+        "centroid" => RoutingKind::Centroid,
+        other => panic!("CLI_ROUTING {other}"),
+    };
+    let signal = match std::env::var("CLI_SIGNAL").as_deref().unwrap_or("entropy") {
+        "entropy" => DriftSignal::Entropy,
+        "imbalance" => DriftSignal::Imbalance,
+        other => panic!("CLI_SIGNAL {other}"),
+    };
+    let mut params = CliParams::thesis(std::env::var("CLI_BMAX").map_or(500, |v| v.parse().unwrap()), routing, signal);
+    params.threads = std::env::var("CLI_THREADS").map_or(8, |v| v.parse().unwrap());
+    params.seed = std::env::var("CLI_SEED").map_or(42, |v| v.parse().unwrap());
+    let budgets: Vec<usize> = env_list("DLI_FRONTIER_BUDGETS")
+        .unwrap_or_else(|| {
+            [1000, 2000, 3500, 5000, 7000, 10000, 14000, 20000, 28000, 40000, 50000, 56000, 80000, 113000, 160000,
+             226000, 320000, 2_000_000]
+                .map(|b: usize| b.to_string())
+                .to_vec()
+        })
+        .iter()
+        .map(|s| s.parse().unwrap())
+        .collect();
+    let sets = env_list("DLI_P3_SETS").unwrap_or_else(|| vec!["val".into()]);
+    let max_batches = std::env::var("DLI_P3_MAX_BATCHES").map_or(usize::MAX, |v| v.parse().unwrap());
+    let timed = std::env::var("DLI_P3_TIMED").as_deref() == Ok("1");
+
+    let mut config = collection_config(false);
+    {
+        let VectorsConfig::Single(vectors) = &mut config.params.vectors else { unreachable!() };
+        vectors.lmi_config = None;
+    }
+    config.optimizer_config.indexing_threshold = None;
+    config.optimizer_config.default_segment_number = 1;
+    config.optimizer_config.max_optimization_threads = Some(0);
+    config.cli_experimental = Some(crate::config::CliExperimentalConfig { params: params.clone(), maintain_every_points: None });
+    std::fs::write(
+        output.join("collection_config.json"),
+        serde_json::to_vec_pretty(&serde_json::json!({"cli_experimental": config.cli_experimental})).unwrap(),
+    )
+    .unwrap();
+    let root = tempfile::tempdir_in(&scratch).unwrap();
+    let collection = create_collection_with_config("cli", root.path(), config).await;
+    let local = replica(&collection).await;
+
+    let mut corpus = std::fs::File::open(env("DLI_P3_CORPUS")).unwrap();
+    let mut read_rows = |ids: &[u32]| -> Vec<PointStructPersisted> {
+        ids.iter()
+            .map(|&id| {
+                let mut bytes = vec![0u8; dim * 2];
+                corpus.seek(SeekFrom::Start(((id as usize - 1) * dim * 2) as u64)).unwrap();
+                corpus.read_exact(&mut bytes).unwrap();
+                point_from_row(0, id as u64, &bytes)
+            })
+            .collect()
+    };
+    let read_u32 = |path: PathBuf| -> Vec<u32> {
+        std::fs::read(path).unwrap().chunks_exact(4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]])).collect()
+    };
+    let id_of = |p: &segment::types::ScoredPoint| match p.id {
+        ExtendedPointId::NumId(n) => n,
+        other => panic!("unexpected id {other:?}"),
+    };
+    let search = |query: Vec<f32>, budget: usize| {
+        let request = CoreSearchRequest {
+            query: QueryEnum::Nearest(NamedQuery::default_dense(query)),
+            filter: None,
+            params: Some(segment::types::SearchParams { dli_budget: Some(budget), ..Default::default() }),
+            limit: 30,
+            offset: 0,
+            with_payload: None,
+            with_vector: None,
+            score_threshold: None,
+        };
+        let collection = &collection;
+        async move {
+            let ctx = AmbientContext::new();
+            let started = Instant::now();
+            let hits = collection
+                .search(request, None, None, &ShardSelectorInternal::All, None)
+                .measured(ctx.clone())
+                .await
+                .expect("CLI search");
+            let elapsed = started.elapsed().as_nanos();
+            (hits.iter().map(id_of).collect::<Vec<u64>>(), ctx.hw_data()[HwMetric::DliScored], elapsed)
+        }
+    };
+    let mut log = std::fs::File::create(output.join("batches.jsonl")).unwrap();
+    for batch in plan["batches"].as_array().unwrap().iter().take(max_batches) {
+        let index = batch["index"].as_u64().unwrap() as usize;
+        let dir = plan_dir.join(format!("batch_{index:02}"));
+        let started = Instant::now();
+        // One point per update, in plan order. Within one upsert operation Qdrant inserts new points in hash-map
+        // order (`upsert_points_impl`, randomised per process), so internal offsets would differ between runs; the
+        // CLI's build reads points in offset order. Single-point updates keep Stage B's order and make runs
+        // reproducible (a client batching its writes gets a different, equally valid CLI).
+        for chunk in read_u32(dir.join("insert.u32")).chunks(1) {
+            collection
+                .update_from_client_simple(
+                    CollectionUpdateOperations::PointOperation(PointOperations::UpsertPoints(
+                        PointInsertOperationsInternal::PointsList(read_rows(chunk)),
+                    )),
+                    true,
+                    None,
+                    crate::operations::point_ops::WriteOrdering::default(),
+                )
+                .measured(AmbientContext::new())
+                .await
+                .unwrap();
+        }
+        for chunk in read_u32(dir.join("delete.u32")).chunks(10_000) {
+            collection
+                .update_from_client_simple(
+                    CollectionUpdateOperations::PointOperation(PointOperations::DeletePoints {
+                        ids: chunk.iter().map(|&i| (i as u64).into()).collect(),
+                    }),
+                    true,
+                    None,
+                    crate::operations::point_ops::WriteOrdering::default(),
+                )
+                .measured(AmbientContext::new())
+                .await
+                .unwrap();
+        }
+        let writes_seconds = started.elapsed().as_secs_f64();
+        let step_started = Instant::now();
+        let record = local.local_cli_step_for_test().await.expect("CLI shard").expect("CLI maintenance");
+        let maintenance_seconds = step_started.elapsed().as_secs_f64();
+        let (live, digest) = live_id_digest(&collection).await;
+        assert_eq!(live as u64, batch["live_count"].as_u64().unwrap(), "batch {index} live count");
+        assert_eq!(digest, batch["live_sha256"].as_str().unwrap(), "batch {index} live set");
+
+        let out = output.join(format!("batch_{index:02}"));
+        std::fs::create_dir_all(&out).unwrap();
+        let mut rows = std::fs::File::create(out.join("rows.jsonl")).unwrap();
+        let mut timed_rows = timed.then(|| std::fs::File::create(out.join("timed_rows.jsonl")).unwrap());
+        let eval_started = Instant::now();
+        for set in &sets {
+            let spec = &batch["sets"][set];
+            let panel = super::dli_selection_frontier::read_set(
+                set,
+                &plan_dir.join(spec["queries"].as_str().unwrap()),
+                &plan_dir.join(spec["gold"].as_str().unwrap()),
+            )
+            .with_ties(&plan_dir.join(spec["tie"].as_str().unwrap()), &plan_dir.join(spec["tie_offsets"].as_str().unwrap()));
+            let ties = panel.ties.as_ref().unwrap();
+            let mut recalls: HashMap<(usize, usize), usize> = HashMap::new();
+            for (qi, (q, gold)) in panel.queries.iter().zip(&panel.gold).enumerate() {
+                for &budget in &budgets {
+                    let (ids, scored, elapsed) = search(q.clone(), budget).await;
+                    let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
+                    recalls.insert((qi, budget), g1);
+                    writeln!(rows, "{}", serde_json::json!({
+                        "set": set, "query": qi, "policy": "cli_budget", "budget": budget, "k_eff": 30,
+                        "recall30": gold[..30].iter().filter(|g| ids.contains(g)).count(), "recall30_g1": g1,
+                        "scored_total": scored, "elapsed_ns": elapsed,
+                    }))
+                    .unwrap();
+                }
+            }
+            if let Some(timed_rows) = timed_rows.as_mut() {
+                for q in &panel.queries {
+                    for &budget in &budgets {
+                        std::hint::black_box(search(q.clone(), budget).await);
+                    }
+                }
+                for (qi, q) in panel.queries.iter().enumerate() {
+                    for &budget in &budgets {
+                        let (ids, _, elapsed) = search(q.clone(), budget).await;
+                        let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
+                        assert_eq!(g1, recalls[&(qi, budget)], "timed answer differs from the work replay");
+                        writeln!(timed_rows, "{}", serde_json::json!({
+                            "set": set, "query": qi, "policy": "cli_budget", "budget": budget,
+                            "elapsed_ns": elapsed, "recall30_g1": g1,
+                        }))
+                        .unwrap();
+                    }
+                }
+            }
+        }
+        writeln!(log, "{}", serde_json::json!({
+            "batch": index, "live": live, "live_sha256": digest, "writes_seconds": writes_seconds,
+            "maintenance_seconds": maintenance_seconds, "eval_seconds": eval_started.elapsed().as_secs_f64(),
+            "maintenance": record, "cli": local.local_cli_diagnostics_for_test().await,
+        }))
+        .unwrap();
+        println!("CLI_COLLECTION batch={index} live={live} writes_s={writes_seconds:.1} maintenance_s={maintenance_seconds:.1}");
+    }
+    collection.stop_gracefully().await;
+}

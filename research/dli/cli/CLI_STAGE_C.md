@@ -49,9 +49,26 @@ Through an ordinary `Collection` with 2 local shards, client updates and collect
 The collection DLI/LMI/hardware suite still passes with `cli-research` on (64 tests including these 3), and the
 default, `dli-research` and `cli-research` server builds compile.
 
+## The collection-level workload and its equivalence with Stage B
+
+`cli_collection_workload` (`dli_sisap_scaling_benchmark.rs`) is Stage B's protocol through the collection: per
+batch, writes through the update path, one explicit maintenance step, the live set checked against the plan, then
+every query at every budget through `Collection::search` with `dli_budget` (rows policy `cli_budget`, work from
+`dli_scored`), and with `DLI_P3_TIMED=1` a warm pass and a timed pass (`timed_rows.jsonl`).
+
+- **A finding: within one upsert, Qdrant orders new points by hash.** `upsert_points_impl` collects an operation's
+  points into an `AHashMap` (randomised per process) and inserts the new ones in that order, so internal offsets
+  differ between runs. The CLI's build reads points in offset order, so batched writes gave a different CLI on every
+  run (two runs agreed on 640 of 864 rows). The harness therefore writes **one point per update, in plan order**, as
+  Stage B does. Qdrant's upsert is not changed: every arm and every frozen result depends on it. A client that batches
+  its writes gets a different, equally valid CLI instance; this is declared.
+- **Equivalence (synthetic plan, 20,000 random 768-d rows, 3 batches, 16 validation queries, 18 budgets, b_max 500,
+  MLP routing; a pipeline check):** two Stage C runs agree on all 864 rows, and Stage C equals Stage B's segment-level
+  run on all 864 rows, work and G1 recall alike. The collection layer changes nothing in what CLI computes.
+- **Cost of single-point writes:** about 0.35 ms per point locally (about 6 min per 1M points).
+
 ## What remains (C6)
 
-- A harness path `DLI_P3_SYSTEM=cli` through the collection (a CLI collection replays the plan; one explicit step per
-  batch; frontier and timed replay through `Collection::search` with `dli_budget`).
+- The PBS job for the collection-level runs (the harness exists: `cli_collection_workload`).
 - A preregistered amendment before any data: what the collection-level CLI runs measure (latency on the production
   path; work compared with Stage B's), on which workloads and seeds, and the gates.
