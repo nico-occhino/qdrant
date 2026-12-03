@@ -70,6 +70,8 @@ pub async fn multi_vec_collection_fixture(collection_path: &Path, shard_number: 
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let snapshot_path = collection_path.join("snapshots");

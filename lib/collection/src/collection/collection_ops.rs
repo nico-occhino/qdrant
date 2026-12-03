@@ -169,6 +169,13 @@ impl Collection {
                     "Experimental DLI requires optimizer_config.max_optimization_threads = 0",
                 ));
             }
+            // The collection-level CLI lives in one appendable segment that no optimizer may rebuild.
+            #[cfg(feature = "cli-research")]
+            if config.cli_experimental.is_some() && updated.max_optimization_threads != Some(0) {
+                return Err(CollectionError::bad_input(
+                    "Experimental CLI requires optimizer_config.max_optimization_threads = 0",
+                ));
+            }
             config.optimizer_config = updated;
         }
         self.collection_config.read().await.save(&self.path)?;

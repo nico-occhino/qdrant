@@ -186,6 +186,8 @@ impl Collection {
                 created_at: _,
                 #[cfg(feature = "dli-research")]
                 dli_experimental,
+                #[cfg(feature = "cli-research")]
+                cli_experimental,
             } = &new_config;
 
             let is_core_config_updated = params != &config.params
@@ -198,6 +200,16 @@ impl Collection {
                         dli_experimental != &config.dli_experimental
                     }
                     #[cfg(not(feature = "dli-research"))]
+                    {
+                        false
+                    }
+                }
+                || {
+                    #[cfg(feature = "cli-research")]
+                    {
+                        cli_experimental != &config.cli_experimental
+                    }
+                    #[cfg(not(feature = "cli-research"))]
                     {
                         false
                     }

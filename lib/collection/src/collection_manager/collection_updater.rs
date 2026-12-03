@@ -111,6 +111,13 @@ impl CollectionUpdater {
                 maintenance.observe(segments);
             }
         }
+        #[cfg(feature = "cli-research")]
+        if operation_result.is_ok() {
+            let maintenance = update_tracker.cli_maintenance.read().clone();
+            if let Some(maintenance) = maintenance {
+                maintenance.observe(segments);
+            }
+        }
         operation_result
     }
 }

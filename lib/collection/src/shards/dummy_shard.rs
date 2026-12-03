@@ -68,6 +68,8 @@ impl DummyShard {
             update_queue: None,
             #[cfg(feature = "dli-research")]
             dli: None,
+            #[cfg(feature = "cli-research")]
+            cli: None,
         }
     }
 

@@ -79,6 +79,8 @@ fn create_collection_request() -> CreateCollection {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     }
 }
 
@@ -116,6 +118,8 @@ fn collection_config(params: CollectionParams) -> CollectionConfigInternal {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     }
 }
 

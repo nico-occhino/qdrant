@@ -56,6 +56,8 @@ pub fn create_collection_config_with_dim(dim: usize) -> CollectionConfigInternal
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     }
 }
 

@@ -708,8 +708,40 @@ impl ShardReplicaSet {
         ))
     }
 
+    /// Stage C: one CLI maintenance step on the local shard (the harness's per-batch cadence).
+    #[cfg(all(test, feature = "cli-research"))]
+    pub async fn local_cli_step_for_test(
+        &self,
+    ) -> Option<
+        segment::common::operation_error::OperationResult<
+            Option<segment::index::lmi_index::cli_core::MaintenanceRecord>,
+        >,
+    > {
+        use crate::shards::shard::Shard;
+        let local = self.local.read().await;
+        let Some(Shard::Local(local)) = local.as_ref() else {
+            return None;
+        };
+        let maintenance = local.update_tracker.cli_maintenance.read().clone()?;
+        Some(maintenance.step(&local.segments()))
+    }
+
+    /// Stage C: the local shard's CLI diagnostics.
+    #[cfg(all(test, feature = "cli-research"))]
+    pub async fn local_cli_diagnostics_for_test(
+        &self,
+    ) -> Option<crate::collection_manager::cli_maintenance::CliDiagnostics> {
+        use crate::shards::shard::Shard;
+        let local = self.local.read().await;
+        let Some(Shard::Local(local)) = local.as_ref() else {
+            return None;
+        };
+        let maintenance = local.update_tracker.cli_maintenance.read().clone()?;
+        Some(maintenance.diagnostics(&local.segments()))
+    }
+
     #[cfg(all(test, feature = "dli-research"))]
-pub async fn local_dli_fallback_reasons_for_test(
+    pub async fn local_dli_fallback_reasons_for_test(
         &self,
     ) -> Option<std::collections::HashMap<&'static str, u64>> {
         use crate::shards::shard::Shard;

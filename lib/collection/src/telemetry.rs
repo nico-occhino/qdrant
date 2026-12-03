@@ -211,6 +211,8 @@ impl From<CollectionConfigInternal> for CollectionConfigTelemetry {
             created_at: _,
             #[cfg(feature = "dli-research")]
                 dli_experimental: _,
+            #[cfg(feature = "cli-research")]
+                cli_experimental: _,
         } = config;
         CollectionConfigTelemetry {
             params,
@@ -664,6 +666,8 @@ mod internal_conversions {
                 update_queue: _, // not included in grpc
                 #[cfg(feature = "dli-research")]
                     dli: _, // not included in grpc
+                #[cfg(feature = "cli-research")]
+                    cli: _, // not included in grpc
             } = value;
 
             grpc::LocalShardTelemetry {
@@ -827,6 +831,8 @@ mod internal_conversions {
                 optimizations: None, // Not included in grpc
                 #[cfg(feature = "dli-research")]
                 dli: None, // Not included in grpc
+                #[cfg(feature = "cli-research")]
+                cli: None, // Not included in grpc
                 indexed_only_excluded_vectors: (!indexed_only_excluded_vectors.is_empty()).then(
                     || {
                         indexed_only_excluded_vectors

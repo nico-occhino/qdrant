@@ -87,6 +87,8 @@ async fn sparse_idf_collection_fixture(path: &std::path::Path) -> Collection {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let snapshot_path = path.join("snapshots");

@@ -16,6 +16,7 @@ tracing = ["dep:tracing", "api/tracing", "collection/tracing", "segment/tracing"
 staging = ["collection/staging"]
 dial9 = ["dep:dial9"]
 dli-research = ["collection/dli-research"]
+cli-research = ["dli-research", "collection/cli-research"]
 
 [dev-dependencies]
 collection = { path = "../collection", features = ["testing"] }

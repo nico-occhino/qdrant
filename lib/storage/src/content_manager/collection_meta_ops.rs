@@ -203,6 +203,11 @@ pub struct CreateCollection {
     #[cfg(feature = "dli-research")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dli_experimental: Option<String>,
+    /// Research builds only (`cli-research`): the collection-level CLI configuration (`CliExperimentalConfig`) as
+    /// JSON text. Every shard hosts the CLI in its appendable segment.
+    #[cfg(feature = "cli-research")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cli_experimental: Option<String>,
     #[serde(default)]
     #[schemars(skip)]
     pub uuid: Option<Uuid>,
@@ -617,6 +622,8 @@ impl From<CollectionConfigInternal> for CreateCollection {
             created_at,
             #[cfg(feature = "dli-research")]
             dli_experimental,
+            #[cfg(feature = "cli-research")]
+            cli_experimental,
         } = value;
 
         let CollectionParams {
@@ -654,8 +661,25 @@ impl From<CollectionConfigInternal> for CreateCollection {
             #[cfg(feature = "dli-research")]
             dli_experimental: dli_experimental
                 .map(|config| serde_json::to_string(&config).expect("DLI config serializes")),
+            #[cfg(feature = "cli-research")]
+            cli_experimental: cli_experimental
+                .map(|config| serde_json::to_string(&config).expect("CLI config serializes")),
         }
     }
+}
+
+/// Parse and validate the research CLI configuration of a create-collection operation (Stage C).
+#[cfg(feature = "cli-research")]
+pub fn parse_cli_experimental(
+    json: Option<&str>,
+) -> Result<Option<collection::config::CliExperimentalConfig>, StorageError> {
+    let Some(json) = json else { return Ok(None) };
+    let config: collection::config::CliExperimentalConfig = serde_json::from_str(json)
+        .map_err(|err| StorageError::bad_request(format!("Invalid cli_experimental: {err}")))?;
+    config
+        .validate()
+        .map_err(|err| StorageError::bad_request(format!("Invalid cli_experimental: {err}")))?;
+    Ok(Some(config))
 }
 
 /// Parse and validate the research DLI configuration of a create-collection operation (A10.3).

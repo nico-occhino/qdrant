@@ -78,6 +78,8 @@ fn config(buffer_capacity: usize) -> CollectionConfigInternal {
     opt.default_segment_number = 1;
     opt.max_segment_size = Some(1_000_000);
     CollectionConfigInternal {
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
         params: CollectionParams {
             vectors: VectorsConfig::Single(vp),
             shard_number: NonZeroU32::new(1).unwrap(),

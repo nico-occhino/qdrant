@@ -52,6 +52,8 @@ impl TableOfContent {
             created_at,
             #[cfg(feature = "dli-research")]
             dli_experimental,
+            #[cfg(feature = "cli-research")]
+            cli_experimental,
         } = operation;
 
         {
@@ -212,6 +214,10 @@ impl TableOfContent {
             #[cfg(feature = "dli-research")]
             dli_experimental: crate::content_manager::collection_meta_ops::parse_dli_experimental(
                 dli_experimental.as_deref(),
+            )?,
+            #[cfg(feature = "cli-research")]
+            cli_experimental: crate::content_manager::collection_meta_ops::parse_cli_experimental(
+                cli_experimental.as_deref(),
             )?,
         };
 

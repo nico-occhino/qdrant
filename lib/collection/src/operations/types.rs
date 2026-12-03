@@ -202,6 +202,8 @@ impl From<CollectionConfigInternal> for CollectionConfig {
             metadata,
             #[cfg(feature = "dli-research")]
                 dli_experimental: _,
+            #[cfg(feature = "cli-research")]
+                cli_experimental: _,
         } = config;
 
         CollectionConfig {

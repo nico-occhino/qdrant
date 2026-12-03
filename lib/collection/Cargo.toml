@@ -15,6 +15,9 @@ workspace = true
 # Uses only scorer-profiling APIs; must not enable static `segment/lmi-research`,
 # which changes the static LMI search path and would contaminate static baselines.
 dli-research = ["lmi-training", "segment/lmi-scorer-profile"]
+# Collection-level CLI (Stage C, research/dli/cli): Jakubík's CLI in a shard's appendable LMI shell. It reuses the
+# DLI research request path (budget, work counter, telemetry); `segment/cli-research` is inert unless a CLI is attached.
+cli-research = ["dli-research", "segment/cli-research"]
 lmi-training = ["segment/lmi-training"]
 testing = ["common/testing", "segment/testing", "shard/testing"]
 tracing = ["dep:tracing", "api/tracing", "segment/tracing"]

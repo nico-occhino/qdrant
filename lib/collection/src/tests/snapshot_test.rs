@@ -62,6 +62,8 @@ async fn _test_snapshot_collection(node_type: NodeType) {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let snapshots_path = Builder::new().prefix("test_snapshots").tempdir().unwrap();

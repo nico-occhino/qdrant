@@ -393,6 +393,39 @@ pub struct CollectionConfigInternal {
     #[cfg(feature = "dli-research")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dli_experimental: Option<DliExperimentalConfig>,
+    /// Local-only collection-level CLI experiment (Stage C, research/dli/cli). Feature-gated like
+    /// `dli_experimental`; not part of the stable API.
+    #[cfg(feature = "cli-research")]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cli_experimental: Option<CliExperimentalConfig>,
+}
+
+/// Collection-level CLI (Stage C): each shard hosts Jakubík's CLI in its single appendable segment, an LMI shell.
+/// Maintenance (`CliMaintenance`) runs the CLI's own step (build on first use, then triggers, split, DEDRIFT,
+/// fine-tune) under the segment write lock: explicitly (the benchmark's per-batch cadence) and, when
+/// `maintain_every_points` is set, automatically after that many points were written since the last step.
+#[cfg(feature = "cli-research")]
+#[derive(Debug, Clone, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct CliExperimentalConfig {
+    pub params: segment::index::lmi_index::cli_core::CliParams,
+    #[serde(default)]
+    pub maintain_every_points: Option<usize>,
+}
+
+#[cfg(feature = "cli-research")]
+impl CliExperimentalConfig {
+    pub fn validate(&self) -> CollectionResult<()> {
+        if self.params.b_max == 0 || self.params.batch_size == 0 || self.params.hidden == 0 {
+            return Err(CollectionError::bad_input(
+                "Invalid CLI configuration: b_max, batch_size and hidden must be positive".to_owned(),
+            ));
+        }
+        if self.maintain_every_points == Some(0) {
+            return Err(CollectionError::bad_input("maintain_every_points must be positive".to_owned()));
+        }
+        Ok(())
+    }
 }
 
 /// Restricted per-collection temporal DLI parameters for research builds.
@@ -475,6 +508,8 @@ impl CollectionConfigInternal {
             created_at: _,
             #[cfg(feature = "dli-research")]
                 dli_experimental: _,
+            #[cfg(feature = "cli-research")]
+                cli_experimental: _,
         } = self;
 
         params != &other.params
@@ -487,6 +522,16 @@ impl CollectionConfigInternal {
                     self.dli_experimental != other.dli_experimental
                 }
                 #[cfg(not(feature = "dli-research"))]
+                {
+                    false
+                }
+            }
+            || {
+                #[cfg(feature = "cli-research")]
+                {
+                    self.cli_experimental != other.cli_experimental
+                }
+                #[cfg(not(feature = "cli-research"))]
                 {
                     false
                 }
@@ -551,8 +596,23 @@ impl CollectionConfigInternal {
     }
 
     pub fn to_base_segment_config(&self) -> SegmentConfig {
-        self.params
-            .to_base_segment_config(self.quantization_config.as_ref())
+        #[allow(unused_mut)]
+        let mut config = self
+            .params
+            .to_base_segment_config(self.quantization_config.as_ref());
+        #[cfg(feature = "cli-research")]
+        self.apply_cli_shell(&mut config.vector_data);
+        config
+    }
+
+    /// Stage C: a CLI collection's appendable segments are LMI shells (`Indexes::Lmi {}`), which host the CLI.
+    #[cfg(feature = "cli-research")]
+    pub fn apply_cli_shell(&self, vector_data: &mut std::collections::HashMap<segment::types::VectorNameBuf, segment::types::VectorDataConfig>) {
+        if self.cli_experimental.is_some() {
+            for vector in vector_data.values_mut() {
+                vector.index = Indexes::Lmi {};
+            }
+        }
     }
 }
 

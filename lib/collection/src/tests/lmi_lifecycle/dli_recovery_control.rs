@@ -423,6 +423,8 @@ async fn dli_recovery_control_body() {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
     let c = Collection::new(
         "native_segment_delta".into(),

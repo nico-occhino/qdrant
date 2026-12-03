@@ -195,6 +195,8 @@ fn shard_with(
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     // The schema is what the optimizer builds the index from in the segments

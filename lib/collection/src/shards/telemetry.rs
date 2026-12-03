@@ -79,6 +79,11 @@ pub struct LocalShardTelemetry {
     #[cfg(feature = "dli-research")]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dli: Option<DliShardTelemetry>,
+    /// Research builds only (Stage C): the collection-level CLI's maintenance state (`CliDiagnostics`).
+    #[cfg(feature = "cli-research")]
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[anonymize(false)]
+    pub cli: Option<serde_json::Value>,
 }
 
 /// Research builds only (PREREGISTRATION.md A10.3): what a client driver needs to wait for DLI maintenance and to

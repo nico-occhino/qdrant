@@ -608,7 +608,9 @@ impl VectorIndexRead for LmiIndex {
             && !params.is_some_and(|p| p.exact)
             && vectors.iter().all(|q| matches!(q, QueryVector::Nearest(VectorInternal::Dense(_))))
         {
-            let budget = params.and_then(|p| p.hnsw_ef).unwrap_or(50_000).max(top);
+            // Stage C: the research request budget (`dli_budget`, the collection-level field) takes precedence; the
+            // Stage B mapping from `hnsw_ef` stays as the fallback.
+            let budget = params.and_then(|p| p.dli_budget.or(p.hnsw_ef)).unwrap_or(50_000).max(top);
             return Ok(vectors
                 .iter()
                 .map(|q| {
@@ -621,7 +623,11 @@ impl VectorIndexRead for LmiIndex {
                     let res = self.cli_search(&x, &[budget], top).unwrap();
                     res.into_iter()
                         .next()
-                        .map(|(_, hits)| hits.into_iter().map(|(idx, score)| ScoredPointOffset { idx, score }).collect())
+                        .map(|(scored, hits)| {
+                            // Stage C work: the vectors CLI scored, reported like the DLI's (`usage.hardware.dli_scored`).
+                            common::ambient::hw::HwMetric::DliScored.bump(scored);
+                            hits.into_iter().map(|(idx, score)| ScoredPointOffset { idx, score }).collect()
+                        })
                         .unwrap_or_default()
                 })
                 .collect());

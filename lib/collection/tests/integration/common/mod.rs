@@ -82,6 +82,8 @@ pub async fn collection_fixture(
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let snapshot_path = collection_path.join("snapshots");

@@ -121,6 +121,8 @@ async fn test_wal_less_snapshot_clocks_not_ahead_of_data() {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let collection_dir = Builder::new().prefix("test_collection").tempdir().unwrap();

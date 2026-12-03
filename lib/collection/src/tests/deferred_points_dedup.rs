@@ -92,6 +92,8 @@ async fn build_shard() -> (LocalShard, TempDir) {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let payload_index_schema_file = collection_dir.path().join("payload.json");

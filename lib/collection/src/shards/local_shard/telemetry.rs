@@ -115,6 +115,10 @@ impl LocalShard {
                 .then_some(index_only_excluded_vectors),
             #[cfg(feature = "dli-research")]
             dli: self.dli_telemetry(),
+            #[cfg(feature = "cli-research")]
+            cli: self.update_tracker.cli_maintenance.read().clone().map(|m| {
+                serde_json::to_value(m.diagnostics(&self.segments)).unwrap_or_default()
+            }),
             update_queue: Some(self.local_update_queue_info().await),
         })
     }

@@ -229,6 +229,8 @@ fn shard_with(
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let payload_index_schema = Arc::new(

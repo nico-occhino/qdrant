@@ -42,6 +42,8 @@ staging = ["collection/staging", "storage/staging", "shard/staging"]
 edge-verify = ["collection/edge-verify"]
 # Research build (A10.3): the temporal DLI in a running server, settable at collection creation.
 dli-research = ["storage/dli-research", "collection/dli-research"]
+# Research build with the collection-level CLI as well (Stage C).
+cli-research = ["dli-research", "storage/cli-research", "collection/cli-research"]
 
 [dev-dependencies]
 serde_urlencoded = "0.7"

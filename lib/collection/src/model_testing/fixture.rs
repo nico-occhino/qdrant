@@ -226,6 +226,8 @@ pub(super) async fn fixture(
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let shards: AHashMap<ShardId, HashSet<PeerId>> = (0..shard_count)

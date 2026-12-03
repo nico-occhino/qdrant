@@ -1,6 +1,8 @@
 pub mod collection_updater;
 #[cfg(feature = "dli-research")]
 pub mod dli_bucket_plan;
+#[cfg(feature = "cli-research")]
+pub mod cli_maintenance;
 #[cfg(feature = "dli-research")]
 pub mod dli_maintenance;
 #[cfg(feature = "dli-research")]

@@ -140,6 +140,8 @@ impl TryFrom<grpc::CreateCollection> for CollectionMetaOperations {
                 created_at: None,
                 #[cfg(feature = "dli-research")]
                 dli_experimental: None,
+                #[cfg(feature = "cli-research")]
+                cli_experimental: None,
             },
         )?;
         Ok(CollectionMetaOperations::CreateCollection(op))

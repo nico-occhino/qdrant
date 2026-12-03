@@ -155,6 +155,8 @@ async fn lmi_collection_builds_and_searches_with_fresh_plain_writes_body() {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
     let collection = Collection::new(
         "lmi_lifecycle".to_string(),
@@ -522,3 +524,6 @@ mod dli_selection_frontier;
 
 #[cfg(all(feature = "dli-research", feature = "testing"))]
 mod dli_concurrent_workload;
+
+#[cfg(all(feature = "cli-research", feature = "testing"))]
+mod cli_collection;

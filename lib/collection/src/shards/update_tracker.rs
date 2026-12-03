@@ -12,6 +12,12 @@ pub struct UpdateTracker {
             Option<Arc<crate::collection_manager::dli_maintenance::DliMaintenance>>,
         >,
     >,
+    #[cfg(feature = "cli-research")]
+    pub cli_maintenance: Arc<
+        parking_lot::RwLock<
+            Option<Arc<crate::collection_manager::cli_maintenance::CliMaintenance>>,
+        >,
+    >,
     update_operations: Arc<AtomicUsize>,
     update_notifier: Arc<watch::Sender<()>>,
 }
@@ -23,6 +29,8 @@ impl Default for UpdateTracker {
         Self {
             #[cfg(feature = "dli-research")]
             dli_maintenance: Default::default(),
+            #[cfg(feature = "cli-research")]
+            cli_maintenance: Default::default(),
             update_operations: Default::default(),
             update_notifier: Arc::new(update_notifier),
         }

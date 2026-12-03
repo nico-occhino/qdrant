@@ -160,6 +160,8 @@ fn collection_config(dli: bool) -> CollectionConfigInternal {
     optimizer_config.default_segment_number = 1;
     optimizer_config.max_optimization_threads = if dli { Some(0) } else { Some(1) };
     CollectionConfigInternal {
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
         params: CollectionParams {
             vectors: VectorsConfig::Single(vectors),
             shard_number: NonZeroU32::new(1).unwrap(),

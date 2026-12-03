@@ -62,6 +62,8 @@ fn custom_sharding_config() -> CollectionConfigInternal {
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     }
 }
 

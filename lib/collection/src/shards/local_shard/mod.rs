@@ -599,6 +599,8 @@ impl LocalShard {
 
         #[cfg(feature = "dli-research")]
         local_shard.activate_configured_dli().await?;
+        #[cfg(feature = "cli-research")]
+        local_shard.activate_configured_cli().await?;
 
         log_load_timing(shard_path, "total", total_started);
 
@@ -686,9 +688,12 @@ impl LocalShard {
         let mut segment_holder = SegmentHolder::builder();
         let mut build_handlers = vec![];
 
-        let vector_params = config
+        #[allow(unused_mut)]
+        let mut vector_params = config
             .params
             .to_base_vector_data(config.quantization_config.as_ref());
+        #[cfg(feature = "cli-research")]
+        config.apply_cli_shell(&mut vector_params);
         let sparse_vector_params = config.params.to_sparse_vector_data();
         let segment_number = config.optimizer_config.get_number_segments();
         let deferred_internal_id = config.params.get_deferred_point_id(
@@ -770,8 +775,48 @@ impl LocalShard {
 
         #[cfg(feature = "dli-research")]
         local_shard.activate_configured_dli().await?;
+        #[cfg(feature = "cli-research")]
+        local_shard.activate_configured_cli().await?;
 
         Ok(local_shard)
+    }
+
+    /// Stage C: install the shard's CLI maintenance owner. The shell segment itself is created by the base segment
+    /// config (`apply_cli_shell`); on reload it reopens its persisted CLI state, and WAL replay has re-applied later
+    /// writes before this runs.
+    #[cfg(feature = "cli-research")]
+    async fn activate_configured_cli(&self) -> CollectionResult<()> {
+        let collection = self.collection_config.read().await;
+        let Some(cli) = collection.cli_experimental.clone() else {
+            return Ok(());
+        };
+        cli.validate()?;
+        let supported = collection.dli_experimental.is_none()
+            && collection.params.replication_factor.get() == 1
+            && collection.quantization_config.is_none()
+            && collection.params.sparse_vectors.is_none()
+            && collection.optimizer_config.max_optimization_threads == Some(0)
+            && collection.optimizer_config.get_number_segments() == 1
+            && matches!(
+                &collection.params.vectors,
+                crate::operations::types::VectorsConfig::Single(vector)
+                    if vector.distance == segment::types::Distance::Cosine
+                        && vector.datatype == Some(crate::operations::types::Datatype::Float16)
+                        && vector.lmi_config.is_none()
+            );
+        drop(collection);
+        if !supported {
+            return Err(CollectionError::bad_input(
+                "Experimental CLI requires no DLI, replication factor 1, one dense Float16 cosine vector without \
+                 lmi_config, no quantization or sparse vectors, default_segment_number = 1 and \
+                 max_optimization_threads = 0"
+                    .to_owned(),
+            ));
+        }
+        *self.update_tracker.cli_maintenance.write() = Some(Arc::new(
+            crate::collection_manager::cli_maintenance::CliMaintenance::new(cli),
+        ));
+        Ok(())
     }
 
     #[cfg(feature = "dli-research")]

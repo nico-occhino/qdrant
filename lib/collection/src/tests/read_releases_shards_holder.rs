@@ -95,6 +95,8 @@ async fn fixture(path: &Path) -> Collection {
         metadata: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
         created_at: None,
     };
 

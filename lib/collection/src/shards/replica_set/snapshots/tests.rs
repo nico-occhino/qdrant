@@ -458,6 +458,8 @@ async fn new_shard_replica_set(collection_dir: &TempDir, shard_id: ShardId) -> S
         created_at: None,
         #[cfg(feature = "dli-research")]
         dli_experimental: None,
+        #[cfg(feature = "cli-research")]
+        cli_experimental: None,
     };
 
     let payload_index_schema_file = collection_dir.path().join("payload-schema.json");
