@@ -21,7 +21,10 @@ less than 96 GB (author exception, 2026-12-02); build jobs keep 96 GB.
 - **The knob** (each arm's frozen unlimited-memory W@0.90 grid point): in the full-memory build job, the smallest
   grid point whose mean G1 recall over the test panel at batch 20 is at least 0.90 (`a10_2_tools.py knob`). DLI-best
   uses `proportional_native` budgets, S-LMI4 nprobe, HNSW ef.
-- **F:** the snapshot's bytes on disk (vectors plus index plus the shard's metadata), measured in the build job.
+- **F:** vectors plus index on disk, the A10.2 definition: the snapshot's bytes **without its write-ahead log**
+  (`wal/`), measured in the build job. *Corrected 2026-12-03, before any capped evaluation job:* the first version
+  counted the whole shard copy; for HNSW that was 5.06 GB, of which 3.39 GB was WAL (1.67 GB without it). The WAL
+  holds every write again and is not part of the index; the evaluation does not copy it either.
 - **B (A10.7):** the base job runs, on the 100K smoke plan and the validation panel, each arm's full-memory build,
   knob and evaluation in one job; **B is the largest of the three evaluation processes' peak resident memory**
   (`/usr/bin/time` maximum RSS). A10.7 names "a full-memory evaluation job"; taking the maximum over the three arms

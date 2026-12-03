@@ -196,10 +196,15 @@ build)
   build_arm "$ARM" "$W/plan" "$W/data/vectors.f16" test "$SNAP" "$OUT/run"
   "$PY" -I -c "
 import json,os,sys
-total=0; files=0
+# F = vectors plus index on disk (A10.2): the snapshot without its write-ahead log (wal/), which holds every write
+# again and is never read by the evaluation.
+total=0; files=0; wal=0
 for root,_,fs in os.walk(sys.argv[1]):
-    for f in fs: total+=os.path.getsize(os.path.join(root,f)); files+=1
-json.dump({'snapshot':sys.argv[1],'F_bytes':total,'files':files}, open(sys.argv[2],'w'), indent=1)
+    for f in fs:
+        size=os.path.getsize(os.path.join(root,f))
+        if os.path.relpath(root, sys.argv[1]).split(os.sep)[0]=='wal': wal+=size; continue
+        total+=size; files+=1
+json.dump({'snapshot':sys.argv[1],'F_bytes':total,'files':files,'wal_bytes_excluded':wal}, open(sys.argv[2],'w'), indent=1)
 print('F_bytes', total, 'files', files)" "$SNAP" "$OUT/footprint.json"
   chmod -R a-w "$SNAP"
   ;;
@@ -208,7 +213,10 @@ eval)
   SNAP=$("$PY" -c "import json,sys; print(json.load(open(sys.argv[1]))['snapshot'])" "$BUILD/footprint.json")
   KNOB=$("$PY" -c "import json,sys; print(json.load(open(sys.argv[1]))['knob'])" "$BUILD/run/knob.json")
   echo "snapshot $SNAP knob $KNOB" | tee "$OUT/inputs.txt"
-  cp -r "$SNAP" "$W/snap"; chmod -R u+w "$W/snap"
+  # Everything but the write-ahead log, which the replay never reads.
+  mkdir "$W/snap"
+  for item in "$SNAP"/*; do [[ "$(basename "$item")" == wal ]] || cp -r "$item" "$W/snap/"; done
+  chmod -R u+w "$W/snap"
   # The plan files of the snapshot batch only (queries, gold, ties of `test`), not the whole plan.
   "$PY" -I -c "
 import json,shutil,sys,pathlib
