@@ -195,7 +195,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "12:00:00",
    "memory": "96gb",
-   "status": "submitted"
+   "status": "failed at the binary step (same script bug as 26250832/34/38); no data"
   },
   {
    "job": "26250832.pbs-m1.metacentrum.cz",
@@ -248,6 +248,15 @@
    "commit": "a3dc12bde (code bundle) with PBS script 9541dc0ce",
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "24:00:00",
+   "memory": "96gb",
+   "status": "submitted"
+  },
+  {
+   "job": "26257457.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 base (resubmission after the script fix)",
+   "commit": "a3dc12bde (code bundle) with PBS script 9541dc0ce",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "walltime": "12:00:00",
    "memory": "96gb",
    "status": "submitted"
   }
