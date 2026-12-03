@@ -1337,3 +1337,28 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
   switch causes the drop, as well as to E1 and DLI-best. It moves no threshold and no estimand. It is drafted
   before any test-panel row of a learned arm has been read: HNSW and S-LMI4 test jobs are running, and nobody has
   opened their outputs.
+
+### A11 DRAFT (2026-12-03, not frozen): the collection-level CLI and production-path latency
+- **Status.** Drafted at the author's request after CLI Stage C (`research/dli/cli/CLI_STAGE_C.md`). Frozen only by the
+  author, before any A11 run.
+- **Why.** A8 and A9 measured CLI work in Stage B, a harness driving one segment, so CLI latency was never compared
+  (A8.4). Stage C hosts CLI in an ordinary Qdrant collection. On a synthetic plan it reproduces Stage B's work and
+  recall exactly (864 of 864 rows), so the A8 work results stand. What Stage C adds is latency on Qdrant's production
+  search path.
+- **The comparison must use one path for every arm.** The primary timed each arm on a flushed segment copy
+  (`run_timed`), below the collection layer. A11 times **every arm through `Collection::search`** in the same kind of
+  job: CLI and C-CLI (Stage C, `dli_budget`), DLI-best (the server DLI path, `dli_budget`) and HNSW m = 16 (`hnsw_ef`).
+  S-LMI is left out: its knob (nprobe) has no request parameter on the collection path.
+- **Runs.** W1 and W2, primary plans, seed 20261201, test panels, 1 + 20 batches; one job per (arm, workload) = 8 jobs,
+  each ≤ 24 h. CLI writes one point per update in plan order (Stage C); every arm uses the same write path.
+- **Measured per batch.** For every query and knob of the arm's grid: G1 recall, work (`dli_scored` for the learned
+  arms; Qdrant's scorer count for HNSW) and single-query latency of `Collection::search` (one untimed warm pass, then a
+  timed pass).
+- **Estimands (descriptive, no decision family).** Per (workload, pair), latency at each arm's W@0.90 grid point
+  (first crossing), R = mean_t latency_X / mean_t latency_Y with the §5 bootstrap (10,000 resamples, seed 20261204).
+  Pairs: CLI and C-CLI against DLI-best and HNSW, and C-CLI against CLI.
+- **Gates per job.** Ledger (live set per batch), completeness, known answer at the exhaustive knob (G1 recall 1.0),
+  monotone work (A3.3 for HNSW only), timed answers equal to the work rows, and for CLI: work and recall equal to the
+  A8 Stage B rows of the same plan at every shared budget (the Stage C equivalence, at full scale).
+- **What it cannot claim.** Latency outside this machine class and single-thread request latency only; concurrency
+  and write throughput are not measured.
