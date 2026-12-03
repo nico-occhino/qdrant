@@ -103,6 +103,10 @@ else
   mkdir -p "$CACHE.tmp-$PBS_JOBID"; cp "$BIN" "$CACHE.tmp-$PBS_JOBID/collection"
   ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
   [[ -e "$CACHE" ]] || mv "$CACHE.tmp-$PBS_JOBID" "$CACHE"; rm -rf "$CACHE.tmp-$PBS_JOBID"
+  # Run the published copy: the build tree is removed to free scratch (jobs 26250832/34/38 failed here by keeping
+  # BIN pointed into the removed tree).
+  ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 )
+  BIN="$CACHE/collection"
   rm -rf "$W/vendor" "$W/target"
 fi
 sha256sum "$BIN" | tee "$OUT/binary.sha256"
