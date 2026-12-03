@@ -204,7 +204,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "12:00:00",
    "memory": "96gb",
-   "status": "submitted"
+   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e\u2026 verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
   },
   {
    "job": "26250834.pbs-m1.metacentrum.cz",
@@ -213,12 +213,39 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "12:00:00",
    "memory": "96gb",
-   "status": "submitted"
+   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e\u2026 verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
   },
   {
    "job": "26250838.pbs-m1.metacentrum.cz",
    "kind": "A10.2 build S-LMI4: primary W1 to batch 20, snapshot, knob, F",
    "commit": "a3dc12bde",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "walltime": "24:00:00",
+   "memory": "96gb",
+   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e\u2026 verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
+  },
+  {
+   "job": "26257391.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 build DLI-best (resubmission after the script fix)",
+   "commit": "a3dc12bde (code bundle) with PBS script 9541dc0ce",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "walltime": "12:00:00",
+   "memory": "96gb",
+   "status": "submitted"
+  },
+  {
+   "job": "26257393.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 build HNSW (resubmission after the script fix)",
+   "commit": "a3dc12bde (code bundle) with PBS script 9541dc0ce",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "walltime": "12:00:00",
+   "memory": "96gb",
+   "status": "submitted"
+  },
+  {
+   "job": "26257394.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 build S-LMI4 (resubmission after the script fix)",
+   "commit": "a3dc12bde (code bundle) with PBS script 9541dc0ce",
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "24:00:00",
    "memory": "96gb",
