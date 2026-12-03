@@ -357,7 +357,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1862mb",
    "walltime": "04:00:00",
-   "status": "submitted"
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
   },
   {
    "job": "26260667.pbs-m1.metacentrum.cz",
@@ -366,7 +366,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1081mb",
    "walltime": "04:00:00",
-   "status": "submitted"
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
   },
   {
    "job": "26260668.pbs-m1.metacentrum.cz",
@@ -375,7 +375,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "691mb",
    "walltime": "04:00:00",
-   "status": "submitted"
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
   },
   {
    "job": "26260691.pbs-m1.metacentrum.cz",
@@ -394,5 +394,6 @@
   "s_lmi_note": "S-LMI4 monotone failure (W1 val_ind_0.003 batch 4, nprobe 32 -> 64) is Qdrant's static-LMI break-even plan switch: at nprobe <= 32 the routed plan widens (up to 13 times) and scores ~94-148 survivors; at 64 the exact plan scores the 64-75 matches. Production code path, not a harness defect; the frozen work metric is kept. Submitted unchanged; any monotone-gate failure is reported for the author's decision.",
   "a10_8": "2026-12-02, after the author froze A10.8: a10_gates.py with the A10.8 rule re-run on the 8 smoke runs (validation panel, batches 0-4): all 8 pass. Accepted: S-LMI4 W1 val_ind_0.003 batch 4 nprobe 32->64 (plan_switch, 58 queries); E1 and DLI-best W1 val_ind_0.003 batch 0 (widening_restart, 64 queries per step, old binary). No unexplained drop."
  },
- "a10_1_status": "2026-12-03 19:15 UTC: all A10.1 F jobs complete (13 runs; E1 W1 g2 replaced by g2a/g2b); analysis next"
+ "a10_1_status": "2026-12-03 19:15 UTC: all A10.1 F jobs complete (13 runs; E1 W1 g2 replaced by g2a/g2b); analysis next",
+ "a10_2_status": "2026-12-03: all 9 capped evaluations complete (3 arms x 3 budgets); summary analysis next"
 }
