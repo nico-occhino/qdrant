@@ -1,0 +1,204 @@
+{
+ "study": "A10.1 filter selectivity (PREREGISTRATION.md \u00a7A10.1, A10.4, A10.7a, A10.8)",
+ "frozen": "2026-12-03, before any A10.1 test row was analysed",
+ "excluded": [
+  {
+   "job": "26235206",
+   "reason": "E1 W1 g2 ran out of walltime (20 h) as projected; replaced by 26248905/06"
+  }
+ ],
+ "runs": [
+  {
+   "workload": "W1",
+   "arm": "E1",
+   "job": "26235205",
+   "group": "g1",
+   "sets": [
+    "test_ind_1"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-E1-g1-26235205.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "E1",
+   "job": "26248905",
+   "group": "g2a",
+   "sets": [
+    "test_ind_0.3"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-E1-g2a-26248905.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "E1",
+   "job": "26248906",
+   "group": "g2b",
+   "sets": [
+    "test_ind_0.1",
+    "test_ind_0.03",
+    "test_ind_0.01",
+    "test_ind_0.003",
+    "test_cor_0.1",
+    "test_cor_0.01"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-E1-g2b-26248906.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "DLI-best",
+   "job": "26235208",
+   "group": "g1",
+   "sets": [
+    "test_ind_1"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-DLI-best-g1-26235208.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "DLI-best",
+   "job": "26235209",
+   "group": "g2",
+   "sets": [
+    "test_ind_0.3",
+    "test_ind_0.1",
+    "test_ind_0.03",
+    "test_ind_0.01",
+    "test_ind_0.003",
+    "test_cor_0.1",
+    "test_cor_0.01"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-DLI-best-g2-26235209.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "HNSW",
+   "job": "26226683",
+   "group": "g1",
+   "sets": [
+    "test_ind_1"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-HNSW-g1-26226683.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "HNSW",
+   "job": "26226684",
+   "group": "g2",
+   "sets": [
+    "test_ind_0.3",
+    "test_ind_0.1",
+    "test_ind_0.03",
+    "test_ind_0.01",
+    "test_ind_0.003",
+    "test_cor_0.1",
+    "test_cor_0.01"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-HNSW-g2-26226684.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "job": "26226699",
+   "group": "g1",
+   "sets": [
+    "test_ind_1"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-S-LMI4-g1-26226699.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "job": "26226700",
+   "group": "g2",
+   "sets": [
+    "test_ind_0.3",
+    "test_ind_0.1",
+    "test_cor_0.1"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-S-LMI4-g2-26226700.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W1",
+   "arm": "S-LMI4",
+   "job": "26226701",
+   "group": "g3",
+   "sets": [
+    "test_ind_0.03",
+    "test_ind_0.01",
+    "test_ind_0.003",
+    "test_cor_0.01"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W1-S-LMI4-g3-26226701.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "E1",
+   "job": "26235207",
+   "group": "all",
+   "sets": [
+    "test_ind_1",
+    "test_ind_0.3",
+    "test_ind_0.1",
+    "test_ind_0.03",
+    "test_ind_0.01"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W2-E1-all-26235207.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "DLI-best",
+   "job": "26235210",
+   "group": "all",
+   "sets": [
+    "test_ind_1",
+    "test_ind_0.3",
+    "test_ind_0.1",
+    "test_ind_0.03",
+    "test_ind_0.01"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W2-DLI-best-all-26235210.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "HNSW",
+   "job": "26226685",
+   "group": "all",
+   "sets": [
+    "test_ind_1",
+    "test_ind_0.3",
+    "test_ind_0.1",
+    "test_ind_0.03",
+    "test_ind_0.01"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W2-HNSW-all-26226685.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "S-LMI4",
+   "job": "26226702",
+   "group": "all",
+   "sets": [
+    "test_ind_1",
+    "test_ind_0.3",
+    "test_ind_0.1",
+    "test_ind_0.03",
+    "test_ind_0.01"
+   ],
+   "path": "$ROOT/a10-20261202/results/a10f-W2-S-LMI4-all-26226702.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  }
+ ]
+}
