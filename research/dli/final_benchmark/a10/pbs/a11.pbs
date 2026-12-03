@@ -1,0 +1,146 @@
+#!/bin/bash
+#PBS -N a11
+#PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd
+#PBS -j oe
+#
+# A11 (PREREGISTRATION.md §A11, frozen 2026-12-03): one (workload, arm[, query range]) through Collection::search.
+#   ARM = CLI | C-CLI  -> `cli_collection_workload` (CLI Stage C; one point per update; b_max 500; 8 threads)
+#   ARM = DLI-best | HNSW -> `dli_phase3_workload` with DLI_P3_COLLECTION_PATH=1 (the primary's ingestion; evaluation
+#                           through the collection: DLI via `dli_budget`, HNSW via `hnsw_ef` plus Qdrant's exact search)
+# Primary plans, seed 20261201, test panel, 1 + 20 batches. QUERIES=lo:hi splits a job by query range when it would
+# not fit 24 h (each part replays the full stream). Gates: a11_gates.py (ledger, completeness, known answer); for the
+# CLI arms the agreement with A8's Stage B rows is reported.
+# Authorised by the author on 2026-12-03 ("freeze A11 and write the job script"); submissions are recorded in the
+# manifest.
+#   qsub -l walltime=HH:MM:SS -v IN=<staged dir>,WL=W2,ARM=CLI[,QUERIES=0:500] a11.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}" "${WL:?}" "${ARM:?}"
+QUERIES="${QUERIES:-}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A10="$ROOT/a10-20261202"
+BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
+CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
+PREFIX_BYTES=1536000000
+PREFIX_SHA=6e1c72378fee6a1018b7c131d9f171e51dd6e167d81e25d62116fb5a229b1df2
+PLANDIR="$ROOT/final-benchmark-20261126/plans/$WL-20261201"
+A8R="$ROOT/cli-20261128/results"
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+LABEL="a11-$WL-$ARM${QUERIES:+-q${QUERIES/:/-}}"
+OUT="$A10/a11/$LABEL-$PBS_JOBID"
+mkdir -p "$A10/a11"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+phase=start
+finish() {
+  rc=$?
+  [[ $rc -ne 0 ]] && printf '{"job":"%s","label":"%s","phase":"%s","exit":%d,"utc":"%s"}\n' \
+    "$PBS_JOBID" "$LABEL" "$phase" "$rc" "$(date -u +%FT%TZ)" > "$OUT/FAILED.json"
+  rm -rf "$W"
+  exit $rc
+}
+trap finish EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID label=$LABEL commit=$EXPECTED_COMMIT"
+{ lscpu; free -g; df -h "$SCRATCHDIR"; } > "$OUT/hardware.txt"
+grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
+
+phase=verify_inputs
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+sisap23_check_build_environment > "$OUT/toolchain.txt"
+PY="$SISAP23_PYTHON_ENV/bin/python"
+
+phase=stage
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W/data" "$W/run/scratch"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+HERE="$W/qdrant/research/dli/final_benchmark"
+"$PY" -I "$HERE/a10/test_a11_gates.py" > "$OUT/python-tests.log"
+head -c "$PREFIX_BYTES" "$CORPUS" > "$W/data/vectors.f16"
+echo "$PREFIX_SHA  $W/data/vectors.f16" | sha256sum -c -
+cp -r "$PLANDIR" "$W/plan"; chmod -R u+w "$W/plan"
+"$PY" -I -c "
+import json,sys,hashlib,pathlib
+d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
+bad=[f for f,h in m['files'].items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
+assert not bad, bad
+assert len(m['batches'])==21 and 'test' in m['batches'][0]['sets']
+print('plan verified:', len(m['files']), 'files')" "$W/plan" | tee "$OUT/plan-check.txt"
+
+phase=binary
+cd "$W/qdrant"
+SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
+CACHE="$BINCACHE/$SRC_KEY-cli"
+echo "source key $SRC_KEY (cli-research build)" | tee "$OUT/source-key.txt"
+if [[ -f "$CACHE/collection.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); then
+  echo "binary from cache" | tee -a "$OUT/source-key.txt"
+else
+  tar -C "$W" -xf "$IN/vendor.tar"
+  mkdir -p "$W/qdrant/.cargo"
+  sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
+  export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
+  /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
+      --features 'testing,lmi-training,cli-research' --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+  BUILT=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
+  mkdir -p "$CACHE.tmp-$PBS_JOBID"; cp "$BUILT" "$CACHE.tmp-$PBS_JOBID/collection"
+  ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
+  [[ -e "$CACHE" ]] || mv "$CACHE.tmp-$PBS_JOBID" "$CACHE"; rm -rf "$CACHE.tmp-$PBS_JOBID"
+  rm -rf "$W/vendor" "$W/target"
+fi
+( cd "$CACHE" && sha256sum -c --quiet collection.sha256 )
+BIN="$CACHE/collection"
+sha256sum "$BIN" | tee "$OUT/binary.sha256"
+cd "$W"
+phase=unit_tests
+"$BIN" --exact tests::lmi_lifecycle::cli_collection::cli_collection_lifecycle_exact_reopen \
+    tests::lmi_lifecycle::cli_collection::cli_collection_automatic_cadence \
+    tests::lmi_lifecycle::cli_collection::cli_collection_rejects_generic_optimizers \
+    collection_manager::dli_native_route::tests::filtered_route_is_exact_when_widened_and_scores_only_matches \
+    > "$OUT/unit-tests.log" 2>&1
+grep -q "test result: ok. 4 passed" "$OUT/unit-tests.log"
+
+phase=configure
+DLI_BUDGETS=1000,2000,3500,5000,7000,10000,14000,20000,28000,40000,50000,56000,80000,113000,160000,226000,320000,2000000
+HNSW_EFS=30,45,64,90,128,181,256,362,512,724,1024,1448,2048
+ENVS=(DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$W/data/vectors.f16" DLI_P3_OUTPUT="$OUT/run" DLI_P3_SCRATCH="$W/run/scratch"
+      DLI_P3_SETS=test DLI_BENCH_HEAD="$EXPECTED_COMMIT" DLI_BENCH_PUBLICATION_TIMEOUT_S=14400
+      QDRANT_DLI_BUILD_CPUS="$NCPUS" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000)
+[[ -n "$QUERIES" ]] && ENVS+=(DLI_A11_QUERIES="$QUERIES")
+A8=""
+case "$ARM" in
+  CLI|C-CLI)
+    ROUTING=$([[ $ARM == CLI ]] && echo mlp || echo centroid)
+    ENVS+=(CLI_ROUTING=$ROUTING CLI_SIGNAL=entropy CLI_BMAX=500 CLI_THREADS="$NCPUS" OMP_NUM_THREADS="$NCPUS"
+           DLI_FRONTIER_BUDGETS=$DLI_BUDGETS DLI_P3_TIMED=1)
+    TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::cli_collection_workload
+    A8=$(ls -d "$A8R"/cli-primary-$WL-20261201-$ARM-*.pbs-m1.metacentrum.cz | head -1) ;;
+  DLI-best)
+    ENVS+=(DLI_ARM=E1 DLI_P3_SYSTEM=dli DLI_P3_VARIANT=dlibest DLI_FRONTIER_BUDGETS=$DLI_BUDGETS DLI_P3_STATIC_BATCHES=
+           DLI_P3_COLLECTION_PATH=1)
+    TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload ;;
+  HNSW)
+    ENVS+=(DLI_ARM=E1 DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
+           DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS DLI_P3_STATIC_BATCHES= DLI_P3_COLLECTION_PATH=1)
+    TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload ;;
+  *) echo "unknown ARM $ARM"; exit 2 ;;
+esac
+printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$OUT/run-env.txt"
+echo "A8 reference: ${A8:-none}" | tee -a "$OUT/run-env.txt"
+
+phase=run
+env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact "$TEST" --nocapture > "$OUT/run.log" 2>&1
+
+phase=gates
+"$PY" -I "$HERE/a10/a11_gates.py" --run "$OUT/run" --plan "$W/plan/plan.json" --arm "$ARM" --set test \
+    ${QUERIES:+--queries "$QUERIES"} ${A8:+--a8 "$A8"} --out "$OUT/gates.json"
+
+phase=persist
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+printf '{"job":"%s","label":"%s","commit":"%s","utc":"%s","status":"COMPLETED (not ACCEPTED until reviewed)"}\n' \
+  "$PBS_JOBID" "$LABEL" "$EXPECTED_COMMIT" "$(date -u +%FT%TZ)" > "$OUT/COMPLETE.json"
+phase=done
+echo "COMPLETE $(date -u +%FT%TZ)"

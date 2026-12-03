@@ -60,7 +60,7 @@ pub(super) fn distance() -> Distance {
 }
 
 pub(super) struct QuerySet {
-    label: String,
+    pub(super) label: String,
     pub(super) queries: Vec<Vec<f32>>,
     pub(super) gold: Vec<Vec<u64>>,
     /// Final-benchmark G1 tie sets (PREREGISTRATION.md §2.3), one per query: every live id whose

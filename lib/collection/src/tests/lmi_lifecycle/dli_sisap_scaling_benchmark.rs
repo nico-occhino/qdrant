@@ -3085,6 +3085,24 @@ async fn dli_phase3_workload() {
             "levels": members.iter().map(|(l, (_, fp, b, n))| serde_json::json!({
                 "level": l, "live": n, "buckets": b, "router": format!("{fp:016x}")})).collect::<Vec<_>>(),
         });
+        // A11: evaluate through `Collection::search` (the production path) instead of a flushed copy.
+        if std::env::var("DLI_P3_COLLECTION_PATH").as_deref() == Ok("1") {
+            assert!(!static_system || hnsw_system, "A11 collection path: DLI or HNSW only");
+            if eval.as_ref().is_none_or(|e| e.contains(&index)) {
+                let out = output.join(format!("batch_{index:02}"));
+                let sets = a11_sets(&plan_dir, batch, set_filter.as_ref());
+                let eval_started = Instant::now();
+                if hnsw_system {
+                    a11_collection_eval(&collection, &out, &sets, A11Arm::Hnsw, &hnsw_efs).await;
+                } else {
+                    a11_collection_eval(&collection, &out, &sets, A11Arm::Dli, &budgets).await;
+                }
+                record["collection_eval_seconds"] = eval_started.elapsed().as_secs_f64().into();
+            }
+            writeln!(log, "{record}").unwrap();
+            println!("PHASE3_BATCH {record}");
+            continue;
+        }
         if eval.as_ref().is_none_or(|e| e.contains(&index)) {
             local.force_flush_local_for_test().await;
             let copy = scratch.join(format!("frozen-{index:02}"));
@@ -4020,6 +4038,9 @@ async fn cli_collection_workload() {
             let ties = panel.ties.as_ref().unwrap();
             let mut recalls: HashMap<(usize, usize), usize> = HashMap::new();
             for (qi, (q, gold)) in panel.queries.iter().zip(&panel.gold).enumerate() {
+                if !a11_query_range().contains(&qi) {
+                    continue;
+                }
                 for &budget in &budgets {
                     let (ids, scored, elapsed) = search(q.clone(), budget).await;
                     let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
@@ -4033,12 +4054,18 @@ async fn cli_collection_workload() {
                 }
             }
             if let Some(timed_rows) = timed_rows.as_mut() {
-                for q in &panel.queries {
+                for (qi, q) in panel.queries.iter().enumerate() {
+                    if !a11_query_range().contains(&qi) {
+                        continue;
+                    }
                     for &budget in &budgets {
                         std::hint::black_box(search(q.clone(), budget).await);
                     }
                 }
                 for (qi, q) in panel.queries.iter().enumerate() {
+                    if !a11_query_range().contains(&qi) {
+                        continue;
+                    }
                     for &budget in &budgets {
                         let (ids, _, elapsed) = search(q.clone(), budget).await;
                         let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
@@ -4061,4 +4088,169 @@ async fn cli_collection_workload() {
         println!("CLI_COLLECTION batch={index} live={live} writes_s={writes_seconds:.1} maintenance_s={maintenance_seconds:.1}");
     }
     collection.stop_gracefully().await;
+}
+
+
+/// A11: the query range of this job, `DLI_A11_QUERIES=lo:hi` (default all). A (workload, arm) whose evaluation does
+/// not fit 24 h is split by query range; every part replays the full stream (24 h rule, as A8 split W3 by panel).
+fn a11_query_range() -> std::ops::Range<usize> {
+    match std::env::var("DLI_A11_QUERIES") {
+        Ok(v) => {
+            let (lo, hi) = v.split_once(':').expect("DLI_A11_QUERIES=lo:hi");
+            lo.parse().unwrap()..hi.parse().unwrap()
+        }
+        Err(_) => 0..usize::MAX,
+    }
+}
+
+/// A11: the unfiltered sets of one plan batch, with their G1 tie sets.
+fn a11_sets(
+    plan_dir: &Path,
+    batch: &serde_json::Value,
+    set_filter: Option<&HashSet<String>>,
+) -> Vec<super::dli_selection_frontier::QuerySet> {
+    batch["sets"]
+        .as_object()
+        .unwrap()
+        .iter()
+        .filter(|(name, _)| set_filter.is_none_or(|f| f.contains(*name)))
+        .map(|(name, s)| {
+            assert!(s.get("filter").is_none(), "A11 evaluates unfiltered sets");
+            super::dli_selection_frontier::read_set(
+                name,
+                &plan_dir.join(s["queries"].as_str().unwrap()),
+                &plan_dir.join(s["gold"].as_str().unwrap()),
+            )
+            .with_ties(&plan_dir.join(s["tie"].as_str().unwrap()), &plan_dir.join(s["tie_offsets"].as_str().unwrap()))
+        })
+        .collect()
+}
+
+#[derive(Clone, Copy, PartialEq)]
+enum A11Arm {
+    Dli,
+    Hnsw,
+}
+
+/// A11 (PREREGISTRATION.md §A11): every query at every knob through `Collection::search`, single-threaded.
+/// * Work pass (`rows.jsonl`): G1 recall, work (DLI: `HwMetric::DliScored`; HNSW: Qdrant's scorer counter over the
+///   request) and latency. HNSW also gets Qdrant's exact search as policy `hnsw_exact_collection` (known answer).
+/// * Timed pass (`timed_rows.jsonl`): one untimed warm pass, then one timed pass; every answer must equal the work
+///   pass's.
+async fn a11_collection_eval(
+    collection: &Collection,
+    out: &Path,
+    sets: &[super::dli_selection_frontier::QuerySet],
+    arm: A11Arm,
+    knobs: &[usize],
+) {
+    use std::collections::HashMap;
+    use std::io::Write;
+
+    use common::ambient::hw::HwMetric;
+    use common::ambient::{AmbientContext, AmbientFutureExt};
+    use segment::index::hnsw_index::point_scorer::scoring_work_snapshot;
+
+    std::fs::create_dir_all(out).unwrap();
+    assert!(!out.join("rows.jsonl").exists(), "refusing to overwrite");
+    let policy = match arm {
+        A11Arm::Dli => "dli_collection",
+        A11Arm::Hnsw => "hnsw_collection",
+    };
+    // (policy, knob, params); HNSW's exact search is the known-answer row (knob 0).
+    let mut grid: Vec<(&str, usize, segment::types::SearchParams)> = knobs
+        .iter()
+        .map(|&k| {
+            let params = match arm {
+                A11Arm::Dli => segment::types::SearchParams { dli_budget: Some(k), ..Default::default() },
+                A11Arm::Hnsw => segment::types::SearchParams { hnsw_ef: Some(k), ..Default::default() },
+            };
+            (policy, k, params)
+        })
+        .collect();
+    if arm == A11Arm::Hnsw {
+        grid.push(("hnsw_exact_collection", 0, segment::types::SearchParams { exact: true, ..Default::default() }));
+    }
+    let run = |query: Vec<f32>, params: segment::types::SearchParams| async move {
+        let request = CoreSearchRequest {
+            query: QueryEnum::Nearest(NamedQuery::default_dense(query)),
+            filter: None,
+            params: Some(params),
+            limit: 30,
+            offset: 0,
+            with_payload: None,
+            with_vector: None,
+            score_threshold: None,
+        };
+        let ctx = AmbientContext::new();
+        let scored_before = scoring_work_snapshot()[2];
+        let started = Instant::now();
+        let hits = collection
+            .search(request, None, None, &ShardSelectorInternal::All, None)
+            .measured(ctx.clone())
+            .await
+            .expect("A11 collection search");
+        let elapsed = started.elapsed().as_nanos();
+        let work = match arm {
+            A11Arm::Dli => ctx.hw_data()[HwMetric::DliScored] as u64,
+            A11Arm::Hnsw => scoring_work_snapshot()[2] - scored_before,
+        };
+        let ids: Vec<u64> = hits
+            .iter()
+            .map(|p| match p.id {
+                segment::types::ExtendedPointId::NumId(n) => n,
+                other => panic!("unexpected id {other:?}"),
+            })
+            .collect();
+        (ids, work, elapsed)
+    };
+    let mut rows = std::fs::File::create(out.join("rows.jsonl")).unwrap();
+    let mut recalls: HashMap<(String, usize, &str, usize), usize> = HashMap::new();
+    for set in sets {
+        let ties = set.ties.as_ref().expect("G1 tie sets");
+        for (qi, (q, gold)) in set.queries.iter().zip(&set.gold).enumerate() {
+            if !a11_query_range().contains(&qi) {
+                continue;
+            }
+            for (name, knob, params) in &grid {
+                let (ids, work, elapsed) = run(q.clone(), params.clone()).await;
+                let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
+                recalls.insert((set.label.clone(), qi, name, *knob), g1);
+                writeln!(rows, "{}", serde_json::json!({
+                    "set": set.label, "query": qi, "policy": name, "budget": knob, "k_eff": 30,
+                    "recall30": gold[..30].iter().filter(|g| ids.contains(g)).count(), "recall30_g1": g1,
+                    "scored_total": work, "elapsed_ns": elapsed,
+                }))
+                .unwrap();
+            }
+        }
+    }
+    for set in sets {
+        for (qi, q) in set.queries.iter().enumerate() {
+            if !a11_query_range().contains(&qi) {
+                continue;
+            }
+            for (_, _, params) in &grid {
+                std::hint::black_box(run(q.clone(), params.clone()).await);
+            }
+        }
+    }
+    let mut timed = std::fs::File::create(out.join("timed_rows.jsonl")).unwrap();
+    for set in sets {
+        let ties = set.ties.as_ref().unwrap();
+        for (qi, q) in set.queries.iter().enumerate() {
+            if !a11_query_range().contains(&qi) {
+                continue;
+            }
+            for (name, knob, params) in &grid {
+                let (ids, _, elapsed) = run(q.clone(), params.clone()).await;
+                let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
+                assert_eq!(g1, recalls[&(set.label.clone(), qi, *name, *knob)], "timed answer differs from the work pass");
+                writeln!(timed, "{}", serde_json::json!({
+                    "set": set.label, "query": qi, "policy": name, "budget": knob, "elapsed_ns": elapsed, "recall30_g1": g1,
+                }))
+                .unwrap();
+            }
+        }
+    }
 }
