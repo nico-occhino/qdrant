@@ -187,6 +187,42 @@
    "select": "2 nodes, place=scatter:excl:group=cluster",
    "walltime": "12:00:00",
    "status": "submitted"
+  },
+  {
+   "job": "26250829.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 base (B, A10.7): smoke plan 100K, validation panel, 3 arms build + full-memory evaluation",
+   "commit": "a3dc12bde",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "walltime": "12:00:00",
+   "memory": "96gb",
+   "status": "submitted"
+  },
+  {
+   "job": "26250832.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 build DLI-best: primary W1 to batch 20, snapshot, knob, F",
+   "commit": "a3dc12bde",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "walltime": "12:00:00",
+   "memory": "96gb",
+   "status": "submitted"
+  },
+  {
+   "job": "26250834.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 build HNSW (graph on disk): primary W1 to batch 20, snapshot, knob, F",
+   "commit": "a3dc12bde",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "walltime": "12:00:00",
+   "memory": "96gb",
+   "status": "submitted"
+  },
+  {
+   "job": "26250838.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 build S-LMI4: primary W1 to batch 20, snapshot, knob, F",
+   "commit": "a3dc12bde",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "walltime": "24:00:00",
+   "memory": "96gb",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
