@@ -295,6 +295,60 @@
    "walltime": "16:00:00",
    "select": "cl_zenon=False",
    "status": "submitted"
+  },
+  {
+   "job": "26258558.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval DLI-best b100 (memory limit 1928 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "1928mb",
+   "walltime": "04:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26258559.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval DLI-best b050 (memory limit 1114 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "1114mb",
+   "walltime": "04:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26258560.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval DLI-best b025 (memory limit 707 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "707mb",
+   "walltime": "04:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26258561.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval HNSW b100 (memory limit 1891 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "1891mb",
+   "walltime": "04:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26258562.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval HNSW b050 (memory limit 1096 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "1096mb",
+   "walltime": "04:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26258563.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval HNSW b025 (memory limit 698 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "698mb",
+   "walltime": "04:00:00",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
