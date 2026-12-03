@@ -1338,9 +1338,9 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
   before any test-panel row of a learned arm has been read: HNSW and S-LMI4 test jobs are running, and nobody has
   opened their outputs.
 
-### A11 DRAFT (2026-12-03, not frozen): the collection-level CLI and production-path latency
-- **Status.** Drafted at the author's request after CLI Stage C (`research/dli/cli/CLI_STAGE_C.md`). Frozen only by the
-  author, before any A11 run.
+### A11 The collection-level CLI and production-path latency (FROZEN by the author, 2026-12-03)
+- **Status.** Drafted at the author's request after CLI Stage C (`research/dli/cli/CLI_STAGE_C.md`) and frozen by the
+  author on 2026-12-03 ("freeze A11"), before any A11 run.
 - **Why.** A8 and A9 measured CLI work in Stage B, a harness driving one segment, so CLI latency was never compared
   (A8.4). Stage C hosts CLI in an ordinary Qdrant collection. On a synthetic plan it reproduces Stage B's work and
   recall exactly (864 of 864 rows), so the A8 work results stand. What Stage C adds is latency on Qdrant's production
@@ -1352,13 +1352,20 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
 - **Runs.** W1 and W2, primary plans, seed 20261201, test panels, 1 + 20 batches; one job per (arm, workload) = 8 jobs,
   each ≤ 24 h. CLI writes one point per update in plan order (Stage C); every arm uses the same write path.
 - **Measured per batch.** For every query and knob of the arm's grid: G1 recall, work (`dli_scored` for the learned
-  arms; Qdrant's scorer count for HNSW) and single-query latency of `Collection::search` (one untimed warm pass, then a
-  timed pass).
+  arms; for HNSW Qdrant's scorer counter over the request, `scoring_work_snapshot`) and single-query latency of
+  `Collection::search` (one untimed warm pass, then a timed pass).
+  - **Grids:** the primary's (DLI budgets 1,000 – 2,000,000 for CLI, C-CLI and DLI-best; HNSW ef 30 – 2,048).
+  - **Writes:** each arm's primary ingestion (DLI-best and HNSW as in the primary harness; CLI one point per update,
+    as Stage C). CLI and C-CLI use b_max = 500 and 8 training threads, as A8.
 - **Estimands (descriptive, no decision family).** Per (workload, pair), latency at each arm's W@0.90 grid point
   (first crossing), R = mean_t latency_X / mean_t latency_Y with the §5 bootstrap (10,000 resamples, seed 20261204).
   Pairs: CLI and C-CLI against DLI-best and HNSW, and C-CLI against CLI.
-- **Gates per job.** Ledger (live set per batch), completeness, known answer at the exhaustive knob (G1 recall 1.0),
-  monotone work (A3.3 for HNSW only), timed answers equal to the work rows, and for CLI: work and recall equal to the
-  A8 Stage B rows of the same plan at every shared budget (the Stage C equivalence, at full scale).
+- **Gates per job.** Ledger (live set per batch), completeness, known answer (mean G1 recall ≥ 0.999 at the exhaustive
+  budget for the learned arms; at Qdrant's exact search for HNSW, recorded as its own row), and timed answers equal to
+  the work rows (asserted in the harness).
+  - **Reported, not gated:** for CLI and C-CLI, the share of (batch, query, budget) rows whose work and recall equal
+    A8's Stage B rows of the same plan. CLI's fine-tuning is not bit-reproducible across hosts (design note §7), so a
+    difference there may be the host's; Stage C's equivalence with Stage B is shown on one host (864 of 864 rows,
+    `CLI_STAGE_C.md`).
 - **What it cannot claim.** Latency outside this machine class and single-thread request latency only; concurrency
   and write throughput are not measured.
