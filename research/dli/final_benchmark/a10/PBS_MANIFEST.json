@@ -112,7 +112,7 @@
    "staging": "a10-20261202/in-f7d4eb38073e",
    "sets": "test_ind_1",
    "walltime": "24:00:00",
-   "status": "running on zenon5; at 15h45m 16 of 21 batches, projected ~23-23.5 h against 24 h walltime (tight)"
+   "status": "COMPLETE (in-job gates passed, A10.8 gates); finished inside 24 h on zenon5"
   },
   {
    "job": "26235206.pbs-m1.metacentrum.cz",
@@ -121,7 +121,7 @@
    "staging": "a10-20261202/in-f7d4eb38073e",
    "sets": "test_ind_0.3,test_ind_0.1,test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.1,test_cor_0.01",
    "walltime": "20:00:00",
-   "status": "running on zenon7 (slow node); at 15h46m it had finished 14 of 21 batches at ~1.45 h each, projected ~26 h against its 20 h walltime: it cannot finish. Not extended (24 h rule). Its partial rows are kept and not used; replaced by 26248905 (g2a) and 26248906 (g2b)."
+   "status": "ran out of walltime as projected (20 h); replaced by 26248905/06; its partial rows are not used"
   },
   {
    "job": "26235207.pbs-m1.metacentrum.cz",
@@ -167,7 +167,7 @@
    "sets": "test_ind_0.3",
    "walltime": "24:00:00",
    "select": "cl_zenon=False",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed)"
   },
   {
    "job": "26248906.pbs-m1.metacentrum.cz",
@@ -177,7 +177,7 @@
    "sets": "test_ind_0.1,test_ind_0.03,test_ind_0.01,test_ind_0.003,test_cor_0.1,test_cor_0.01",
    "walltime": "24:00:00",
    "select": "cl_zenon=False",
-   "status": "submitted"
+   "status": "COMPLETE (in-job gates passed)"
   },
   {
    "job": "26249143.pbs-m1.metacentrum.cz",
@@ -249,7 +249,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "24:00:00",
    "memory": "96gb",
-   "status": "submitted"
+   "status": "COMPLETE: knob nprobe 64 (G1 0.936 at batch 20); F 1,637,205,850 B without WAL"
   },
   {
    "job": "26257457.pbs-m1.metacentrum.cz",
@@ -294,7 +294,7 @@
    "staging": "a10-20261202/in-60b92b43ee0e",
    "walltime": "16:00:00",
    "select": "cl_zenon=False",
-   "status": "submitted"
+   "status": "COMPLETE: gates pass (ledger, completeness, known answer 1.0); 1.4 h on adan4"
   },
   {
    "job": "26258558.pbs-m1.metacentrum.cz",
@@ -303,7 +303,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1928mb",
    "walltime": "04:00:00",
-   "status": "submitted"
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
   },
   {
    "job": "26258559.pbs-m1.metacentrum.cz",
@@ -312,7 +312,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1114mb",
    "walltime": "04:00:00",
-   "status": "submitted"
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
   },
   {
    "job": "26258560.pbs-m1.metacentrum.cz",
@@ -321,7 +321,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "707mb",
    "walltime": "04:00:00",
-   "status": "submitted"
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
   },
   {
    "job": "26258561.pbs-m1.metacentrum.cz",
@@ -330,7 +330,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1891mb",
    "walltime": "04:00:00",
-   "status": "submitted"
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
   },
   {
    "job": "26258562.pbs-m1.metacentrum.cz",
@@ -339,7 +339,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1096mb",
    "walltime": "04:00:00",
-   "status": "submitted"
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
   },
   {
    "job": "26258563.pbs-m1.metacentrum.cz",
@@ -347,6 +347,33 @@
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "698mb",
+   "walltime": "04:00:00",
+   "status": "COMPLETE: cgroup limit equal to the budget; consistency with the build's timed replay 3000/3000"
+  },
+  {
+   "job": "26260666.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval S-LMI4 b100 (memory limit 1862 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "1862mb",
+   "walltime": "04:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26260667.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval S-LMI4 b050 (memory limit 1081 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "1081mb",
+   "walltime": "04:00:00",
+   "status": "submitted"
+  },
+  {
+   "job": "26260668.pbs-m1.metacentrum.cz",
+   "kind": "A10.2 eval S-LMI4 b025 (memory limit 691 MiB = B + f\u00b7F, A10.7b)",
+   "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
+   "staging": "a10-20261202/in-a3dc12bde960",
+   "memory": "691mb",
    "walltime": "04:00:00",
    "status": "submitted"
   }
@@ -358,5 +385,6 @@
   "action": "HNSW and S-LMI4 submitted; E1 and DLI-best held until the filtered DLI route re-scoring defect is fixed and re-smoked",
   "s_lmi_note": "S-LMI4 monotone failure (W1 val_ind_0.003 batch 4, nprobe 32 -> 64) is Qdrant's static-LMI break-even plan switch: at nprobe <= 32 the routed plan widens (up to 13 times) and scores ~94-148 survivors; at 64 the exact plan scores the 64-75 matches. Production code path, not a harness defect; the frozen work metric is kept. Submitted unchanged; any monotone-gate failure is reported for the author's decision.",
   "a10_8": "2026-12-02, after the author froze A10.8: a10_gates.py with the A10.8 rule re-run on the 8 smoke runs (validation panel, batches 0-4): all 8 pass. Accepted: S-LMI4 W1 val_ind_0.003 batch 4 nprobe 32->64 (plan_switch, 58 queries); E1 and DLI-best W1 val_ind_0.003 batch 0 (widening_restart, 64 queries per step, old binary). No unexplained drop."
- }
+ },
+ "a10_1_status": "2026-12-03 19:15 UTC: all A10.1 F jobs complete (13 runs; E1 W1 g2 replaced by g2a/g2b); analysis next"
 }

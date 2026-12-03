@@ -1384,4 +1384,7 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
   |---|---|---|---|
   | DLI-best (knob: budget 14,000) | 1,928 MiB | 1,114 MiB | 707 MiB |
   | HNSW (knob: ef 45) | 1,891 MiB | 1,096 MiB | 698 MiB |
-  | S-LMI4 | after its build | | |
+  | S-LMI4 (knob: nprobe 64) | 1,862 MiB | 1,081 MiB | 691 MiB |
+
+  The S-LMI4 row was added at 19:15 UTC on 2026-12-03, after its build (26257394: F = 1,637,205,850 bytes without
+  the WAL) and before its evaluation jobs.
