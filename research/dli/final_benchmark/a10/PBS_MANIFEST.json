@@ -231,7 +231,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "12:00:00",
    "memory": "96gb",
-   "status": "submitted"
+   "status": "COMPLETE: knob budget 14,000 (G1 0.901 at batch 20); F 1,706,389,156 B without WAL"
   },
   {
    "job": "26257393.pbs-m1.metacentrum.cz",
@@ -240,7 +240,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "12:00:00",
    "memory": "96gb",
-   "status": "submitted"
+   "status": "COMPLETE: knob ef 45 (G1 0.921); F 1,667,681,552 B without WAL"
   },
   {
    "job": "26257394.pbs-m1.metacentrum.cz",
@@ -258,6 +258,42 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "12:00:00",
    "memory": "96gb",
+   "status": "COMPLETE: B = 307,012 KiB (max of DLI-best 300,868 / S-LMI4 307,012 / HNSW 287,968); consistency 192/192 each"
+  },
+  {
+   "job": "26258520.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 CLI (collection path)",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "16:00:00",
+   "select": "cl_zenon=False",
+   "status": "submitted"
+  },
+  {
+   "job": "26258521.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 C-CLI (collection path)",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "16:00:00",
+   "select": "cl_zenon=False",
+   "status": "submitted"
+  },
+  {
+   "job": "26258522.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 DLI-best (collection path)",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "16:00:00",
+   "select": "cl_zenon=False",
+   "status": "submitted"
+  },
+  {
+   "job": "26258523.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 HNSW (collection path)",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "16:00:00",
+   "select": "cl_zenon=False",
    "status": "submitted"
   }
  ],

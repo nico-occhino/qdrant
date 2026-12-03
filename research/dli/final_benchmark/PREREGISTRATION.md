@@ -1369,3 +1369,19 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
     `CLI_STAGE_C.md`).
 - **What it cannot claim.** Latency outside this machine class and single-thread request latency only; concurrency
   and write throughput are not measured.
+
+#### A10.7b Dated note, 2026-12-03: the process base B and the A10.2 budgets
+- **Recorded before any memory-budget evaluation job.** Base job 26257457 (smoke plan 100K, validation panel; full
+  memory) measured the evaluation processes' peak resident memory: DLI-best 300,868 KiB, S-LMI4 307,012 KiB, HNSW
+  287,968 KiB (`/usr/bin/time`). **B = 307,012 KiB** (314,380,288 bytes), the largest (`A10_2_ENGINEERING.md`). Each
+  arm's full-memory answers on its kept snapshot equal its build's timed replay (192 of 192 rows, all three arms).
+- **F** = vectors plus index on disk, the snapshot without its write-ahead log (definition corrected the same day,
+  before any capped job): DLI-best 1,706,389,156 bytes (build 26257391), HNSW 1,667,681,552 bytes (build 26257393);
+  S-LMI4 when its build (26257394) completes.
+- **Budgets B + f·F,** the PBS memory limit of each evaluation job, rounded up to MiB:
+
+  | Arm | f = 1.0 | f = 0.5 | f = 0.25 |
+  |---|---|---|---|
+  | DLI-best (knob: budget 14,000) | 1,928 MiB | 1,114 MiB | 707 MiB |
+  | HNSW (knob: ef 45) | 1,891 MiB | 1,096 MiB | 698 MiB |
+  | S-LMI4 | after its build | | |
