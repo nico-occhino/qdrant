@@ -29,11 +29,12 @@ def knob(rows, policy, set_name):
     by = collections.defaultdict(list)
     for r in rows:
         if r["policy"] == policy and r["set"] == set_name:
-            by[r["budget"]].append(r["recall30_g1"] / TOP)
-    means = {b: sum(v) / len(v) for b, v in sorted(by.items())}
-    for b, m in means.items():
-        if m >= TARGET:
-            return {"knob": b, "mean_recall": m, "grid": means}
+            by[r["budget"]].append(r["recall30_g1"])
+    means = {b: sum(v) / (TOP * len(v)) for b, v in sorted(by.items())}
+    for b, v in sorted(by.items()):
+        # Correction C1: decided exactly on integer hits, sum * 10 >= 9 * TOP * n (mean >= 0.90).
+        if sum(v) * 10 >= 9 * TOP * len(v):
+            return {"knob": b, "mean_recall": means[b], "grid": means}
     raise SystemExit(f"no grid point reaches {TARGET}: {means}")
 
 

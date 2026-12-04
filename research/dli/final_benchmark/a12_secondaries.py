@@ -85,7 +85,7 @@ def recall_at_fixed(d, fixed=FIXED_WORK):
 
 def knob_index(d):
     """Index of the first grid point whose full-panel mean G1 recall >= 0.90 (the W@0.90 grid point), or None."""
-    hit = np.flatnonzero(d["recall"].mean(axis=0) >= A.TARGET)
+    hit = np.flatnonzero(A.reaches(d["recall"].mean(axis=0)))
     return int(hit[0]) if hit.size else None
 
 

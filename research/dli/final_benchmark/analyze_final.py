@@ -46,6 +46,17 @@ from pathlib import Path
 import numpy as np
 
 TARGET = 0.90
+# Correction C1 (PREREGISTRATION.md, dated 2026-12-04): "mean recall >= 0.90" is decided exactly. A batch mean is
+# S / (n * k) with integer hits S, so a mean below 0.90 is below it by at least 1 / (n * k) >= 3.3e-6 for every panel
+# used (n <= 10,000 queries, k <= 30), while float64 averaging errs by ~1e-15. Comparing with TARGET - TARGET_TOL is
+# therefore the exact integer rule S * 10 >= 9 * n * k. Before C1, a mean of exactly 0.90 averaged to
+# 0.8999999999999974 and was read as not reaching the target (found by the independent A12 check).
+TARGET_TOL = 1e-9
+
+
+def reaches(x):
+    """Mean recall reaches TARGET, decided exactly (correction C1)."""
+    return np.asarray(x) >= TARGET - TARGET_TOL
 K = 30
 SEED = 20261204
 RESAMPLES = 10_000
@@ -94,14 +105,14 @@ def load_rows(run_dir, name, policy, panel):
 def interp(recall_curve, work_curve):
     """W at TARGET from one batch's mean curves (indexed by grid point). Returns (W | None, info)."""
     r, w = np.asarray(recall_curve), np.asarray(work_curve)
-    if r[0] >= TARGET:
+    if reaches(r[0]):
         return float(w[0]), {"kind": "upper_bound", "bracket": [0, 0]}
     for i in range(1, len(r)):
-        if r[i] >= TARGET:
+        if reaches(r[i]):
             lo, hi = r[i - 1], r[i]
             if hi <= lo:
                 raise ValueError(f"flat or non-monotone bracket {lo} -> {hi}")
-            frac = (TARGET - lo) / (hi - lo)
+            frac = min(1.0, (TARGET - lo) / (hi - lo))   # C1: hi may sit 1e-15 below TARGET when exactly 0.90
             return float(w[i - 1] + frac * (w[i] - w[i - 1])), {"kind": "interpolated", "bracket": [i - 1, i],
                                                                  "fraction": float(frac)}
     return None, {"kind": "not_attained"}
@@ -172,7 +183,7 @@ def latency_at(work, timed, t, idx=None):
     if t not in timed:
         return None
     mean_r = work[t]["recall"].mean(axis=0)
-    hit = np.flatnonzero(mean_r >= TARGET)
+    hit = np.flatnonzero(reaches(mean_r))
     if not hit.size:
         return None
     budget = work[t]["budgets"][hit[0]]

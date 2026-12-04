@@ -1523,3 +1523,24 @@ three different things; fixed-budget recall depends on soft budgets).
   `elapsed_ns` is removed; the job stops otherwise. This tests exactly what parallelism could change.
 - **Local check (synthetic plan, 3 batches, 4 threads):** DLI-best 656, HNSW 64 and IVF 80 rows per batch, all equal.
 - **On MetaCentrum,** the gate runs on the 1M W1 plan for every A13 arm before any 100M job.
+
+### C1 Correction, 2026-12-04 (after all results so far; author decision "option 1"): the 0.90 comparison made exact
+- **Found by** the independent A12 check (PostgreSQL side, `429b6dae`): in W1 seed 20261201, HNSW, batch 3, the first
+  grid point has 27,000 G1 hits of 30,000, a mean recall of exactly 0.90, which reaches the target under every rule
+  in this document ("first grid point whose mean recall ≥ 0.90"). `analyze_final.py` averaged the per-query recalls in
+  float64 along the query axis, got 0.8999999999999974 and moved to the next grid point.
+- **What it is.** An implementation defect in deciding a frozen rule, not a change of the rule: the target stays 0.90.
+  A batch mean is S / (n·k) with integer S, so a mean below 0.90 is below it by at least 1 / (n·k) ≥ 3.3·10⁻⁶ for any
+  panel here, while the float error is ~10⁻¹⁵. `analyze_final.reaches` compares with 0.90 − 10⁻⁹, which equals the
+  integer rule S·10 ≥ 9·n·k exactly; `interp` clamps its interpolation fraction at 1 for a bracket ending exactly at
+  0.90; `a10_2_tools.knob` uses the integer rule directly. Test: `test_c1_exact_boundary` (a seeded 1,000-query panel
+  whose exact mean is 0.90 and whose axis-0 float mean is 0.899999999999997).
+- **What it can change.** Only cells where some batch's mean recall at some grid point is exactly 0.90: the W@0.90
+  bracket (and, at the first grid point, the A2 upper-bound kind), the latency grid point, and through them R, its
+  CIs and possibly a decision. A10.2's knobs are re-derived to confirm they do not change.
+- **What is re-run** (`pbs/c1_rerun.pbs`, one job, the corrected estimator, the same frozen inputs): the primary (three
+  manifests), A8, A9, A10.1 and A12, and the A10.2 knobs. Each output is diffed against its archived version
+  (`c1_rerun.py diff`: every value with relative difference > 1e-12, every changed label or decision). Every change is
+  reported with the corrected value; superseded values stay in the history. The independent analyzer re-checks the
+  corrected outputs (A9.6d) before they replace the archived ones in any results document.
+- A11, A10.3 and A13 analyses have not run yet; they use the corrected estimator from the start.

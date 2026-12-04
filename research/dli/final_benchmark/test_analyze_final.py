@@ -164,3 +164,32 @@ with tempfile.TemporaryDirectory() as tmp:
     other = A.gates(widen_run("HNSW", 20, "-hnsw"), ["test"])     # only static arms widen
     assert not other["monotone_work"], other
 print("analyze_final known-answer test: OK")
+
+
+def test_c1_exact_boundary():
+    """Correction C1: a mean of exactly 0.90 (27,000 hits of 30,000) reaches the target, although its float64 average
+    is 0.8999999999999974; a mean one hit below does not."""
+    import numpy as np
+    rng = np.random.default_rng(0)
+    h = rng.integers(20, 31, 1000)                          # 1000 queries, hits 20..30, adjusted to sum exactly 27,000
+    d, i = 27_000 - int(h.sum()), 0
+    while d:
+        step = 1 if d > 0 else -1
+        if 20 <= h[i] + step <= 30:
+            h[i] += step
+            d -= step
+        i = (i + 1) % len(h)
+    grid = np.stack([h, h], axis=1) / 30                   # (queries, grid points), as load_rows builds it
+    mean = grid.mean(axis=0)[0]
+    assert mean < 0.90, repr(mean)                          # the float artifact C1 corrects (axis-0 summation)
+    assert A.reaches(mean)
+    below = h.copy(); below[0] -= 1
+    assert not A.reaches((np.stack([below, below], axis=1) / 30).mean(axis=0)[0])
+    w, info = A.interp(np.array([0.5, mean, 0.95]), np.array([100.0, 200.0, 300.0]))
+    assert info["kind"] == "interpolated" and info["bracket"] == [0, 1] and w == 200.0, (w, info)
+    w, info = A.interp(np.array([mean, 0.95]), np.array([100.0, 300.0]))
+    assert info["kind"] == "upper_bound" and w == 100.0
+
+
+test_c1_exact_boundary()
+print("analyze_final C1 boundary test: OK")
