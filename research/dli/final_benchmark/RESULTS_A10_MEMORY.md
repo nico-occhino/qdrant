@@ -1,7 +1,10 @@
 # A10.2 memory budget, results (Qdrant)
 
-**Status: DRAFT (2026-12-04), descriptive; pending the independent cross-check (A10.4).** No number here is final
-until the PostgreSQL-side agent has recomputed the table from the job outputs.
+**Status: COMPLETE (2026-12-04), descriptive.** Cross-checked independently (A10.4): the PostgreSQL-side agent
+recomputed all 9 rows from the job outputs and they match at the printed precision; every job's limit equals the
+A10.7b budget rounded up to MiB, and every consistency check is 3,000 of 3,000 (PostgreSQL repo `3102966`,
+`A10_INDEPENDENT_REVIEW_2026-12-04.md`). It also confirmed that S-LMI4's peak RSS above its limit (§3) is the
+process's `VmHWM` and GNU `time`'s peak alike, and that the archived files do not establish its cause.
 - **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A10.2 and A10.7b; engineering in
   [`a10/A10_2_ENGINEERING.md`](a10/A10_2_ENGINEERING.md). Descriptive only, no decision family.
 - **Snapshot.** The end of the primary W1 plan (seed 20261201, batch 20, 1M live points), as each arm's build job

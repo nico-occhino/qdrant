@@ -29,7 +29,14 @@
   the wrong path (fixed in `0d7b58ecd`, not rerun; checksums in the manifest).
 - **Agreement (A9.6d).** Codex's independent analyzer (`codex-analyzer/independent-primary-20261203`, on the
   MetaCentrum side) produced the same 65 comparisons. Every R and 95% interval endpoint agrees to 3.7e-14 relative
-  (limit 1e-9), and all 55 confirmatory decisions are identical. The correlated cells are descriptive in both.
+  (limit 1e-9), all 55 confirmatory decisions are identical, and the 110 Bonferroni endpoints of the confirmatory
+  rows agree. Codex confirmed this with its own comparison (PostgreSQL repo `3102966`,
+  `A10_INDEPENDENT_REVIEW_2026-12-04.md`).
+  - **One field differs, and is undefined by the protocol:** the Bonferroni interval of the 10 exploratory correlated
+    rows (20 endpoints). A10.6 gives that family no decisions and no family size, so it has no multiplicity
+    adjustment. The Qdrant output fills the field with the unadjusted 95% interval (family size 1); the independent
+    output applied the F-A or F-B adjustment. Neither value is used or reported; the correlated rows report R and
+    the 95% CI only (§4), on which the two sides agree.
 - **Families and decisions** (A10.1, A10.7a):
   - **F-A** (11 cells): *supported* if R(DLI-best, E1) ≤ 0.90 **and** the 95% CI upper bound is < 1.
   - **F-B** (44): R(DLI-best, HNSW) and R(DLI-best, S-LMI/4), work and latency: *better* if the CI upper bound is
