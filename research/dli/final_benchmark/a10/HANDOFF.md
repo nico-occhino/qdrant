@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-04 (updated ~15:30 UTC)
+# Session handoff, 2026-12-04 (updated ~17:00 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -18,7 +18,7 @@ SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend. If it h
 - `rm -rf` on variable paths is blocked: use `"${S:?}"` or fresh directories.
 
 ## Git
-- Everything is pushed through `4dbe926ca`; only later updates of this file may be local (push only when the
+- Everything is pushed through `537ac9d55`; only later updates of this file may be local (push only when the
   author's message says "push").
 
 ## Job state (2026-12-04, ~15:30 UTC)
@@ -32,6 +32,7 @@ SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend. If it h
 | 26276908 | A10.3 2-node gate (rerun of 26270001) | **PASSED**: 24,192/24,192 rows equal (work and recall), known answer in both, summed work equal at the exhaustive budget |
 | 26277124 | A12 secondaries / amortized cost / translation | COMPLETE: `$ROOT/final-benchmark-20261126/a12/a12-b0912f021e12-26277124*/A12.json` (sha256 `cd8db765…4dba`), 57 cells, 45 break-even rows. **Numbers held** until Codex's independent check (A12.4) |
 | 26277053 | A13 download | FAILED: the official 100M URL is gone (S3 404; ingeotec.mx not answering) |
+| 26280965–68 | A13 E-1 parity gate (A13.6a): DLI-best, E1, HNSW, IVF5 on the 1M W1 plan, batches 5 and 10, 8 threads vs 1 | submitted 2026-12-04 (commit `0720b057d`, staging `$ROOT/a13-20261204/in-0720b057d…`), 12 h |
 
 ## Done 2026-12-04 (afternoon)
 - **A10.3:** gate failure 26270001 diagnosed (pbsdsh: `set -u` vs unset LOGNAME killed the node start script; host
@@ -45,6 +46,10 @@ SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend. If it h
   two sequential runs differ in 96/192 rows). **E-1 done:** `eval_map` + `DLI_EVAL_THREADS` (work passes only) and
   `DLI_EVAL_PARITY=1` (same snapshot evaluated again on one thread, rows must match); local check passes for
   DLI-best, HNSW, IVF.
+- **A13 engineering done** (`a13/A13_ENGINEERING.md`, `0720b057d`): `a13_plan.py` (HDF5 conversion; streaming W1-100M
+  plan and G1 gold, equal to fb_plan's at every prefix; official-gold overlap), resumable ingest in the harness
+  (`DLI_P3_COLLECTION_ROOT`, `DLI_P3_BATCH_WINDOW`, reopen live-set gate; split runs equal uninterrupted ones for
+  DLI-best and IVF), job script `a13/pbs/a13.pbs` (modes parity / prepare / window).
 - **Storage:** budejovice1 quota 3.22 TB, 616 GB used. Locally `target/debug` was deleted (author); C: space returns
   only after compacting WSL's virtual disk (`wsl --shutdown`, then Optimize-VHD or diskpart).
 - **Literature comparison** (field guide `LMI_EVALUATION_FIELD_GUIDE.html` on the author's Windows drive): our
@@ -61,11 +66,12 @@ SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend. If it h
    `queries` and `cpu`), run `a11_analyze.py`; report the parts' CPU models; Codex cross-check.
 3. **A12:** send Codex the cross-check request (text in the chat of 2026-12-04; recompute A12.1a/b, SC, MC, AC,
    QF* from the rows, 1e-9 relative, identical labels). Then write the A12 results document and the translation table.
-4. **A13:** blocked on the data. The author asks the supervisors (Procházka / Slanináková) for the MetaCentrum path of
+4. **A13:** when the parity jobs end, check each `$ROOT/a13-20261204/runs/a13-parity-*`: `parity-batches.txt` = 2 and no
+   `FAILED.json` (any row difference panics the run). Then still blocked on the data. The author asks the supervisors (Procházka / Slanináková) for the MetaCentrum path of
    the group's `laion2B-en-clip768v2-n=100M.h5` (Ličko and Plhák used it), plus the 2024 public queries and 100M gold.
-   Then: verify md5 `9d8ee3347b1edf136b3ef38162ac05c3`, build the 100M W1 plan and G1 gold (check batch 20 against the
-   official gold), run the E-1 parity gate on the 1M W1 plan for every A13 arm, the selection pilot, the grid note,
-   ingest windows. Stop rule: not complete by ~2027-01-10 → reported as not completed.
+   Then: verify md5 `9d8ee3347b1edf136b3ef38162ac05c3`; `qsub -v MODE=prepare,H5=...,QH5=...,GH5=...` (32 CPUs, 384 GB,
+   24 h) builds the corpus, plan and gold; then the selection pilot (validation panel), the grid note, and `window`
+   jobs per arm (first window sizes the rest; ≤ 24 h each; state in `$ROOT/a13-20261204/state/<arm>`). Stop rule: not complete by ~2027-01-10 → reported as not completed.
 5. **Codex** (author gave it free rein on 2026-12-04): Constant-R analysis, PostgreSQL Task 4.3 draft (filtering,
    memory, multi-node on MetaCentrum via a research coordinator), engineering; it may submit small jobs itself.
 6. **Writing:** the results chapters can be drafted from the released documents (primary, A8, A9, A10.1, A10.2).
@@ -78,5 +84,6 @@ SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend. If it h
   `a10/a10_3_run_gates.py`, `a10/a10_3_analyze.py`, `a10/pbs/a10_3_run.pbs`, `a10/a10_3_synthetic_plan.py`: A10.3 main runs.
 - `a10/PBS_MANIFEST.json`: every job, its status and the reruns.
 - `research/dli/cli/CLI_STAGE_C.md`: the collection-level CLI.
-- `a12_secondaries.py`, `a12_inputs.json`, `pbs/a12.pbs`: A12. `a13/` (manifest, download job): A13.
+- `a12_secondaries.py`, `a12_inputs.json`, `pbs/a12.pbs`: A12.
+- `a13/`: `a13_plan.py` (+ tests), `A13_ENGINEERING.md`, `pbs/a13.pbs`, `pbs/a13_download.pbs`, `PBS_MANIFEST.json`.
 - `PREREGISTRATION.md` §A12, §A13, A13.6a: frozen 2026-12-04.
