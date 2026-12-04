@@ -470,7 +470,7 @@
    "rerun_of": "26249143",
    "why": "the frozen gate (PREREGISTRATION A10.3) needs a 2-node job only; its checks (known answer, summed work counter) are hardware-independent; excl:group=cluster kept the job queued ~2 days",
    "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
-   "status": "submitted"
+   "status": "FAILED (exit 1, phase cluster, 1:28 h): the in-process 2-shard reference completed (exit 0); the cluster never started. Cause 1: the node start script ran under pbsdsh in a bare environment with `set -u`; the site module script reads LOGNAME (unset under pbsdsh), so the script died silently before its log redirect (reproduced on the frontend with env -i). Cause 2: host names were captured through pbsdsh, whose task output goes to the job's PBS output file, not to the caller, so the captures were empty. Both fixed in the gate and main-run scripts (start script logs from line 1, no set -u, LOGNAME/HOME set; host names from $PBS_NODEFILE); the fixed start script tested in a bare environment on the frontend. Not a gate verdict: the gate checks never ran."
   },
   {
    "job": "26270267.pbs-m1.metacentrum.cz",

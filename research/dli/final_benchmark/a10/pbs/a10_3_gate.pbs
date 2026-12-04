@@ -43,7 +43,10 @@ finish() {
 trap finish EXIT
 echo "START $(date -u +%FT%TZ) job=$PBS_JOBID commit=$EXPECTED_COMMIT hosts=${HOSTS[*]}"
 [[ ${#HOSTS[@]} -eq 2 ]] || { echo "need 2 distinct hosts, got ${HOSTS[*]}"; exit 3; }
-for h in "${HOSTS[@]}"; do pbsdsh -h "$h" -- /bin/bash -c "hostname; lscpu | grep -E 'Model name|^CPU\(s\)'; free -g | head -2" ; done > "$OUT/hardware.txt" 2>&1
+# pbsdsh task output goes to the job's PBS output file, not to the caller: each task writes its own file.
+for h in "${HOSTS[@]}"; do pbsdsh -h "$h" -- /bin/bash -c "{ hostname -f; lscpu | grep -E 'Model name|^CPU\\(s\\)'; free -g | head -2; } > '$OUT/hw-$h.txt' 2>&1"; done
+for h in "${HOSTS[@]}"; do cat "$OUT/hw-$h.txt"; done > "$OUT/hardware.txt"; rm -f "$OUT"/hw-*.txt
+[[ $(grep -c "Model name" "$OUT/hardware.txt") -eq ${#HOSTS[@]} ]] || { echo "hardware probe failed"; cat "$OUT/hardware.txt"; exit 3; }
 grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
 
 phase=verify_inputs
@@ -125,8 +128,13 @@ echo "CLUSTER $(date -u +%FT%TZ)"
 # the node's own scratch directory.
 cat > "$OUT/start-node.sh" <<EOS
 #!/bin/bash
-set -euo pipefail
+# Runs under pbsdsh, in a bare environment: log from the first line, and no \`set -u\` (the site's module scripts
+# read LOGNAME, which pbsdsh does not set).
+exec > "$OUT/node-\$(hostname -s).log" 2>&1
+set -eo pipefail
+export LOGNAME="\${LOGNAME:-\$(id -un)}" HOME="\${HOME:-\$(getent passwd \$(id -un) | cut -d: -f6)}"
 host=\$(hostname -f)
+echo "node \$host start \$(date -u +%FT%TZ)"
 source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh" >/dev/null 2>&1
 sisap23_export_build_environment >/dev/null 2>&1
 sisap23_load_build_modules >/dev/null 2>&1 || true
@@ -137,10 +145,11 @@ export QDRANT__CLUSTER__ENABLED=true QDRANT__SERVICE__HARDWARE_REPORTING=true QD
        QDRANT__TELEMETRY_DISABLED=true QDRANT__STORAGE__STORAGE_PATH="\$dir/storage" \\
        QDRANT__STORAGE__SNAPSHOTS_PATH="\$dir/snapshots" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 \\
        QDRANT_DLI_BUILD_CPUS=$NCPUS QDRANT__LOG_LEVEL=INFO
-exec "$OUT/bin/qdrant" --uri "http://\$host:6335" "\$@" > "$OUT/node-\$(hostname -s).log" 2>&1
+exec "$OUT/bin/qdrant" --uri "http://\$host:6335" "\$@"
 EOS
 chmod +x "$OUT/start-node.sh"
-H1=$(pbsdsh -h "${HOSTS[0]}" -- /bin/hostname -f); H2=$(pbsdsh -h "${HOSTS[1]}" -- /bin/hostname -f)
+# $PBS_NODEFILE already holds the full host names (pbsdsh task output does not come back to the caller).
+H1=${HOSTS[0]}; H2=${HOSTS[1]}
 pbsdsh -h "${HOSTS[0]}" -- "$OUT/start-node.sh" &
 wait_ready() { for i in $(seq 120); do curl -sf "http://$1:6333/readyz" >/dev/null && return 0; sleep 2; done; return 1; }
 wait_ready "$H1"
