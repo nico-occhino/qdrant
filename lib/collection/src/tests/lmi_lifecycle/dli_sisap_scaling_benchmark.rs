@@ -3155,28 +3155,39 @@ async fn dli_phase3_workload() {
                 super::dli_selection_frontier::dump_stored_sample(&copy, &output.join(format!("batch_{index:02}")), 1000);
             }
             let frontier_started = Instant::now();
-            if hnsw_system {
-                super::dli_selection_frontier::run_hnsw_frontier(
-                    &copy, &output.join(format!("batch_{index:02}")), &sets, &hnsw_efs, query_cap,
-                );
-            } else if static_system {
-                super::dli_selection_frontier::run_static_frontier(
-                    &copy, &output.join(format!("batch_{index:02}")), &sets, &static_nprobes, query_cap,
-                );
-            } else {
-            run_frontier(&FrontierRun {
-                segments_dir: &copy,
-                output: &output.join(format!("batch_{index:02}")),
-                sets: &sets,
-                budgets: &budgets,
-                policy_filter: policies.as_ref(),
-                query_cap,
-                static_reference: static_model.is_some(),
-                static_model,
-                calibration_set: calibration_set.as_ref(),
-            });
-            }
+            let evaluate = |out: &Path| {
+                if hnsw_system {
+                    super::dli_selection_frontier::run_hnsw_frontier(&copy, out, &sets, &hnsw_efs, query_cap);
+                } else if static_system {
+                    super::dli_selection_frontier::run_static_frontier(&copy, out, &sets, &static_nprobes, query_cap);
+                } else {
+                    run_frontier(&FrontierRun {
+                        segments_dir: &copy,
+                        output: out,
+                        sets: &sets,
+                        budgets: &budgets,
+                        policy_filter: policies.as_ref(),
+                        query_cap,
+                        static_reference: static_model.is_some(),
+                        static_model: static_model.clone(),
+                        calibration_set: calibration_set.as_ref(),
+                    });
+                }
+            };
+            evaluate(&output.join(format!("batch_{index:02}")));
             record["frontier_seconds"] = frontier_started.elapsed().as_secs_f64().into();
+            // A13 E-1 gate: the same snapshot evaluated again on one thread must give the same rows, timing aside.
+            if std::env::var("DLI_EVAL_PARITY").as_deref() == Ok("1") {
+                use std::sync::atomic::Ordering::Relaxed;
+                let batch_out = output.join(format!("batch_{index:02}"));
+                let seq_out = batch_out.join("parity_sequential");
+                super::dli_selection_frontier::EVAL_THREADS_OVERRIDE.store(1, Relaxed);
+                evaluate(&seq_out);
+                super::dli_selection_frontier::EVAL_THREADS_OVERRIDE.store(0, Relaxed);
+                let checked = super::dli_selection_frontier::assert_rows_equal_but_timing(&batch_out, &seq_out);
+                record["eval_parity_rows"] = checked.into();
+                println!("EVAL_PARITY batch={index} rows={checked}");
+            }
             // I6 timed replay (PREREGISTRATION.md §4): same copy, production search paths, no tracing.
             if std::env::var("DLI_P3_TIMED").as_deref() == Ok("1") {
                 use super::dli_selection_frontier::{TimedMode, TimedSystem, native_policy, run_timed};

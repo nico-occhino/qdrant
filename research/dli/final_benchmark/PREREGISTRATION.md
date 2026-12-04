@@ -1512,3 +1512,14 @@ three different things; fixed-budget recall depends on soft budgets).
   evaluation windows → analysis and agreement.
 - **Stop rule:** if the test-panel runs cannot complete by the results freeze (about 10 January 2027), A13 is reported
   as not completed, with whatever pilot evidence exists marked descriptive; the 1M conclusions stand as the thesis's.
+
+#### A13.6a Dated note, 2026-12-04 (before any 100M data): the E-1 parity gate, made exact
+- **Found while building E-1:** two *sequential* runs of the HNSW arm on the same synthetic plan differ in 96 of 192
+  rows, because Qdrant's multi-threaded graph build is not deterministic. DLI-best and IVF rebuild identically. So
+  "a parallel run's rows equal the primary run's rows" (A13.6) cannot hold for HNSW whatever the evaluation does.
+- **The gate is therefore defined on one snapshot:** with `DLI_EVAL_PARITY=1`, every evaluated batch is evaluated
+  twice in the same job on the same flushed copy, with `DLI_EVAL_THREADS` threads and with one thread
+  (`batch_NN/parity_sequential/`), and every row of `rows.jsonl` (and `reference_costs.jsonl`) must be equal once
+  `elapsed_ns` is removed; the job stops otherwise. This tests exactly what parallelism could change.
+- **Local check (synthetic plan, 3 batches, 4 threads):** DLI-best 656, HNSW 64 and IVF 80 rows per batch, all equal.
+- **On MetaCentrum,** the gate runs on the 1M W1 plan for every A13 arm before any 100M job.

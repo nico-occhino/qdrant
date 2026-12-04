@@ -8,7 +8,7 @@
    "source": "https://sisap-challenges.github.io/2024/datasets",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('check quota and download')",
-   "status": "submitted",
+   "status": "FAILED (exit 1, 8 min): the official 100M URL returns HTTP 404 (S3 bucket sisap-23-challenge, also 404 for the 10M file); the organiser's server ingeotec.mx (2024 queries and gold) does not answer (curl 000), checked 2026-12-04. No partial data written. A13.1 blocked until a copy is located (the CODA group used this file on MetaCentrum: Li\u010dko, Plh\u00e1k).",
    "quota_check": "2026-12-04: budejovice1 quota 3.22 TB, used 616 GB; files 447k of 1M"
   }
  ]

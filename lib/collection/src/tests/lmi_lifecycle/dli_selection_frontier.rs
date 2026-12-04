@@ -600,6 +600,56 @@ pub(super) struct FrontierRun<'a> {
     pub calibration_set: Option<&'a QuerySet>,
 }
 
+/// A13 E-1 parity gate: when non-zero, `eval_map` uses this many threads regardless of `DLI_EVAL_THREADS`.
+pub(super) static EVAL_THREADS_OVERRIDE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// A13 E-1 parity gate: every `*.jsonl` written by a work pass in `a` equals the same file in `b`, row by row, once the
+/// timing field `elapsed_ns` is removed. Panics on the first difference; returns the number of rows compared.
+pub(super) fn assert_rows_equal_but_timing(a: &Path, b: &Path) -> usize {
+    let strip = |line: &str| {
+        let mut v: serde_json::Value = serde_json::from_str(line).unwrap();
+        v.as_object_mut().unwrap().remove("elapsed_ns");
+        v
+    };
+    let mut checked = 0;
+    for name in ["rows.jsonl", "reference_costs.jsonl"] {
+        let (pa, pb) = (a.join(name), b.join(name));
+        if !pa.exists() {
+            assert!(!pb.exists(), "{name} only in the sequential pass");
+            continue;
+        }
+        let (ta, tb) = (fs_err::read_to_string(&pa).unwrap(), fs_err::read_to_string(&pb).unwrap());
+        let (la, lb): (Vec<&str>, Vec<&str>) = (ta.lines().collect(), tb.lines().collect());
+        assert_eq!(la.len(), lb.len(), "{name}: row counts differ");
+        for (i, (x, y)) in la.iter().zip(&lb).enumerate() {
+            assert_eq!(strip(x), strip(y), "{name} row {i}: parallel and sequential evaluation differ");
+        }
+        checked += la.len();
+    }
+    checked
+}
+
+/// A13 E-1 (PREREGISTRATION.md A13.6): map `f` over `items` on `DLI_EVAL_THREADS` threads (default 1, the sequential
+/// path). Results come back in input order, so files written from them equal a sequential run's except for timing
+/// fields. Only for work passes, whose counters are per call or per thread; never for timed passes.
+pub(super) fn eval_map<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync + Send) -> Vec<R> {
+    let forced = EVAL_THREADS_OVERRIDE.load(std::sync::atomic::Ordering::Relaxed);
+    let threads: usize = if forced > 0 {
+        forced
+    } else {
+        std::env::var("DLI_EVAL_THREADS").map_or(1, |v| v.parse().expect("DLI_EVAL_THREADS"))
+    };
+    if threads <= 1 {
+        return items.iter().map(f).collect();
+    }
+    use rayon::prelude::*;
+    rayon::ThreadPoolBuilder::new()
+        .num_threads(threads)
+        .build()
+        .expect("evaluation pool")
+        .install(|| items.par_iter().map(f).collect())
+}
+
 pub(super) fn run_frontier(run: &FrontierRun) {
     let FrontierRun { segments_dir, output, sets, budgets, policy_filter, query_cap, .. } = *run;
     // A10.1 filtered sets run the native policies only: the offline controls (`proportional`,
@@ -684,7 +734,12 @@ pub(super) fn run_frontier(run: &FrontierRun) {
     });
 
     for set in sets {
-        for (qi, (query, gold)) in set.queries.iter().zip(&set.gold).enumerate().take(query_cap) {
+        let items: Vec<_> = set.queries.iter().zip(&set.gold).enumerate().take(query_cap).collect();
+        // A13 E-1: queries are independent and every work counter is per call or per thread, so they can be
+        // evaluated on DLI_EVAL_THREADS threads; rows are written in query order (identical files but timing).
+        let per_query = |&(qi, (query, gold)): &(usize, (&Vec<f32>, &Vec<u64>))| -> (Vec<String>, Vec<String>) {
+            let (mut refs_q, mut rows_q) = (Vec::<String>::new(), Vec::<String>::new());
+            let _ = &mut refs_q;
             // A10.1: filtered sets take the filtered route; reference costs and miss attribution are
             // defined for unfiltered gold only and are not computed.
             if let Some(filter) = &set.filter {
@@ -708,10 +763,10 @@ pub(super) fn run_frontier(run: &FrontierRun) {
                             "filtered_route": stats,
                             "elapsed_ns": e.elapsed_ns,
                         });
-                        writeln!(rows, "{row}").unwrap();
+                        rows_q.push(row.to_string());
                     }
                 }
-                continue;
+                return (refs_q, rows_q);
             }
             let owners: Vec<Owner> = gold.iter().map(|id| locate(&members, &index, *id)).collect();
             let rankings: Vec<Option<Vec<usize>>> = members
@@ -786,7 +841,7 @@ pub(super) fn run_frontier(run: &FrontierRun) {
                         ranking[..d].iter().map(|b| sidx.sizes[*b]).sum::<usize>().into();
                 }
             }
-            writeln!(refs, "{ref_row}").unwrap();
+            refs_q.push(ref_row.to_string());
 
             let mut configs: Vec<(String, usize, Evaluated)> = Vec::new();
             for &budget in &budgets {
@@ -865,7 +920,16 @@ pub(super) fn run_frontier(run: &FrontierRun) {
                     "unselected_level_rank": unselected_ranks,
                     "elapsed_ns": e.elapsed_ns,
                 });
-                writeln!(rows, "{row}").unwrap();
+                rows_q.push(row.to_string());
+            }
+            (refs_q, rows_q)
+        };
+        for (refs_q, rows_q) in eval_map(&items, per_query) {
+            for r in refs_q {
+                writeln!(refs, "{r}").unwrap();
+            }
+            for r in rows_q {
+                writeln!(rows, "{r}").unwrap();
             }
         }
         println!("FRONTIER_SET_DONE set={} queries={}", set.label, set.queries.len());
@@ -1225,7 +1289,10 @@ pub(super) fn run_hnsw_frontier(segments_dir: &Path, output: &Path, sets: &[Quer
     .unwrap();
     let mut rows = fs_err::File::create(output.join("rows.jsonl")).unwrap();
     for set in sets {
-        for (qi, (query, gold)) in set.queries.iter().zip(&set.gold).enumerate().take(query_cap) {
+        let items: Vec<_> = set.queries.iter().zip(&set.gold).enumerate().take(query_cap).collect();
+        // A13 E-1: per-query evaluation on DLI_EVAL_THREADS threads; work counters are per call or per thread.
+        let per_query = |&(qi, (query, gold)): &(usize, (&Vec<f32>, &Vec<u64>))| -> Vec<String> {
+            let mut rows_q = Vec::<String>::new();
             let original = QueryVector::Nearest(VectorInternal::Dense(query.clone()));
             // Every ef, then Qdrant's exact search on the same snapshot (the HNSW known-answer row,
             // PREREGISTRATION.md §6 gate 4), recorded as policy `hnsw_exact` with budget 0.
@@ -1260,7 +1327,13 @@ pub(super) fn run_hnsw_frontier(segments_dir: &Path, output: &Path, sets: &[Quer
                     "scored_total": graph_scored + plain_scored, "filtered": set.filter.is_some(),
                     "elapsed_ns": started.elapsed().as_nanos(),
                 });
-                writeln!(rows, "{row}").unwrap();
+                rows_q.push(row.to_string());
+            }
+            rows_q
+        };
+        for rows_q in eval_map(&items, per_query) {
+            for r in rows_q {
+                writeln!(rows, "{r}").unwrap();
             }
         }
         println!("HNSW_FRONTIER_SET_DONE set={} queries={}", set.label, set.queries.len());
@@ -1411,9 +1484,12 @@ pub(super) fn run_static_frontier(
     let stopped = AtomicBool::new(false);
     let context = VectorQueryContext::default();
     let mut rows = fs_err::File::create(output.join("rows.jsonl")).unwrap();
-    let mut centroid_checks = 0usize;
+    let centroid_checks = std::sync::atomic::AtomicUsize::new(0);
     for set in sets {
-        for (qi, (query, gold)) in set.queries.iter().zip(&set.gold).enumerate().take(query_cap) {
+        let items: Vec<_> = set.queries.iter().zip(&set.gold).enumerate().take(query_cap).collect();
+        // A13 E-1: per-query evaluation on DLI_EVAL_THREADS threads; work counters are per call or per thread.
+        let per_query = |&(qi, (query, gold)): &(usize, (&Vec<f32>, &Vec<u64>))| -> Vec<String> {
+            let mut rows_q = Vec::<String>::new();
             let original = QueryVector::Nearest(VectorInternal::Dense(query.clone()));
             let routed = QueryVector::Nearest(VectorInternal::Dense(
                 distance().preprocess_vector::<f32>(query.clone()),
@@ -1464,7 +1540,7 @@ pub(super) fn run_static_frontier(
                             let QueryVector::Nearest(VectorInternal::Dense(v)) = &routed else { unreachable!() };
                             let picked = state.router().top_buckets_with_stop(v, probe, &stopped).unwrap();
                             assert_centroid_ranking(state.router(), v, &picked);
-                            centroid_checks += 1;
+                            centroid_checks.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
                         }
                         loop {
                             let (candidates, raw_count) = state
@@ -1513,10 +1589,16 @@ pub(super) fn run_static_frontier(
                     "scored_total": learned_scored + plain_scored + exact_scored, "widened": widened,
                     "elapsed_ns": started.elapsed().as_nanos(),
                 });
-                writeln!(rows, "{row}").unwrap();
+                rows_q.push(row.to_string());
+            }
+            rows_q
+        };
+        for rows_q in eval_map(&items, per_query) {
+            for r in rows_q {
+                writeln!(rows, "{r}").unwrap();
             }
         }
-        println!("STATIC_FRONTIER_SET_DONE set={} queries={} centroid_ranking_checks={centroid_checks}", set.label, set.queries.len());
+        println!("STATIC_FRONTIER_SET_DONE set={} queries={} centroid_ranking_checks={}", set.label, set.queries.len(), centroid_checks.load(std::sync::atomic::Ordering::Relaxed));
     }
 }
 
