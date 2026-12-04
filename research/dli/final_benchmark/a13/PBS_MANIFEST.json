@@ -56,7 +56,7 @@
    "rerun_of": "26280965",
    "rerun_cause": "ordered rank_depth map (HashMap iteration order), see the failed job's status",
    "authorised": "2026-12-04 ('resubmit parity')",
-   "status": "submitted"
+   "status": "PASSED (23 min run): COMPLETE.json, parity-batches.txt = 2 (EVAL_PARITY batches 5 and 10, 19,000 rows each)"
   },
   {
    "job": "26282699.pbs-m1.metacentrum.cz",
@@ -67,7 +67,7 @@
    "rerun_of": "26280966",
    "rerun_cause": "ordered rank_depth map (HashMap iteration order), see the failed job's status",
    "authorised": "2026-12-04 ('resubmit parity')",
-   "status": "submitted"
+   "status": "PASSED (24 min run): COMPLETE.json, parity-batches.txt = 2 (EVAL_PARITY batches 5 and 10, 19,000 rows each)"
   }
  ]
 }
