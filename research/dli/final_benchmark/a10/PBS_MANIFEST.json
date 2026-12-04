@@ -285,7 +285,8 @@
    "staging": "a10-20261202/in-60b92b43ee0e",
    "walltime": "16:00:00",
    "select": "cl_zenon=False",
-   "status": "COMPLETE: gates pass (ledger, completeness, known answer 1.0), 21 batches"
+   "status": "COMPLETE: gates pass (ledger, completeness, known answer 1.0), 21 batches",
+   "check": "2026-12-04: W@0.90 through Collection::search equals the primary's W2 DLI-best per batch (e.g. t=1 6411.2 vs 6411.1, t=20 8379.1 vs 8379.0)"
   },
   {
    "job": "26258523.pbs-m1.metacentrum.cz",
@@ -294,7 +295,8 @@
    "staging": "a10-20261202/in-60b92b43ee0e",
    "walltime": "16:00:00",
    "select": "cl_zenon=False",
-   "status": "COMPLETE: gates pass (ledger, completeness, known answer 1.0); 1.4 h on adan4"
+   "status": "COMPLETE: gates pass (ledger, completeness, known answer 1.0); 1.4 h on adan4",
+   "defect": "HNSW work not recorded: scored_total is 0 in every row, because the global scorer counter (point_scorer.rs, scoring_work_snapshot) counts only when QDRANT_MEASURE_SCORING is set, and a11.pbs does not set it. Found 2026-12-04 in a consistency check. A11's estimands are latency only (knob chosen from recall), so they are unaffected; HNSW's A11 work is reported as not measured."
   },
   {
    "job": "26258558.pbs-m1.metacentrum.cz",
