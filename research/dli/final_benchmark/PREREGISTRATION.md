@@ -1389,7 +1389,7 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
   The S-LMI4 row was added at 19:15 UTC on 2026-12-03, after its build (26257394: F = 1,637,205,850 bytes without
   the WAL) and before its evaluation jobs.
 
-### A12 (DRAFT, 2026-12-04; to be frozen by the author before any A12 number is computed): the promised secondaries, amortized cost, and the translation to the prior theses
+### A12 (FROZEN by the author, 2026-12-04, before any A12 number was computed): the promised secondaries, amortized cost, and the translation to the prior theses
 - **Status and honesty.** Written after the primary, A8, A9 and A10.1 results were read. Item 1 only fulfils §4's
   promise ("Secondary, all reported"), which was made before any data. Items 2 and 3 are **post hoc and descriptive**:
   their definitions and grids are fixed here, before they are computed, every cell is reported, and no decision is
@@ -1413,9 +1413,9 @@ c. **Space:** index bytes on disk where the run recorded them; peak RSS per job 
    resident set size) in each job's logs; PBS `resources_used.mem` as already reported. The three are kept separate.
 d. **Counters,** where the arm's rows carry them (visited postings, distinct candidates, dead postings scored, exact
    fallbacks): means at the W@0.90 grid point. Counters an arm lacks: "unknown".
-e. **Concurrent service runs (`dli_service_workload`)** were promised and never run. Author decision needed, one of:
-   (i) run them now, one job per arm and workload as §4 describes, descriptive; or (ii) record them as not run, a
-   deviation stated in the results. Until decided, they are reported as **not run**.
+e. **Concurrent service runs (`dli_service_workload`)** were promised and never run. **Author decision
+   (2026-12-04): option (ii).** They are recorded as not run, a deviation from §4 stated in the results; no
+   concurrent-load claim is made.
 
 #### A12.2 Amortized cost per query (post hoc, descriptive; DaWaK 2025's AC adapted to a batched stream)
 - **Definition.** For arm X on workload W, over batches 1–20:
