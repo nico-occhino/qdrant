@@ -1446,3 +1446,68 @@ three different things; fixed-budget recall depends on soft budgets).
   same rows and logs, 1e-9 relative on every value.
 - Code: an `a12_secondaries.py` with tests on synthetic rows (interpolation edge cases: below, above and bracketing
   50K; break-even signs), run on MetaCentrum; only its JSON comes back.
+
+### A13 (DRAFT, 2026-12-04; for the author to freeze before any 100M data are read): scale, the 1M conclusions at 100M
+- **Why.** Every prior FI MU thesis on dynamic learned indexes evaluates at 10M, and Plhák also at 100M; the primary
+  rests on 1M. The question is whether the primary's insert-only conclusions keep their direction at 100M:
+  DLI-best against E1 (Family A) and against HNSW (Family B). Requested by the author on 2026-12-04 ("the 100M will be
+  done at the end").
+- **What it may claim.** One corpus, one seed, one workload (insert-only). Directions at 100M beside the 1M results;
+  no pooled estimate across scales.
+
+#### A13.1 Data (prerequisite, before anything else)
+- **Corpus:** the SISAP 2024 Indexing Challenge LAION 100M (768-d CLIP, Float16), the dataset Sommerová and Plhák
+  used at 100M. Downloaded from the challenge's official files to MetaCentrum storage, with the published checksums
+  verified; ~154 GB as Float16. **Storage:** the destination's quota must hold it plus the plan and the run
+  directories; checked before the download (the author may need to request a quota increase).
+- **Queries:** 1,000 test queries and 1,000 validation queries drawn (seed 20261213) from the challenge's public query
+  set, which is disjoint from the corpus. The private query set is not available and not used.
+
+#### A13.2 Workload and gold
+- **W1-100M, insert-only:** batch 0 inserts the first 10M rows (10%), then 20 batches of 4.5M rows, in corpus order,
+  ending at 100M live. The same shape as the theses' batched protocol and as the primary's W1.
+- **Evaluated batches:** {0, 5, 10, 15, 20} (batch 0 descriptive, as in the primary), chosen now for cost; every batch
+  is ingested.
+- **Gold:** G1 (top-30 with the tie set) over the live rows of each evaluated batch, stored representation, from one
+  streaming exact pass per batch prefix (insert-only: each prefix's top-30 is computed incrementally while the rows
+  stream). Known-answer tests at small n, as `fb_plan.py`.
+
+#### A13.3 Arms
+- **DLI-best, E1, HNSW m = 16**, configured as in the primary.
+- **Not run, stated as a limit:** S-LMI and IVF rebuilt every batch (45 min per rebuild at 1M; impractical at 100M),
+  and the CLI arms. **Author decision:** add IVF rebuilt every 5 batches (aligned with the evaluated batches) as a
+  partition baseline, or not.
+
+#### A13.4 Measurement
+- **W@0.90** (G1, first crossing), **single-thread latency** at that point, **maintenance seconds per batch**, peak RSS,
+  index overhead; R(X, Y) and the bootstrap as §5.
+- **Grids** are fixed by a selection pilot on the validation panel at batches 0 and 5 (DLI budgets extended above
+  2,000,000 and HNSW ef above 2,048 only if 0.90 is not bracketed), then frozen in a dated note before any test row.
+- **Parallel query evaluation** (engineering, below): the work pass and the warm pass run queries on all of the job's
+  threads; the timed pass stays sequential, so latency keeps the primary's definition.
+
+#### A13.5 Families (fixed now)
+- **Family A-100M** (size 1): R(DLI-best, E1), work, the §5.1 rule.
+- **Family B-100M** (size 2): R(DLI-best, HNSW), work and latency, the §5.2 rule with A2.
+- The 1M W1 values are shown beside them; no test across scales.
+
+#### A13.6 Engineering and gates
+- **E-1, parallel evaluation:** a thread pool for the work and warm passes in `dli_phase3_workload`; per-query work
+  comes from request-scoped counters, so rows must equal the sequential run's. **Gate:** on the 1M W1 plan, a
+  parallel run's work rows equal the primary run's rows (W1 seed 20261201) for every arm.
+- **E-2, ingest across jobs:** ingesting 100M exceeds one 24 h window for HNSW and probably for the DLI arms. The
+  collection is persisted at a batch boundary and reopened by the next job (`DLI_REOPEN_COLLECTION_ROOT`, as A10.2),
+  with the live-set digest checked at reopen. Each window ≤ 24 h.
+- **E-3, memory.** 100M Float16 vectors alone are ~154 GB, above the 96 GB job rule. **Author decision:** either
+  (a) an exception for A13 jobs (e.g. 256–384 GB; the AMD nodes in use have 755 GB), so vectors fit in page cache and
+  latency stays comparable with 1M; or (b) 96 GB with vectors memory-mapped from disk, latency then I/O-bound and
+  reported as such (A10.2 shows how far DLI-best degrades under a cap).
+- **Gates per job** as §6 (ledger, completeness, monotone work with A3.3, known answer at the exhaustive knob, timed =
+  work rows), plus the reopen digest.
+- **Agreement:** the two-analyzer rule (A9.6d).
+
+#### A13.7 Schedule and stop rule
+- Order: storage and download (A13.1) → plan and gold job → E-1 gate → selection pilot → grid note → ingest and
+  evaluation windows → analysis and agreement.
+- **Stop rule:** if the test-panel runs cannot complete by the results freeze (about 10 January 2027), A13 is reported
+  as not completed, with whatever pilot evidence exists marked descriptive; the 1M conclusions stand as the thesis's.
