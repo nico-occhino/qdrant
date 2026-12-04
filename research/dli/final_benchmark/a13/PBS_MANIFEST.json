@@ -8,7 +8,7 @@
    "source": "https://sisap-challenges.github.io/2024/datasets",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('check quota and download')",
-   "status": "FAILED (exit 1, 8 min): the official 100M URL returns HTTP 404 (S3 bucket sisap-23-challenge, also 404 for the 10M file); the organiser's server ingeotec.mx (2024 queries and gold) does not answer (curl 000), checked 2026-12-04. No partial data written. A13.1 blocked until a copy is located (the CODA group used this file on MetaCentrum: Li\u010dko, Plh\u00e1k).",
+   "status": "FAILED (exit 1, 8 min): the official 100M URL returns HTTP 404 (S3 bucket sisap-23-challenge, also 404 for the 10M file); the organiser's server ingeotec.mx (2024 queries and gold) does not answer (curl 000), checked 2026-12-04. No partial data written. A13.1 blocked until a copy is located (the CODA group used this file on MetaCentrum: Ličko, Plhák).",
    "quota_check": "2026-12-04: budejovice1 quota 3.22 TB, used 616 GB; files 447k of 1M"
   },
   {
@@ -18,7 +18,7 @@
    "staging": "a13-20261204/in-0720b057d...",
    "walltime": "12:00:00",
    "authorised": "2026-12-04 ('submit the parity jobs')",
-   "status": "submitted"
+   "status": "FAILED (exit 101, 44 min, phase run): reference_costs.jsonl row 0; the gate compared reference_costs.jsonl and found rank_depth_top{k} with the same (level, depth) pairs in a different order; rows.jsonl matched in full. Cause: the per-member depth map was a std HashMap (random per-instance iteration order), so the list order differs even between two sequential runs. Values identical; the only reader (analyze_10m.py) uses the set of levels. Fixed by an ordered BTreeMap; the gate stays strict. Rerun requires authorisation."
   },
   {
    "job": "26280966.pbs-m1.metacentrum.cz",
@@ -27,7 +27,7 @@
    "staging": "a13-20261204/in-0720b057d...",
    "walltime": "12:00:00",
    "authorised": "2026-12-04 ('submit the parity jobs')",
-   "status": "submitted"
+   "status": "FAILED (exit 101, 39 min, phase run): reference_costs.jsonl row 1; the gate compared reference_costs.jsonl and found rank_depth_top{k} with the same (level, depth) pairs in a different order; rows.jsonl matched in full. Cause: the per-member depth map was a std HashMap (random per-instance iteration order), so the list order differs even between two sequential runs. Values identical; the only reader (analyze_10m.py) uses the set of levels. Fixed by an ordered BTreeMap; the gate stays strict. Rerun requires authorisation."
   },
   {
    "job": "26280967.pbs-m1.metacentrum.cz",
@@ -36,7 +36,7 @@
    "staging": "a13-20261204/in-0720b057d...",
    "walltime": "12:00:00",
    "authorised": "2026-12-04 ('submit the parity jobs')",
-   "status": "submitted"
+   "status": "PASSED (49 min): COMPLETE.json, parity-batches.txt = 2"
   },
   {
    "job": "26280968.pbs-m1.metacentrum.cz",
@@ -45,7 +45,7 @@
    "staging": "a13-20261204/in-0720b057d...",
    "walltime": "12:00:00",
    "authorised": "2026-12-04 ('submit the parity jobs')",
-   "status": "submitted"
+   "status": "running (2026-12-04 19:00 UTC: batch 9)"
   }
  ]
 }

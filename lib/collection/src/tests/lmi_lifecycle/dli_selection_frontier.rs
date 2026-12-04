@@ -779,7 +779,7 @@ pub(super) fn run_frontier(run: &FrontierRun) {
             for k in [10usize, 30] {
                 let mut oracle_buckets: HashSet<(usize, usize)> = HashSet::new();
                 let mut plain_needed = false;
-                let mut depth: HashMap<usize, usize> = HashMap::new();
+                let mut depth: std::collections::BTreeMap<usize, usize> = std::collections::BTreeMap::new(); // ordered: A13.6a parity
                 for owner in &owners[..k] {
                     match *owner {
                         Owner::Plain(_) => plain_needed = true,
