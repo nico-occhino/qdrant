@@ -818,5 +818,15 @@
     "status": "completed (exit 0)"
    }
   ]
+ },
+ "a12": {
+  "job": "26277124.pbs-m1.metacentrum.cz",
+  "what": "A12 secondaries, amortized cost, translation (PREREGISTRATION A12, frozen 2026-12-04)",
+  "commit": "b0912f021",
+  "staging": "final-benchmark-20261126/a12/in-b0912f021...",
+  "inputs": "a12_inputs.json (39 admitted primary runs)",
+  "authorised": "2026-12-04 ('go on with the A12 script')",
+  "status": "submitted",
+  "agreement": "two-analyzer rule (A12.4) before any A12 number is reported"
  }
 }
