@@ -1388,3 +1388,61 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
 
   The S-LMI4 row was added at 19:15 UTC on 2026-12-03, after its build (26257394: F = 1,637,205,850 bytes without
   the WAL) and before its evaluation jobs.
+
+### A12 (DRAFT, 2026-12-04; to be frozen by the author before any A12 number is computed): the promised secondaries, amortized cost, and the translation to the prior theses
+- **Status and honesty.** Written after the primary, A8, A9 and A10.1 results were read. Item 1 only fulfils §4's
+  promise ("Secondary, all reported"), which was made before any data. Items 2 and 3 are **post hoc and descriptive**:
+  their definitions and grids are fixed here, before they are computed, every cell is reported, and no decision is
+  drawn from them. Nothing in §5 or in any family changes.
+- **Why now.** A comparison of this work with the FI MU literature (LMI 2021 to the 2026 DLI/CLI theses) found that:
+  - §4's secondaries were never produced;
+  - the prior theses report recall at a fixed budget (n_candidates = 50K), QPS, IPS/DPS and memory;
+  - the group's DaWaK 2025 paper (Slanináková et al.) defines an amortized cost that puts build and search cost on
+    one axis, which is exactly the trade-off this thesis concludes with.
+
+#### A12.1 The §4 secondaries (from data already on MetaCentrum; no new runs except item e)
+Scope: the primary runs (W1–W5, both seeds where they exist, every arm in `RESULTS_PRIMARY.md`), test panels, batches
+1–20 (W3: 0–19), the same admitted runs as the primary analysis. Reported per arm, workload, panel and seed.
+a. **Recall@30 (G1) at 50K vectors scored.** Per batch: the arm's mean recall and mean work at each grid point; linear
+   interpolation of mean recall in mean work between the two grid points bracketing 50,000. If every grid point does
+   more than 50K work: "not reachable". If none reaches 50K: the recall at the largest grid point, marked "≤ 50K
+   (max work W)". Reported as the mean over batches, with the per-batch range.
+b. **Recall against the Phase 3 source gold** (`recall30`, plain top-30 without ties) at each arm's W@0.90 grid
+   point (first G1 crossing), beside its G1 recall there: mean over batches.
+c. **Space:** index bytes on disk where the run recorded them; peak RSS per job from `/usr/bin/time -v` (maximum
+   resident set size) in each job's logs; PBS `resources_used.mem` as already reported. The three are kept separate.
+d. **Counters,** where the arm's rows carry them (visited postings, distinct candidates, dead postings scored, exact
+   fallbacks): means at the W@0.90 grid point. Counters an arm lacks: "unknown".
+e. **Concurrent service runs (`dli_service_workload`)** were promised and never run. Author decision needed, one of:
+   (i) run them now, one job per arm and workload as §4 describes, descriptive; or (ii) record them as not run, a
+   deviation stated in the results. Until decided, they are reported as **not run**.
+
+#### A12.2 Amortized cost per query (post hoc, descriptive; DaWaK 2025's AC adapted to a batched stream)
+- **Definition.** For arm X on workload W, over batches 1–20:
+  AC_X(QF) = SC_X + MC_X / (QF · I), where
+  - SC_X = mean over batches of the single-thread p50 latency (s) at X's W@0.90 grid point (the primary's timed rows);
+  - MC_X = mean maintenance seconds per batch (`derived/primary_space_maintenance.json`: writes plus the arm's index
+    maintenance or rebuild);
+  - I = points inserted per batch (45,000 in every primary workload);
+  - QF = queries served per inserted point.
+  Work and seconds are not added: AC is in seconds only. A work-based variant replaces SC by W@0.90 and is reported
+  only beside it, without MC.
+- **The grid, fixed now:** QF ∈ {0.001, 0.01, 0.1, 1, 10, 100, 1000}.
+- **Break-even:** for DLI-best against each Y ∈ {S-LMI, IVF, HNSW, E1}, QF* = (MC_DLI − MC_Y) / (I · (SC_Y − SC_DLI)),
+  reported when it is positive and finite; otherwise "DLI-best never cheaper" or "always cheaper".
+- **Caveats stated with the table:** maintenance and latency were measured on different nodes; maintenance uses the
+  arms' build threads (`QDRANT_DLI_BUILD_CPUS`), latency one thread; W3 seed 20261205 IVF failed its gate and is
+  descriptive only (A7.5).
+
+#### A12.3 Translation table to the prior theses' units (descriptive)
+Per arm and workload: Recall@30 at 50K (A12.1a); single-thread QPS = 1 / mean latency at the W@0.90 point; IPS =
+I / mean (writes + maintenance) seconds per batch; DPS likewise for the deleted points, on W2, W4, W5; index overhead
+(B per point) and peak RSS separately. Beside them, the values printed in Sommerová Tables 4.8–4.9 and Plhák §5.2,
+with their dataset, scale, budget and hardware. Only directions are compared; the guide's caveats apply (memory means
+three different things; fixed-budget recall depends on soft budgets).
+
+#### A12.4 Checks
+- The two-analyzer rule (A9.6d) applies to A12.1a, A12.1b and A12.2: the independent analyzer recomputes them from the
+  same rows and logs, 1e-9 relative on every value.
+- Code: an `a12_secondaries.py` with tests on synthetic rows (interpolation edge cases: below, above and bracketing
+  50K; break-even signs), run on MetaCentrum; only its JSON comes back.
