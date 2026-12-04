@@ -626,6 +626,17 @@
    "note": "QDRANT_MEASURE_SCORING left unset, as in W2 (author, 2026-12-04): HNSW work not measured in A11",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
    "status": "submitted"
+  },
+  {
+   "job": "26276908.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 2-node feasibility gate, rerun of 26270001 (fixed pbsdsh start script and host names)",
+   "commit": "7ae1631aa",
+   "staging": "a10-20261202/in-7ae1631aa6a9",
+   "select": "2 nodes, place=scatter",
+   "walltime": "12:00:00",
+   "rerun_of": "26270001",
+   "authorised": "2026-12-04 ('resubmit the gate')",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
