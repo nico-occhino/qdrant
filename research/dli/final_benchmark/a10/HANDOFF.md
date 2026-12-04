@@ -18,8 +18,8 @@ SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend. If it h
 - `rm -rf` on variable paths is blocked: use `"${S:?}"` or fresh directories.
 
 ## Git
-- Pushed through `3a1cdfaa6` (A10.3 main-run engineering). This file's update and the manifest entries for
-  the A11 W1 jobs are local commits until the author says "push".
+- Pushed through `3a1cdfaa6` (A10.3 main-run engineering). Only the updates of this file are local commits until the
+  author says "push".
 
 ## Job state (2026-12-04, ~13:30 UTC). All 21 jobs running.
 | Job | What | State |
