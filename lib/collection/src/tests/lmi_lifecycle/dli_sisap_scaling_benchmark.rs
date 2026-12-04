@@ -2989,12 +2989,41 @@ async fn dli_phase3_workload() {
         env_list("DLI_FRONTIER_POLICIES").map(|v| v.into_iter().collect());
     let query_cap = std::env::var("DLI_FRONTIER_MAX_QUERIES").map_or(usize::MAX, |v| v.parse().unwrap());
 
-    let root = tempfile::tempdir_in(&scratch).unwrap();
-    let collection = create_collection_with_config("phase3", root.path(), config).await;
+    // A13 E-2, resumable ingest across jobs (24 h windows): `DLI_P3_COLLECTION_ROOT` keeps the collection at a fixed
+    // path; if a collection is already there it is loaded (WAL replay, then DLI recovery and validation on load), not
+    // created. `DLI_P3_BATCH_WINDOW=lo:hi` processes plan batches lo <= t < hi only. Both unset: unchanged behaviour.
+    let fixed_root = std::env::var_os("DLI_P3_COLLECTION_ROOT").map(PathBuf::from);
+    let window: Option<(usize, usize)> = std::env::var("DLI_P3_BATCH_WINDOW").ok().map(|v| {
+        let (lo, hi) = v.split_once(':').expect("DLI_P3_BATCH_WINDOW=lo:hi");
+        (lo.parse().unwrap(), hi.parse().unwrap())
+    });
+    let temp_root = fixed_root.is_none().then(|| tempfile::tempdir_in(&scratch).unwrap());
+    let root_path: PathBuf = fixed_root.clone().unwrap_or_else(|| temp_root.as_ref().unwrap().path().to_path_buf());
+    let resumed = root_path.join("storage").join(crate::config::COLLECTION_CONFIG_FILE).exists();
+    let collection = if resumed {
+        Collection::load(
+            "phase3".into(),
+            1,
+            &root_path.join("storage"),
+            &root_path.join("snapshots"),
+            Arc::new(SharedStorageConfig::default()),
+            ChannelService::default(),
+            dummy_on_replica_failure(),
+            dummy_request_shard_transfer(),
+            dummy_abort_shard_transfer(),
+            None,
+            None,
+            ResourceBudget::default(),
+            None,
+        )
+        .await
+    } else {
+        create_collection_with_config("phase3", &root_path, config).await
+    };
     let local = replica(&collection).await;
-    // A10.1: every payload field is indexed (integer) before batch 0, for every arm.
+    // A10.1: every payload field is indexed (integer) before batch 0, for every arm (a resumed collection has them).
     let payload_fields = load_payload_fields(&plan_dir, &plan);
-    for (key, _) in &payload_fields {
+    for (key, _) in payload_fields.iter().filter(|_| !resumed) {
         use common::ambient::{AmbientContext, AmbientFutureExt};
         collection
             .create_payload_index_with_wait(
@@ -3034,8 +3063,23 @@ async fn dli_phase3_workload() {
     let mut log = std::fs::File::create(output.join("batches.jsonl")).unwrap();
     let started = Instant::now();
     let batches = plan["batches"].as_array().unwrap();
+    let (window_lo, window_hi) = window.unwrap_or((0, usize::MAX));
+    if resumed {
+        // The reopen gate: the reloaded collection holds exactly the plan's live set after batch window_lo - 1.
+        assert!(window_lo > 0, "a resumed collection needs a window starting after batch 0");
+        let before = &batches[window_lo - 1];
+        let (live, digest) = live_id_digest(&collection).await;
+        assert_eq!(live as u64, before["live_count"].as_u64().unwrap(), "resume: live count after batch {}", window_lo - 1);
+        assert_eq!(digest, before["live_sha256"].as_str().unwrap(), "resume: live set after batch {}", window_lo - 1);
+        println!("RESUME_OK after_batch={} live={live}", window_lo - 1);
+    } else {
+        assert_eq!(window_lo, 0, "a new collection starts at batch 0");
+    }
     for batch in batches.iter().take(max_batches) {
         let index = batch["index"].as_u64().unwrap() as usize;
+        if index < window_lo || index >= window_hi {
+            continue;
+        }
         let dir = plan_dir.join(format!("batch_{index:02}"));
         let batch_started = Instant::now();
         let events_before = local.local_dli_publication_events_for_test().await.map_or(0, |e| e.len());
@@ -3074,7 +3118,7 @@ async fn dli_phase3_workload() {
         } else {
             local.local_dli_publication_events_for_test().await.unwrap()
         };
-        let members = learned_members(&collection, root.path()).await;
+        let members = learned_members(&collection, &root_path).await;
         let segments = segment_topology(&collection).await;
         let mut record = serde_json::json!({
             "batch": index, "arm": arm_label, "live": live, "live_sha256": digest,
@@ -3106,7 +3150,7 @@ async fn dli_phase3_workload() {
         if eval.as_ref().is_none_or(|e| e.contains(&index)) {
             local.force_flush_local_for_test().await;
             let copy = scratch.join(format!("frozen-{index:02}"));
-            copy_dir(&root.path().join("storage/0"), &copy);
+            copy_dir(&root_path.join("storage/0"), &copy);
             let sets: Vec<_> = batch["sets"]
                 .as_object()
                 .unwrap()
