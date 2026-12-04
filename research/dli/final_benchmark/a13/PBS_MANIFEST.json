@@ -45,7 +45,7 @@
    "staging": "a13-20261204/in-0720b057d...",
    "walltime": "12:00:00",
    "authorised": "2026-12-04 ('submit the parity jobs')",
-   "status": "running (2026-12-04 19:00 UTC: batch 9)"
+   "status": "PASSED (4 h 2 min run): COMPLETE.json, parity-batches.txt = 2 (EVAL_PARITY batches 5 and 10, 15,000 rows each). With 26280967, 26282698, 26282699: A13.6a gate passed for all four arms."
   },
   {
    "job": "26282698.pbs-m1.metacentrum.cz",
