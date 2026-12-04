@@ -1206,6 +1206,49 @@ PostgreSQL repository is the record.*
 
 ---
 
+## Part XXII: A10.1 results, and the A11 and A10.3 jobs (3–4 December)
+
+*Sources: `RESULTS_A10_FILTERING.md`, `derived/primary_A10_F.json`, `a10/PBS_MANIFEST.json`, `a10/HANDOFF.md`.*
+
+### A10.1 analysis and agreement
+- **Admission inside the analysis job** (26260691): all 14 run jobs re-gated with the frozen A10.8 rule and the
+  filtered known answer; 14 of 14 pass.
+- **The job exited 1 after writing every output:** its last line checksummed `admission.json` at the top level,
+  but the admission step writes it under `gates/`. Fixed in the script, not rerun; the checksums are in the manifest.
+- **Two-analyzer agreement (A9.6d):** Codex's independent analyzer produced the same 65 comparisons; every R and CI
+  endpoint agrees to 3.7e-14 relative and all 55 confirmatory decisions are identical.
+- **Results** (details in `RESULTS_A10_FILTERING.md`):
+  - **F-A** 6 supported, 2 not supported, 3 not decidable (of 11). DLI-best beats E1 by 18–52% at s = 1, 0.3 and
+    0.1 on both workloads; at s ≤ 0.03 both arms converge on the exact filtered plan (R 0.99–1.06).
+  - **F-B** 12 better, 20 worse, 12 not decidable (of 44). HNSW is better wherever a decision is possible;
+    DLI-best needs much less work than S-LMI/4 at s ≥ 0.3 and more at s = 0.03.
+  - **The s = 1 control reproduces the primary:** F-A 0.775 (W1) and 0.638 (W2) against 0.774 and 0.650, and
+    DLI-best's per-batch W within 0.1% of the primary's.
+- **Finding (descriptive): HNSW's unindexed tail now appears on W1.** At s = 1, R(DLI-best, HNSW) on W1 is 4.07
+  against the primary's 27.2. The segment topology shows plain segments of 5,000 or 10,000 points in 8 of W1's 20
+  analysis batches (the primary's W1 had none), and HNSW's W minus the tail is 989–1,289 in every batch. Graph-only
+  R at s = 1 is 14.8 (W1) and 7.5 (W2). Open: why the tail appears on W1 here, and why HNSW's graph-only work
+  with the payload index is about 1.8× the primary's.
+
+### A11 W2: two walltime failures, split and resubmitted
+- DLI-best and HNSW completed and pass their gates.
+- **CLI and C-CLI hit their 16 h walltime** (26258520, 26258521) at 12 and 11 of 21 batches: evaluation through
+  `Collection::search` costs about 4,750 s (CLI) and 5,300 s (C-CLI) per batch, so a full run needs 28–31 h.
+- **Resubmitted as three query-range parts per arm** (`QUERIES` = 0:334, 334:667, 667:1000; 18 h each; jobs
+  26269957–63). Each part replays the full write and maintenance stream; the gate checks its range and the ledger.
+
+### A10.3: placement relaxed
+- The gate job (26249143) stayed queued for about two days with "No available resources on nodes": it asked for
+  two whole nodes of one cluster (`place=scatter:excl:group=cluster`).
+- The frozen gate needs only a 2-node job, and its checks (known answer, summed work counter) do not depend on the
+  hardware. Cancelled and resubmitted with `place=scatter` (26270001, same staging).
+
+### A10.2
+- All 9 capped evaluations are complete: the cgroup limit equals the budget, and every job reproduces the build's
+  timed replay on 3000 of 3000 queries. The descriptive summary is in progress.
+
+---
+
 ## 14. Cross-cutting lessons
 
 ### Scientific method
