@@ -1447,7 +1447,7 @@ three different things; fixed-budget recall depends on soft budgets).
 - Code: an `a12_secondaries.py` with tests on synthetic rows (interpolation edge cases: below, above and bracketing
   50K; break-even signs), run on MetaCentrum; only its JSON comes back.
 
-### A13 (DRAFT, 2026-12-04; for the author to freeze before any 100M data are read): scale, the 1M conclusions at 100M
+### A13 (FROZEN by the author, 2026-12-04, before any 100M data were read): scale, the 1M conclusions at 100M
 - **Why.** Every prior FI MU thesis on dynamic learned indexes evaluates at 10M, and Plhák also at 100M; the primary
   rests on 1M. The question is whether the primary's insert-only conclusions keep their direction at 100M:
   DLI-best against E1 (Family A) and against HNSW (Family B). Requested by the author on 2026-12-04 ("the 100M will be
@@ -1474,9 +1474,10 @@ three different things; fixed-budget recall depends on soft budgets).
 
 #### A13.3 Arms
 - **DLI-best, E1, HNSW m = 16**, configured as in the primary.
-- **Not run, stated as a limit:** S-LMI and IVF rebuilt every batch (45 min per rebuild at 1M; impractical at 100M),
-  and the CLI arms. **Author decision:** add IVF rebuilt every 5 batches (aligned with the evaluated batches) as a
-  partition baseline, or not.
+- **IVF rebuilt every 5 batches** (author decision, 2026-12-04): the primary's IVF arm (10,000 buckets, Qdrant-native
+  centroid routing), rebuilt after batches 0, 5, 10, 15 and 20, so every evaluated batch is freshly rebuilt and the
+  batches between keep new rows in the appendable plain segment, as S-LMI/4 does (A9.4).
+- **Not run, stated as a limit:** S-LMI (rebuilt per batch or per 5 batches) and the CLI arms.
 
 #### A13.4 Measurement
 - **W@0.90** (G1, first crossing), **single-thread latency** at that point, **maintenance seconds per batch**, peak RSS,
@@ -1488,7 +1489,7 @@ three different things; fixed-budget recall depends on soft budgets).
 
 #### A13.5 Families (fixed now)
 - **Family A-100M** (size 1): R(DLI-best, E1), work, the §5.1 rule.
-- **Family B-100M** (size 2): R(DLI-best, HNSW), work and latency, the §5.2 rule with A2.
+- **Family B-100M** (size 4): R(DLI-best, HNSW) and R(DLI-best, IVF/5), work and latency, the §5.2 rule with A2.
 - The 1M W1 values are shown beside them; no test across scales.
 
 #### A13.6 Engineering and gates
@@ -1498,10 +1499,10 @@ three different things; fixed-budget recall depends on soft budgets).
 - **E-2, ingest across jobs:** ingesting 100M exceeds one 24 h window for HNSW and probably for the DLI arms. The
   collection is persisted at a batch boundary and reopened by the next job (`DLI_REOPEN_COLLECTION_ROOT`, as A10.2),
   with the live-set digest checked at reopen. Each window ≤ 24 h.
-- **E-3, memory.** 100M Float16 vectors alone are ~154 GB, above the 96 GB job rule. **Author decision:** either
-  (a) an exception for A13 jobs (e.g. 256–384 GB; the AMD nodes in use have 755 GB), so vectors fit in page cache and
-  latency stays comparable with 1M; or (b) 96 GB with vectors memory-mapped from disk, latency then I/O-bound and
-  reported as such (A10.2 shows how far DLI-best degrades under a cap).
+- **E-3, memory (author decision, 2026-12-04: option a).** 100M Float16 vectors alone are ~154 GB, above the 96 GB
+  job rule. A13 jobs are exempt: they request up to 384 GB, sized from the measured footprint (vectors + index +
+  harness) with headroom, so the vectors stay in page cache and latency is comparable with 1M. The request and the
+  peak RSS are recorded per job. The exception covers A13 jobs only.
 - **Gates per job** as §6 (ledger, completeness, monotone work with A3.3, known answer at the exhaustive knob, timed =
   work rows), plus the reopen digest.
 - **Agreement:** the two-analyzer rule (A9.6d).
