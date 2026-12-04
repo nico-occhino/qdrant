@@ -46,6 +46,28 @@
    "walltime": "12:00:00",
    "authorised": "2026-12-04 ('submit the parity jobs')",
    "status": "running (2026-12-04 19:00 UTC: batch 9)"
+  },
+  {
+   "job": "26282698.pbs-m1.metacentrum.cz",
+   "kind": "A13 E-1 parity gate (A13.6a), DLI-best, 1M W1 primary plan, batches 5 and 10, DLI_EVAL_THREADS=8",
+   "commit": "328d9ef72",
+   "staging": "a13-20261204/in-328d9ef72f20",
+   "walltime": "12:00:00",
+   "rerun_of": "26280965",
+   "rerun_cause": "ordered rank_depth map (HashMap iteration order), see the failed job's status",
+   "authorised": "2026-12-04 ('resubmit parity')",
+   "status": "submitted"
+  },
+  {
+   "job": "26282699.pbs-m1.metacentrum.cz",
+   "kind": "A13 E-1 parity gate (A13.6a), E1, 1M W1 primary plan, batches 5 and 10, DLI_EVAL_THREADS=8",
+   "commit": "328d9ef72",
+   "staging": "a13-20261204/in-328d9ef72f20",
+   "walltime": "12:00:00",
+   "rerun_of": "26280966",
+   "rerun_cause": "ordered rank_depth map (HashMap iteration order), see the failed job's status",
+   "authorised": "2026-12-04 ('resubmit parity')",
+   "status": "submitted"
   }
  ]
 }
