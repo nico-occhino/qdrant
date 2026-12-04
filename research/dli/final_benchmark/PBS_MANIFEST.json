@@ -828,5 +828,13 @@
   "authorised": "2026-12-04 ('go on with the A12 script')",
   "status": "COMPLETE 2026-12-04 (exit 0, tests ok 3): A12.json sha256 cd8db765...4dba, 57 cells (39 admitted runs x panels; W3 seed 20261205 IVF is not among the admitted runs, A7.5), 45 break-even rows; no missing SC or MC; recall at 50K: 45 interpolated, 33 '<= 50K'. Output $ROOT/final-benchmark-20261126/a12/a12-b0912f021e12-26277124*. Numbers held until the independent analyzer agrees (A12.4).",
   "agreement": "two-analyzer rule (A12.4) before any A12 number is reported"
+ },
+ "c1": {
+  "job": "26281195.pbs-m1.metacentrum.cz",
+  "what": "Correction C1 re-run: primary (3 manifests), A8, A9, A10.1, A12 and the A10.2 knobs with the exact 0.90 rule; keyed diffs against the archived outputs",
+  "commit": "fcce523ee",
+  "authorised": "2026-12-04 (author: 'go with option 1')",
+  "status": "submitted",
+  "output": "$ROOT/final-benchmark-20261126/c1/c1-fcce523ee...-26281195*/ (new/, diff/)"
  }
 }
