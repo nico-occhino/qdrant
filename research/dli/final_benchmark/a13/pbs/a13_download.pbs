@@ -1,0 +1,29 @@
+#!/bin/bash
+#PBS -N a13-download
+#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l walltime=20:00:00
+#PBS -j oe
+#
+# A13.1 (PREREGISTRATION.md, frozen 2026-12-04): the SISAP 2024 LAION 100M corpus, the 2024 public queries and the
+# official 100M gold for them, from the challenge's published locations (https://sisap-challenges.github.io/2024/datasets),
+# verified against the published md5 sums. Resumable (curl -C -). Authorised by the author on 2026-12-04 ("download").
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}"
+DEST=/storage/budejovice1/home/nico/lmi-metacentrum/data/laion2b-100m
+mkdir -p "$DEST"; cd "$DEST"
+exec > >(tee -a "$DEST/download-$PBS_JOBID.log") 2>&1
+echo "START $(date -u +%FT%TZ) host=$(hostname)"
+get() { # url md5
+  local f; f=$(basename "$1")
+  if [[ -f "$f" ]] && echo "$2  $f" | md5sum -c --quiet - 2>/dev/null; then echo "ok (present) $f"; return; fi
+  for i in $(seq 8); do
+    curl -fL --retry 5 --retry-delay 30 -C - -o "$f" "$1" && break || { echo "attempt $i failed for $f"; sleep 60; }
+  done
+  echo "$2  $f" | md5sum -c -
+}
+get "https://sisap-23-challenge.s3.amazonaws.com/SISAP23-Challenge/laion2B-en-clip768v2-n=100M.h5" 9d8ee3347b1edf136b3ef38162ac05c3
+get "http://ingeotec.mx/~sadit/sisap2024-data/public-queries-2024-laion2B-en-clip768v2-n=10k.h5" f8f3e61bd22d7d64234a0f587ead9fcf
+get "http://ingeotec.mx/~sadit/sisap2024-data/gold-standard-dbsize=100M--public-queries-2024-laion2B-en-clip768v2-n=10k.h5" f88c534ee03f1b2d0adbb972c90bb970
+md5sum *.h5 > MD5SUMS
+chmod a-w *.h5 MD5SUMS
+echo "COMPLETE $(date -u +%FT%TZ)"

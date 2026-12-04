@@ -1,0 +1,15 @@
+{
+ "study": "A13 (PREREGISTRATION.md, frozen 2026-12-04): 100M scale",
+ "jobs": [
+  {
+   "job": "26277053.pbs-m1.metacentrum.cz",
+   "kind": "A13.1 download: SISAP 2024 LAION 100M (147 GB, md5 9d8ee334...), 2024 public queries (md5 f8f3e61b...), official 100M gold for them (md5 f88c534e...)",
+   "dest": "$ROOT/data/laion2b-100m",
+   "source": "https://sisap-challenges.github.io/2024/datasets",
+   "walltime": "20:00:00",
+   "authorised": "2026-12-04 ('check quota and download')",
+   "status": "submitted",
+   "quota_check": "2026-12-04: budejovice1 quota 3.22 TB, used 616 GB; files 447k of 1M"
+  }
+ ]
+}
