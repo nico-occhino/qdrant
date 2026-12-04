@@ -1,0 +1,401 @@
+{
+ "what": "A10.2 memory budget, per evaluation job (PREREGISTRATION A10.2, A10.7b); descriptive",
+ "source": "$A10/a10_2/eval-*/{summary,compare}.json, memory-limit.txt, hardware.txt",
+ "builds": [
+  {
+   "arm": "DLI-best",
+   "job": "26257391",
+   "cpu": "AMD EPYC 9555 64-Core Processor"
+  },
+  {
+   "arm": "HNSW",
+   "job": "26257393",
+   "cpu": "AMD EPYC 9555 64-Core Processor"
+  },
+  {
+   "arm": "S-LMI4",
+   "job": "26257394",
+   "cpu": "AMD EPYC 9555 64-Core Processor"
+  }
+ ],
+ "evals": [
+  {
+   "arm": "DLI-best",
+   "f": 0.25,
+   "job": "26258560",
+   "limit_bytes": 741343232,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 614076,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 1120.113618,
+     "p95_ms": 1341.492688,
+     "major_faults": 14709281
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 1114.699723,
+     "p95_ms": 1321.232015,
+     "major_faults": 14702986
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 1120.100902,
+     "p95_ms": 1340.213234,
+     "major_faults": 14702614
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1706389156,
+   "B_bytes": 314380288,
+   "knob": "budget 14,000"
+  },
+  {
+   "arm": "DLI-best",
+   "f": 0.5,
+   "job": "26258559",
+   "limit_bytes": 1168113664,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 954312,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 735.894192,
+     "p95_ms": 939.188925,
+     "major_faults": 9470604
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 731.802061,
+     "p95_ms": 927.480186,
+     "major_faults": 9423682
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 731.075807,
+     "p95_ms": 924.212262,
+     "major_faults": 9422948
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1706389156,
+   "B_bytes": 314380288,
+   "knob": "budget 14,000"
+  },
+  {
+   "arm": "DLI-best",
+   "f": 1.0,
+   "job": "26258558",
+   "limit_bytes": 2021654528,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 1669940,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 5.987987,
+     "p95_ms": 124.584417,
+     "major_faults": 325484
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 5.69897,
+     "p95_ms": 7.217813,
+     "major_faults": 0
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9011,
+     "p50_ms": 5.854795,
+     "p95_ms": 7.057431,
+     "major_faults": 0
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1706389156,
+   "B_bytes": 314380288,
+   "knob": "budget 14,000"
+  },
+  {
+   "arm": "HNSW",
+   "f": 0.25,
+   "job": "26258563",
+   "limit_bytes": 731906048,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 562696,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 9.367312,
+     "p95_ms": 12.776686,
+     "major_faults": 26897
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 9.645711,
+     "p95_ms": 13.059382,
+     "major_faults": 26885
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 9.560593,
+     "p95_ms": 12.775895,
+     "major_faults": 26946
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1667681552,
+   "B_bytes": 314380288,
+   "knob": "ef 45"
+  },
+  {
+   "arm": "HNSW",
+   "f": 0.5,
+   "job": "26258562",
+   "limit_bytes": 1149239296,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 964620,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 8.130512,
+     "p95_ms": 11.371623,
+     "major_faults": 25250
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 8.108329,
+     "p95_ms": 10.651024,
+     "major_faults": 24826
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 7.973475,
+     "p95_ms": 10.682491,
+     "major_faults": 23655
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1667681552,
+   "B_bytes": 314380288,
+   "knob": "ef 45"
+  },
+  {
+   "arm": "HNSW",
+   "f": 1.0,
+   "job": "26258561",
+   "limit_bytes": 1982857216,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 1502440,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 6.105275,
+     "p95_ms": 9.026515,
+     "major_faults": 20875
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 0.688699,
+     "p95_ms": 0.824094,
+     "major_faults": 0
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9210333333333334,
+     "p50_ms": 0.684373,
+     "p95_ms": 0.825476,
+     "major_faults": 0
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1667681552,
+   "B_bytes": 314380288,
+   "knob": "ef 45"
+  },
+  {
+   "arm": "S-LMI4",
+   "f": 0.25,
+   "job": "26260668",
+   "limit_bytes": 724566016,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 724172,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 58.33399,
+     "p95_ms": 78.612949,
+     "major_faults": 2399
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 57.670399,
+     "p95_ms": 77.81821,
+     "major_faults": 2415
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 57.497378,
+     "p95_ms": 77.882187,
+     "major_faults": 2350
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1637205850,
+   "B_bytes": 314380288,
+   "knob": "nprobe 64"
+  },
+  {
+   "arm": "S-LMI4",
+   "f": 0.5,
+   "job": "26260667",
+   "limit_bytes": 1133510656,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 1110596,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 41.339045,
+     "p95_ms": 57.143264,
+     "major_faults": 1937
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 41.902325,
+     "p95_ms": 56.849621,
+     "major_faults": 1280
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 42.355888,
+     "p95_ms": 57.129143,
+     "major_faults": 1431
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1637205850,
+   "B_bytes": 314380288,
+   "knob": "nprobe 64"
+  },
+  {
+   "arm": "S-LMI4",
+   "f": 1.0,
+   "job": "26260666",
+   "limit_bytes": 1952448512,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "peak_rss_kib": 1672964,
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 3.012904,
+     "p95_ms": 27.246879,
+     "major_faults": 6207
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 2.584688,
+     "p95_ms": 3.321369,
+     "major_faults": 0
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9358000000000001,
+     "p50_ms": 2.554543,
+     "p95_ms": 3.282732,
+     "major_faults": 0
+    }
+   ],
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1637205850,
+   "B_bytes": 314380288,
+   "knob": "nprobe 64"
+  }
+ ]
+}
