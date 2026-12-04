@@ -826,7 +826,7 @@
   "staging": "final-benchmark-20261126/a12/in-b0912f021...",
   "inputs": "a12_inputs.json (39 admitted primary runs)",
   "authorised": "2026-12-04 ('go on with the A12 script')",
-  "status": "submitted",
+  "status": "COMPLETE 2026-12-04 (exit 0, tests ok 3): A12.json sha256 cd8db765...4dba, 57 cells (39 admitted runs x panels; W3 seed 20261205 IVF is not among the admitted runs, A7.5), 45 break-even rows; no missing SC or MC; recall at 50K: 45 interpolated, 33 '<= 50K'. Output $ROOT/final-benchmark-20261126/a12/a12-b0912f021e12-26277124*. Numbers held until the independent analyzer agrees (A12.4).",
   "agreement": "two-analyzer rule (A12.4) before any A12 number is reported"
  }
 }
