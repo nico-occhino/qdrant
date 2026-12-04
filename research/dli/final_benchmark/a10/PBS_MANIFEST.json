@@ -390,7 +390,7 @@
     "part-W2.json": "895e8a24afb6d0cc1b3d6ba798263d10c1965aaa23e9a95845e4c435f3668a0a",
     "gates/admission.json": "12b3f69ebdaee6ae4691671207816ce7ffc5107c3d4c46ac21d21867584dc27e"
    },
-   "result_status": "held until the independent analyzer agrees (A9.6d)"
+   "result_status": "released 2026-12-04: two-analyzer agreement (A9.6d) holds against Codex's independent analysis (codex-analyzer/independent-primary-20261203/independent_analysis.json): same 65 comparisons, max relative difference over R and CI bounds 3.7e-14, 55/55 confirmatory decisions identical; correlated cells descriptive in both"
   }
  ],
  "gate_dry_run": {
