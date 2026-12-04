@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-04 (updated ~13:30 UTC)
+# Session handoff, 2026-12-04 (updated ~15:30 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -18,54 +18,57 @@ SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend. If it h
 - `rm -rf` on variable paths is blocked: use `"${S:?}"` or fresh directories.
 
 ## Git
-- Pushed through `3a1cdfaa6` (A10.3 main-run engineering). Only the updates of this file are local commits until the
-  author says "push".
+- Everything is pushed through `4dbe926ca`; only later updates of this file may be local (push only when the
+  author's message says "push").
 
-## Job state (2026-12-04, ~13:30 UTC). All 21 jobs running.
+## Job state (2026-12-04, ~15:30 UTC)
 | Job | What | State |
 |---|---|---|
-| 26269957/59/60 | A11 W2 CLI, QUERIES 0:334 / 334:667 / 667:1000, 18 h | running (replace 26258520, walltime) |
-| 26269961/62/63 | A11 W2 C-CLI, same ranges, 18 h | running (replace 26258521, walltime) |
-| 26270267–71 | A11 W1 CLI, 5 query parts (200 each), 20 h | running |
-| 26270272–76 | A11 W1 C-CLI, 5 query parts, 20 h | running |
-| 26270277–79 | A11 W1 DLI-best, 3 query parts (~333 each), 20 h | running |
-| 26270280 | A11 W1 HNSW, 12 h (QDRANT_MEASURE_SCORING unset, as W2: author decision) | running |
-| 26270001 | A10.3 2-node gate (`place=scatter`; replaces 26249143) | running, in-process reference phase since 12:10 UTC |
-| 26258522 / 26258523 | A11 W2 DLI-best / HNSW | COMPLETE, gates pass. DLI-best's W through the collection equals the primary's per batch. **A11 HNSW work is 0 in every row** (counter not enabled); latency estimands unaffected. |
+| 26278731–42 | A10.3 main runs, DLI-best, S = 1/2/4 × QUERIES 0:250/250:500/500:750/750:1000, 20 h | queued (turin, `place=scatter:excl`, `cl_turin=True`) |
+| 26278743–45 | A10.3 main runs, HNSW, S = 1/2/4, whole query set, 20 h | queued (same placement) |
+| 26269957–63 | A11 W2 CLI / C-CLI, 3 query parts each, 18 h | running since ~12:00 UTC |
+| 26270267–79 | A11 W1 CLI / C-CLI (5 parts each), DLI-best (3 parts), 20 h | running since ~12:00 UTC |
+| 26270280 | A11 W1 HNSW | COMPLETE, gates pass (1.3 h) |
+| 26276908 | A10.3 2-node gate (rerun of 26270001) | **PASSED**: 24,192/24,192 rows equal (work and recall), known answer in both, summed work equal at the exhaustive budget |
+| 26277124 | A12 secondaries / amortized cost / translation | COMPLETE: `$ROOT/final-benchmark-20261126/a12/a12-b0912f021e12-26277124*/A12.json` (sha256 `cd8db765…4dba`), 57 cells, 45 break-even rows. **Numbers held** until Codex's independent check (A12.4) |
+| 26277053 | A13 download | FAILED: the official 100M URL is gone (S3 404; ingeotec.mx not answering) |
 
-## Done 2026-12-04
-- **A10.1 released and confirmed by both analyzers** (3.7e-14, 55/55 decisions; the exploratory Bonferroni field is
-  undefined under A10.6). `RESULTS_A10_FILTERING.md`, `derived/primary_A10_F.json`, journal Part XXII.
-- **A10.2 released** after Codex's cross-check (9/9 rows match). `RESULTS_A10_MEMORY.md`, `derived/a10_2_memory.json`.
-- **A11 analyzer** `a11_analyze.py` (+ tests): merges query-range parts per batch.
-- **A10.3 main-run engineering** (`A10_3_ENGINEERING.md`, "Main runs"): `usage.hardware.vectors_scored` (HNSW work
-  through the API, equal to the primary's guarded count; test `tests::hw_metrics::test_vectors_scored_equals_guarded_segment_search`),
-  driver modes (`--arm hnsw`, `--queries`, `--timed`), `a10_3_run_gates.py`, `a10_3_analyze.py` (Family D, 18),
-  `pbs/a10_3_run.pbs`, `a10_3_synthetic_plan.py`. Local end-to-end tests pass for DLI-best and HNSW on 1 and 2 nodes.
-  Staged on MetaCentrum: `$A10/in-3a1cdfaa6998` (bundle verified) and `$A10/pbs-3a1cdfaa6998/a10_3_run.pbs`.
-- **Codex** was given (by the author) the new task list: Constant-R deviation condition, PostgreSQL Task 4.3 draft for
-  freezing (filtering, memory), and **multi-node PostgreSQL on MetaCentrum** (author decision: required; option 2,
-  research coordinator over one PostgreSQL per node, mirroring Qdrant's Family D; 2-node gate target 18 Dec).
+## Done 2026-12-04 (afternoon)
+- **A10.3:** gate failure 26270001 diagnosed (pbsdsh: `set -u` vs unset LOGNAME killed the node start script; host
+  names captured from pbsdsh output, which never returns to the caller); both job scripts fixed (`7ae1631aa`); rerun
+  passed; 15 main runs submitted (author: "submit after the gate passes, pin one cluster").
+- **A12 frozen** (author, option ii: concurrent service runs recorded as not run, a deviation from §4). Script
+  `a12_secondaries.py` (+ tests), inputs `a12_inputs.json` (39 admitted primary runs), job `pbs/a12.pbs`, run done.
+  Peak RSS per primary job was never recorded (no /usr/bin/time): reported as such.
+- **A13 frozen** (author: memory exception option a, up to 384 GB, A13 only; IVF rebuilt every 5 batches; Family
+  B-100M size 4). A13.6a: the E-1 parity gate is defined on one snapshot (HNSW's graph build is not deterministic:
+  two sequential runs differ in 96/192 rows). **E-1 done:** `eval_map` + `DLI_EVAL_THREADS` (work passes only) and
+  `DLI_EVAL_PARITY=1` (same snapshot evaluated again on one thread, rows must match); local check passes for
+  DLI-best, HNSW, IVF.
+- **Storage:** budejovice1 quota 3.22 TB, 616 GB used. Locally `target/debug` was deleted (author); C: space returns
+  only after compacting WSL's virtual disk (`wsl --shutdown`, then Optimize-VHD or diskpart).
+- **Literature comparison** (field guide `LMI_EVALUATION_FIELD_GUIDE.html` on the author's Windows drive): our
+  protocols match the theses' (batched dynamic, delete ratios, Shift, VIBE OOD, parity); our metric is matched-recall
+  work instead of fixed-budget recall; gaps were the unreported §4 secondaries (now A12), amortized cost (A12.2),
+  and scale (A13). PostgreSQL Task 4.3 is the main Task-4 risk; thesis writing is behind the experiments.
 
 ## Next steps, in order
-1. **A10.3 gate (26270001).** When it ends, read `$A10/gate-a10-3/gate-7cc5c6b9939a-26270001*/gate.json`.
-   **If it passes, submit the main runs (authorised by the author on 2026-12-04: "submit after the gate passes, pin one
-   cluster")**, from `$A10/pbs-3a1cdfaa6998/a10_3_run.pbs` with `IN=$A10/in-3a1cdfaa6998`, all on cluster **turin**,
-   whole nodes, walltime 20:00:00:
-   `qsub -N a10-3-<ARM>-S<S>[-q..] -l select=<S>:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cluster=turin
-    -l place=scatter:excl -l walltime=20:00:00 -v IN=...,ARM=<DLI-best|HNSW>,S=<1|2|4>[,QUERIES=lo:hi] a10_3_run.pbs`
-   - DLI-best, S ∈ {1, 2, 4} × QUERIES ∈ {0:250, 250:500, 500:750, 750:1000} = 12 jobs; HNSW, S ∈ {1, 2, 4}, whole = 3.
-   - Record all 15 in `PBS_MANIFEST.json`. If the gate fails: report it, no main runs; A10.3 falls back to the frozen
-     local-shard design (needs the reference generalised to HNSW with timed passes; not written yet).
-   - **Queue risk:** turin had 1 idle node of 52 at submission planning. If the 4-node jobs have not started after
-     ~3 days, ask the author: keep waiting, or drop `excl` while keeping the cluster pin (a recorded deviation).
-2. **A11 W2 parts, then W1:** check each part's `gates.json` (ledger, completeness for its range, known answer, A8
-   report), write `a11_inputs.json` (one entry per part, with `queries` and `cpu`), run `a11_analyze.py` on
-   MetaCentrum. Report the parts' CPU models. Then Codex's cross-check before reporting.
-3. **A10.3 analysis** when the 15 jobs finish: `a10_3_inputs.json`, `a10_3_analyze.py`, Codex cross-check.
-4. **Codex:** see its task list above; review what it reports (Task 4.3 draft for the author to freeze).
-5. **Open questions (descriptive):** HNSW's unindexed tail on W1 and ~1.8× graph cost with the payload index
-   (A10.1 §3); S-LMI4's peak RSS above its cgroup limit (A10.2 §3).
+1. **A10.3 main runs:** watch the queue. If the S = 4 jobs have not started after ~3 days (by ~2026-12-07), ask the
+   author: keep waiting, or drop `excl` while keeping `cl_turin` (a recorded deviation). When jobs finish: check each
+   `gates.json` (`a10_3_run_gates.py`), then write `a10/a10_3_inputs.json` and run `a10_3_analyze.py` (Family D, 18;
+   S = 8 "not run") on MetaCentrum; Codex cross-check before reporting.
+2. **A11:** when the parts finish, check each `gates.json`, write `a11_inputs.json` (one entry per part with
+   `queries` and `cpu`), run `a11_analyze.py`; report the parts' CPU models; Codex cross-check.
+3. **A12:** send Codex the cross-check request (text in the chat of 2026-12-04; recompute A12.1a/b, SC, MC, AC,
+   QF* from the rows, 1e-9 relative, identical labels). Then write the A12 results document and the translation table.
+4. **A13:** blocked on the data. The author asks the supervisors (Procházka / Slanináková) for the MetaCentrum path of
+   the group's `laion2B-en-clip768v2-n=100M.h5` (Ličko and Plhák used it), plus the 2024 public queries and 100M gold.
+   Then: verify md5 `9d8ee3347b1edf136b3ef38162ac05c3`, build the 100M W1 plan and G1 gold (check batch 20 against the
+   official gold), run the E-1 parity gate on the 1M W1 plan for every A13 arm, the selection pilot, the grid note,
+   ingest windows. Stop rule: not complete by ~2027-01-10 → reported as not completed.
+5. **Codex** (author gave it free rein on 2026-12-04): Constant-R analysis, PostgreSQL Task 4.3 draft (filtering,
+   memory, multi-node on MetaCentrum via a research coordinator), engineering; it may submit small jobs itself.
+6. **Writing:** the results chapters can be drafted from the released documents (primary, A8, A9, A10.1, A10.2).
 
 ## Key files
 - `research/dli/final_benchmark/PREREGISTRATION.md`: A10.1–A10.8, A10.7a/b, A11 (all frozen).
@@ -75,3 +78,5 @@ SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend. If it h
   `a10/a10_3_run_gates.py`, `a10/a10_3_analyze.py`, `a10/pbs/a10_3_run.pbs`, `a10/a10_3_synthetic_plan.py`: A10.3 main runs.
 - `a10/PBS_MANIFEST.json`: every job, its status and the reruns.
 - `research/dli/cli/CLI_STAGE_C.md`: the collection-level CLI.
+- `a12_secondaries.py`, `a12_inputs.json`, `pbs/a12.pbs`: A12. `a13/` (manifest, download job): A13.
+- `PREREGISTRATION.md` §A12, §A13, A13.6a: frozen 2026-12-04.
