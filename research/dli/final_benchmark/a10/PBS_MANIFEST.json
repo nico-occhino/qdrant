@@ -186,7 +186,7 @@
    "staging": "a10-20261202/in-7cc5c6b99396",
    "select": "2 nodes, place=scatter:excl:group=cluster",
    "walltime": "12:00:00",
-   "status": "submitted"
+   "status": "CANCELLED 2026-12-04 (qdel) after ~2 days queued: 'Not Running: No available resources on nodes'; never started"
   },
   {
    "job": "26250829.pbs-m1.metacentrum.cz",
@@ -267,7 +267,7 @@
    "staging": "a10-20261202/in-60b92b43ee0e",
    "walltime": "16:00:00",
    "select": "cl_zenon=False",
-   "status": "submitted"
+   "status": "FAILED: walltime exceeded (Exit -29 at 16:00); 12 of 21 batch directories, eval ~4750 s (CLI) / ~5300 s (C-CLI) per batch; not usable; replaced by the 3 query-range parts submitted 2026-12-04"
   },
   {
    "job": "26258521.pbs-m1.metacentrum.cz",
@@ -276,7 +276,7 @@
    "staging": "a10-20261202/in-60b92b43ee0e",
    "walltime": "16:00:00",
    "select": "cl_zenon=False",
-   "status": "submitted"
+   "status": "FAILED: walltime exceeded (Exit -29 at 16:00); 11 of 21 batch directories, eval ~4750 s (CLI) / ~5300 s (C-CLI) per batch; not usable; replaced by the 3 query-range parts submitted 2026-12-04"
   },
   {
    "job": "26258522.pbs-m1.metacentrum.cz",
@@ -285,7 +285,7 @@
    "staging": "a10-20261202/in-60b92b43ee0e",
    "walltime": "16:00:00",
    "select": "cl_zenon=False",
-   "status": "submitted"
+   "status": "COMPLETE: gates pass (ledger, completeness, known answer 1.0), 21 batches"
   },
   {
    "job": "26258523.pbs-m1.metacentrum.cz",
@@ -391,6 +391,84 @@
     "gates/admission.json": "12b3f69ebdaee6ae4691671207816ce7ffc5107c3d4c46ac21d21867584dc27e"
    },
    "result_status": "released 2026-12-04: two-analyzer agreement (A9.6d) holds against Codex's independent analysis (codex-analyzer/independent-primary-20261203/independent_analysis.json): same 65 comparisons, max relative difference over R and CI bounds 3.7e-14, 55/55 confirmatory decisions identical; correlated cells descriptive in both"
+  },
+  {
+   "job": "26269957.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 CLI (collection path), QUERIES=0:334",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "18:00:00",
+   "select": "cl_zenon=False",
+   "rerun_of": "26258520",
+   "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
+   "status": "submitted"
+  },
+  {
+   "job": "26269959.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 CLI (collection path), QUERIES=334:667",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "18:00:00",
+   "select": "cl_zenon=False",
+   "rerun_of": "26258520",
+   "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
+   "status": "submitted"
+  },
+  {
+   "job": "26269960.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 CLI (collection path), QUERIES=667:1000",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "18:00:00",
+   "select": "cl_zenon=False",
+   "rerun_of": "26258520",
+   "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
+   "status": "submitted"
+  },
+  {
+   "job": "26269961.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 C-CLI (collection path), QUERIES=0:334",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "18:00:00",
+   "select": "cl_zenon=False",
+   "rerun_of": "26258521",
+   "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
+   "status": "submitted"
+  },
+  {
+   "job": "26269962.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 C-CLI (collection path), QUERIES=334:667",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "18:00:00",
+   "select": "cl_zenon=False",
+   "rerun_of": "26258521",
+   "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
+   "status": "submitted"
+  },
+  {
+   "job": "26269963.pbs-m1.metacentrum.cz",
+   "kind": "A11 W2 C-CLI (collection path), QUERIES=667:1000",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "18:00:00",
+   "select": "cl_zenon=False",
+   "rerun_of": "26258521",
+   "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270001.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 2-node feasibility gate (resubmission of 26249143)",
+   "commit": "7cc5c6b99",
+   "staging": "a10-20261202/in-7cc5c6b99396",
+   "select": "2 nodes, place=scatter (qsub -l place=scatter overrides the staged script's excl:group=cluster)",
+   "walltime": "12:00:00",
+   "rerun_of": "26249143",
+   "why": "the frozen gate (PREREGISTRATION A10.3) needs a 2-node job only; its checks (known answer, summed work counter) are hardware-independent; excl:group=cluster kept the job queued ~2 days",
+   "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {

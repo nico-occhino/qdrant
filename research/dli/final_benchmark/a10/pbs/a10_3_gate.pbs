@@ -1,11 +1,11 @@
 #!/bin/bash
 #PBS -N a10-3-gate
 #PBS -l select=2:ncpus=8:mem=96gb:scratch_ssd=50gb:cpu_vendor=amd
-#PBS -l place=scatter:excl:group=cluster
+#PBS -l place=scatter
 #PBS -l walltime=12:00:00
 #PBS -j oe
 #
-# A10.3 feasibility gate (PREREGISTRATION.md A10.3, frozen; due 2026-12-14). Two whole nodes of one cluster.
+# A10.3 feasibility gate (PREREGISTRATION.md A10.3, frozen; due 2026-12-14). Two nodes (scatter; excl and group=cluster dropped 2026-12-04, not required by the frozen gate).
 #  1. Build (or take from the cache) the collection test binary and the research server (`--features dli-research`).
 #  2. In-process reference on the first node: `dli_a10_3_reference`, DLI-best, 2 local shards, the 100K smoke plan
 #     (W1, 1 + 20 batches, published by smoke job 26219235), the validation panel `val`, the full DLI budget grid.
