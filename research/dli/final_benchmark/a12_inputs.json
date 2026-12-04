@@ -1,0 +1,279 @@
+{
+ "a12": "PREREGISTRATION.md A12 (frozen 2026-12-04)",
+ "note": "union of the primary analysis manifests (derived/primary_*_manifest.json), mapped to MetaCentrum",
+ "runs": [
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-DLI-best-26079658.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-E1-26079657.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-HNSW-16-26079661.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-IVF-10000-26079660.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261201-S-LMI-10000-26079659.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-DLI-best-26080115.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-E1-26080114.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-HNSW-16-26080118.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-IVF-10000-26080117.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W1-20261205-S-LMI-10000-26080116.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-DLI-best-26079350.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-E1-26079349.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-HNSW-16-26079353.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-IVF-10000-26079352.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261201-S-LMI-10000-26079351.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-DLI-best-26079427.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-E1-26079426.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-HNSW-16-26079430.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-IVF-10000-26079429.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W2-20261205-S-LMI-10000-26079428.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W1W2_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-DLI-best-26079707.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-E1-26079706.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-HNSW-16-26079710.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-IVF-10000-26079709.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261201-S-LMI-10000-26079708.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-DLI-best-26079663.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-E1-26079662.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-HNSW-16-26079666.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W3-20261205-S-LMI-10000-26079664.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-DLI-best-26088937.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-E1-26088935.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-HNSW-16-26088941.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-IVF-10000-26088940.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W4-20261201-S-LMI-10000-26088938.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3r_W4_manifest.json"
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-DLI-best-26087197.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "E1",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-E1-26087196.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-HNSW-16-26087200.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "IVF",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-IVF-10000-26087199.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  },
+  {
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "S-LMI",
+   "dir": "$ROOT/final-benchmark-20261126/results/fb-primary-W5-20261201-S-LMI-10000-26087198.pbs-m1.metacentrum.cz/run",
+   "source_manifest": "derived/primary_W3W4W5_manifest.json"
+  }
+ ]
+}
