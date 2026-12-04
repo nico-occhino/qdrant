@@ -18,6 +18,9 @@ pub enum HwMetric {
     RemoteIoNonCachedRead = 8,
     /// Research builds (A10.3): vectors scored by the temporal DLI's learned route.
     DliScored = 9,
+    /// Research builds (A10.3): vectors scored by segment search (HNSW graph, plain scans), counted as the
+    /// final benchmark's HNSW harness counts them (`TaskScoringProfileGuard`).
+    VectorsScored = 10,
 }
 
 impl HwMetric {

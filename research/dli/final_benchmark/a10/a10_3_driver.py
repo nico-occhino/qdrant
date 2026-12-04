@@ -22,6 +22,16 @@ PREREGISTRATION.md A10.3, item 4. It mirrors the in-process harness (`dli_phase3
   From the per-shard
   `fallback_reasons` in telemetry.
 Rows go to RUN_DIR/batch_NN/rows.jsonl in the harness's format; RUN_DIR/batches.jsonl logs each batch.
+
+Main runs (A10.3 estimands, added 2026-12-04):
+* `--arm hnsw`: the collection config is the harness's HNSW config (`DLI_A10_3_CONFIG_ONLY`); writes run with Qdrant's
+  optimizers concurrent and the batch settles as `settle_static_optimizers` (every node's collection green on two
+  polls 1 s apart). Knobs are `hnsw_ef`; work is `usage.hardware.vectors_scored` (the HNSW harness's guarded count,
+  summed over shards); a last row per query is Qdrant's exact search (policy `server_hnsw_exact`, budget 0), the
+  known answer. Each node's segment topology is logged per batch.
+* `--queries lo:hi`: only that query range is evaluated (24 h rule); every part replays the full stream.
+* `--timed`: after the work pass, one untimed warm pass and one timed pass (RUN_DIR/batch_NN/timed_rows.jsonl), as A11;
+  the timed answers must equal the work pass's.
 """
 import argparse
 import hashlib
@@ -78,6 +88,32 @@ class Cluster:
             out += find_dli(n, self.collection)
         return out
 
+    def settle_optimizers(self, limit_s=4 * 3600):
+        """`settle_static_optimizers`: every node's view of the collection green on two polls 1 s apart."""
+        started, green = time.monotonic(), 0
+        while True:
+            assert time.monotonic() - started < limit_s, "optimizers did not settle"
+            infos = [call("GET", f"{n}/collections/{self.collection}")["result"] for n in self.nodes]
+            for i in infos:
+                assert not (isinstance(i.get("optimizer_status"), dict) and "error" in i["optimizer_status"]), i
+            green = green + 1 if all(i["status"] == "green" for i in infos) else 0
+            if green >= 2:
+                return time.monotonic() - started
+            time.sleep(1)
+
+    def topology(self):
+        out = {}
+        for n in self.nodes:
+            t = call("GET", f"{n}/telemetry?details_level=4")["result"]   # segments appear at level 4
+            for c in t["collections"].get("collections", []):
+                if c.get("id") == self.collection:
+                    out[n] = [{"shard": sh.get("id"), "segments": [
+                        {k: (seg.get("info") or {}).get(k) for k in
+                         ("segment_type", "num_vectors", "num_points", "num_indexed_vectors", "num_deleted_vectors",
+                          "is_appendable")} for seg in (sh.get("local") or {}).get("segments", [])]}
+                        for sh in c.get("shards", [])]
+        return out
+
     def settle(self, shards, limit_s=4 * 3600):
         started = time.monotonic()
         while True:
@@ -131,13 +167,23 @@ def main(argv=None):
                                         "80000,113000,160000,226000,320000,2000000")
     p.add_argument("--max-batches", type=int, default=10 ** 9)
     p.add_argument("--collection", default="a10d")
+    p.add_argument("--arm", choices=("dli", "hnsw"), default="dli")
+    p.add_argument("--queries", default=None, help="lo:hi, the query range evaluated (default all)")
+    p.add_argument("--timed", action="store_true")
     a = p.parse_args(argv)
+    dli = a.arm == "dli"
+    lo, hi = (int(x) for x in a.queries.split(":")) if a.queries else (0, 10 ** 9)
     a.out.mkdir(parents=True, exist_ok=False)
     plan = json.loads((a.plan / "plan.json").read_text())
     dim = int(plan.get("dim", 768))
     corpus = np.memmap(a.corpus, dtype="<f2", mode="r").reshape(-1, dim)
     config = json.loads(a.config.read_text())
-    buffer_capacity = json.loads(config["dli_experimental"])["buffer_capacity"]
+    if dli:
+        buffer_capacity = json.loads(config["dli_experimental"])["buffer_capacity"]
+    else:
+        assert config.get("dli_experimental") is None, "the HNSW arm's config must not enable the DLI"
+        config = {k: v for k, v in config.items() if k != "dli_experimental"}
+        buffer_capacity = 5_000  # the harness's insert chunk for the static/HNSW systems
     budgets = [int(b) for b in a.budgets.split(",")]
     sets = a.sets.split(",")
     c = Cluster(a.url, a.nodes.split(","), a.collection)
@@ -151,50 +197,85 @@ def main(argv=None):
         d = a.plan / f"batch_{b:02d}"
         started = time.monotonic()
         inserts = np.fromfile(d / "insert.u32", "<u4")
-        for lo in range(0, len(inserts), buffer_capacity):
-            chunk = inserts[lo: lo + buffer_capacity]
+        for c0 in range(0, len(inserts), buffer_capacity):
+            chunk = inserts[c0: c0 + buffer_capacity]
             points = [{"id": int(x), "vector": corpus[int(x) - 1].astype(np.float32).tolist()} for x in chunk]
             call("PUT", f"{c.base}/points?wait=true", {"points": points})
-            c.settle(a.shards)
+            if dli:
+                c.settle(a.shards)
         deletes = np.fromfile(d / "delete.u32", "<u4")
-        for lo in range(0, len(deletes), DELETE_CHUNK):
-            call("POST", f"{c.base}/points/delete?wait=true", {"points": [int(x) for x in deletes[lo: lo + DELETE_CHUNK]]})
-            c.settle(a.shards)
+        for c0 in range(0, len(deletes), DELETE_CHUNK):
+            call("POST", f"{c.base}/points/delete?wait=true", {"points": [int(x) for x in deletes[c0: c0 + DELETE_CHUNK]]})
+            if dli:
+                c.settle(a.shards)
         writes_s = time.monotonic() - started
+        settle_s = 0.0 if dli else c.settle_optimizers()
         live = live_digest(c.live_ids())
         assert live == (meta["live_count"], meta["live_sha256"]), f"batch {b} live set {live}"
-        fallbacks_before = c.fallbacks()
+        fallbacks_before = c.fallbacks() if dli else {}
         out = a.out / f"batch_{b:02d}"
         out.mkdir()
         rows = open(out / "rows.jsonl", "w")
         eval_started = time.monotonic()
+        grid = [(("server" if dli else "server_hnsw"), k, {"dli_budget": k} if dli else {"hnsw_ef": k}) for k in budgets]
+        if not dli:
+            grid.append(("server_hnsw_exact", 0, {"exact": True}))
+        work_key = "dli_scored" if dli else "vectors_scored"
+        recalls = {}
+        loaded = []
         for s in sets:
             e = meta["sets"][s]
             q = np.fromfile(a.plan / e["queries"], "<f4").reshape(-1, dim)
             gold = np.fromfile(a.plan / e["gold"], "<u8").reshape(-1, TOP)
             tie = np.fromfile(a.plan / e["tie"], "<u8")
             off = np.fromfile(a.plan / e["tie_offsets"], "<u8").astype(np.int64)
-            for qi in range(len(q)):
+            loaded.append((s, q, gold, tie, off))
+
+        def search(vec, params):
+            t0 = time.perf_counter_ns()
+            r = call("POST", f"{c.base}/points/search", {"vector": vec, "limit": TOP, "params": params})
+            return r, time.perf_counter_ns() - t0
+
+        for s, q, gold, tie, off in loaded:
+            for qi in range(max(lo, 0), min(hi, len(q))):
                 ties = set(tie[off[qi]: off[qi + 1]].tolist())
-                for budget in budgets:
-                    t0 = time.perf_counter_ns()
-                    r = call("POST", f"{c.base}/points/search",
-                             {"vector": q[qi].tolist(), "limit": TOP, "params": {"dli_budget": budget}})
-                    elapsed = time.perf_counter_ns() - t0
+                for policy, knob, params in grid:
+                    r, elapsed = search(q[qi].tolist(), params)
                     ids = [h["id"] for h in r["result"]]
                     hw = (r.get("usage") or {}).get("hardware") or {}
-                    assert "dli_scored" in hw, "hardware reporting must be enabled (service.hardware_reporting)"
+                    assert work_key in hw, f"{work_key} missing: hardware reporting must be enabled (research build)"
+                    g1 = recall_g1(ids, ties)
+                    recalls[(s, qi, policy, knob)] = g1
                     rows.write(json.dumps({
-                        "set": s, "query": qi, "policy": "server", "budget": budget, "k_eff": TOP,
-                        "recall30": len(set(ids) & set(gold[qi].tolist())), "recall30_g1": recall_g1(ids, ties),
-                        "scored_total": hw["dli_scored"], "elapsed_ns": elapsed}) + "\n")
+                        "set": s, "query": qi, "policy": policy, "budget": knob, "k_eff": TOP,
+                        "recall30": len(set(ids) & set(gold[qi].tolist())), "recall30_g1": g1,
+                        "scored_total": hw[work_key], "elapsed_ns": elapsed}) + "\n")
+        if a.timed:
+            for s, q, gold, tie, off in loaded:          # warm pass, untimed
+                for qi in range(max(lo, 0), min(hi, len(q))):
+                    for policy, knob, params in grid:
+                        search(q[qi].tolist(), params)
+            with open(out / "timed_rows.jsonl", "w") as timed:
+                for s, q, gold, tie, off in loaded:
+                    for qi in range(max(lo, 0), min(hi, len(q))):
+                        ties = set(tie[off[qi]: off[qi + 1]].tolist())
+                        for policy, knob, params in grid:
+                            r, elapsed = search(q[qi].tolist(), params)
+                            g1 = recall_g1([h["id"] for h in r["result"]], ties)
+                            assert g1 == recalls[(s, qi, policy, knob)], ("timed answer differs from the work pass",
+                                                                         b, s, qi, policy, knob)
+                            timed.write(json.dumps({"set": s, "query": qi, "policy": policy, "budget": knob,
+                                                    "elapsed_ns": elapsed, "recall30_g1": g1}) + "\n")
         rows.close()
-        after = c.fallbacks()
-        fallbacks = {k: v - fallbacks_before.get(k, 0) for k, v in after.items() if v > fallbacks_before.get(k, 0)}
-        assert set(fallbacks) <= {"no_learned_member", "no_learned_bucket"}, f"batch {b}: queries left the learned route: {fallbacks}"
+        fallbacks = {}
+        if dli:
+            after = c.fallbacks()
+            fallbacks = {k: v - fallbacks_before.get(k, 0) for k, v in after.items() if v > fallbacks_before.get(k, 0)}
+            assert set(fallbacks) <= {"no_learned_member", "no_learned_bucket"}, f"batch {b}: queries left the learned route: {fallbacks}"
         log.write(json.dumps({"batch": b, "live": live[0], "live_sha256": live[1], "writes_seconds": writes_s,
-                              "eval_seconds": time.monotonic() - eval_started, "fallbacks": fallbacks,
-                              "shards": c.dli()}) + "\n")
+                              "settle_seconds": settle_s, "eval_seconds": time.monotonic() - eval_started,
+                              "fallbacks": fallbacks, "shards": c.dli() if dli else [],
+                              "topology": None if dli else c.topology()}) + "\n")
         log.flush()
         print(json.dumps({"batch": b, "writes_s": round(writes_s, 1)}), flush=True)
 

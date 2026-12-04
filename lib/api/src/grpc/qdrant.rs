@@ -8329,6 +8329,9 @@ pub struct HardwareUsage {
     /// Research builds (A10.3): vectors scored by the temporal DLI's learned route.
     #[prost(uint64, optional, tag = "12")]
     pub dli_scored: ::core::option::Option<u64>,
+    /// Research builds (A10.3): vectors scored by segment search (HNSW graph and plain scans).
+    #[prost(uint64, optional, tag = "13")]
+    pub vectors_scored: ::core::option::Option<u64>,
 }
 #[allow(clippy::all)]
 #[derive(serde::Serialize)]

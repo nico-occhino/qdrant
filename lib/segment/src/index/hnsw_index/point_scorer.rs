@@ -29,6 +29,16 @@ impl TaskScoringProfileGuard {
     }
 }
 
+impl TaskScoringProfileGuard {
+    /// `begin`, unless a profile is already active on this thread (then the outer one keeps counting).
+    pub fn try_begin() -> Option<Self> {
+        if TASK_SCORING_PROFILE_ACTIVE.with(std::cell::Cell::get) {
+            return None;
+        }
+        Some(Self::begin())
+    }
+}
+
 impl Drop for TaskScoringProfileGuard {
     fn drop(&mut self) {
         TASK_SCORING_PROFILE_ACTIVE.with(|active| active.set(false));

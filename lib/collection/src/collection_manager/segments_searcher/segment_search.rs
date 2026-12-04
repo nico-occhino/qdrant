@@ -25,6 +25,19 @@ pub(super) fn run_segment_search_profiled(
     profile: Option<&NativeExactSearchProfile>,
 ) -> CollectionResult<(Vec<Vec<ScoredPoint>>, Vec<bool>)> {
     let Some(profile) = profile else {
+        // A10.3: research builds report every request's segment-search work in `usage.hardware.vectors_scored`,
+        // counted with the guard the final benchmark's HNSW harness used (graph traversal, entry points, plain
+        // scans; index builds excluded).
+        #[cfg(feature = "dli-research")]
+        if let Some(_guard) = segment::index::hnsw_index::point_scorer::TaskScoringProfileGuard::try_begin() {
+            let result = search_in_segment(segment, request, use_sampling, segment_query_context, timeout);
+            let scored = segment::index::hnsw_index::point_scorer::scoring_task_success_snapshot();
+            // This blocking thread is not in the request's scope: enter its handoff, as the DLI path does.
+            segment_query_context
+                .handoff()
+                .enter(|| common::ambient::hw::HwMetric::VectorsScored.bump(scored as usize));
+            return result;
+        }
         return search_in_segment(
             segment,
             request,

@@ -3623,6 +3623,7 @@ impl From<HardwareData> for HardwareUsage {
             updated_bytes: None,
             updated_indexed_bytes: None,
             dli_scored: m(HwMetric::DliScored),
+            vectors_scored: m(HwMetric::VectorsScored),
         }
     }
 }
@@ -3642,6 +3643,7 @@ impl From<HardwareUsage> for HardwareData {
             updated_bytes: _,
             updated_indexed_bytes: _,
             dli_scored,
+            vectors_scored,
         } = value;
 
         let m = |value: Option<u64>| value.unwrap_or_default() as usize;
@@ -3657,6 +3659,7 @@ impl From<HardwareUsage> for HardwareData {
             HwMetric::RemoteIoCachedRead => m(remote_io_cached_read),
             HwMetric::RemoteIoNonCachedRead => m(remote_io_non_cached_read),
             HwMetric::DliScored => m(dli_scored),
+            HwMetric::VectorsScored => m(vectors_scored),
         })
     }
 }

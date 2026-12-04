@@ -1707,4 +1707,6 @@ message HardwareUsage {
   optional uint64 updated_indexed_bytes = 11;
   // Research builds (A10.3): vectors scored by the temporal DLI's learned route.
   optional uint64 dli_scored = 12;
+  // Research builds (A10.3): vectors scored by segment search (HNSW graph and plain scans).
+  optional uint64 vectors_scored = 13;
 }

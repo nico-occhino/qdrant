@@ -899,6 +899,7 @@ impl TableOfContent {
                     updated_bytes: None,
                     updated_indexed_bytes: None,
                     dli_scored: m(HwMetric::DliScored),
+                    vectors_scored: m(HwMetric::VectorsScored),
                 };
                 (key, hw_usage)
             })

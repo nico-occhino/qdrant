@@ -3626,16 +3626,23 @@ async fn dli_a10_3_reference() {
     let dim = plan["dim"].as_u64().map_or(DIMENSIONS, |d| d as usize);
     super::dli_selection_frontier::set_geometry(dim, Distance::Cosine);
     let (mut config, static_system, _, arm_label, buffer_capacity, _, _) = p3_setup();
-    assert!(!static_system, "the A10.3 reference runs the DLI system");
+    // A10.3 main runs: `DLI_A10_3_CONFIG_ONLY=1` writes the arm's collection config (DLI-best, or HNSW with
+    // DLI_P3_SYSTEM=hnsw) for the server driver and stops, so the server collection is configured exactly as the
+    // harness's.
+    let config_only = std::env::var("DLI_A10_3_CONFIG_ONLY").as_deref() == Ok("1");
+    assert!(!static_system || config_only, "the A10.3 reference runs the DLI system");
     config.params.shard_number = NonZeroU32::new(shards).unwrap();
     let dump = serde_json::json!({
         "vectors": config.params.vectors,
         "hnsw_config": config.hnsw_config,
         "optimizers_config": config.optimizer_config,
         "wal_config": config.wal_config,
-        "dli_experimental": serde_json::to_string(config.dli_experimental.as_ref().unwrap()).unwrap(),
+        "dli_experimental": config.dli_experimental.as_ref().map(|c| serde_json::to_string(c).unwrap()),
     });
     std::fs::write(output.join("collection_config.json"), serde_json::to_vec_pretty(&dump).unwrap()).unwrap();
+    if config_only {
+        return;
+    }
     let budgets: Vec<usize> = env_list("DLI_FRONTIER_BUDGETS").expect("DLI_FRONTIER_BUDGETS").iter()
         .map(|s| s.parse().unwrap()).collect();
     let sets = env_list("DLI_P3_SETS").unwrap_or_else(|| vec!["val".into()]);

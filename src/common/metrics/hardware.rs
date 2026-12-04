@@ -42,6 +42,7 @@ impl MetricsProvider for HardwareTelemetry {
             updated_bytes: _,
             updated_indexed_bytes: _,
             dli_scored: _, // research builds only (A10.3); not exported as a metric
+            vectors_scored: _, // research builds only (A10.3); not exported as a metric
         } = HardwareUsage::default();
 
         metrics.push_metric(metric_family(

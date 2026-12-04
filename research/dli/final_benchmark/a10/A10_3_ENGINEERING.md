@@ -71,3 +71,43 @@ plan, and at the exhaustive budget (a) G1 known answer 1.0 equal to the in-proce
   queries sent to peer 1, which forwards to peer 2 over internal gRPC): `a10_3_driver.py` rows equal the in-process
   reference on all 240 rows, work (`usage.hardware.dli_scored`) and recall alike.
 - **Suite.** The collection DLI/LMI/hardware tests pass (61).
+
+## Main runs (started 2026-12-04, author: "start the A10.3 scripts")
+
+The gate job (26249143, resubmitted as 26270001 with `place=scatter`) checks the 100K smoke plan only. The frozen
+estimands (Family D, 18) need the primary W1 plan, the test panel, both arms and S ∈ {1, 2, 4}. What was added:
+
+| Piece | Where | State |
+|---|---|---|
+| HNSW work through the API: `HwMetric::VectorsScored` → `usage.hardware.vectors_scored` (gRPC `HardwareUsage` field 13), summed over shards like `dli_scored` | `segment_search.rs` (research builds), api, storage | done |
+| Its definition equals the final benchmark's HNSW work: the per-segment `TaskScoringProfileGuard` count (graph traversal, entry points, plain scans; builds excluded) | `tests::hw_metrics::test_vectors_scored_equals_guarded_segment_search` | test passes (ef 30 and 100 with graph search forced, exact search; indexed segment plus unindexed tail) |
+| The arm's server config from the harness itself (`DLI_A10_3_CONFIG_ONLY=1`, DLI-best or HNSW) | `dli_a10_3_reference` | done |
+| Driver: `--arm hnsw` (optimizers concurrent, batch settles as `settle_static_optimizers` on every node; exact-search known-answer row; segment topology per batch), `--queries lo:hi`, `--timed` (warm + timed pass, answers asserted equal) | `a10_3_driver.py` | done |
+| Gates: ledger, completeness, known answer, work recorded (no zero-work row), DLI route | `a10_3_run_gates.py` (+ tests) | done |
+| Family D analysis (18; S = 8 reported as not run; query parts merged) | `a10_3_analyze.py` (+ tests) | done |
+| Job | `pbs/a10_3_run.pbs` (S whole nodes, one CPU model checked across the job's nodes) | written |
+| Synthetic plan for local pipeline tests | `a10_3_synthetic_plan.py` | done |
+
+- **Why a new counter.** A11 found that its HNSW work field was zero: the process-wide `SCORING_SUCCESSES` counter
+  counts only plain scans and only with `QDRANT_MEASURE_SCORING`; HNSW graph search records only the task-local
+  guard. A request-scoped metric filled from that guard is what the primary's HNSW harness measured, and Qdrant sums
+  it over local and remote shards.
+- **One CPU model per job** is checked at start (the job stops otherwise). Across jobs (S = 1 against S = 4) the
+  node type can differ unless the placement pins one cluster; that is an author decision (queue time against a
+  latency confound), recorded with the submissions.
+
+### Local end-to-end test of the main-run pipeline (2026-12-04)
+
+Synthetic plan (`a10_3_synthetic_plan.py`: 12,000 random 768-d rows, 3 batches, 16 test queries), the research
+server built from this tree, the harness's own arm config, the driver with `--timed`, then `a10_3_run_gates.py`:
+
+| Arm | Nodes | Gates | Notes |
+|---|---|---|---|
+| HNSW | 1 | pass | graph used: ef 30/64/128 score 1,180/2,136/3,578 of 11,410 live; exact search scores 11,410; topology logged (plain tail + indexed segment) |
+| HNSW | 2 | pass | exact search = 5,368 + 6,042 = 11,410 (summed over both shards); ef rows also 11,410: each ~5,700-point synthetic shard is below Qdrant's full-scan threshold, so Qdrant scans it (cannot occur at 1M: the smallest shard is ~25,000 points, W1 batch 0 at S = 4) |
+| DLI-best | 1 | pass | no fallback outside `no_learned_member`/`no_learned_bucket` |
+| DLI-best | 2 | pass | work summed over both shards; both shards publish |
+
+Pipeline checks only; no measurement uses these numbers. Each shard runs Qdrant's own optimizer thresholds, so the
+per-shard unindexed tail (A10.1 §3) can differ with S; it is logged per batch (`topology`) and reported with the
+results.

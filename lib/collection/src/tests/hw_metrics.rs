@@ -168,3 +168,120 @@ fn make_random_points_upsert_op(len: usize, dim: usize) -> CollectionUpdateOpera
 fn rand_vector(size: usize, rand: &mut impl Rng) -> Vec<f32> {
     (0..size).map(|_| rand.next_u32() as f32).collect()
 }
+
+/// A10.3: `usage.hardware.vectors_scored` (research builds) equals the final benchmark's HNSW work measure, the
+/// per-segment `TaskScoringProfileGuard` count of a top-30 search (graph traversal, entry points, plain scans), on a
+/// shard with an indexed segment and an unindexed tail, for several `ef` and for exact search.
+#[cfg(feature = "dli-research")]
+#[tokio::test(flavor = "multi_thread")]
+async fn test_vectors_scored_equals_guarded_segment_search() {
+    use segment::data_types::query_context::QueryContext;
+    use segment::data_types::vectors::{DEFAULT_VECTOR_NAME, QueryVector};
+    use segment::index::hnsw_index::point_scorer::{TaskScoringProfileGuard, scoring_task_success_snapshot};
+    use segment::types::{SearchParams, WithPayload, WithVector};
+
+    use crate::operations::types::ShardStatus;
+
+    const DIM: usize = 32;
+    let collection_dir = Builder::new().prefix("vectors_scored").tempdir().unwrap();
+    let mut config = create_collection_config_with_dim(DIM);
+    config.optimizer_config.indexing_threshold = Some(100);
+    // Below Qdrant's default full-scan threshold the indexed segment would be scanned, not graph-searched.
+    config.hnsw_config.full_scan_threshold = 1;
+    let runtime = AdaptiveSearchHandle::current_for_tests();
+    let schema_dir = Builder::new().prefix("qdrant-test").tempdir().unwrap();
+    let schema = Arc::new(SaveOnDisk::load_or_init_default(schema_dir.path().join("payload-schema.json")).unwrap());
+    let shard = LocalShard::build(
+        0,
+        "test".to_string(),
+        collection_dir.path(),
+        Arc::new(RwLock::new(config.clone())),
+        Arc::new(Default::default()),
+        schema,
+        Handle::current(),
+        runtime.clone(),
+        ResourceBudget::default(),
+        config.optimizer_config.clone(),
+    )
+    .await
+    .unwrap();
+    let wait_green = || async {
+        let started = std::time::Instant::now();
+        loop {
+            let (status, _) = shard.local_shard_status().await;
+            let proxy = shard.segments().read().iter().any(|(_, s)| !s.is_original());
+            if status == ShardStatus::Green && !proxy {
+                return;
+            }
+            assert!(started.elapsed() < Duration::from_secs(120), "optimization did not finish");
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+    };
+    shard.update(make_random_points_upsert_op(5_000, DIM).into(), WaitUntil::Visible, None)
+        .measured(AmbientContext::new()).await.unwrap();
+    wait_green().await;
+    // An unindexed tail: a few points below the indexing threshold stay in the appendable plain segment.
+    let mut rand = SmallRng::seed_from_u64(7);
+    let tail: Vec<PointStructPersisted> = (0..40u64)
+        .map(|i| PointStructPersisted {
+            id: segment::types::ExtendedPointId::NumId(100_000 + i),
+            vector: VectorStructInternal::from(rand_vector(DIM, &mut rand)).into(),
+            payload: None,
+        })
+        .collect();
+    let op = CollectionUpdateOperations::PointOperation(PointOperations::UpsertPoints(PointInsertOperationsInternal::from(tail)));
+    shard.update(op.into(), WaitUntil::Visible, None).measured(AmbientContext::new()).await.unwrap();
+    wait_green().await;
+    let kinds: Vec<bool> = shard.segments().read().iter().map(|(_, s)| s.get().read().is_appendable()).collect();
+    assert!(kinds.contains(&false), "expected an indexed segment");
+
+    for q in 0..5 {
+        let query = rand_vector(DIM, &mut rand);
+        for (ef, exact) in [(30, false), (100, false), (0, true)] {
+            let params = SearchParams { hnsw_ef: (!exact).then_some(ef), exact, ..Default::default() };
+            let req = Arc::new(CoreSearchRequestBatch {
+                searches: vec![CoreSearchRequest {
+                    query: QueryEnum::Nearest(NamedQuery { using: None, query: VectorInternal::from(query.clone()) }),
+                    filter: None,
+                    params: Some(params.clone()),
+                    limit: 30,
+                    offset: 0,
+                    with_payload: None,
+                    with_vector: None,
+                    score_threshold: None,
+                }],
+            });
+            let ctx = AmbientContext::new();
+            shard.do_search(req, &runtime, Duration::from_secs(60)).measured(ctx.clone()).await.unwrap();
+            let reported = ctx.hw_data()[HwMetric::VectorsScored];
+
+            let original = QueryVector::Nearest(VectorInternal::from(query.clone()));
+            let query_context = QueryContext::default();
+            let mut expected = 0usize;
+            for (_, segment) in shard.segments().read().iter() {
+                let guard = TaskScoringProfileGuard::begin();
+                segment
+                    .get()
+                    .read()
+                    .search_batch(
+                        DEFAULT_VECTOR_NAME,
+                        &[&original],
+                        &WithPayload::from(false),
+                        &WithVector::Bool(false),
+                        None,
+                        30,
+                        Some(&params),
+                        &query_context.get_segment_query_context(),
+                    )
+                    .unwrap();
+                expected += scoring_task_success_snapshot() as usize;
+                drop(guard);
+            }
+            assert!(expected > 0, "query {q} ef {ef}: nothing scored");
+            if !exact {
+                assert!(expected < 5_040, "query {q} ef {ef}: the graph was not used ({expected} scored)");
+            }
+            assert_eq!(reported, expected, "query {q} ef {ef} exact {exact}");
+        }
+    }
+}
