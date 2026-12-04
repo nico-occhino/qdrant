@@ -471,6 +471,161 @@
    "why": "the frozen gate (PREREGISTRATION A10.3) needs a 2-node job only; its checks (known answer, summed work counter) are hardware-independent; excl:group=cluster kept the job queued ~2 days",
    "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
    "status": "submitted"
+  },
+  {
+   "job": "26270267.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 CLI (collection path), QUERIES=0:200",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270268.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 CLI (collection path), QUERIES=200:400",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270269.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 CLI (collection path), QUERIES=400:600",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270270.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 CLI (collection path), QUERIES=600:800",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270271.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 CLI (collection path), QUERIES=800:1000",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270272.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 C-CLI (collection path), QUERIES=0:200",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270273.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 C-CLI (collection path), QUERIES=200:400",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270274.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 C-CLI (collection path), QUERIES=400:600",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270275.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 C-CLI (collection path), QUERIES=600:800",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270276.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 C-CLI (collection path), QUERIES=800:1000",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270277.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 DLI-best (collection path), QUERIES=0:334",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270278.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 DLI-best (collection path), QUERIES=334:667",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270279.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 DLI-best (collection path), QUERIES=667:1000",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "20:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
+  },
+  {
+   "job": "26270280.pbs-m1.metacentrum.cz",
+   "kind": "A11 W1 HNSW (collection path)",
+   "commit": "60b92b43e",
+   "staging": "a10-20261202/in-60b92b43ee0e",
+   "walltime": "12:00:00",
+   "select": "cl_zenon=False",
+   "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
+   "note": "QDRANT_MEASURE_SCORING left unset, as in W2 (author, 2026-12-04): HNSW work not measured in A11",
+   "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
