@@ -403,7 +403,7 @@
    "select": "cl_zenon=False",
    "rerun_of": "26258520",
    "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T10:51Z – 2026-12-04T20:23Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26269959.pbs-m1.metacentrum.cz",
@@ -414,7 +414,7 @@
    "select": "cl_zenon=False",
    "rerun_of": "26258520",
    "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T10:53Z – 2026-12-04T19:45Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26269960.pbs-m1.metacentrum.cz",
@@ -425,7 +425,7 @@
    "select": "cl_zenon=False",
    "rerun_of": "26258520",
    "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T10:59Z – 2026-12-04T21:16Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26269961.pbs-m1.metacentrum.cz",
@@ -436,7 +436,7 @@
    "select": "cl_zenon=False",
    "rerun_of": "26258521",
    "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T10:59Z – 2026-12-04T21:30Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26269962.pbs-m1.metacentrum.cz",
@@ -447,7 +447,7 @@
    "select": "cl_zenon=False",
    "rerun_of": "26258521",
    "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T10:59Z – 2026-12-04T20:56Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26269963.pbs-m1.metacentrum.cz",
@@ -458,7 +458,7 @@
    "select": "cl_zenon=False",
    "rerun_of": "26258521",
    "authorised": "2026-12-04 ('go ahead with steps 1,2,3,4 and 5')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T10:59Z – 2026-12-04T21:13Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270001.pbs-m1.metacentrum.cz",
@@ -481,7 +481,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-04T23:37Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270268.pbs-m1.metacentrum.cz",
@@ -492,7 +492,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-05T00:22Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270269.pbs-m1.metacentrum.cz",
@@ -503,7 +503,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-04T23:43Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270270.pbs-m1.metacentrum.cz",
@@ -514,7 +514,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-04T23:44Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270271.pbs-m1.metacentrum.cz",
@@ -525,7 +525,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-04T23:29Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270272.pbs-m1.metacentrum.cz",
@@ -536,7 +536,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-05T00:49Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270273.pbs-m1.metacentrum.cz",
@@ -547,7 +547,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-05T00:49Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270274.pbs-m1.metacentrum.cz",
@@ -558,7 +558,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-04T21:27Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270275.pbs-m1.metacentrum.cz",
@@ -569,7 +569,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-04T21:47Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270276.pbs-m1.metacentrum.cz",
@@ -580,7 +580,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-04T21:38Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270277.pbs-m1.metacentrum.cz",
@@ -591,7 +591,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-05T00:40Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270278.pbs-m1.metacentrum.cz",
@@ -602,7 +602,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-05T03:48Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270279.pbs-m1.metacentrum.cz",
@@ -613,7 +613,7 @@
    "select": "cl_zenon=False",
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-05T00:39Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26270280.pbs-m1.metacentrum.cz",
@@ -625,7 +625,7 @@
    "sizing": "W1 ~2.0x W2 by the cost model sum_t sum_b min(budget, live_t), calibrated on the W2 per-batch eval times",
    "note": "QDRANT_MEASURE_SCORING left unset, as in W2 (author, 2026-12-04): HNSW work not measured in A11",
    "authorised": "2026-12-04 ('yes submit the W1 jobs, leave the counter unset')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-04T11:11Z – 2026-12-04T12:29Z UTC): COMPLETE.json, gates pass; re-gated in analysis job 26295335 (admitted)"
   },
   {
    "job": "26276908.pbs-m1.metacentrum.cz",
@@ -826,7 +826,8 @@
    "resources": "4 CPUs, 64 GB, 12 h",
    "output": "$ROOT/a10-20261202/analysis/a11-0c625c7aeb36-26295335.pbs-m1.metacentrum.cz",
    "authorised": "2026-12-05 ('submit the A11 analysis')",
-   "status": "COMPLETE (4 min, 2026-12-05 10:52 UTC): admission re-gated 22/22 runs (0 failed); A11.json and admission checksums OK; 10 comparisons, every one 20/20 eligible batches attained, 0 resamples not reached, no null field. HNSW mean_W = 0 (work counter not enabled on the HNSW collection path, recorded earlier; latency unaffected). Held until the independent cross-check agrees (A9.6d)."
+   "status": "COMPLETE (4 min, 2026-12-05 10:52 UTC): admission re-gated 22/22 runs (0 failed); A11.json and admission checksums OK; 10 comparisons, every one 20/20 eligible batches attained, 0 resamples not reached, no null field. HNSW mean_W = 0 (work counter not enabled on the HNSW collection path, recorded earlier; latency unaffected). Held until the independent cross-check agrees (A9.6d).",
+   "cross_check": "AGREE 2026-12-05 (A9.6d): PostgreSQL-side independent jobs 26296303 (values) and 26296437 (acceptance); 66 values within 2.1e-14 relative, 400 per-batch medians equal; PostgreSQL repo d62ea28, docs/research/A11_INDEPENDENT_REVIEW_2026-12-05.md. Released as RESULTS_A11_LATENCY.md"
   },
   {
    "job": "26295505.pbs-m1.metacentrum.cz",

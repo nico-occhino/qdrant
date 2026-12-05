@@ -47,6 +47,8 @@ their tracks:
 13h. [Part XIX: comparison with the prior FI MU theses](#part-xix-comparison-with-the-prior-fi-mu-theses-29-november--1-december)
 13i. [Part XX: Task 4.3, filtering, memory and distribution (A10)](#part-xx-task-43-filtering-memory-and-distribution-a10-23-december)
 13j. [Part XXI: the PostgreSQL track since 22 November](#part-xxi-the-postgresql-track-since-22-november-codex)
+13k. [Part XXII: A10.1 results, and the A11 and A10.3 jobs](#part-xxii-a101-results-and-the-a11-and-a103-jobs-34-december)
+13l. [Part XXIII: A11 results, A10.3 on shared nodes, A12, A13 and C1](#part-xxiii-a11-results-a103-on-shared-nodes-a12-a13-and-c1-45-december)
 14. [Cross-cutting lessons](#14-cross-cutting-lessons)
 15. [Register of negative results and dead ends](#15-register-of-negative-results-and-dead-ends)
 16. [Documentation audit: sources, gaps and inconsistencies](#16-documentation-audit)
@@ -74,7 +76,7 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
   single static LMI over the same data. The extra work is caused by the unpartitioned insertion buffer and the
   allocation policy, not by the independent level models.
 
-**Update, as of 3 December 2026** (Parts XIV–XXI).
+**Update, as of 5 December 2026** (Parts XIV–XXIII).
 - **DLI-best,** Sommerová's DLI plus vacuum, consolidation and proportional allocation, needs 7–35% less work than her
   E1 in the preregistered primary (11 of 12 decisions supported, replicated on W2 and W3), but on other datasets only
   in 6 of 14 cells (A9).
@@ -83,8 +85,12 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
   cheaper than rebuilding and an index of 5–8 B per point (HNSW about 140 B).
 - **The CLI arms** beat both DLI variants everywhere and still need more work than the rebuilt static baselines; a
   centroid-routed CLI beats the MLP-routed one in every cell.
-- **Task 4.3 (A10):** filtered-search jobs are nearly complete; a real multi-node Qdrant cluster with the DLI on every
-  shard passes its local tests; the memory-budget study has not started.
+- **On Qdrant's production search path (A11)** HNSW is 12–46× faster than every learned arm (about 0.65 ms per
+  query). Less work does not mean less time: CLI scores fewer vectors than DLI-best and is slower; the centroid-routed
+  C-CLI is the fastest learned arm.
+- **Task 4.3 (A10):** filtering (A10.1) and memory (A10.2) are complete and cross-checked. Under a memory cap DLI-best
+  collapses (125–191× its in-memory latency) while HNSW degrades 12–14×. The multi-node runs (A10.3) are running on a
+  real Qdrant cluster with the DLI on every shard.
 
 **Timeline.**
 
@@ -108,7 +114,9 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 23–26 Nov | DLI-best | Policy replay, allocation tie-break, integration pilot, static-vs-DLI pilots | DLI-best fixed; G1 gold |
 | 26 Nov – 1 Dec | Final benchmark | Preregistered primary, 5 workloads, 2 seeds, 5 arms + CLI (A8) | DLI-best beats E1; loses to static, IVF, HNSW at matched recall |
 | 29 Nov – 2 Dec | A9 | Seven more datasets, two-analyzer agreement | DLI-best > E1 in 6 of 14 cells |
-| 2–3 Dec | A10 (Task 4.3) | Filtered search (13 jobs), multi-node engineering | In progress |
+| 2–5 Dec | A10 (Task 4.3) | Filtered search (14 jobs), memory budget (9 capped jobs), multi-node gate and runs | A10.1, A10.2 done; A10.3 running |
+| 3–5 Dec | A11 | Every arm timed through `Collection::search` (22 jobs), two-analyzer agreement | HNSW 12–46× faster than every learned arm |
+| 4–5 Dec | A12, A13, C1 | Secondaries computed (held); 100M study frozen (data missing); exact 0.90 rule | One boundary cell; no decision changed |
 
 ---
 
@@ -1249,6 +1257,96 @@ PostgreSQL repository is the record.*
 
 ---
 
+## Part XXIII: A11 results, A10.3 on shared nodes, A12, A13 and C1 (4–5 December)
+
+*Sources: `RESULTS_A11_LATENCY.md`, `RESULTS_A10_MEMORY.md`, `C1_CENSUS_CHECK.md`, `PREREGISTRATION.md` §A10.3a, §A12,
+§A13, A13.6a, C1; `a10/PBS_MANIFEST.json`, `a13/PBS_MANIFEST.json`; PostgreSQL repo `docs/research/`.*
+
+### A10.2 memory budget (complete 4 December)
+- The descriptive summary is `RESULTS_A10_MEMORY.md`, cross-checked by Codex (A10.4: all 9 rows match).
+- With the index in memory, the warm p50 latency is 0.68 ms for HNSW, 2.55 ms for S-LMI4 and 5.85 ms for DLI-best.
+- Below the footprint, DLI-best collapses to 731 ms (f = 0.5) and 1,120 ms (f = 0.25), with about one page fault
+  per scored vector. HNSW rises to 8–10 ms. S-LMI4 rises to 42–57 ms: its buckets are read as contiguous runs.
+- Answers never change under the cap (3,000 of 3,000 query-passes equal in every job).
+
+### A11 production-path latency (runs 3–5 December, released 5 December)
+- **Runs:** 22 jobs, every one complete with its gates passing (the last ended 2026-12-05 03:47 UTC). The two W2
+  walltime failures were replaced by query-range parts; W1 was split from the start.
+- **Analysis:** job 26295335 re-gated all 22 runs (22 of 22) and computed the 10 comparisons; every comparison
+  attains all 20 batches.
+- **Agreement:** Codex's independent analyzer agrees on all 66 values (2.1e-14 relative) and all 400 per-batch medians.
+  Its first completed attempt disagreed. It had taken HNSW's exact-search audit row as a knob, and grid-point work
+  as W@0.90. Codex fixed both from frozen clauses, not from our output, and recorded the attempt.
+- **Results:**
+  - HNSW is 12–46× faster than every learned arm (about 0.65 ms).
+  - CLI scores 28% (W1) and 22% (W2) fewer vectors than DLI-best but is 15% and 63% slower.
+  - C-CLI is the fastest learned arm (0.33–0.55× CLI; 0.38× DLI-best on W1, 0.90× on W2).
+- **Finding (descriptive, open):** DLI-best's latency swings between batches (W1 10.6–41.8 ms; W2 alternating about
+  6 and 11 ms), and A11's W1 batch 20 (32.8 ms) is far above A10.2's settled snapshot (5.85 ms). Its production latency
+  depends on the collection's state at query time. The cause is not established.
+- **Gap:** the registered Stage B equality share for CLI and C-CLI was not computed (the analysis job did not pass
+  `--a8`).
+- **Caveat:** five CPU models across arms and parts; the CIs cover query sampling only.
+
+### A10.3 multi-node: the gate passes, the runs start on shared nodes
+- **Gate (4 Dec):**
+  - 26270001 failed. The node start script ran under `pbsdsh` with `set -u`, and the site's module scripts read
+    `LOGNAME`, which `pbsdsh` does not set. Also, host names were being read from `pbsdsh`'s output, which never
+    comes back to the caller. Both were fixed (`7ae1631aa`).
+  - The rerun 26276908 passed: 24,192 of 24,192 rows equal to the in-process reference (work and recall), the known
+    answer in both, and the summed work equal at the exhaustive budget.
+- **Main runs:**
+  - The 15 runs were submitted on 4 Dec as whole turin nodes (`place=scatter:excl`). They stayed queued for about
+    19 h with none of the 52 turin nodes idle.
+  - On 5 Dec the author dropped `excl` (A10.3a, recorded before any A10.3 data; work at W@0.90 is unaffected, latency
+    ratios carry a co-location caveat). Each job now has its own server ports. The 15 runs were resubmitted
+    (26295505–19).
+  - Six started within an hour.
+- **A failure that shared nodes exposed:** 26295510 failed at cluster start, before any query.
+  - The script handed every node the head node's scratch path. turin nodes keep scratch at either `/scratch.ssd` or
+    `/scratch/local.ssd`, so the sister node could not create its directory.
+  - 26295511 hit the same pair of nodes and was cancelled.
+  - Each node now finds its own scratch directory (`fe1c14a24`). The 9 multi-node runs that did not have the fix
+    were resubmitted (26296291–99).
+- **Lesson:** whole-node requests had hidden a host-layout assumption; any relaxation of placement needs the
+  start script checked against heterogeneous nodes.
+
+### A12 secondaries (computed 4 December, held)
+- Frozen 4 Dec. Concurrent service runs are recorded as not run (the author's option ii, a deviation from §4). Peak
+  RSS per primary job was never recorded and is reported as such.
+- Job 26277124 computed 57 cells and 45 break-even rows. The numbers stay held until Codex's cross-check (A12.4).
+
+### A13 scale (frozen 4 December; blocked on data)
+- Frozen 4 Dec: 100M LAION, memory up to 384 GB for A13 only, IVF rebuilt every 5 batches.
+- The download job 26277053 failed: the official 100M URL returns 404. The author asked the supervisors for the group's
+  copy on MetaCentrum.
+- **Engineering done:** the plan and gold built by streaming, resumable ingest, and window jobs of at most 24 h each.
+- **The E-1 parity gate (A13.6a):** multi-threaded evaluation must give the same rows as single-threaded on one
+  snapshot.
+  - HNSW and IVF5 passed at once. DLI-best and E1 failed (exit 101).
+  - The cause was the iteration order of a `HashMap` in the selection-frontier code. Replaced with an ordered
+    `BTreeMap` (`328d9ef72`).
+  - The reruns 26282698/99 passed, 19,000 rows each. A13.6a passes for all four arms.
+
+### C1: the 0.90 comparison made exact (4–5 December)
+- **Correction (4 Dec, author's option 1, after all results so far):** the float test of mean recall against 0.90
+  became the exact integer rule S·10 ≥ 9·k·n. Every affected analysis was re-run (26281195) and diffed per key.
+- **Census (Codex, 26281765, 5,779 groups, 0 errors):** exactly one cell has mean recall exactly 0.90 (W1, seed
+  20261201, HNSW, batch 3, ef 30); its first crossing moves from ef 45 to ef 30.
+- **Comparison (`C1_CENSUS_CHECK.md`, 5 Dec):** every change in the re-run is traced to that cell, to bootstrap
+  resamples landing exactly on 0.90, or to rounding (≤ 1e-12). No decision changed.
+- **Still pending:** Codex's independent recomputation of the values that moved: the primary W1 HNSW latency R and
+  CIs, the A12 W1 HNSW cell and break-even, and the A9 imagenet CIs. The results documents keep their printed values
+  until then.
+
+### Process
+- Codex's chat saturated and stalled on 4–5 Dec. The author restarted it with a context prompt. The C1 comparison was
+  done on the Qdrant side, at the author's request, and is labelled as such.
+- An independent analyzer may be corrected after a disagreement only by a clause of the frozen protocol, written
+  down before the rerun, never by the reference output. A11 is the first case where this was needed and documented.
+
+---
+
 ## 14. Cross-cutting lessons
 
 ### Scientific method
@@ -1444,6 +1542,15 @@ you can see what an archive holds without connecting the disk.
 against Sommerová's reported results; CLI; and finally external API tests across Plain, HNSW, LMI, DLI and CLI with
 filtering, against one `main` build.
 
+
+**Next priorities (updated 5 December).** Results freeze about 10 January 2027; submission 10 March 2027.
+- A10.3: the 15 multi-node runs (6 running, 9 resubmitted after the scratch fix), then the gates, the analysis job
+  and Codex's cross-check.
+- A11: the registered Stage B equality share for CLI and C-CLI (`a11_gates.py --a8`), not yet computed.
+- C1: Codex's independent recomputation of the three changed groups, then the printed values in the results documents.
+- A12: Codex's cross-check (A12.4), then the results document and the translation table.
+- A13: the 100M data from the supervisors; nothing runs before it arrives.
+- PostgreSQL (Codex): Task 4.3 on the PostgreSQL side.
 
 **Next priorities (updated 3 December).** Results freeze about 10 January 2027; submission 10 March 2027.
 - A10.1: the last E1 jobs, then the A10 analysis with the frozen estimator and A10.8 gates, and two-analyzer

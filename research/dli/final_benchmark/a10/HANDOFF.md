@@ -36,7 +36,7 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 | 26296291–93 | A10.3 DLI-best, S = 2, QUERIES 250:500 / 500:750 / 750:1000 (replace 26295510–12) | queued, commit `fe1c14a24`, staging `$A10/in-fe1c14a24148` |
 | 26296294–97 | A10.3 DLI-best, S = 4, four query ranges (replace 26295513–16) | queued, same staging |
 | 26296298 / 26296299 | A10.3 HNSW, S = 2 / S = 4 (replace 26295518 / 19) | queued, same staging |
-| 26295335 | A11 analysis (22/22 runs re-gated, all batches attained) | COMPLETE: `$A10/analysis/a11-*-26295335*/A11.json`; **held** for Codex's cross-check |
+| 26295335 | A11 analysis (22/22 runs re-gated, all batches attained) | COMPLETE; **Codex AGREES** (26296303/26296437, PostgreSQL repo `d62ea28`); released as `RESULTS_A11_LATENCY.md` |
 | 26282698 / 26282699 | A13.6a parity reruns (DLI-best, E1) after the BTreeMap fix | PASSED (19,000 rows each); with HNSW 26280967 and IVF5 26280968, A13.6a passed for all four arms |
 | 26281195 | C1 re-run of every affected analysis | COMPLETE; matches Codex's census 26281765 (`C1_CENSUS_CHECK.md`) |
 
@@ -52,6 +52,8 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 - The cancelled whole-node jobs 26278731–45 never started (recorded in the manifest with `replaces`).
 
 ## Done 2026-12-05
+- **A11 released** after Codex's agreement; journal Part XXIII (4–5 Dec) written; contents, summary,
+  timeline and priorities of the journal brought to 5 December.
 - **A10.3a** (author: "drop excl for A10.3"): `place=scatter` (no `excl`), `cl_turin` kept, 8 CPUs / 96 GB per node,
   per-job server ports; dated deviation in `PREREGISTRATION.md` §A10.3a before any A10.3 data (work at W@0.90
   unaffected; latency ratios carry a co-location caveat). Commit `6f350a390`, staging `$A10/in-6f350a3901e3`.
@@ -71,8 +73,9 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
    by ~2026-12-07, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
    finish: check each `gates.json` (`a10_3_run_gates.py`), write `a10/a10_3_inputs.json`, run `a10_3_analyze.py`
    (Family D, 18; S = 8 "not run") as a job (needs authorisation); Codex cross-check before reporting.
-2. **A11:** wait for Codex's independent recomputation; then the A11 results document, with the CPU-heterogeneity
-   caveat and HNSW work = 0.
+2. **A11:** released (`RESULTS_A11_LATENCY.md`, journal Part XXIII). One registered item is missing: the Stage B
+   equality share for CLI and C-CLI (`a11_gates.py --a8 <A8 run dir>` on the 16 CLI/C-CLI parts; a small job, needs
+   authorisation). Open question: why DLI-best's per-batch latency swings (W1 10.6–41.8 ms; W2 odd/even 6 vs 11 ms).
 3. **C1:** after Codex agrees on the three groups, update the printed values in the results documents and the
    journal; record the C1 outcome in the manifest.
 4. **A12:** Codex cross-check (A12.4), then the results document and the translation table.
