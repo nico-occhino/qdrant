@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-05 (updated ~13:15 UTC)
+# Session handoff, 2026-12-05 (updated ~13:10 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -22,30 +22,32 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 - The author's thesis folder (Windows drive) is read-only for agents: judge and propose, never edit.
 
 ## Git
-- Everything is pushed through `af37dc8e5`. Local: commit `d79bd9f31` (this file, manifest statuses), then uncommitted the
-  scratch-path fix, the 26295510 failure in the manifest and this update (push when the author says "push").
+- Everything is pushed, including the scratch-path fix (`fe1c14a24`) and the resubmission record that follows it.
 
-## Job state (2026-12-05, ~12:50 UTC)
+## Job state (2026-12-05, ~13:10 UTC)
 | Job | What | State |
 |---|---|---|
 | 26295505–08 | A10.3 DLI-best, S = 1, QUERIES 0:250 / 250:500 / 500:750 / 750:1000, 20 h | **running** (turin41/33/35/38), one-node cluster formed, RUN phase since ~12:35 UTC |
 | 26295509 | A10.3 DLI-best, S = 2, QUERIES 0:250 | running since ~12:20 UTC (turin19 + turin38, both `/scratch/local.ssd`, so the old script works) |
-| 26295510 | A10.3 DLI-best, S = 2, QUERIES 250:500 | **FAILED** at the cluster phase (exit 1, 12:53 UTC, no query run): sister node turin41 was handed the head node's scratch path (`/scratch.ssd`), but keeps scratch under `/scratch/local.ssd`; fixed in the working tree, not yet committed/pushed/resubmitted |
-| 26295511–12 | A10.3 DLI-best, S = 2, QUERIES 500:750 / 750:1000 | queued ("Insufficient amount of resource: cl_turin"); **carry the old script**: fail if their nodes mix scratch layouts |
-| 26295513–16 | A10.3 DLI-best, S = 4, four query ranges | queued; old script (same risk) |
-| 26295517 | A10.3 HNSW, S = 1, all queries | running since ~12:02 UTC (turin26; building) |
-| 26295518 / 26295519 | A10.3 HNSW, S = 2 / S = 4 | queued; old script (same risk) |
+| 26295510 | A10.3 DLI-best, S = 2, QUERIES 250:500 | **FAILED** at the cluster phase (exit 1, 12:53 UTC, no query run): sister node turin41 was handed the head node's scratch path (`/scratch.ssd`) but keeps scratch under `/scratch/local.ssd` |
+| 26295511 | A10.3 DLI-best, S = 2, QUERIES 500:750 | same failure on the same pair (turin24 + turin41); cancelled at the cluster phase, no query run |
+| 26295512–16, 18, 19 | remaining multi-node runs on the unfixed script | cancelled while queued |
+| 26295517 | A10.3 HNSW, S = 1, all queries | running since ~12:02 UTC (turin26) |
+| 26296291–93 | A10.3 DLI-best, S = 2, QUERIES 250:500 / 500:750 / 750:1000 (replace 26295510–12) | queued, commit `fe1c14a24`, staging `$A10/in-fe1c14a24148` |
+| 26296294–97 | A10.3 DLI-best, S = 4, four query ranges (replace 26295513–16) | queued, same staging |
+| 26296298 / 26296299 | A10.3 HNSW, S = 2 / S = 4 (replace 26295518 / 19) | queued, same staging |
 | 26295335 | A11 analysis (22/22 runs re-gated, all batches attained) | COMPLETE: `$A10/analysis/a11-*-26295335*/A11.json`; **held** for Codex's cross-check |
 | 26282698 / 26282699 | A13.6a parity reruns (DLI-best, E1) after the BTreeMap fix | PASSED (19,000 rows each); with HNSW 26280967 and IVF5 26280968, A13.6a passed for all four arms |
 | 26281195 | C1 re-run of every affected analysis | COMPLETE; matches Codex's census 26281765 (`C1_CENSUS_CHECK.md`) |
 
 - A10.3 per-job ports (A10.3a): `PORT_BASE = 20000 + 3 * (jobnum % 3000)`, written to `$OUT/ports.txt`; the four S = 1
   DLI-best jobs got 21515–21526, all distinct. Their output dirs: `$A10/a10_3/<label>-<jobid>/`.
-- **Scratch-path fix** (uncommitted, `a10/pbs/a10_3_run.pbs`): `start-node.sh` now finds the node's own
+- **Scratch-path fix** (`fe1c14a24`, author: "push and resubmit"): `start-node.sh` now finds the node's own
   `/scratch*/<user>/job_<id>` or `/scratch*/*/<user>/job_<id>` and exits 5 with a listing if none exists; tested locally on
-  both layouts and the missing case; PBS creates the directory on sister nodes (checked on 26295509's nodes). It touches
-  only the job script, so the cached server binary stays valid. Proposed to the author: commit, push, restage, cancel the
-  8 queued multi-node jobs and resubmit them plus 26295510 (needs "push" and authorisation).
+  both layouts and the missing case; PBS creates the directory on sister nodes (checked on 26295509's nodes). Only the job
+  script changed, so the cached server binary is reused (no rebuild). 26295509 runs the old script safely (same layout).
+- First thing to check on each new multi-node start: every `node-<host>.log` has a `scratch ...` line and
+  `cluster.json` lists S peers.
 - The new source key (BTreeMap fix) means each job rebuilt the server binary (~30 min, same behaviour).
 - The cancelled whole-node jobs 26278731–45 never started (recorded in the manifest with `replaces`).
 
@@ -64,7 +66,7 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
   must switch to C1).
 
 ## Next steps, in order
-1. **A10.3 main runs:** first the scratch-path fix above (author's decision). A background watcher in the agent session reports state changes. On each new start, check
+1. **A10.3 main runs:** no watcher is running (author: "no need to monitor"); check on request. On each new start, check
    `ports.txt`, `cluster.json` (all S peers present, one leader) and the RUN phase. If the S = 4 jobs are still queued
    by ~2026-12-07, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
    finish: check each `gates.json` (`a10_3_run_gates.py`), write `a10/a10_3_inputs.json`, run `a10_3_analyze.py`
