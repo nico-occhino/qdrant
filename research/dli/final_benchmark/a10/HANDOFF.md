@@ -93,7 +93,8 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
    26296497, agreed by Codex's recount 26301355; W2 CLI 31.2% equal, cause not established). Open question: why DLI-best's per-batch latency swings (W1 10.6–41.8 ms; W2 odd/even 6 vs 11 ms).
 3. **C1:** DONE 2026-12-05. Codex agreed on all three groups (26296594, primary retry 26301624); the seven moved
    imagenet rows of `RESULTS_A9_CROSS_DATASET.md` are updated; outcome in the final-benchmark manifest.
-4. **A12:** cross-check AGREED (A12.4, 26296594). Next: the A12 results document and the translation table.
+4. **A12:** cross-check AGREED (A12.4, 26296594). `RESULTS_A12_SECONDARIES.md` DRAFTED 2026-12-05 (secondaries,
+   amortized cost, translation table); awaiting the author's review before it is marked released.
 5. **A13:** blocked on the 100M data (the author asks Procházka / Slanináková for the group's
    `laion2B-en-clip768v2-n=100M.h5` path, the 2024 public queries and the 100M gold). Then verify md5
    `9d8ee3347b1edf136b3ef38162ac05c3`; `qsub -v MODE=prepare,...` (32 CPUs, 384 GB, 24 h); selection pilot; `window` jobs
