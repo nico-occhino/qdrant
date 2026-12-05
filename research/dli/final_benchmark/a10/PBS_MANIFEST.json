@@ -1,5 +1,5 @@
 {
- "study": "A10 (PREREGISTRATION.md \u00a7A10): filter selectivity, memory budget, distributed scale",
+ "study": "A10 (PREREGISTRATION.md §A10): filter selectivity, memory budget, distributed scale",
  "authorised": "author, 2026-12-02 ('continue with the planner payload files and filtered gold ... you can go on to the end monitoring jobs etc')",
  "jobs": [
   {
@@ -204,7 +204,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "12:00:00",
    "memory": "96gb",
-   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e\u2026 verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
+   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e… verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
   },
   {
    "job": "26250834.pbs-m1.metacentrum.cz",
@@ -213,7 +213,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "12:00:00",
    "memory": "96gb",
-   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e\u2026 verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
+   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e… verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
   },
   {
    "job": "26250838.pbs-m1.metacentrum.cz",
@@ -222,7 +222,7 @@
    "staging": "a10-20261202/in-a3dc12bde960",
    "walltime": "24:00:00",
    "memory": "96gb",
-   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e\u2026 verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
+   "status": "failed at the binary step (script bug: after a fresh build and cache publish, BIN still pointed into the removed build tree; the build itself succeeded and the cached binary 92bf352e… verifies). No data. Fixed in 9541dc0ce; resubmitted unchanged otherwise."
   },
   {
    "job": "26257391.pbs-m1.metacentrum.cz",
@@ -300,7 +300,7 @@
   },
   {
    "job": "26258558.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval DLI-best b100 (memory limit 1928 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval DLI-best b100 (memory limit 1928 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1928mb",
@@ -309,7 +309,7 @@
   },
   {
    "job": "26258559.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval DLI-best b050 (memory limit 1114 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval DLI-best b050 (memory limit 1114 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1114mb",
@@ -318,7 +318,7 @@
   },
   {
    "job": "26258560.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval DLI-best b025 (memory limit 707 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval DLI-best b025 (memory limit 707 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "707mb",
@@ -327,7 +327,7 @@
   },
   {
    "job": "26258561.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval HNSW b100 (memory limit 1891 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval HNSW b100 (memory limit 1891 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1891mb",
@@ -336,7 +336,7 @@
   },
   {
    "job": "26258562.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval HNSW b050 (memory limit 1096 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval HNSW b050 (memory limit 1096 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1096mb",
@@ -345,7 +345,7 @@
   },
   {
    "job": "26258563.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval HNSW b025 (memory limit 698 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval HNSW b025 (memory limit 698 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "698mb",
@@ -354,7 +354,7 @@
   },
   {
    "job": "26260666.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval S-LMI4 b100 (memory limit 1862 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval S-LMI4 b100 (memory limit 1862 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1862mb",
@@ -363,7 +363,7 @@
   },
   {
    "job": "26260667.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval S-LMI4 b050 (memory limit 1081 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval S-LMI4 b050 (memory limit 1081 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "1081mb",
@@ -372,7 +372,7 @@
   },
   {
    "job": "26260668.pbs-m1.metacentrum.cz",
-   "kind": "A10.2 eval S-LMI4 b025 (memory limit 691 MiB = B + f\u00b7F, A10.7b)",
+   "kind": "A10.2 eval S-LMI4 b025 (memory limit 691 MiB = B + f·F, A10.7b)",
    "commit": "a3dc12bde (code bundle) with PBS script ce3ec30e8",
    "staging": "a10-20261202/in-a3dc12bde960",
    "memory": "691mb",
@@ -816,6 +816,16 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295335.pbs-m1.metacentrum.cz",
+   "kind": "A11 analysis: re-gate the 22 admitted runs (a11_inputs.json), then a11_analyze.py (descriptive latency ratios at W@0.90, bootstrap 10,000, seed 20261204)",
+   "commit": "0c625c7ae",
+   "staging": "a10-20261202/in-a11an-0c625c7aeb36",
+   "resources": "4 CPUs, 64 GB, 12 h",
+   "output": "$ROOT/a10-20261202/analysis/a11-0c625c7aeb36-26295335.pbs-m1.metacentrum.cz",
+   "authorised": "2026-12-05 ('submit the A11 analysis')",
    "status": "submitted"
   }
  ],
