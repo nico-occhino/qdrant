@@ -1249,6 +1249,20 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
   - **Node requests:** multi-node jobs request whole nodes of the same type (`cpu_vendor` fixed), so node speed does
     not differ within a job.
 
+#### A10.3a Dated deviation, 2026-12-05: nodes are not requested whole (author's decision, before any A10.3 data)
+- **What changed.** A10.3 "Node requests" asked for whole nodes (`place=scatter:excl`). The 15 main runs (26278731–45,
+  turin, whole nodes) waited about 19 h without starting: a whole-node request needs completely empty nodes, and at the
+  time no turin node (0 of 52) and at most 3 nodes of any AMD cluster were empty. The author dropped `excl`
+  ("drop excl for A10.3"). The runs keep one node per shard (`place=scatter`), one cluster (turin) and one CPU vendor,
+  8 dedicated cores and 96 GB per node (PBS cgroups); other users' jobs may run on the same nodes.
+- **Consequences, stated with the results.** Work at W@0.90 (summed `dli_scored` / `vectors_scored`) is a counter and is
+  unaffected. Latency (end-to-end at the client) may include interference from co-located jobs (memory bandwidth,
+  shared cache, network): the latency ratios of Family D carry this caveat. The S = 1 runs use the same placement.
+- **Engineering consequence.** Since two jobs may share a node, each job derives its HTTP, gRPC and P2P ports from its
+  job number (base 20000 + 3 × (job number mod 3000)) instead of the fixed 6333–6335; tested locally (server listens
+  on the three given ports only). Nothing else in the job, the driver, the gates or the analysis changes. The queued
+  jobs were cancelled before starting (no data) and resubmitted; recorded in `a10/PBS_MANIFEST.json`.
+
 #### A10.4 Gates, analysis and agreement
 - **Gates** as §6 per job, plus the A10.1 filtered known answer.
 - **Analysis.** `analyze_final.py` unchanged, with the new families added as A9 did.

@@ -1,18 +1,20 @@
 #!/bin/bash
 #PBS -N a10-3-run
 #PBS -l select=1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd
-#PBS -l place=scatter:excl
+#PBS -l place=scatter
 #PBS -j oe
 #
 # A10.3 main runs (PREREGISTRATION.md A10.3, frozen): one (arm, S[, query range]) on a real S-node Qdrant cluster.
-#   qsub -l select=S:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd -l place=scatter:excl -l walltime=HH:MM:SS \
+#   qsub -l select=S:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd -l place=scatter -l walltime=HH:MM:SS \
 #        -v IN=<staged dir>,ARM=DLI-best|HNSW,S=1|2|4[,QUERIES=lo:hi] a10_3_run.pbs
 # S nodes, one research `qdrant` per node (Raft), the collection with S shards (one per peer, replication factor 1),
 # configured exactly as the harness's arm (`dli_a10_3_reference` with DLI_A10_3_CONFIG_ONLY=1). The driver
 # (`a10_3_driver.py`) replays the primary W1 plan (seed 20261201, 1 + 20 batches) through node 1 over REST and
 # evaluates the test panel at every knob of the arm's frozen grid: work (`dli_scored` for DLI-best, `vectors_scored`
 # for HNSW, both summed over shards by Qdrant), G1 recall and client latency (work pass, warm pass, timed pass).
-# Whole nodes of one CPU vendor (A10.3 "Node requests"). S = 1 runs the same server and driver.
+# One node per shard, one CPU vendor and cluster. Whole nodes (`excl`) were dropped on 2026-12-05 (author's
+# decision, PREREGISTRATION.md A10.3a): nodes may be shared with other jobs, so ports are per job (below).
+# S = 1 runs the same server and driver.
 # Gates: a10_3_run_gates.py. Authorised submissions are recorded in a10/PBS_MANIFEST.json.
 set -euo pipefail
 : "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}" "${ARM:?}" "${S:?}"
@@ -142,6 +144,10 @@ test -s "$OUT/config/collection_config.json"
 
 phase=cluster
 echo "CLUSTER $(date -u +%FT%TZ)"
+# Per-job ports (nodes are not exclusive since A10.3a): base 20000 + 3 * (job number mod 3000).
+JOBNUM=${PBS_JOBID%%.*}; PORT_BASE=$((20000 + 3 * (JOBNUM % 3000)))
+HTTP_PORT=$PORT_BASE; GRPC_PORT=$((PORT_BASE + 1)); P2P_PORT=$((PORT_BASE + 2))
+echo "ports http=$HTTP_PORT grpc=$GRPC_PORT p2p=$P2P_PORT" | tee "$OUT/ports.txt"
 cat > "$OUT/start-node.sh" <<EOS
 #!/bin/bash
 # Runs under pbsdsh, in a bare environment: log from the first line, and no \`set -u\` (the site's module scripts
@@ -160,35 +166,36 @@ cd "\$dir"
 export QDRANT__CLUSTER__ENABLED=true QDRANT__SERVICE__HARDWARE_REPORTING=true QDRANT__SERVICE__MAX_REQUEST_SIZE_MB=512 \\
        QDRANT__TELEMETRY_DISABLED=true QDRANT__STORAGE__STORAGE_PATH="\$dir/storage" \\
        QDRANT__STORAGE__SNAPSHOTS_PATH="\$dir/snapshots" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 \\
-       QDRANT_DLI_BUILD_CPUS=$NCPUS QDRANT__LOG_LEVEL=INFO
-exec "$OUT/bin/qdrant" --uri "http://\$host:6335" "\$@"
+       QDRANT_DLI_BUILD_CPUS=$NCPUS QDRANT__LOG_LEVEL=INFO \\
+       QDRANT__SERVICE__HTTP_PORT=$HTTP_PORT QDRANT__SERVICE__GRPC_PORT=$GRPC_PORT QDRANT__CLUSTER__P2P__PORT=$P2P_PORT
+exec "$OUT/bin/qdrant" --uri "http://\$host:$P2P_PORT" "\$@"
 EOS
 chmod +x "$OUT/start-node.sh"
 # $PBS_NODEFILE already holds the full host names (pbsdsh task output does not come back to the caller).
 FQDN=("${HOSTS[@]}")
 [[ "${FQDN[0]}" == *.* ]] || { echo "node file has short names: ${FQDN[*]}"; exit 3; }
-wait_ready() { for i in $(seq 120); do curl -sf "http://$1:6333/readyz" >/dev/null && return 0; sleep 2; done; return 1; }
+wait_ready() { for i in $(seq 120); do curl -sf "http://$1:$HTTP_PORT/readyz" >/dev/null && return 0; sleep 2; done; return 1; }
 pbsdsh -h "${HOSTS[0]}" -- "$OUT/start-node.sh" &
 wait_ready "${FQDN[0]}"
 for i in $(seq 1 $((S - 1))); do
-  pbsdsh -h "${HOSTS[$i]}" -- "$OUT/start-node.sh" --bootstrap "http://${FQDN[0]}:6335" &
+  pbsdsh -h "${HOSTS[$i]}" -- "$OUT/start-node.sh" --bootstrap "http://${FQDN[0]}:$P2P_PORT" &
   wait_ready "${FQDN[$i]}"
 done
 for i in $(seq 90); do
-  peers=$(curl -s "http://${FQDN[0]}:6333/cluster" | "$PY" -c "import json,sys; print(len(json.load(sys.stdin)['result']['peers']))")
+  peers=$(curl -s "http://${FQDN[0]}:$HTTP_PORT/cluster" | "$PY" -c "import json,sys; print(len(json.load(sys.stdin)['result']['peers']))")
   [[ "$peers" == "$S" ]] && break; sleep 2
 done
-curl -s "http://${FQDN[0]}:6333/cluster" > "$OUT/cluster.json"
+curl -s "http://${FQDN[0]}:$HTTP_PORT/cluster" > "$OUT/cluster.json"
 [[ "$peers" == "$S" ]] || { echo "cluster did not form: $peers of $S peers"; exit 4; }
-NODES=$(printf 'http://%s:6333,' "${FQDN[@]}"); NODES=${NODES%,}
+NODES=$(printf "http://%s:${HTTP_PORT}," "${FQDN[@]}"); NODES=${NODES%,}
 
 phase=run
 echo "RUN $(date -u +%FT%TZ)"
-"$PY" -I "$HERE/a10/a10_3_driver.py" --url "http://${FQDN[0]}:6333" --nodes "$NODES" --arm "$DARM" \
+"$PY" -I "$HERE/a10/a10_3_driver.py" --url "http://${FQDN[0]}:$HTTP_PORT" --nodes "$NODES" --arm "$DARM" \
     --plan "$W/plan" --corpus "$W/data/vectors.f16" --config "$OUT/config/collection_config.json" \
     --out "$OUT/run" --shards "$S" --sets test --budgets "$KNOBS" --timed ${QUERIES:+--queries "$QUERIES"} \
     > "$OUT/driver.log" 2>&1
-curl -s "http://${FQDN[0]}:6333/collections/a10d/cluster" > "$OUT/collection-cluster.json"
+curl -s "http://${FQDN[0]}:$HTTP_PORT/collections/a10d/cluster" > "$OUT/collection-cluster.json"
 "$PY" -I -c "
 import json,sys; r=json.load(open(sys.argv[1]))['result']; s=int(sys.argv[2])
 assert len(r['local_shards'])==1 and len(r['remote_shards'])==s-1, r
