@@ -1,6 +1,6 @@
 #!/bin/bash
 #PBS -N a13-download
-#PBS -l select=1:ncpus=2:mem=8gb
+#PBS -l select=1:ncpus=2:mem=96gb
 #PBS -l walltime=20:00:00
 #PBS -j oe
 #

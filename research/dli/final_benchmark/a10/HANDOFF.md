@@ -58,6 +58,10 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
   `node-*.log` grew after `SHA256SUMS`. Data and gates are complete; `COMPLETE.json` is missing. Admission for runs on
   the old script (all except 26299594–96): `gates.json` pass + `sha256sum -c SHA256SUMS` clean except `node-*.log`.
   Fixed in `42999be7a` (`stop-node.sh` on every node before hashing).
+- **Resource deviations (recorded 2026-12-05, author):** jobs that requested less than the standing 96 GB, none affected
+  by memory: 26277053 (A13 download, 8 GB), 26295335 (A11 analysis, 64 GB), 26296497 (A11–A8 equality, 16 GB), recorded in
+  the manifests, scripts now at 96 GB; and the PostgreSQL side's 26296594 (C1/A12 independent check, 32 GB, 4 CPUs),
+  to be recorded by Codex in its own repository. From now on every job requests 96 GB (except A10.2 eval and A13).
 - First thing to check on each new multi-node start: every `node-<host>.log` has a `scratch ...` line and
   `cluster.json` lists S peers.
 - The new source key (BTreeMap fix) means each job rebuilt the server binary (~30 min, same behaviour).

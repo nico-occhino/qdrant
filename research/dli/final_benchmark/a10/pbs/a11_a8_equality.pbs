@@ -1,6 +1,6 @@
 #!/bin/bash
 #PBS -N a11-a8-equality
-#PBS -l select=1:ncpus=2:mem=16gb:scratch_ssd=10gb:cpu_vendor=amd
+#PBS -l select=1:ncpus=2:mem=96gb:scratch_ssd=10gb:cpu_vendor=amd
 #PBS -l walltime=03:00:00
 #PBS -j oe
 #

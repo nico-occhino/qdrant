@@ -827,7 +827,8 @@
    "output": "$ROOT/a10-20261202/analysis/a11-0c625c7aeb36-26295335.pbs-m1.metacentrum.cz",
    "authorised": "2026-12-05 ('submit the A11 analysis')",
    "status": "COMPLETE (4 min, 2026-12-05 10:52 UTC): admission re-gated 22/22 runs (0 failed); A11.json and admission checksums OK; 10 comparisons, every one 20/20 eligible batches attained, 0 resamples not reached, no null field. HNSW mean_W = 0 (work counter not enabled on the HNSW collection path, recorded earlier; latency unaffected). Held until the independent cross-check agrees (A9.6d).",
-   "cross_check": "AGREE 2026-12-05 (A9.6d): PostgreSQL-side independent jobs 26296303 (values) and 26296437 (acceptance); 66 values within 2.1e-14 relative, 400 per-batch medians equal; PostgreSQL repo d62ea28, docs/research/A11_INDEPENDENT_REVIEW_2026-12-05.md. Released as RESULTS_A11_LATENCY.md"
+   "cross_check": "AGREE 2026-12-05 (A9.6d): PostgreSQL-side independent jobs 26296303 (values) and 26296437 (acceptance); 66 values within 2.1e-14 relative, 400 per-batch medians equal; PostgreSQL repo d62ea28, docs/research/A11_INDEPENDENT_REVIEW_2026-12-05.md. Released as RESULTS_A11_LATENCY.md",
+   "resource_deviation": "Resource deviation (recorded 2026-12-05, author: 'record both as deviations'): requested 64 GB instead of the standing 96 GB per job. No effect on results (the job completed or failed for an unrelated, recorded reason; memory was not a limit). The script now requests 96 GB."
   },
   {
    "job": "26295505.pbs-m1.metacentrum.cz",
@@ -1215,7 +1216,8 @@
    "output": "$ROOT/a10-20261202/analysis/a11-a8-a90e963e9ef7-<jobid>/A11_A8.json",
    "note": "missed by analysis job 26295335 (no --a8); descriptive, no gate depends on it",
    "authorised": "2026-12-05 ('push and submit the a8 equality job')",
-   "status": "COMPLETE (2026-12-05 13:25 UTC, 38 s, exit 0): A11_A8.json sha256 bb160bf4...704d; 16/16 parts compared; held for the PostgreSQL-side recount before release"
+   "status": "COMPLETE (2026-12-05 13:25 UTC, 38 s, exit 0): A11_A8.json sha256 bb160bf4...704d; 16/16 parts compared; held for the PostgreSQL-side recount before release",
+   "resource_deviation": "Resource deviation (recorded 2026-12-05, author: 'record both as deviations'): requested 16 GB instead of the standing 96 GB per job. No effect on results (the job completed or failed for an unrelated, recorded reason; memory was not a limit). The script now requests 96 GB."
   },
   {
    "job": "26296599.pbs-m1.metacentrum.cz",

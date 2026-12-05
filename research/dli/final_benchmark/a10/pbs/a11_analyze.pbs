@@ -1,6 +1,6 @@
 #!/bin/bash
 #PBS -N a11-analyze
-#PBS -l select=1:ncpus=4:mem=64gb:scratch_ssd=20gb:cpu_vendor=amd
+#PBS -l select=1:ncpus=4:mem=96gb:scratch_ssd=20gb:cpu_vendor=amd
 #PBS -l walltime=12:00:00
 #PBS -j oe
 #

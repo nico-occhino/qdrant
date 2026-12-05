@@ -9,7 +9,8 @@
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('check quota and download')",
    "status": "FAILED (exit 1, 8 min): the official 100M URL returns HTTP 404 (S3 bucket sisap-23-challenge, also 404 for the 10M file); the organiser's server ingeotec.mx (2024 queries and gold) does not answer (curl 000), checked 2026-12-04. No partial data written. A13.1 blocked until a copy is located (the CODA group used this file on MetaCentrum: Ličko, Plhák).",
-   "quota_check": "2026-12-04: budejovice1 quota 3.22 TB, used 616 GB; files 447k of 1M"
+   "quota_check": "2026-12-04: budejovice1 quota 3.22 TB, used 616 GB; files 447k of 1M",
+   "resource_deviation": "Resource deviation (recorded 2026-12-05, author: 'record both as deviations'): requested 8 GB instead of the standing 96 GB per job. No effect on results (the job completed or failed for an unrelated, recorded reason; memory was not a limit). The script now requests 96 GB."
   },
   {
    "job": "26280965.pbs-m1.metacentrum.cz",
