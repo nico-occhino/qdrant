@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-05 (updated ~13:10 UTC)
+# Session handoff, 2026-12-05 (updated ~16:55 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -23,21 +23,24 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 - The author's thesis folder (Windows drive) is read-only for agents: judge and propose, never edit.
 
 ## Git
-- Everything is pushed, including the scratch-path fix (`fe1c14a24`) and the resubmission record that follows it.
+- Everything is pushed, including the scratch-path fix (`fe1c14a24`) and the persist fix (`42999be7a`) with their
+  resubmission records.
 
-## Job state (2026-12-05, ~14:20 UTC)
+## Job state (2026-12-05, ~16:55 UTC)
 | Job | What | State |
 |---|---|---|
 | 26295505–08 | A10.3 DLI-best, S = 1, 250-query ranges | **cancelled** after 3 batches (~2 h): projected 23.6–28.9 h against the 20 h walltime; split (author: "cancel and split") |
-| 26296599–606 | A10.3 DLI-best, S = 1, QUERIES 0:125 … 875:1000 (8 × 125 queries; replace 26295505–08) | submitted 2026-12-05 ~14:20 UTC, staging `$A10/in-fe1c14a24148`; projected ~12–14.5 h each |
-| 26295509 | A10.3 DLI-best, S = 2, QUERIES 0:250 | running (turin19 + turin38); projected run 15.0 h, margin 4.2 h |
+| 26296599–606 | A10.3 DLI-best, S = 1, QUERIES 0:125 … 875:1000 (8 × 125 queries; replace 26295505–08) | running; re-projected 16:40 UTC after 4–7 batches: ends Dec 5 23:09 – Dec 6 02:39 UTC, margins 7.7–10.9 h |
+| 26295509 | A10.3 DLI-best, S = 2, QUERIES 0:250 | running (turin19 + turin38); re-projected after 8 batches: ends ~02:25 UTC Dec 6, margin 5.9 h |
 | 26295510 | A10.3 DLI-best, S = 2, QUERIES 250:500 | **FAILED** at the cluster phase (exit 1, 12:53 UTC, no query run): sister node turin41 was handed the head node's scratch path (`/scratch.ssd`) but keeps scratch under `/scratch/local.ssd` |
 | 26295511 | A10.3 DLI-best, S = 2, QUERIES 500:750 | same failure on the same pair (turin24 + turin41); cancelled at the cluster phase, no query run |
 | 26295512–16, 18, 19 | remaining multi-node runs on the unfixed script | cancelled while queued |
-| 26295517 | A10.3 HNSW, S = 1, all queries | running (turin26); projected to finish ~16:00 UTC Dec 5 |
-| 26296291–93 | A10.3 DLI-best, S = 2, QUERIES 250:500 / 500:750 / 750:1000 (replace 26295510–12) | running (commit `fe1c14a24`); projected 18.4 / 19.1 / 17.5 h, margins 1.5 / **0.8** / 2.5 h: re-project after ~8 batches, split if over |
-| 26296294–97 | A10.3 DLI-best, S = 4, four query ranges (replace 26295513–16) | queued; expected about half the S = 2 time |
-| 26296298 / 26296299 | A10.3 HNSW, S = 2 / S = 4 (replace 26295518 / 19) | S = 2 running (~4.5 h); S = 4 queued |
+| 26295517 | A10.3 HNSW, S = 1, all queries | **run complete, gates PASS** (15:19 UTC); exit 1 in persist (cleanup fault, below), data usable |
+| 26296291–93 | A10.3 DLI-best, S = 2, QUERIES 250:500 / 500:750 / 750:1000 (replace 26295510–12) | running (commit `fe1c14a24`); re-projected after 6–7 batches: ends ~05:13 / 06:20 / 04:54 UTC Dec 6, margins 4.1 / 3.2 / 4.8 h (no split needed) |
+| 26296294 / 95 | A10.3 DLI-best, S = 4, QUERIES 0:250 / 250:500 | running; projected end ~23:26 UTC Dec 5 / ~02:39 UTC Dec 6, margins 10.7 / 8.8 h |
+| 26296296 / 97 / 99 | A10.3 DLI-best S = 4 500:750 / 750:1000, HNSW S = 4 | **cancelled while queued** (author: "fix the script, cancel and resubmit") |
+| 26299594 / 95 / 96 | A10.3 DLI-best S = 4 500:750 / 750:1000, HNSW S = 4 (replace the three above) | queued, commit `42999be7a` (persist fix), staging `$A10/in-42999be7ab5a` |
+| 26296298 | A10.3 HNSW, S = 2 (replaces 26295518) | **run complete, gates PASS** (15:34 UTC, turin30 + turin36, one shard per node); exit 1 in persist (cleanup fault), data usable |
 | 26295335 | A11 analysis (22/22 runs re-gated, all batches attained) | COMPLETE; **Codex AGREES** (26296303/26296437, PostgreSQL repo `d62ea28`); released as `RESULTS_A11_LATENCY.md` |
 | 26282698 / 26282699 | A13.6a parity reruns (DLI-best, E1) after the BTreeMap fix | PASSED (19,000 rows each); with HNSW 26280967 and IVF5 26280968, A13.6a passed for all four arms |
 | 26281195 | C1 re-run of every affected analysis | COMPLETE; matches Codex's census 26281765 (`C1_CENSUS_CHECK.md`) |
@@ -50,6 +53,11 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
   script changed, so the cached server binary is reused (no rebuild). 26295509 runs the old script safely (same layout).
 - **Walltime projection** (from `run/batches.jsonl`): evaluation time is proportional to the live set (100K + 45K·t,
   11.55M summed over 21 batches); rate measured 7.3–9.0 s per 1K live at S = 1 and 4.6–5.8 at S = 2 for 250 queries.
+- **Persist cleanup fault** (found 2026-12-05 on both HNSW runs): the script stopped the servers only in the exit trap,
+  after persist, so `rm -rf $OUT/bin` hit an NFS placeholder of the open binary (exit 1, `FAILED.json` phase persist) and
+  `node-*.log` grew after `SHA256SUMS`. Data and gates are complete; `COMPLETE.json` is missing. Admission for runs on
+  the old script (all except 26299594–96): `gates.json` pass + `sha256sum -c SHA256SUMS` clean except `node-*.log`.
+  Fixed in `42999be7a` (`stop-node.sh` on every node before hashing).
 - First thing to check on each new multi-node start: every `node-<host>.log` has a `scratch ...` line and
   `cluster.json` lists S peers.
 - The new source key (BTreeMap fix) means each job rebuilt the server binary (~30 min, same behaviour).

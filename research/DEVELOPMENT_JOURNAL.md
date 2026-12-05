@@ -1312,6 +1312,12 @@ PostgreSQL repository is the record.*
   against the 20 h walltime. Evaluation time grows with the live set (about 8 s per 1,000 live points for 250
   queries), and one server evaluates the whole budget grid. The four runs were cancelled after about 2 h and split into
   eight 125-query parts (26296599–606), splitting rather than extending. The 2-node runs project 15–19 h and continue.
+- **First runs complete; a cleanup fault (5 Dec):** HNSW at S = 1 and S = 2 (26295517, 26296298) logged all 21 batches
+  and passed every gate, but exited 1 in the final persist step. The servers were stopped only by the exit trap, after
+  persist, so the open binary left an NFS placeholder that blocked `rm` and the node logs grew after hashing. Data and
+  gates are complete (checksums match except the node logs); only `COMPLETE.json` is missing, which no checker reads.
+  The script now stops every server before hashing (`42999be7a`). The three runs still queued were resubmitted with it
+  (26299594–96); the running ones keep the old script and will end the same way.
 - **Lesson:** whole-node requests had hidden a host-layout assumption; any relaxation of placement needs the
   start script checked against heterogeneous nodes.
 

@@ -1041,7 +1041,7 @@
    "replaces": "26278743.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "running (2026-12-05 ~12:30 UTC)",
+   "status": "RUN COMPLETE, gates PASS (2026-12-05 15:19 UTC); exit 1 in phase persist (FAILED.json) at the cleanup step only: the server was stopped by the exit trap after persist, so `rm -rf bin` met an NFS placeholder of the open binary and the node logs kept growing after hashing. All 21 batches logged; gates.json pass (ledger, completeness, known answer min 1.0, work recorded, route); SHA256SUMS matches every file except node-*.log (written after hashing). COMPLETE.json missing. Data usable: admission is gates.json plus SHA256SUMS on non-log files (neither gate checker nor analyzer reads COMPLETE/FAILED). Cause fixed in 42999be7a.",
    "node": "turin26"
   },
   {
@@ -1156,7 +1156,8 @@
    "replaces": "26295515.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "CANCELLED 2026-12-05 ~16:50 UTC while queued (never started): resubmitted with the persist fix 42999be7a (author: 'fix the script, cancel and resubmit the queued jobs, push')",
+   "replaced_by": "26299594.pbs-m1.metacentrum.cz"
   },
   {
    "job": "26296297.pbs-m1.metacentrum.cz",
@@ -1170,7 +1171,8 @@
    "replaces": "26295516.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "CANCELLED 2026-12-05 ~16:50 UTC while queued (never started): resubmitted with the persist fix 42999be7a (author: 'fix the script, cancel and resubmit the queued jobs, push')",
+   "replaced_by": "26299595.pbs-m1.metacentrum.cz"
   },
   {
    "job": "26296298.pbs-m1.metacentrum.cz",
@@ -1184,7 +1186,8 @@
    "replaces": "26295518.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (2026-12-05 15:34 UTC); exit 1 in phase persist (FAILED.json) at the cleanup step only: the server was stopped by the exit trap after persist, so `rm -rf bin` met an NFS placeholder of the open binary and the node logs kept growing after hashing. All 21 batches logged; gates.json pass (ledger, completeness, known answer min 1.0, work recorded, route); SHA256SUMS matches every file except node-*.log (written after hashing). COMPLETE.json missing. Data usable: admission is gates.json plus SHA256SUMS on non-log files (neither gate checker nor analyzer reads COMPLETE/FAILED). Cause fixed in 42999be7a.",
+   "node": "turin30 + turin36"
   },
   {
    "job": "26296299.pbs-m1.metacentrum.cz",
@@ -1198,7 +1201,8 @@
    "replaces": "26295519.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "CANCELLED 2026-12-05 ~16:50 UTC while queued (never started): resubmitted with the persist fix 42999be7a (author: 'fix the script, cancel and resubmit the queued jobs, push')",
+   "replaced_by": "26299596.pbs-m1.metacentrum.cz"
   },
   {
    "job": "26296497.pbs-m1.metacentrum.cz",
@@ -1323,6 +1327,48 @@
    "replaces": "26295508.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
+   "status": "submitted"
+  },
+  {
+   "job": "26299594.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=4, QUERIES=500:750",
+   "commit": "42999be7a",
+   "staging": "a10-20261202/in-42999be7ab5a",
+   "script": "pbs-42999be7ab5a/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26296296.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('fix the script, cancel and resubmit the queued jobs, push')",
+   "status": "submitted"
+  },
+  {
+   "job": "26299595.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=4, QUERIES=750:1000",
+   "commit": "42999be7a",
+   "staging": "a10-20261202/in-42999be7ab5a",
+   "script": "pbs-42999be7ab5a/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26296297.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('fix the script, cancel and resubmit the queued jobs, push')",
+   "status": "submitted"
+  },
+  {
+   "job": "26299596.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run HNSW, S=4",
+   "commit": "42999be7a",
+   "staging": "a10-20261202/in-42999be7ab5a",
+   "script": "pbs-42999be7ab5a/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26296299.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('fix the script, cancel and resubmit the queued jobs, push')",
    "status": "submitted"
   }
  ],
