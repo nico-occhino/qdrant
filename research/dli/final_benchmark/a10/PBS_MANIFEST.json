@@ -1183,6 +1183,19 @@
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
    "status": "submitted"
+  },
+  {
+   "job": "26296497.pbs-m1.metacentrum.cz",
+   "kind": "A11 reported-not-gated item: CLI / C-CLI rows equal to A8 Stage B (a11_gates.py --a8, 16 parts)",
+   "commit": "a90e963e9",
+   "staging": "a10-20261202/in-a90e963e9ef7",
+   "script": "pbs-a90e963e9ef7/a11_a8_equality.pbs",
+   "select": "1:ncpus=2:mem=16gb:scratch_ssd=10gb:cpu_vendor=amd",
+   "walltime": "03:00:00",
+   "output": "$ROOT/a10-20261202/analysis/a11-a8-a90e963e9ef7-<jobid>/A11_A8.json",
+   "note": "missed by analysis job 26295335 (no --a8); descriptive, no gate depends on it",
+   "authorised": "2026-12-05 ('push and submit the a8 equality job')",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
