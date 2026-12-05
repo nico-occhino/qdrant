@@ -1,0 +1,82 @@
+#!/bin/bash
+#PBS -N a11-a8-equality
+#PBS -l select=1:ncpus=2:mem=16gb:scratch_ssd=10gb:cpu_vendor=amd
+#PBS -l walltime=03:00:00
+#PBS -j oe
+#
+# A11 "reported, not gated" item (PREREGISTRATION.md §A11, Gates per job): for CLI and C-CLI, the share of
+# (batch, query, budget) rows whose work and recall equal A8's Stage B rows of the same plan. Missed by analysis job
+# 26295335 (it did not pass --a8); computed here with the unchanged a11_gates.py --a8 on the 16 CLI / C-CLI parts of
+# a10/a11_inputs.json against the A8 runs of derived/primary_A8_cli_manifest.json (same workload, seed, arm).
+# Descriptive only: no gate depends on it. Only the small JSON output is kept.
+#   qsub -v IN=<staged dir> a11_a8_equality.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A10="$ROOT/a10-20261202"
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+OUT="$A10/analysis/a11-a8-${EXPECTED_COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$A10/analysis"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+trap 'rc=$?; [[ $rc -ne 0 ]] && echo "{\"job\":\"$PBS_JOBID\",\"exit\":$rc}" > "$OUT/FAILED.json"; rm -rf "$W"; exit $rc' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) commit=$EXPECTED_COMMIT"
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+PY="$SISAP23_PYTHON_ENV/bin/python"
+"$PY" -c "import sys, numpy; print('python', sys.version.split()[0], 'numpy', numpy.__version__)" | tee "$OUT/toolchain.txt"
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+FB="$W/qdrant/research/dli/final_benchmark"
+H="$FB/a10"
+"$PY" -I "$H/test_a11_gates.py" > "$OUT/python-tests.log"
+sha256sum "$H/a11_inputs.json" "$FB/derived/primary_A8_cli_manifest.json" | tee "$OUT/inputs.sha256"
+
+echo "COMPARE $(date -u +%FT%TZ)"
+mkdir -p "$OUT/parts"
+"$PY" -I - "$H/a11_inputs.json" "$FB/derived/primary_A8_cli_manifest.json" "$ROOT" "$H" "$OUT" <<'EOF'
+import collections, json, subprocess, sys
+inputs, a8man, root, h, out = sys.argv[1:]
+a8 = {}
+for r in json.load(open(a8man))["runs"]:
+    if r["seed"] == 20261201 and r["workload"] in ("W1", "W2") and r["arm"] in ("CLI", "C-CLI") and "panel" not in r:
+        key = (r["workload"], r["arm"])
+        assert key not in a8, key
+        a8[key] = r["dir"].replace("$ROOT", root)
+assert len(a8) == 4, a8
+tot = collections.defaultdict(lambda: collections.Counter())
+parts = []
+for r in json.load(open(inputs))["runs"]:
+    if r["arm"] not in ("CLI", "C-CLI"):
+        continue
+    key = (r["workload"], r["arm"])
+    run = r["path"].replace("$ROOT", root)
+    plan = f"{root}/final-benchmark-20261126/plans/{r['workload']}-20261201/plan.json"
+    g = f"{out}/parts/{r['workload']}-{r['arm']}-{r['job'].split('.')[0]}.json"
+    cmd = [sys.executable, "-I", f"{h}/a11_gates.py", "--run", run, "--plan", plan, "--arm", r["arm"], "--set", "test",
+           "--a8", a8[key], "--out", g] + (["--queries", r["queries"]] if "queries" in r else [])
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    assert p.returncode == 0, (r["job"], p.stdout[-500:], p.stderr[-500:])
+    rep = json.load(open(g))["a8_reported"]
+    print(r["workload"], r["arm"], r.get("queries", "all"), r["job"], rep, flush=True)
+    parts.append({"workload": r["workload"], "arm": r["arm"], "queries": r.get("queries", "all"), "job": r["job"],
+                  "a8_run": a8[key].replace(root, "$ROOT"), **rep})
+    tot[key].update(rep)
+assert len(parts) == 16, len(parts)
+summary = []
+for (wl, arm), c in sorted(tot.items()):
+    n = c["shared_rows"]
+    summary.append({"workload": wl, "arm": arm, **c, "equal_share": c["equal_rows"] / n if n else None,
+                    "equal_work_share": c["equal_work"] / n if n else None,
+                    "equal_recall_share": c["equal_recall"] / n if n else None})
+    print(json.dumps(summary[-1]), flush=True)
+json.dump({"item": "PREREGISTRATION.md A11, reported not gated: rows equal to A8 Stage B",
+           "rows": "(batch, query, budget) over batches 0-20, test panel; work = scored vectors, recall = G1 hits",
+           "summary": summary, "parts": parts}, open(f"{out}/A11_A8.json", "w"), indent=1)
+EOF
+( cd "$OUT" && sha256sum A11_A8.json > SHA256SUMS )
+echo "COMPLETE $(date -u +%FT%TZ)"
