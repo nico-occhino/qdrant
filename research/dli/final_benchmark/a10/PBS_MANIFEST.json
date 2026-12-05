@@ -1195,7 +1195,7 @@
    "output": "$ROOT/a10-20261202/analysis/a11-a8-a90e963e9ef7-<jobid>/A11_A8.json",
    "note": "missed by analysis job 26295335 (no --a8); descriptive, no gate depends on it",
    "authorised": "2026-12-05 ('push and submit the a8 equality job')",
-   "status": "submitted"
+   "status": "COMPLETE (2026-12-05 13:25 UTC, 38 s, exit 0): A11_A8.json sha256 bb160bf4...704d; 16/16 parts compared; held for the PostgreSQL-side recount before release"
   }
  ],
  "gate_dry_run": {
