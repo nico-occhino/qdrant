@@ -1308,6 +1308,10 @@ PostgreSQL repository is the record.*
   - 26295511 hit the same pair of nodes and was cancelled.
   - Each node now finds its own scratch directory (`fe1c14a24`). The 9 multi-node runs that did not have the fix
     were resubmitted (26296291–99).
+- **Walltime split (5 Dec):** the first three batches of the single-node DLI-best runs projected 23.6–28.9 h
+  against the 20 h walltime. Evaluation time grows with the live set (about 8 s per 1,000 live points for 250
+  queries), and one server evaluates the whole budget grid. The four runs were cancelled after about 2 h and split into
+  eight 125-query parts (26296599–606), splitting rather than extending. The 2-node runs project 15–19 h and continue.
 - **Lesson:** whole-node requests had hidden a host-layout assumption; any relaxation of placement needs the
   start script checked against heterogeneous nodes.
 

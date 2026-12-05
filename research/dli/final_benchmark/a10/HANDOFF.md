@@ -25,18 +25,19 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 ## Git
 - Everything is pushed, including the scratch-path fix (`fe1c14a24`) and the resubmission record that follows it.
 
-## Job state (2026-12-05, ~13:10 UTC)
+## Job state (2026-12-05, ~14:20 UTC)
 | Job | What | State |
 |---|---|---|
-| 26295505–08 | A10.3 DLI-best, S = 1, QUERIES 0:250 / 250:500 / 500:750 / 750:1000, 20 h | **running** (turin41/33/35/38), one-node cluster formed, RUN phase since ~12:35 UTC |
-| 26295509 | A10.3 DLI-best, S = 2, QUERIES 0:250 | running since ~12:20 UTC (turin19 + turin38, both `/scratch/local.ssd`, so the old script works) |
+| 26295505–08 | A10.3 DLI-best, S = 1, 250-query ranges | **cancelled** after 3 batches (~2 h): projected 23.6–28.9 h against the 20 h walltime; split (author: "cancel and split") |
+| 26296599–606 | A10.3 DLI-best, S = 1, QUERIES 0:125 … 875:1000 (8 × 125 queries; replace 26295505–08) | submitted 2026-12-05 ~14:20 UTC, staging `$A10/in-fe1c14a24148`; projected ~12–14.5 h each |
+| 26295509 | A10.3 DLI-best, S = 2, QUERIES 0:250 | running (turin19 + turin38); projected run 15.0 h, margin 4.2 h |
 | 26295510 | A10.3 DLI-best, S = 2, QUERIES 250:500 | **FAILED** at the cluster phase (exit 1, 12:53 UTC, no query run): sister node turin41 was handed the head node's scratch path (`/scratch.ssd`) but keeps scratch under `/scratch/local.ssd` |
 | 26295511 | A10.3 DLI-best, S = 2, QUERIES 500:750 | same failure on the same pair (turin24 + turin41); cancelled at the cluster phase, no query run |
 | 26295512–16, 18, 19 | remaining multi-node runs on the unfixed script | cancelled while queued |
-| 26295517 | A10.3 HNSW, S = 1, all queries | running since ~12:02 UTC (turin26) |
-| 26296291–93 | A10.3 DLI-best, S = 2, QUERIES 250:500 / 500:750 / 750:1000 (replace 26295510–12) | queued, commit `fe1c14a24`, staging `$A10/in-fe1c14a24148` |
-| 26296294–97 | A10.3 DLI-best, S = 4, four query ranges (replace 26295513–16) | queued, same staging |
-| 26296298 / 26296299 | A10.3 HNSW, S = 2 / S = 4 (replace 26295518 / 19) | queued, same staging |
+| 26295517 | A10.3 HNSW, S = 1, all queries | running (turin26); projected to finish ~16:00 UTC Dec 5 |
+| 26296291–93 | A10.3 DLI-best, S = 2, QUERIES 250:500 / 500:750 / 750:1000 (replace 26295510–12) | running (commit `fe1c14a24`); projected 18.4 / 19.1 / 17.5 h, margins 1.5 / **0.8** / 2.5 h: re-project after ~8 batches, split if over |
+| 26296294–97 | A10.3 DLI-best, S = 4, four query ranges (replace 26295513–16) | queued; expected about half the S = 2 time |
+| 26296298 / 26296299 | A10.3 HNSW, S = 2 / S = 4 (replace 26295518 / 19) | S = 2 running (~4.5 h); S = 4 queued |
 | 26295335 | A11 analysis (22/22 runs re-gated, all batches attained) | COMPLETE; **Codex AGREES** (26296303/26296437, PostgreSQL repo `d62ea28`); released as `RESULTS_A11_LATENCY.md` |
 | 26282698 / 26282699 | A13.6a parity reruns (DLI-best, E1) after the BTreeMap fix | PASSED (19,000 rows each); with HNSW 26280967 and IVF5 26280968, A13.6a passed for all four arms |
 | 26281195 | C1 re-run of every affected analysis | COMPLETE; matches Codex's census 26281765 (`C1_CENSUS_CHECK.md`) |
@@ -47,6 +48,8 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
   `/scratch*/<user>/job_<id>` or `/scratch*/*/<user>/job_<id>` and exits 5 with a listing if none exists; tested locally on
   both layouts and the missing case; PBS creates the directory on sister nodes (checked on 26295509's nodes). Only the job
   script changed, so the cached server binary is reused (no rebuild). 26295509 runs the old script safely (same layout).
+- **Walltime projection** (from `run/batches.jsonl`): evaluation time is proportional to the live set (100K + 45K·t,
+  11.55M summed over 21 batches); rate measured 7.3–9.0 s per 1K live at S = 1 and 4.6–5.8 at S = 2 for 250 queries.
 - First thing to check on each new multi-node start: every `node-<host>.log` has a `scratch ...` line and
   `cluster.json` lists S peers.
 - The new source key (BTreeMap fix) means each job rebuilt the server binary (~30 min, same behaviour).
