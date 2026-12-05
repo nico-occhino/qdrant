@@ -1,6 +1,6 @@
 # A12 secondaries, amortized cost and translation to the prior theses, results (Qdrant)
 
-**Status: DRAFT for the author's review (2026-12-05); descriptive.** Values agreed by two independent analyzers (A12.4):
+**Status: COMPLETE (2026-12-05), descriptive; reviewed by the author.** Values agreed by two independent analyzers (A12.4):
 the PostgreSQL side recomputed every A12.1a, A12.1b and A12.2 value from the same rows and logs (job 26296594, 57/57
 cells, 45/45 break-even rows, 1,289 checks, maximum relative difference 3.3e-15; PostgreSQL repo
 `docs/research/C1_A12_INDEPENDENT_2026-12-05.md`).

@@ -1259,7 +1259,7 @@ PostgreSQL repository is the record.*
 
 ## Part XXIII: A11 results, A10.3 on shared nodes, A12, A13 and C1 (4–5 December)
 
-*Sources: `RESULTS_A11_LATENCY.md`, `RESULTS_A10_MEMORY.md`, `C1_CENSUS_CHECK.md`, `PREREGISTRATION.md` §A10.3a, §A12,
+*Sources: `RESULTS_A11_LATENCY.md`, `RESULTS_A10_MEMORY.md`, `RESULTS_A12_SECONDARIES.md`, `C1_CENSUS_CHECK.md`, `PREREGISTRATION.md` §A10.3a, §A12,
 §A13, A13.6a, C1; `a10/PBS_MANIFEST.json`, `a13/PBS_MANIFEST.json`; PostgreSQL repo `docs/research/`.*
 
 ### A10.2 memory budget (complete 4 December)
@@ -1321,10 +1321,19 @@ PostgreSQL repository is the record.*
 - **Lesson:** whole-node requests had hidden a host-layout assumption; any relaxation of placement needs the
   start script checked against heterogeneous nodes.
 
-### A12 secondaries (computed 4 December, held)
+### A12 secondaries (computed 4 December, released 5 December)
 - Frozen 4 Dec. Concurrent service runs are recorded as not run (the author's option ii, a deviation from §4). Peak
   RSS per primary job was never recorded and is reported as such.
-- Job 26277124 computed 57 cells and 45 break-even rows. The numbers stay held until Codex's cross-check (A12.4).
+- Job 26277124 computed 57 cells and 45 break-even rows; the C1 re-run (26281195) changed only the W1 HNSW cell and
+  its break-even. Codex agreed on all of them (26296594, A12.4); released as `RESULTS_A12_SECONDARIES.md` after the
+  author's review (5 Dec).
+- **At the prior theses' 50K budget the arms look alike** on stationary data (Recall@30 0.96–1.00), which hides the
+  4–12× work gaps to S-LMI and IVF at matched recall; under Shift the DLI arms reach only 0.75–0.89.
+- **Amortized cost:** DLI-best is cheaper per query than the rebuilt S-LMI and IVF below about 2–34 queries per
+  inserted point (W4 up to 207), than Qdrant's HNSW only below 0.03–0.10 (W1, W2; never on W3–W5), and than E1 at
+  almost any rate.
+- **Against the prior theses:** the "balance" argument holds against indexes rebuilt from scratch, not against
+  Qdrant's bulk-built HNSW (1,900–4,500 IPS here, 50–75 in Sommerová's one-by-one Faiss HNSW).
 
 ### A13 scale (frozen 4 December; blocked on data)
 - Frozen 4 Dec: 100M LAION, memory up to 384 GB for A13 only, IVF rebuilt every 5 batches.
