@@ -87,8 +87,12 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 1. **A10.3 main runs:** no watcher is running (author: "no need to monitor"); check on request. On each new start, check
    `ports.txt`, `cluster.json` (all S peers present, one leader) and the RUN phase. If the S = 4 jobs are still queued
    by ~2026-12-07, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
-   finish: check each `gates.json` (`a10_3_run_gates.py`), write `a10/a10_3_inputs.json`, run `a10_3_analyze.py`
-   (Family D, 18; S = 8 "not run") as a job (needs authorisation); Codex cross-check before reporting.
+   finish: write `a10/a10_3_inputs.json` with `a10_3_make_inputs.py --a10 $A10 --root $ROOT --jobs <admitted job
+   numbers>` (frontend; reads only small files; refuses failed gates, other failures and incomplete query coverage),
+   commit it, stage, and run `pbs/a10_3_analyze.pbs` (needs authorisation): it re-checks every run's checksums (except
+   `node-*.log` for persist-fault runs) and gates on the published plan, then `a10_3_analyze.py` (Family D, 18; S = 8
+   "not run"). Codex's independent analyzer (PostgreSQL repo `a10_3_independent/`) then cross-checks. Both tools were
+   tested 2026-12-05 (synthetic runs; the builder also on the two real HNSW runs with `--partial`).
 2. **A11:** released (`RESULTS_A11_LATENCY.md`, journal Part XXIII), including the Stage B equality share (§2a,
    26296497, agreed by Codex's recount 26301355; W2 CLI 31.2% equal, cause not established). Open question: why DLI-best's per-batch latency swings (W1 10.6–41.8 ms; W2 odd/even 6 vs 11 ms).
 3. **C1:** DONE 2026-12-05. Codex agreed on all three groups (26296594, primary retry 26301624); the seven moved
@@ -99,7 +103,7 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
    `laion2B-en-clip768v2-n=100M.h5` path, the 2024 public queries and the 100M gold). Then verify md5
    `9d8ee3347b1edf136b3ef38162ac05c3`; `qsub -v MODE=prepare,...` (32 CPUs, 384 GB, 24 h); selection pilot; `window` jobs
    per arm (≤ 24 h each). Stop rule: not complete by ~2027-01-10 → reported as not completed.
-6. **Docs:** `BUILD_ENVIRONMENT.md` (vectors_scored, eval_map, A10.3 server runs, resume) and the journal.
+6. **Docs:** `BUILD_ENVIRONMENT.md` updated 2026-12-05 (vectors_scored, eval_map / parity, resume, A10.3 server jobs).
 7. **Writing:** the author writes; agents review on request. Results chapters can be drafted from the released
    documents (primary, A8, A9, A10.1, A10.2).
 

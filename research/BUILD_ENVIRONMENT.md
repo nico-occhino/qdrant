@@ -17,8 +17,9 @@ unset LIBTORCH LIBTORCH_BYPASS_VERSION_CHECK
 
 Changing the torch environment rebuilds `torch-sys` and everything that depends on it.
 
-**Updated 2026-12-03.** The sections below were added after the first version (2026-11-20). They record how the
-benchmark binaries, the research server and the MetaCentrum builds are made.
+**Updated 2026-12-03 and 2026-12-05.** The sections below were added after the first version (2026-11-20). They record
+how the benchmark binaries, the research server and the MetaCentrum builds are made, and (2026-12-05) the work
+counters, parallel evaluation, resumable runs and the A10.3 multi-node server jobs.
 
 ## Profiles and features
 
@@ -37,10 +38,17 @@ benchmark binaries, the research server and the MetaCentrum builds are made.
     peer;
   - per-shard DLI telemetry (`local.dli` in `/telemetry`).
 
-  Two additions are present in every build, because they live below the feature boundary (`segment`, `api`,
-  `common`), and are inert unless a collection runs the DLI:
+  Additions present in every build, because they live below the feature boundary (`segment`, `api`, `common`), and
+  inert unless a research build fills them:
   - `SearchParams.dli_budget` (REST; gRPC field 7);
-  - `HardwareUsage.dli_scored` (gRPC field 12; REST `usage.hardware.dli_scored`).
+  - `HardwareUsage.dli_scored` (gRPC field 12; REST `usage.hardware.dli_scored`): vectors scored by the DLI route;
+  - `HardwareUsage.vectors_scored` (gRPC field 13; REST `usage.hardware.vectors_scored`, since A10.3): vectors scored
+    by any segment search, filled from the per-segment `TaskScoringProfileGuard` (graph traversal, entry points,
+    plain scans; index builds excluded). It is the final benchmark's HNSW work, now reported per request and summed
+    over local and remote shards like `dli_scored`. Test:
+    `tests::hw_metrics::test_vectors_scored_equals_guarded_segment_search`.
+  - Why: A11 found its HNSW work field zero, because the process-wide `SCORING_SUCCESSES` counter counts only plain
+    scans, and only with `QDRANT_MEASURE_SCORING`.
 - **`lmi-training`** links libtorch (above). `dli-research` implies it for `collection`.
 - **Runtime environment variables used by the benchmark binaries:**
   - `QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000`: raises the LMI training-sample memory cap (the default refuses
@@ -48,6 +56,19 @@ benchmark binaries, the research server and the MetaCentrum builds are made.
   - `QDRANT_DLI_BUILD_CPUS=<n>`: threads for native DLI builds (the default was 1 CPU; 10M runs need it);
   - `DLI_BENCH_PUBLICATION_TIMEOUT_S=14400`: the harness's wait for a DLI publication (fresh 10,000-bucket levels
     can need 45 min).
+  - `DLI_EVAL_THREADS=<n>` (A13 E-1): evaluates the queries of a **work pass** on n threads (`eval_map` in
+    `dli_selection_frontier.rs`, rayon). Results come back in query order, so the files equal a sequential run's
+    except the timing field `elapsed_ns`. Never used for timed passes. Default 1 (the sequential path).
+  - `DLI_EVAL_PARITY=1` (A13.6a gate): re-evaluates the same flushed snapshot on one thread and requires every row of
+    `rows.jsonl` and `reference_costs.jsonl` to equal the parallel pass's, timing removed
+    (`assert_rows_equal_but_timing`). Any iteration over a `HashMap` on this path breaks it (fixed with a `BTreeMap`
+    in `328d9ef72`).
+  - `DLI_P3_COLLECTION_ROOT=<dir>` and `DLI_P3_BATCH_WINDOW=lo:hi` (A13 E-2, resumable runs across 24 h jobs): the
+    collection lives at a fixed path; if one is already there it is loaded (WAL replay, then DLI recovery and
+    validation), not created, and only plan batches lo ≤ t < hi run. The job checks the reopened live set against the
+    plan's digest before continuing. Locally, DLI-best and IVF rows equal an uninterrupted run's exactly; HNSW reopens
+    correctly but its rows differ, as between any two HNSW builds. Both unset: unchanged behaviour. The final
+    benchmark's own runs never resume (A7.5: a killed job is not extended or resumed).
 - **Research server settings** (A10.3; environment variables, no config file edits):
   `QDRANT__CLUSTER__ENABLED=true`, `QDRANT__SERVICE__HARDWARE_REPORTING=true` (needed for `dli_scored`),
   `QDRANT__SERVICE__MAX_REQUEST_SIZE_MB=512` (one 5,000-point insert chunk is about 40 MB of JSON), and
@@ -79,7 +100,39 @@ In the job:
   `alfrid`/`tyra`; size walltimes for them or exclude them (`cl_zenon=False`).
 - **Memory.** 96 GB per job (author rule), except the A10.2 memory-budget evaluation jobs.
 - **Walltime.** At most 24 h per job (author rule, 2026-11-29); a longer workload is split, never extended beyond
-  24 h.
+  24 h. Evaluation time grows with the live set, so project a split from the first batches (A10.3: about 8 s per
+  1,000 live points for 250 queries on one node) rather than from the first batch alone.
+- **Memory** is requested per node in multi-node jobs (A10.3b): `select=S:ncpus=8:mem=96gb:...` gives S × 96 GB.
+- **Analysis jobs** also request 96 GB (three that did not are recorded as resource deviations, 2026-12-05).
+
+## A10.3 multi-node server jobs (`a10/pbs/a10_3_run.pbs`)
+
+- **Request.** `qsub -l select=S:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True -l place=scatter
+  -l walltime=20:00:00 -v IN=<staged>,ARM=DLI-best|HNSW,S=<S>[,QUERIES=lo:hi] a10_3_run.pbs`. Nodes are not requested
+  whole (A10.3a); one CPU model across the job's nodes is checked at start, and the job stops otherwise.
+- **Two cached binaries,** keyed by the same source key: `<key>` (the collection test binary, which writes the arm's
+  collection config with `DLI_A10_3_CONFIG_ONLY=1`) and `<key>-server` (the research server,
+  `cargo build --profile perf --bin qdrant --features dli-research`).
+- **Starting the cluster.** The job writes `start-node.sh` and starts it on each node with `pbsdsh`: node 1 first,
+  then every other node with `--bootstrap http://<node 1>:<p2p port>`; it waits for `/readyz` on each node and for S
+  peers in `/cluster`, and records `cluster.json`. Server settings are environment variables (§ Profiles and
+  features) plus per-node storage and snapshot paths.
+- **Shared nodes need three precautions** (each found by a failed or faulty job on 2026-12-05):
+  1. **Scratch per node.** Each node finds its own `/scratch*/<user>/job_<id>` or `/scratch*/*/<user>/job_<id>`;
+     the head node's `$SCRATCHDIR` is not valid on a sister node with another scratch layout (26295510; fixed in
+     `fe1c14a24`).
+  2. **Ports per job:** `PORT_BASE = 20000 + 3 * (job number mod 3000)` for HTTP, gRPC and p2p, written to
+     `ports.txt` (A10.3a).
+  3. **Stop the servers before persisting:** `stop-node.sh` on every node (TERM, up to 60 s, then KILL) before
+     `SHA256SUMS` and the removal of `bin/`. A separate script, so that `pkill -f` cannot match its caller. Without
+     it, `rm` met an NFS placeholder of the open binary and the node logs grew after hashing (26295517, 26296298;
+     fixed in `42999be7a`).
+- **The driver** (`a10_3_driver.py`) replays the plan over REST to node 1, queries every knob of the arm's grid
+  (`--queries lo:hi` for a query range, `--timed` for the warm and timed passes), and takes work from
+  `usage.hardware.dli_scored` (DLI-best) or `vectors_scored` (HNSW).
+- **After the job:** `a10_3_run_gates.py` runs inside it (`gates.json`). The analysis input list is written by
+  `a10_3_make_inputs.py` from the admitted jobs, and `pbs/a10_3_analyze.pbs` re-checks every run (checksums and
+  gates on the published plan) before `a10_3_analyze.py`.
 
 ## Regression suites
 
@@ -107,6 +160,9 @@ cargo check --bin qdrant
 # Python known-answer tests of the planners, gates and analyzers (run with `python3 -I`)
 research/dli/final_benchmark/{test_fb_plan,test_oracle_check,test_analyze_final,test_a8_analyze}.py
 research/dli/final_benchmark/a10/{test_a10_plan,test_a10_gates}.py
+research/dli/final_benchmark/a10/{test_a10_3_run_gates,test_a10_3_analyze,test_a10_3_make_inputs,test_a10_3_gate_check}.py
+research/dli/final_benchmark/a10/{test_a11_gates,test_a11_analyze}.py
+research/dli/final_benchmark/a13/test_a13_plan.py
 ```
 
 - **Known pre-existing failures under features.** `cargo check -p storage --features dli-research --tests` fails on
