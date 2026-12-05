@@ -840,7 +840,8 @@
    "replaces": "26278731.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "submitted"
+   "status": "running (2026-12-05 ~12:30 UTC)",
+   "node": "turin41"
   },
   {
    "job": "26295506.pbs-m1.metacentrum.cz",
@@ -854,7 +855,8 @@
    "replaces": "26278732.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "submitted"
+   "status": "running (2026-12-05 ~12:30 UTC)",
+   "node": "turin33"
   },
   {
    "job": "26295507.pbs-m1.metacentrum.cz",
@@ -868,7 +870,8 @@
    "replaces": "26278733.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "submitted"
+   "status": "running (2026-12-05 ~12:30 UTC)",
+   "node": "turin35"
   },
   {
    "job": "26295508.pbs-m1.metacentrum.cz",
@@ -882,7 +885,8 @@
    "replaces": "26278734.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "submitted"
+   "status": "running (2026-12-05 ~12:30 UTC)",
+   "node": "turin38"
   },
   {
    "job": "26295509.pbs-m1.metacentrum.cz",
@@ -896,7 +900,8 @@
    "replaces": "26278735.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "submitted"
+   "status": "running (2026-12-05 ~12:30 UTC)",
+   "node": "(2 nodes; building)"
   },
   {
    "job": "26295510.pbs-m1.metacentrum.cz",
@@ -1008,7 +1013,8 @@
    "replaces": "26278743.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "submitted"
+   "status": "running (2026-12-05 ~12:30 UTC)",
+   "node": "turin26"
   },
   {
    "job": "26295518.pbs-m1.metacentrum.cz",
