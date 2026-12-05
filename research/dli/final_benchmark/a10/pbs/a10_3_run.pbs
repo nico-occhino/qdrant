@@ -214,8 +214,22 @@ phase=gates
     ${QUERIES:+--queries "$QUERIES"} --out "$OUT/gates.json"
 
 phase=persist
+# Stop every server before hashing and removing bin/. Before this, the servers were stopped only by the exit trap: a
+# running server kept writing its node log after it was hashed and held bin/qdrant open, so rm met an NFS placeholder
+# and the job failed here with data and gates complete (26295517, 26296298; 2026-12-05).
+# A separate script, so that pkill/pgrep -f never match their own caller's command line.
+cat > "$OUT/stop-node.sh" <<EOF
+#!/bin/bash
+pkill -f '$OUT/bin/qdrant'
+for i in \$(seq 60); do pgrep -f '$OUT/bin/qdrant' >/dev/null || exit 0; sleep 1; done
+pkill -9 -f '$OUT/bin/qdrant'; sleep 2
+pgrep -f '$OUT/bin/qdrant' >/dev/null && { echo "server still running on \$(hostname)" >&2; exit 1; }
+exit 0
+EOF
+chmod +x "$OUT/stop-node.sh"
+for h in "${HOSTS[@]}"; do pbsdsh -h "$h" -- "$OUT/stop-node.sh" || echo "stop-node.sh on $h: exit $?"; done
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log ! -path './bin/*' -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
-rm -rf "$OUT/bin"
+rm -rf "$OUT/bin" || { sleep 15; rm -rf "$OUT/bin"; }
 printf '{"job":"%s","label":"%s","commit":"%s","utc":"%s","status":"COMPLETED (not ACCEPTED until reviewed)"}\n' \
   "$PBS_JOBID" "$LABEL" "$EXPECTED_COMMIT" "$(date -u +%FT%TZ)" > "$OUT/COMPLETE.json"
 phase=done
