@@ -915,7 +915,9 @@
    "replaces": "26278736.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "submitted"
+   "status": "FAILED",
+   "node": "turin24 + turin41",
+   "failure": "phase cluster, exit 1, 2026-12-05T12:53Z, before any query ran: the start script handed every node the head node's scratch path (/scratch.ssd/...); the sister node turin41 keeps scratch under /scratch/local.ssd, so mkdir was denied and its server never became ready. Exposed by A10.3a (shared nodes of mixed layout). Fix: each node finds its own scratch directory (a10_3_run.pbs). Rerun pending the author's authorisation."
   },
   {
    "job": "26295511.pbs-m1.metacentrum.cz",

@@ -160,7 +160,14 @@ echo "node \$host start \$(date -u +%FT%TZ)"
 source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh" >/dev/null 2>&1
 sisap23_export_build_environment >/dev/null 2>&1
 sisap23_load_build_modules >/dev/null 2>&1 || true
-dir="$SCRATCHDIR/qdrant-node"
+# The scratch root differs between nodes (/scratch.ssd, /scratch/local.ssd, ...); the job's directory name does not.
+# Each node uses its own copy (A10.3a: 26295510 failed when a sister node was handed the head node's path).
+u=\$(id -un); dir=""
+for c in /scratch*/"\$u"/$(basename "$SCRATCHDIR") /scratch*/*/"\$u"/$(basename "$SCRATCHDIR"); do
+  [[ -d "\$c" && -w "\$c" ]] && { dir="\$c/qdrant-node"; break; }
+done
+[[ -n "\$dir" ]] || { echo "no scratch directory $(basename "$SCRATCHDIR") on \$host"; ls -d /scratch* /scratch*/* 2>&1; exit 5; }
+echo "scratch \$dir"
 mkdir -p "\$dir"
 cd "\$dir"
 export QDRANT__CLUSTER__ENABLED=true QDRANT__SERVICE__HARDWARE_REPORTING=true QDRANT__SERVICE__MAX_REQUEST_SIZE_MB=512 \\
