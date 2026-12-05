@@ -826,7 +826,7 @@
    "resources": "4 CPUs, 64 GB, 12 h",
    "output": "$ROOT/a10-20261202/analysis/a11-0c625c7aeb36-26295335.pbs-m1.metacentrum.cz",
    "authorised": "2026-12-05 ('submit the A11 analysis')",
-   "status": "submitted"
+   "status": "COMPLETE (4 min, 2026-12-05 10:52 UTC): admission re-gated 22/22 runs (0 failed); A11.json and admission checksums OK; 10 comparisons, every one 20/20 eligible batches attained, 0 resamples not reached, no null field. HNSW mean_W = 0 (work counter not enabled on the HNSW collection path, recorded earlier; latency unaffected). Held until the independent cross-check agrees (A9.6d)."
   }
  ],
  "gate_dry_run": {
