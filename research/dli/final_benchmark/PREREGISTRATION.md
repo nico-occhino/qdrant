@@ -1263,6 +1263,17 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
   on the three given ports only). Nothing else in the job, the driver, the gates or the analysis changes. The queued
   jobs were cancelled before starting (no data) and resubmitted; recorded in `a10/PBS_MANIFEST.json`.
 
+#### A10.3b Dated rule, 2026-12-05: the 96 GB limit is per node (author's decision)
+- **Rule.** The campaign's memory limit of 96 GB per job reads, for jobs that span several nodes, as **96 GB and 8
+  CPUs per node**: a job over S nodes requests S × 96 GB and S × 8 CPUs. Single-node jobs are unchanged (96 GB). The
+  existing exceptions stand (A10.2 evaluation caps; A13 up to 384 GB).
+- **Why.** Task 4.3's distributed-scale question is what adding nodes does. Fixing the job's total (8 CPUs and 96 GB split
+  over S nodes) would instead measure splitting one machine's resources, a different experiment. A10.3 (frozen before
+  this note) already requests 8 CPUs and 96 GB per node; this note records the reading the author had authorised with
+  it, so no A10.3 job or number changes.
+- **Both engines.** The same rule applies to the PostgreSQL multi-node runs (D-PG), so that Family D asks the same
+  question in Qdrant and PostgreSQL.
+
 #### A10.4 Gates, analysis and agreement
 - **Gates** as §6 per job, plus the A10.1 filtered known answer.
 - **Analysis.** `analyze_final.py` unchanged, with the new families added as A9 did.

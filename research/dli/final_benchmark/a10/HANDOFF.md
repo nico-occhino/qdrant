@@ -16,7 +16,8 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 - Every job submission needs the author's explicit authorisation. Jobs run in windows of ≤ 24 h (split, never extend).
 - Keep results on MetaCentrum; only small derived outputs come back. No `du`, recursive `find` over `$ROOT` or other
   heavy commands on the frontend; use targeted paths.
-- 96 GB of memory per job (exceptions: A10.2 eval jobs, memory cap = budget; A13 up to 384 GB).
+- 96 GB of memory per job; for multi-node jobs 96 GB and 8 CPUs **per node** (A10.3b, author 2026-12-05, both
+  engines). Exceptions: A10.2 eval jobs (memory cap = budget); A13 up to 384 GB.
 - No result is reported before the two-analyzer agreement (A9.6d: 1e-9 relative on every value, identical decisions).
 - `rm -rf` on variable paths is blocked: use `"${S:?}"` or fresh directories.
 - The author's thesis folder (Windows drive) is read-only for agents: judge and propose, never edit.
