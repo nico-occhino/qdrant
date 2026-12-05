@@ -1345,9 +1345,14 @@ PostgreSQL repository is the record.*
   20261201, HNSW, batch 3, ef 30); its first crossing moves from ef 45 to ef 30.
 - **Comparison (`C1_CENSUS_CHECK.md`, 5 Dec):** every change in the re-run is traced to that cell, to bootstrap
   resamples landing exactly on 0.90, or to rounding (≤ 1e-12). No decision changed.
-- **Still pending:** Codex's independent recomputation of the values that moved: the primary W1 HNSW latency R and
-  CIs, the A12 W1 HNSW cell and break-even, and the A9 imagenet CIs. The results documents keep their printed values
-  until then.
+- **Agreement (5 Dec):** Codex's job 26296594 agreed on A12 (57 cells, 45 break-even rows, max 3.3e-15) and A9
+  (24 rows), but not on the primary W1 HNSW latency CIs (3.1e-4): its checker restarted the bootstrap stream at HNSW,
+  while the frozen estimator carries one stream per seed. The corrected retry 26301624 agreed (2.55e-16). Only seven
+  imagenet rows of the A9 results document printed values that moved (CI bounds, dropped resamples); they are updated.
+  The primary W1 HNSW latency R is now 13.986 (was 14.032; not printed in the results document).
+- **A11–A8 equality (5 Dec):** job 26296497 and Codex's recount 26301355 agree exactly. W1 CLI, W1 C-CLI and W2 C-CLI
+  equal A8 on all 378,000 rows; W2 CLI on 118,071 (31.2%), cause not established (A8 ran on an older EPYC).
+  Added to `RESULTS_A11_LATENCY.md` §2a.
 
 ### Process
 - Codex's chat saturated and stalled on 4–5 Dec. The author restarted it with a context prompt. The C1 comparison was

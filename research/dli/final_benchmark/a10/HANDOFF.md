@@ -89,12 +89,11 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
    by ~2026-12-07, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
    finish: check each `gates.json` (`a10_3_run_gates.py`), write `a10/a10_3_inputs.json`, run `a10_3_analyze.py`
    (Family D, 18; S = 8 "not run") as a job (needs authorisation); Codex cross-check before reporting.
-2. **A11:** released (`RESULTS_A11_LATENCY.md`, journal Part XXIII). One registered item is missing: the Stage B
-   equality share for CLI and C-CLI (`a11_gates.py --a8 <A8 run dir>` on the 16 CLI/C-CLI parts; a small job, needs
-   authorisation). Open question: why DLI-best's per-batch latency swings (W1 10.6–41.8 ms; W2 odd/even 6 vs 11 ms).
-3. **C1:** after Codex agrees on the three groups, update the printed values in the results documents and the
-   journal; record the C1 outcome in the manifest.
-4. **A12:** Codex cross-check (A12.4), then the results document and the translation table.
+2. **A11:** released (`RESULTS_A11_LATENCY.md`, journal Part XXIII), including the Stage B equality share (§2a,
+   26296497, agreed by Codex's recount 26301355; W2 CLI 31.2% equal, cause not established). Open question: why DLI-best's per-batch latency swings (W1 10.6–41.8 ms; W2 odd/even 6 vs 11 ms).
+3. **C1:** DONE 2026-12-05. Codex agreed on all three groups (26296594, primary retry 26301624); the seven moved
+   imagenet rows of `RESULTS_A9_CROSS_DATASET.md` are updated; outcome in the final-benchmark manifest.
+4. **A12:** cross-check AGREED (A12.4, 26296594). Next: the A12 results document and the translation table.
 5. **A13:** blocked on the 100M data (the author asks Procházka / Slanináková for the group's
    `laion2B-en-clip768v2-n=100M.h5` path, the 2024 public queries and the 100M gold). Then verify md5
    `9d8ee3347b1edf136b3ef38162ac05c3`; `qsub -v MODE=prepare,...` (32 CPUs, 384 GB, 24 h); selection pilot; `window` jobs

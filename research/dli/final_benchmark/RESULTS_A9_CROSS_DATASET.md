@@ -1,6 +1,10 @@
 # A9 cross-dataset study, results (Qdrant)
 
 **Status: COMPLETE (2026-12-02).** Analysis agreed by two independent analyzers (A9.6d, A9.6e).
+- **C1 update (2026-12-05).** Values re-run with the exact 0.90 rule (PREREGISTRATION.md C1, job 26281195) and agreed
+  by both analyzers (PostgreSQL side 26296594: 24 rows, 0 mismatches). Only bootstrap quantities of seven imagenet
+  rows moved (§ tables: CI bounds by at most 0.2%, dropped resamples 194 → 190, 201 → 198, 870 → 858); no R and no
+  decision changed. See `C1_CENSUS_CHECK.md`.
 - **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A9, with A9.4b, the CLI-best note, A9.6a–e and A7.5.
   Test panels only, G1 gold, W@0.90 (first crossing), R(X, Y) = mean_t W_X / mean_t W_Y over the batches where both
   arms reach 0.90, batch-stratified paired bootstrap (10,000 resamples, seed 20261204), one seed.
@@ -268,7 +272,7 @@ own; **f16q** sensitivity (A9.6c); **UB** number of batches where each arm's W i
 | imagenet | W1 | primary | DLI-best vs HNSW | latency | 45.158 | [44.809, 45.585] | [44.553, 45.861] | descriptive | attained 13/20 |
 | imagenet | W1 | primary | DLI-best vs S-LMI4 | work | 1.412 | [1.386, 1.439] | [1.368, 1.458] | **worse** |  |
 | imagenet | W1 | primary | DLI-best vs S-LMI4 | latency | 2.088 | [2.086, 2.091] | [2.084, 2.093] | **worse** |  |
-| imagenet | W2 | primary | DLI-best vs HNSW | work | 39.411 | [38.018, 41.457] | [37.093, 42.686] | descriptive | attained 15/20; dropped resamples 870 |
+| imagenet | W2 | primary | DLI-best vs HNSW | work | 39.411 | [38.011, 41.439] | [37.056, 42.686] | descriptive | attained 15/20; dropped resamples 858 |
 | imagenet | W2 | primary | DLI-best vs HNSW | latency | 8.934 | [8.788, 9.038] | [8.717, 9.141] | descriptive | attained 15/20 |
 | imagenet | W2 | primary | DLI-best vs S-LMI4 | work | 1.550 | [1.540, 1.559] | [1.531, 1.564] | **worse** |  |
 | imagenet | W2 | primary | DLI-best vs S-LMI4 | latency | 1.088 | [1.087, 1.089] | [1.086, 1.089] | **worse** |  |
@@ -332,19 +336,19 @@ own; **f16q** sensitivity (A9.6c); **UB** number of batches where each arm's W i
 ### A.3 Family A9-C
 | Dataset | W | Variant | X vs Y | Metric | R | 95% CI | Bonferroni CI | Decision | Notes |
 |---|---|---|---|---|---:|---|---|---|---|
-| imagenet | W1 | primary | C-CLI vs CLI | work | 0.222 | [0.217, 0.229] | [0.212, 0.234] | **better** | EXP; dropped resamples 194 |
+| imagenet | W1 | primary | C-CLI vs CLI | work | 0.222 | [0.217, 0.229] | [0.212, 0.234] | **better** | EXP; dropped resamples 190 |
 | imagenet | W1 | primary | C-CLI vs DLI-best | work | 0.185 | [0.179, 0.191] | [0.175, 0.195] | **better** | EXP |
 | imagenet | W1 | primary | C-CLI vs HNSW | work | 4.730 | [4.540, 4.892] | [4.425, 5.024] | descriptive | EXP; HW; attained 13/20 |
 | imagenet | W1 | primary | C-CLI vs S-LMI4 | work | 0.261 | [0.255, 0.268] | [0.251, 0.274] | **better** | EXP |
-| imagenet | W1 | primary | CLI vs DLI-best | work | 1.036 | [1.013, 1.056] | [1.000, 1.070] | inconclusive | dropped resamples 194 |
-| imagenet | W1 | primary | CLI vs HNSW | work | 53.218 | [50.367, 55.530] | [48.627, 57.604] | descriptive | HW; attained 9/20; dropped resamples 201 |
-| imagenet | W1 | primary | CLI vs S-LMI4 | work | 1.373 | [1.349, 1.395] | [1.335, 1.410] | **worse** | dropped resamples 194 |
+| imagenet | W1 | primary | CLI vs DLI-best | work | 1.036 | [1.013, 1.056] | [1.000, 1.070] | inconclusive | dropped resamples 190 |
+| imagenet | W1 | primary | CLI vs HNSW | work | 53.218 | [50.368, 55.530] | [48.627, 57.604] | descriptive | HW; attained 9/20; dropped resamples 198 |
+| imagenet | W1 | primary | CLI vs S-LMI4 | work | 1.373 | [1.349, 1.395] | [1.335, 1.410] | **worse** | dropped resamples 190 |
 | imagenet | W2 | primary | C-CLI vs CLI | work | 0.335 | [0.329, 0.342] | [0.326, 0.347] | **better** | EXP |
 | imagenet | W2 | primary | C-CLI vs DLI-best | work | 0.183 | [0.179, 0.188] | [0.176, 0.191] | **better** | EXP |
-| imagenet | W2 | primary | C-CLI vs HNSW | work | 4.530 | [4.382, 4.727] | [4.260, 4.867] | descriptive | EXP; HW; attained 15/20; dropped resamples 870 |
+| imagenet | W2 | primary | C-CLI vs HNSW | work | 4.530 | [4.381, 4.727] | [4.268, 4.867] | descriptive | EXP; HW; attained 15/20; dropped resamples 858 |
 | imagenet | W2 | primary | C-CLI vs S-LMI4 | work | 0.284 | [0.278, 0.291] | [0.274, 0.295] | **better** | EXP |
 | imagenet | W2 | primary | CLI vs DLI-best | work | 0.547 | [0.539, 0.554] | [0.533, 0.560] | **better** |  |
-| imagenet | W2 | primary | CLI vs HNSW | work | 18.530 | [17.892, 19.417] | [17.489, 20.026] | descriptive | HW; attained 15/20; dropped resamples 870 |
+| imagenet | W2 | primary | CLI vs HNSW | work | 18.530 | [17.891, 19.407] | [17.490, 20.037] | descriptive | HW; attained 15/20; dropped resamples 858 |
 | imagenet | W2 | primary | CLI vs S-LMI4 | work | 0.848 | [0.837, 0.857] | [0.830, 0.864] | **better** |  |
 | arxiv | W1 | primary | C-CLI vs CLI | work | 0.454 | [0.449, 0.462] | [0.444, 0.467] | **better** | EXP |
 | arxiv | W1 | primary | C-CLI vs DLI-best | work | 0.347 | [0.342, 0.352] | [0.339, 0.357] | **better** | EXP |

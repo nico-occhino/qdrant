@@ -53,3 +53,15 @@ values that moved beyond rounding:
 3. the A9 imagenet CIs.
 These values are not to be printed in the results documents before that recomputation agrees (1e-9 relative,
 identical decisions).
+
+## Two-analyzer agreement (2026-12-05)
+**AGREE on all three groups.** PostgreSQL-side job 26296594 recomputed the A12 cells and break-even values (57/57
+cells, 45/45 break-even rows, 1,289 checks, maximum relative difference 3.3e-15) and the A9 values (24 rows, 0
+mismatches). Its primary check disagreed on the four CI endpoints of the W1 HNSW latency ratio (up to 3.1e-4
+relative; R and all 20 batches equal): its checker restarted the seeded bootstrap stream at HNSW, whereas the frozen
+estimator (`analyze_final.py`) creates one stream per plan seed and carries it through the comparisons in order.
+After that correction, retry 26301624 agreed (maximum 2.55e-16). Both attempts are disclosed in the PostgreSQL repo
+(`docs/research/C1_A12_INDEPENDENT_2026-12-05.md`, commits 87c88a5 and f8478ca).
+- **Printed values updated:** only `RESULTS_A9_CROSS_DATASET.md` printed values that move (seven imagenet rows). The
+  primary results document does not print the W1 HNSW latency R (now 13.986, CI95 [13.934, 14.036]); the A8
+  document does not list upper-bound batches; A12 has no results document yet.

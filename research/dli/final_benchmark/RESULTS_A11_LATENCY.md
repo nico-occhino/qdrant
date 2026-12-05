@@ -27,8 +27,9 @@ work as W@0.90); each correction is tied to a frozen clause, not to this output.
 - **Admission:** analysis job 26295335 (2026-12-05) re-gated all 22 runs (ledger, completeness, known answer) on
   the published plans: 22 of 22 pass. Output `$ROOT/a10-20261202/analysis/a11-0c625c7aeb36-26295335*/A11.json`
   (sha256 `30f48a39…fe63`). Every comparison attains all 20 eligible batches.
-- **Not yet reported (registered, "reported, not gated"):** the share of CLI and C-CLI rows whose work and recall
-  equal A8's Stage B rows. `a11_gates.py --a8` computes it; the analysis job did not pass `--a8`. Pending.
+- **Rows equal to A8 Stage B (registered, "reported, not gated"):** computed by job 26296497 (`a11_gates.py --a8`
+  on the 16 CLI and C-CLI parts; the analysis job had not passed `--a8`) and recounted independently by the
+  PostgreSQL side (26301355, after 26296632 failed before reading rows): the four totals agree exactly. See §2a.
 
 ## 1. Latency ratios
 | Workload | X / Y | R | 95% CI |
@@ -62,6 +63,23 @@ Mean over batches 1–20 of the per-batch median latency at the W@0.90 grid poin
 
 HNSW's work counter (`scoring_work_snapshot`) reads zero on this path in every A11 run: the counter was not
 available there, so its W is missing, not zero.
+
+## 2a. Rows equal to A8 Stage B (descriptive)
+Rows are (batch, query, budget) over batches 0–20 of the test panel; work = scored vectors, recall = G1 hits.
+
+| Workload | Arm | Shared rows | Equal work | Equal recall | Equal in both |
+|---|---|---:|---:|---:|---:|
+| W1 | CLI | 378,000 | 378,000 | 378,000 | 378,000 (100%) |
+| W1 | C-CLI | 378,000 | 378,000 | 378,000 | 378,000 (100%) |
+| W2 | CLI | 378,000 | 118,341 | 295,275 | 118,071 (31.2%) |
+| W2 | C-CLI | 378,000 | 378,000 | 378,000 | 378,000 (100%) |
+
+- Three of the four (workload, arm) pairs reproduce A8 row for row on the production path.
+- **W2 CLI does not:** about two thirds of its rows differ in work, and 22% in recall. The cause is not established.
+  A8's W2 CLI ran on an AMD EPYC 7513 and A11's parts on 9474F and 9554; C-CLI, which uses the same buckets with
+  centroid routing, matches fully on W2. A plausible candidate, not tested, is the MLP router's floating-point
+  results differing between CPU generations near routing ties, which W2's deletes would make cumulative. A11's
+  latency ratios do not depend on this item.
 
 ## 3. What the results show
 - **HNSW is 12–46× faster than every learned arm on Qdrant's production path** (lowest: C-CLI / HNSW on W2, 12.0;

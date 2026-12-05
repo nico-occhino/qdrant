@@ -1,5 +1,5 @@
 {
- "study": "research/dli/final_benchmark \u2014 final benchmark (PREREGISTRATION.md, frozen at a3b37046d; FREEZE.md)",
+ "study": "research/dli/final_benchmark — final benchmark (PREREGISTRATION.md, frozen at a3b37046d; FREEZE.md)",
  "staging": {
   "remote_input": "/storage/budejovice1/home/nico/lmi-metacentrum/final-benchmark-20261126/native-52347112c7c2",
   "commit": "52347112c7c2b1296bcc0c9ce8f68d756db0e72f (freeze record; code identical to a3b37046d)",
@@ -294,7 +294,7 @@
   ]
  },
  "primary": {
-  "authorised": "author, 2026-11-28 ('Start primary now'; CLI added later on the same seeds and panels, \u00a73.6)",
+  "authorised": "author, 2026-11-28 ('Start primary now'; CLI added later on the same seeds and panels, §3.6)",
   "staging": "native-30271d364902 (commit 30271d364; no lib/src/Cargo or pbs/analysis change through 589e81a06; inputs.sha256 re-verified)",
   "walltimes": "A3.5/A4.2: W1/W2 static 24 h, others 12 h; W3 E1, DLI-best, S-LMI, IVF 48 h, HNSW 12 h",
   "submission": "plan jobs first; each (workload, seed)'s 5 arms are submitted only after its plan job exits 0 with COMPLETE.json (no PBS dependency, avoiding the stage-2 hold; A4.4). Arm IDs: local primary-submissions.log, copied here when complete",
@@ -827,14 +827,15 @@
   "inputs": "a12_inputs.json (39 admitted primary runs)",
   "authorised": "2026-12-04 ('go on with the A12 script')",
   "status": "COMPLETE 2026-12-04 (exit 0, tests ok 3): A12.json sha256 cd8db765...4dba, 57 cells (39 admitted runs x panels; W3 seed 20261205 IVF is not among the admitted runs, A7.5), 45 break-even rows; no missing SC or MC; recall at 50K: 45 interpolated, 33 '<= 50K'. Output $ROOT/final-benchmark-20261126/a12/a12-b0912f021e12-26277124*. Numbers held until the independent analyzer agrees (A12.4).",
-  "agreement": "two-analyzer rule (A12.4) before any A12 number is reported"
+  "agreement": "AGREE (A12.4), 2026-12-05: PostgreSQL side 26296594, 57/57 cells, 45/45 break-even rows, 1,289 checks, max relative 3.3e-15 (post-C1 values)"
  },
  "c1": {
   "job": "26281195.pbs-m1.metacentrum.cz",
   "what": "Correction C1 re-run: primary (3 manifests), A8, A9, A10.1, A12 and the A10.2 knobs with the exact 0.90 rule; keyed diffs against the archived outputs",
   "commit": "fcce523ee",
   "authorised": "2026-12-04 (author: 'go with option 1')",
-  "status": "submitted",
-  "output": "$ROOT/final-benchmark-20261126/c1/c1-fcce523ee...-26281195*/ (new/, diff/)"
+  "status": "COMPLETE 2026-12-04 (exit 0); keyed diffs in diff/. Census comparison C1_CENSUS_CHECK.md (2026-12-05): every change traced to the one boundary cell (W1/20261201 HNSW batch 3 ef 30), bootstrap or rounding; no decision changed. Two-analyzer agreement (A9.6d) 2026-12-05: PostgreSQL side 26296594 (A12 57/57 cells, 45/45 break-even, 1,289 checks, max 3.3e-15; A9 24 rows AGREE; primary DISAGREE on 4 CI endpoints, its checker restarted the bootstrap stream at HNSW whereas analyze_final.py carries one stream per seed) and primary-only retry 26301624 (AGREE, max 2.55e-16). PostgreSQL repo commits 87c88a5/f8478ca, docs/research/C1_A12_INDEPENDENT_2026-12-05.md. Printed values updated (RESULTS_A9_CROSS_DATASET.md, imagenet rows).",
+  "output": "$ROOT/final-benchmark-20261126/c1/c1-fcce523ee...-26281195*/ (new/, diff/)",
+  "agreement": "AGREE (A9.6d), 2026-12-05"
  }
 }
