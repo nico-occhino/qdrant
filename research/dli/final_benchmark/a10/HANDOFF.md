@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-05 (updated ~16:55 UTC)
+# Session handoff, 2026-12-05 (updated ~15:55 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -26,11 +26,11 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 - Everything is pushed, including the scratch-path fix (`fe1c14a24`) and the persist fix (`42999be7a`) with their
   resubmission records.
 
-## Job state (2026-12-05, ~16:55 UTC)
+## Job state (2026-12-05, ~15:55 UTC)
 | Job | What | State |
 |---|---|---|
 | 26295505–08 | A10.3 DLI-best, S = 1, 250-query ranges | **cancelled** after 3 batches (~2 h): projected 23.6–28.9 h against the 20 h walltime; split (author: "cancel and split") |
-| 26296599–606 | A10.3 DLI-best, S = 1, QUERIES 0:125 … 875:1000 (8 × 125 queries; replace 26295505–08) | running; re-projected 16:40 UTC after 4–7 batches: ends Dec 5 23:09 – Dec 6 02:39 UTC, margins 7.7–10.9 h |
+| 26296599–606 | A10.3 DLI-best, S = 1, QUERIES 0:125 … 875:1000 (8 × 125 queries; replace 26295505–08) | running; re-projected 15:40 UTC after 4–7 batches: ends Dec 5 23:09 – Dec 6 02:39 UTC, margins 7.7–10.9 h |
 | 26295509 | A10.3 DLI-best, S = 2, QUERIES 0:250 | running (turin19 + turin38); re-projected after 8 batches: ends ~02:25 UTC Dec 6, margin 5.9 h |
 | 26295510 | A10.3 DLI-best, S = 2, QUERIES 250:500 | **FAILED** at the cluster phase (exit 1, 12:53 UTC, no query run): sister node turin41 was handed the head node's scratch path (`/scratch.ssd`) but keeps scratch under `/scratch/local.ssd` |
 | 26295511 | A10.3 DLI-best, S = 2, QUERIES 500:750 | same failure on the same pair (turin24 + turin41); cancelled at the cluster phase, no query run |
