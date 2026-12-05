@@ -648,7 +648,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278732.pbs-m1.metacentrum.cz",
@@ -660,7 +660,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278733.pbs-m1.metacentrum.cz",
@@ -672,7 +672,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278734.pbs-m1.metacentrum.cz",
@@ -684,7 +684,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278735.pbs-m1.metacentrum.cz",
@@ -696,7 +696,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278736.pbs-m1.metacentrum.cz",
@@ -708,7 +708,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278737.pbs-m1.metacentrum.cz",
@@ -720,7 +720,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278738.pbs-m1.metacentrum.cz",
@@ -732,7 +732,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278739.pbs-m1.metacentrum.cz",
@@ -744,7 +744,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278740.pbs-m1.metacentrum.cz",
@@ -756,7 +756,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278741.pbs-m1.metacentrum.cz",
@@ -768,7 +768,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278742.pbs-m1.metacentrum.cz",
@@ -780,7 +780,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278743.pbs-m1.metacentrum.cz",
@@ -792,7 +792,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278744.pbs-m1.metacentrum.cz",
@@ -804,7 +804,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26278745.pbs-m1.metacentrum.cz",
@@ -816,7 +816,7 @@
    "place": "scatter:excl",
    "walltime": "20:00:00",
    "authorised": "2026-12-04 ('push and submit after the gate passes, pin one cluster')",
-   "status": "submitted"
+   "status": "CANCELLED before starting (2026-12-05, queued ~19 h; no data): whole-node requests dropped, A10.3a; resubmitted"
   },
   {
    "job": "26295335.pbs-m1.metacentrum.cz",
@@ -827,6 +827,216 @@
    "output": "$ROOT/a10-20261202/analysis/a11-0c625c7aeb36-26295335.pbs-m1.metacentrum.cz",
    "authorised": "2026-12-05 ('submit the A11 analysis')",
    "status": "COMPLETE (4 min, 2026-12-05 10:52 UTC): admission re-gated 22/22 runs (0 failed); A11.json and admission checksums OK; 10 comparisons, every one 20/20 eligible batches attained, 0 resamples not reached, no null field. HNSW mean_W = 0 (work counter not enabled on the HNSW collection path, recorded earlier; latency unaffected). Held until the independent cross-check agrees (A9.6d)."
+  },
+  {
+   "job": "26295505.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=1, QUERIES=0:250",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278731.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295506.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=1, QUERIES=250:500",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278732.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295507.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=1, QUERIES=500:750",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278733.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295508.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=1, QUERIES=750:1000",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278734.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295509.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=2, QUERIES=0:250",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278735.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295510.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=2, QUERIES=250:500",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278736.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295511.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=2, QUERIES=500:750",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278737.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295512.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=2, QUERIES=750:1000",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278738.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295513.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=4, QUERIES=0:250",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278739.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295514.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=4, QUERIES=250:500",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278740.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295515.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=4, QUERIES=500:750",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278741.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295516.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run DLI-best, S=4, QUERIES=750:1000",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278742.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295517.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run HNSW, S=1",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278743.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295518.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run HNSW, S=2",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278744.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
+  },
+  {
+   "job": "26295519.pbs-m1.metacentrum.cz",
+   "kind": "A10.3 main run HNSW, S=4",
+   "commit": "6f350a390",
+   "staging": "a10-20261202/in-6f350a3901e3",
+   "script": "pbs-6f350a3901e3/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "replaces": "26278745.pbs-m1.metacentrum.cz",
+   "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
+   "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
