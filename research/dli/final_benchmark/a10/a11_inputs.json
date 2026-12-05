@@ -1,0 +1,201 @@
+{
+ "a11": "PREREGISTRATION.md A11 (frozen 2026-12-03)",
+ "note": "Every job wrote COMPLETE.json and its gates.json passed (checked 2026-12-05); the analysis job re-gates each run with a11_gates.py on the published plan before analysing. W2 CLI 26258520 and W2 C-CLI 26258521 (walltime, recorded) are replaced by their query-range parts. CPU models differ between parts and arms (all AMD EPYC; A11 'machine class'); reported per part.",
+ "runs": [
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "job": "26270272.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-C-CLI-q0-200-26270272.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "0:200"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "job": "26270273.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-C-CLI-q200-400-26270273.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "200:400"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "job": "26270274.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-C-CLI-q400-600-26270274.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "400:600"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "job": "26270275.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-C-CLI-q600-800-26270275.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "600:800"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "job": "26270276.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-C-CLI-q800-1000-26270276.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "800:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "job": "26270267.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-CLI-q0-200-26270267.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "0:200"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "job": "26270268.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-CLI-q200-400-26270268.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "200:400"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "job": "26270269.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-CLI-q400-600-26270269.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "400:600"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "job": "26270270.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-CLI-q600-800-26270270.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "600:800"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "job": "26270271.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-CLI-q800-1000-26270271.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "800:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "DLI-best",
+   "job": "26270277.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-DLI-best-q0-334-26270277.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "0:334"
+  },
+  {
+   "workload": "W1",
+   "arm": "DLI-best",
+   "job": "26270278.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-DLI-best-q334-667-26270278.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "334:667"
+  },
+  {
+   "workload": "W1",
+   "arm": "DLI-best",
+   "job": "26270279.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-DLI-best-q667-1000-26270279.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "667:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "HNSW",
+   "job": "26270280.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W1-HNSW-26270280.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "job": "26269961.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W2-C-CLI-q0-334-26269961.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "0:334"
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "job": "26269962.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W2-C-CLI-q334-667-26269962.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "334:667"
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "job": "26269963.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W2-C-CLI-q667-1000-26269963.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9454 48-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "667:1000"
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "job": "26269957.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W2-CLI-q0-334-26269957.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "0:334"
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "job": "26269959.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W2-CLI-q334-667-26269959.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "334:667"
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "job": "26269960.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W2-CLI-q667-1000-26269960.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed",
+   "queries": "667:1000"
+  },
+  {
+   "workload": "W2",
+   "arm": "DLI-best",
+   "job": "26258522.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W2-DLI-best-26258522.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9454 48-Core Processor",
+   "admission": "A11 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "HNSW",
+   "job": "26258523.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a11/a11-W2-HNSW-26258523.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 9554 64-Core Processor",
+   "admission": "A11 gates passed"
+  }
+ ]
+}

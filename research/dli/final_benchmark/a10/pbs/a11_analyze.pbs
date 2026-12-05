@@ -1,0 +1,64 @@
+#!/bin/bash
+#PBS -N a11-analyze
+#PBS -l select=1:ncpus=4:mem=64gb:scratch_ssd=20gb:cpu_vendor=amd
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#
+# A11 analysis (PREREGISTRATION.md §A11, frozen 2026-12-03): on MetaCentrum, only the small JSON output is kept.
+#  1. Admission: every run of the frozen input list (a10/a11_inputs.json, 22 runs) is re-gated with a11_gates.py on
+#     its kept rows and the published primary plan (query range for split parts); any failure stops the job.
+#  2. a11_analyze.py (descriptive latency ratios at W@0.90, §5 bootstrap, 10,000 resamples, seed 20261204).
+#   qsub -v IN=<staged dir> a11_analyze.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A10="$ROOT/a10-20261202"
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+OUT="$A10/analysis/a11-${EXPECTED_COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$A10/analysis"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+trap 'rc=$?; [[ $rc -ne 0 ]] && echo "{\"job\":\"$PBS_JOBID\",\"exit\":$rc}" > "$OUT/FAILED.json"; rm -rf "$W"; exit $rc' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) commit=$EXPECTED_COMMIT"
+( cd "$IN" && sha256sum -c inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+PY="$SISAP23_PYTHON_ENV/bin/python"
+"$PY" -c "import numpy; print('numpy', numpy.__version__)" | tee "$OUT/toolchain.txt"
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+H="$W/qdrant/research/dli/final_benchmark/a10"
+for t in test_a11_analyze test_a11_gates; do "$PY" -I "$H/$t.py"; done > "$OUT/python-tests.log"
+INPUTS="$H/a11_inputs.json"
+sha256sum "$INPUTS" | tee "$OUT/inputs.sha256"
+for WL in W1 W2; do sha256sum "$ROOT/final-benchmark-20261126/plans/$WL-20261201/plan.json"; done | tee "$OUT/plans.sha256"
+
+echo "ADMISSION $(date -u +%FT%TZ)"
+mkdir -p "$OUT/gates"
+"$PY" -I - "$INPUTS" "$ROOT" "$H" "$OUT/gates" <<'EOF'
+import json, subprocess, sys
+inputs, root, h, out = sys.argv[1:]
+bad = []
+for r in json.load(open(inputs))["runs"]:
+    run = r["path"].replace("$ROOT", root)
+    plan = f"{root}/final-benchmark-20261126/plans/{r['workload']}-20261201/plan.json"
+    g = f"{out}/{r['workload']}-{r['arm']}-{r['job'].split('.')[0]}.json"
+    cmd = [sys.executable, "-I", f"{h}/a11_gates.py", "--run", run, "--plan", plan, "--arm", r["arm"], "--set", "test",
+           "--out", g] + (["--queries", r["queries"]] if "queries" in r else [])
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    print(r["workload"], r["arm"], r.get("queries", "all"), r["job"], "pass" if p.returncode == 0 else "FAIL",
+          (p.stdout + p.stderr).strip()[-300:], flush=True)
+    if p.returncode != 0:
+        bad.append(r["job"])
+json.dump({"failed": bad, "runs": len(json.load(open(inputs))["runs"])}, open(f"{out}/admission.json", "w"))
+sys.exit(1 if bad else 0)
+EOF
+
+echo "ANALYZE $(date -u +%FT%TZ)"
+/usr/bin/time -v "$PY" -I "$H/a11_analyze.py" --inputs "$INPUTS" --root "$ROOT" --out "$OUT/A11.json" \
+    > "$OUT/analyze.log" 2>&1
+( cd "$OUT" && sha256sum A11.json gates/admission.json > SHA256SUMS )
+echo "COMPLETE $(date -u +%FT%TZ)"
