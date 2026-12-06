@@ -918,7 +918,7 @@
    "replaces": "26278735.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "running (2026-12-05 ~12:30 UTC)",
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; to be admitted with its sibling parts by a10_3_make_inputs.py once they finish; full checksum and gate re-check in the analysis job.",
    "node": "(2 nodes; building)"
   },
   {
@@ -1129,7 +1129,7 @@
    "replaces": "26295513.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; to be admitted with its sibling parts by a10_3_make_inputs.py once they finish; full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296295.pbs-m1.metacentrum.cz",
@@ -1231,7 +1231,7 @@
    "replaces": "26295505.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted by a10_3_make_inputs.py (--partial check, one CPU model AMD EPYC 7543); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296600.pbs-m1.metacentrum.cz",
@@ -1245,7 +1245,7 @@
    "replaces": "26295505.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted by a10_3_make_inputs.py (--partial check, one CPU model AMD EPYC 7543); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296601.pbs-m1.metacentrum.cz",
@@ -1259,7 +1259,7 @@
    "replaces": "26295506.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted by a10_3_make_inputs.py (--partial check, one CPU model AMD EPYC 7543); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296602.pbs-m1.metacentrum.cz",
@@ -1273,7 +1273,7 @@
    "replaces": "26295506.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted by a10_3_make_inputs.py (--partial check, one CPU model AMD EPYC 7543); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296603.pbs-m1.metacentrum.cz",
@@ -1287,7 +1287,7 @@
    "replaces": "26295507.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted by a10_3_make_inputs.py (--partial check, one CPU model AMD EPYC 7543); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296604.pbs-m1.metacentrum.cz",
@@ -1301,7 +1301,7 @@
    "replaces": "26295507.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted by a10_3_make_inputs.py (--partial check, one CPU model AMD EPYC 7543); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296605.pbs-m1.metacentrum.cz",
@@ -1315,7 +1315,7 @@
    "replaces": "26295508.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted by a10_3_make_inputs.py (--partial check, one CPU model AMD EPYC 7543); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296606.pbs-m1.metacentrum.cz",
@@ -1329,7 +1329,7 @@
    "replaces": "26295508.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('cancel and split, push')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted by a10_3_make_inputs.py (--partial check, one CPU model AMD EPYC 7543); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26299594.pbs-m1.metacentrum.cz",
