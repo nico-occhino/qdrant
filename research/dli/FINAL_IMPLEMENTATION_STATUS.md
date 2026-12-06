@@ -1,3 +1,6 @@
+> **Superseded (2026-12-06)** by `research/INTEGRATION_STATUS.md`. This file records the November continuations and is
+> kept as history; several of its limits (no REST/gRPC option, one local shard) no longer hold.
+
 # Final checkpoint classification: PARTIAL
 
 Material native functionality exists as research tests, not a usable temporal DLI collection. M0 PASS. M1 CONDITIONAL PASS: real optimizer proxy/COW, private-build mutations, publication/cancellation and population oracle pass; writes during late propagation and publication are not injected. M2 BLOCKED for unsafe production expansion pending a logical membership commit/recovery design compatible with native preimage retention. M3 NOT RUN for hierarchy recovery. M4 has test-only global routing evidence, not production integration. M5–M10 NOT RUN. Documentation checkpoint preserved.
