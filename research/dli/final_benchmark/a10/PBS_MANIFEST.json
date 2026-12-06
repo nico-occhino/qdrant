@@ -1383,7 +1383,7 @@
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "deviation": "none (A14.2, frozen 2026-12-06)",
    "authorised": "2026-12-06 (author: 'push and go on with the engineering'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06: full-memory answers equal the build's on 192/192 rows; process base B_CLI 272,756 / B_C-CLI 269,796 KiB (below the frozen B 307,012 KiB, which the budgets use)"
   },
   {
    "job": "26334070.pbs-m1.metacentrum.cz",
@@ -1395,7 +1395,7 @@
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "deviation": "none (A14.2, frozen 2026-12-06)",
    "authorised": "2026-12-06 (author: 'push and go on with the engineering'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06: full-memory answers equal the build's on 192/192 rows; process base B_CLI 272,756 / B_C-CLI 269,796 KiB (below the frozen B 307,012 KiB, which the budgets use)"
   },
   {
    "job": "26334071.pbs-m1.metacentrum.cz",
@@ -1407,7 +1407,7 @@
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "deviation": "none (A14.2, frozen 2026-12-06)",
    "authorised": "2026-12-06 (author: 'push and go on with the engineering'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (snapshot, knob and footprint written; CLI knob 20,000 / C-CLI 7,000; F 1,719,578,010 / 1,727,926,956 bytes)"
   },
   {
    "job": "26334072.pbs-m1.metacentrum.cz",
@@ -1419,7 +1419,7 @@
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "deviation": "none (A14.2, frozen 2026-12-06)",
    "authorised": "2026-12-06 (author: 'push and go on with the engineering'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (snapshot, knob and footprint written; CLI knob 20,000 / C-CLI 7,000; F 1,719,578,010 / 1,727,926,956 bytes)"
   },
   {
    "job": "26334163.pbs-m1.metacentrum.cz",
@@ -1432,7 +1432,8 @@
    "walltime": "12:00:00",
    "deviation": "none (A14.3, frozen 2026-12-06)",
    "authorised": "2026-12-06 (author: 'next' after 'go on with the engineering'; A14 frozen)",
-   "status": "submitted"
+   "status": "FAILED 2026-12-06 ~18:40 UTC (exit 101, phase reference, before any measurement): the gate-mode reference ran with DLI_P3_SCRATCH=$W/ref-scratch, which the script never created (tempdir_in failed). Fixed in b74780a54; rerun recorded.",
+   "replaced_by": "26347786.pbs-m1.metacentrum.cz"
   },
   {
    "job": "26334164.pbs-m1.metacentrum.cz",
@@ -1445,7 +1446,8 @@
    "walltime": "12:00:00",
    "deviation": "none (A14.3, frozen 2026-12-06)",
    "authorised": "2026-12-06 (author: 'next' after 'go on with the engineering'; A14 frozen)",
-   "status": "submitted"
+   "status": "FAILED 2026-12-06 ~18:40 UTC (exit 101, phase reference, before any measurement): the gate-mode reference ran with DLI_P3_SCRATCH=$W/ref-scratch, which the script never created (tempdir_in failed). Fixed in b74780a54; rerun recorded.",
+   "replaced_by": "26347789.pbs-m1.metacentrum.cz"
   },
   {
    "job": "26336633.pbs-m1.metacentrum.cz",
@@ -1481,7 +1483,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336636.pbs-m1.metacentrum.cz",
@@ -1493,7 +1495,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336637.pbs-m1.metacentrum.cz",
@@ -1505,7 +1507,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336639.pbs-m1.metacentrum.cz",
@@ -1517,7 +1519,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336640.pbs-m1.metacentrum.cz",
@@ -1529,7 +1531,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336641.pbs-m1.metacentrum.cz",
@@ -1541,7 +1543,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336642.pbs-m1.metacentrum.cz",
@@ -1553,7 +1555,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336643.pbs-m1.metacentrum.cz",
@@ -1565,7 +1567,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336644.pbs-m1.metacentrum.cz",
@@ -1577,7 +1579,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336645.pbs-m1.metacentrum.cz",
@@ -1589,7 +1591,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336646.pbs-m1.metacentrum.cz",
@@ -1613,7 +1615,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336648.pbs-m1.metacentrum.cz",
@@ -1625,7 +1627,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336649.pbs-m1.metacentrum.cz",
@@ -1637,7 +1639,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336650.pbs-m1.metacentrum.cz",
@@ -1649,7 +1651,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336651.pbs-m1.metacentrum.cz",
@@ -1697,7 +1699,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336655.pbs-m1.metacentrum.cz",
@@ -1709,7 +1711,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336656.pbs-m1.metacentrum.cz",
@@ -1721,7 +1723,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336657.pbs-m1.metacentrum.cz",
@@ -1733,7 +1735,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336658.pbs-m1.metacentrum.cz",
@@ -1745,7 +1747,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336659.pbs-m1.metacentrum.cz",
@@ -1757,7 +1759,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336660.pbs-m1.metacentrum.cz",
@@ -1769,7 +1771,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336661.pbs-m1.metacentrum.cz",
@@ -1781,7 +1783,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336662.pbs-m1.metacentrum.cz",
@@ -1793,7 +1795,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336663.pbs-m1.metacentrum.cz",
@@ -1817,7 +1819,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336665.pbs-m1.metacentrum.cz",
@@ -1829,7 +1831,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336666.pbs-m1.metacentrum.cz",
@@ -1841,7 +1843,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336668.pbs-m1.metacentrum.cz",
@@ -1852,6 +1854,110 @@
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
+   "status": "COMPLETE 2026-12-06 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
+  },
+  {
+   "job": "26347786.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 2-node feasibility gate, CLI (rerun after the scratch fix)",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "12:00:00",
+   "replaces": "26334163.pbs-m1.metacentrum.cz",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26347789.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 2-node feasibility gate, C-CLI (rerun after the scratch fix)",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "12:00:00",
+   "replaces": "26334164.pbs-m1.metacentrum.cz",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26347795.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 eval CLI b100 (memory limit 1940 MiB = B + f·F, A10.7b rule, frozen B)",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=1940mb:scratch_ssd=100gb:cpu_vendor=amd:cl_elmu1=True",
+   "walltime": "08:00:00",
+   "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
+   "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26347796.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 eval CLI b050 (memory limit 1120 MiB = B + f·F, A10.7b rule, frozen B)",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=1120mb:scratch_ssd=100gb:cpu_vendor=amd:cl_elmu1=True",
+   "walltime": "08:00:00",
+   "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
+   "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26347797.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 eval CLI b025 (memory limit 710 MiB = B + f·F, A10.7b rule, frozen B)",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=710mb:scratch_ssd=100gb:cpu_vendor=amd:cl_elmu1=True",
+   "walltime": "08:00:00",
+   "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
+   "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26347798.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 eval C-CLI b100 (memory limit 1948 MiB = B + f·F, A10.7b rule, frozen B)",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=1948mb:scratch_ssd=100gb:cpu_vendor=amd:cl_elmu1=True",
+   "walltime": "08:00:00",
+   "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
+   "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26347799.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 eval C-CLI b050 (memory limit 1124 MiB = B + f·F, A10.7b rule, frozen B)",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=1124mb:scratch_ssd=100gb:cpu_vendor=amd:cl_elmu1=True",
+   "walltime": "08:00:00",
+   "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
+   "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26347800.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 eval C-CLI b025 (memory limit 712 MiB = B + f·F, A10.7b rule, frozen B)",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=712mb:scratch_ssd=100gb:cpu_vendor=amd:cl_elmu1=True",
+   "walltime": "08:00:00",
+   "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
+   "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   }
