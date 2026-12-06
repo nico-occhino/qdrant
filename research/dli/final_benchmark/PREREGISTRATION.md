@@ -1578,7 +1578,7 @@ three different things; fixed-budget recall depends on soft budgets).
   thesis states that 100M was not run and why.
 - **Stop rule** unchanged (A13.7).
 
-### A14 Dated amendment, 2026-12-07 (DRAFT, awaiting the author's freeze; before any A14 data): the CLI arms in A12 and Task 4.3
+### A14 Dated amendment, 2026-12-07 (FROZEN by the author 2026-12-07, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-07 ("prepare and start jobs ... for cli and c-cli ... consistently, in
   order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed
   (2026-12-02), so A10.1–A10.3 and A12 cover E1, DLI-best, S-LMI, IVF and HNSW only.
