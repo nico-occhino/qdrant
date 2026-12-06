@@ -76,21 +76,27 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
   single static LMI over the same data. The extra work is caused by the unpartitioned insertion buffer and the
   allocation policy, not by the independent level models.
 
-**Update, as of 5 December 2026** (Parts XIV–XXIII).
+**Update, as of 6 December 2026** (Parts XIV–XXIII; the 20 November answer above is kept as written).
 - **DLI-best,** Sommerová's DLI plus vacuum, consolidation and proportional allocation, needs 7–35% less work than her
   E1 in the preregistered primary (11 of 12 decisions supported, replicated on W2 and W3), but on other datasets only
   in 6 of 14 cells (A9).
 - **At matched recall a dynamic learned index is not competitive:** DLI-best needs 4–17× the work of a static LMI
   rebuilt per batch, 9–35× IVF's and about 27× HNSW's graph on insert-only data. What it buys is maintenance 55–200×
-  cheaper than rebuilding and an index of 5–8 B per point (HNSW about 140 B).
+  cheaper than rebuilding (55–470× with W4's rebuilds, A12) and an index of 5–8 B per point (HNSW about 140 B).
 - **The CLI arms** beat both DLI variants everywhere and still need more work than the rebuilt static baselines; a
   centroid-routed CLI beats the MLP-routed one in every cell.
 - **On Qdrant's production search path (A11)** HNSW is 12–46× faster than every learned arm (about 0.65 ms per
   query). Less work does not mean less time: CLI scores fewer vectors than DLI-best and is slower; the centroid-routed
   C-CLI is the fastest learned arm.
-- **Task 4.3 (A10):** filtering (A10.1) and memory (A10.2) are complete and cross-checked. Under a memory cap DLI-best
-  collapses (125–191× its in-memory latency) while HNSW degrades 12–14×. The multi-node runs (A10.3) are running on a
-  real Qdrant cluster with the DLI on every shard.
+- **Task 4.3 (A10) is answered on Qdrant**, every part cross-checked by the second analyzer:
+  - filtering (A10.1): DLI-best keeps its edge over E1 down to 10% selectivity; HNSW leads wherever decidable;
+  - memory (A10.2): under a cap DLI-best collapses (125–191× its in-memory latency) while HNSW degrades 12–14×;
+  - distributed (A10.3, real cluster, 1–4 nodes): sharding multiplies DLI-best's work (2.2–2.6×) but latency follows
+    the work per shard (4 nodes 35% faster than 1); HNSW stays 6–10× faster.
+- **A12 (amortized cost):** DLI-best is cheaper per query than per-batch rebuilds only below about 2–34 queries per
+  inserted point, and than Qdrant's HNSW only below 0.03–0.10 (never on W3–W5).
+- **Still running (6 Dec):** A14 (CLI and C-CLI added to A12 and to all three Task 4.3 questions); A13 (scale, 100M or
+  the frozen 10M fallback, decided on 13 Dec); PostgreSQL's own Task 4.3 (F-PG, M-PG, D-PG).
 
 **Timeline.**
 
@@ -114,9 +120,10 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 23–26 Nov | DLI-best | Policy replay, allocation tie-break, integration pilot, static-vs-DLI pilots | DLI-best fixed; G1 gold |
 | 26 Nov – 1 Dec | Final benchmark | Preregistered primary, 5 workloads, 2 seeds, 5 arms + CLI (A8) | DLI-best beats E1; loses to static, IVF, HNSW at matched recall |
 | 29 Nov – 2 Dec | A9 | Seven more datasets, two-analyzer agreement | DLI-best > E1 in 6 of 14 cells |
-| 2–5 Dec | A10 (Task 4.3) | Filtered search (14 jobs), memory budget (9 capped jobs), multi-node gate and runs | A10.1, A10.2 done; A10.3 running |
+| 2–6 Dec | A10 (Task 4.3) | Filtered search (14 jobs), memory budget (9 capped jobs), multi-node gate and 19 cluster runs | A10.1, A10.2, A10.3 released, each cross-checked |
 | 3–5 Dec | A11 | Every arm timed through `Collection::search` (22 jobs), two-analyzer agreement | HNSW 12–46× faster than every learned arm |
-| 4–5 Dec | A12, A13, C1 | Secondaries computed (held); 100M study frozen (data missing); exact 0.90 rule | One boundary cell; no decision changed |
+| 4–5 Dec | A12, A13, C1 | Secondaries and amortized cost; 100M study frozen (data missing); exact 0.90 rule | A12 released; C1: one boundary cell, no decision changed |
+| 6 Dec | A13.8, A14 | 10M fallback frozen; CLI and C-CLI added to A12, memory, distributed and filtering (new filtered CLI route, server step endpoint) | A14.1 computed; A14.2–A14.4 jobs running |
 
 ---
 
@@ -1212,6 +1219,23 @@ PostgreSQL repository is the record.*
   author on 2 Dec; a pre-data correctness gate must pass before the three primary windows.
 - **Task 4.3 draft** for PostgreSQL, aligned with the shared A10 plans (A10.7a applied).
 
+
+**Update, 6 December** (from Codex's reports and its `STATUS.md`):
+- **R3 completed:** the eight Shift IDS/OOD validator replays match their archived reports; Constant-R ran its three
+  windows (accepted 3 Dec) and is descriptive: mean R@30 0.9789 against Qdrant 0.9796 (−0.08 pp, CI excluding 0; a
+  small difference, not an equivalence verdict) and 35,341 against 35,334 vectors scored.
+- **Independent analyzer** for A10.1, A10.2, A10.3, A11, the A11–A8 recount, A12 and C1: every Qdrant result of those
+  studies was released only after its agreement (corrections tied to frozen clauses and disclosed).
+- **Task 4.3 in PostgreSQL** (standing authorisation from the author, 6 Dec; freezes stay with the author):
+  - F-PG policy frozen before data: a common candidate cap L, payload filter, exact rerank; total work confirmatory,
+    index-only work descriptive (PostgreSQL post-filters while Qdrant filters inside the search).
+  - The runtime copied from WSL failed on the cluster (GLIBC 2.43, job 26327337); it was rebuilt from source inside
+    the R3 container (26336124 interactive, 26336463 sealed) and passed the smoke job (26336500).
+  - The timing job (26336570) stopped at the coverage gate: HNSW in `strict_order` missed three exact neighbours on a
+    correlated 1% validation query. A strict/relaxed diagnostic runs (26336710); an amendment before the rehearsal
+    will follow.
+  - M-PG and D-PG engineering started (CLI and C-CLI included); the D-PG 2-node gate is due 20 Dec.
+
 ---
 
 ## Part XXII: A10.1 results, and the A11 and A10.3 jobs (3–4 December)
@@ -1507,6 +1531,9 @@ PostgreSQL repository is the record.*
 | 2 Dec | Filtered DLI route as first written | Re-scored exact matches every widening step | Fixed before the 1M jobs |
 | 3 Dec | A10 job sizing from the 100K smoke run | E1 W1 g2 could not finish in 20 h | Split by measured per-set cost |
 | Sep–Oct | L2P prototype routing; statistical router | Discussed, not implemented | A statistical router stays the natural control for any future router |
+| 6 Dec | PostgreSQL runtime copied from WSL into a cluster job (26327337) | Failed in 2 s: GLIBC 2.43 missing on the nodes | Build binaries where they run (pinned container) |
+| 6 Dec | pgvector HNSW `strict_order` under a correlated 1% filter (26336570) | 3 exact neighbours missing; F-PG stopped at the coverage gate | The gate did its job; diagnostic and amendment before the rehearsal |
+| 6 Dec | Dating records by assumption (A13.8, A14, job records) | Written as 7 Dec, corrected the same day | Take dates from the frontend clock or job records |
 
 ---
 
