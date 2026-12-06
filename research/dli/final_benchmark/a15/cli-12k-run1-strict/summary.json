@@ -1,0 +1,29 @@
+{
+ "arm": "cli",
+ "trials": 32,
+ "passed": 27,
+ "by_kill": {
+  "K1": [
+   3,
+   4
+  ],
+  "K2": [
+   0,
+   0
+  ],
+  "K3": [
+   24,
+   28
+  ]
+ },
+ "k2_not_observed": [],
+ "final": {
+  "final": true,
+  "maintenance_errors": [],
+  "correctness": true,
+  "durability": true,
+  "live": 11131,
+  "expected_last_batch_live": 11131,
+  "pass": true
+ }
+}

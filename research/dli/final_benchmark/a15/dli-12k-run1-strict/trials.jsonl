@@ -1,0 +1,9 @@
+{"trial": 0, "kill": "K1", "batch": 0, "after_op": "insert", "ops_in_batch": 1, "ready_s": 0.82, "recovery": true, "maintenance_errors": [], "telemetry_blocks": 1, "durability": true, "live": 3000, "expected_live": 3000, "correctness": true, "correctness_failures": [], "pass": true, "seconds": 1.09}
+{"kill": "K2", "batch": 0, "observed": false, "note": "maintenance never observed running in this batch"}
+{"trial": 1, "kill": "K1", "batch": 1, "after_op": "insert", "ops_in_batch": 1, "ready_s": 0.67, "recovery": true, "maintenance_errors": [], "telemetry_blocks": 1, "durability": true, "live": 6000, "expected_live": 6000, "correctness": true, "correctness_failures": [], "pass": true, "seconds": 2.04}
+{"kill": "K2", "batch": 1, "observed": false, "note": "maintenance never observed running in this batch"}
+{"trial": 2, "kill": "K1", "batch": 2, "after_op": "insert", "ops_in_batch": 1, "ready_s": 0.93, "recovery": true, "maintenance_errors": [], "telemetry_blocks": 1, "durability": true, "live": 8850, "expected_live": 8850, "correctness": true, "correctness_failures": [], "pass": true, "seconds": 2.42}
+{"kill": "K2", "batch": 2, "observed": false, "note": "maintenance never observed running in this batch"}
+{"trial": 3, "kill": "K1", "batch": 3, "after_op": "insert", "ops_in_batch": 1, "ready_s": 1.07, "recovery": true, "maintenance_errors": [], "telemetry_blocks": 1, "durability": true, "live": 11558, "expected_live": 11558, "correctness": true, "correctness_failures": [], "pass": true, "seconds": 2.61}
+{"kill": "K2", "batch": 3, "observed": false, "note": "maintenance never observed running in this batch"}
+{"final": true, "maintenance_errors": [], "correctness": true, "durability": true, "live": 11131, "expected_last_batch_live": 11131, "pass": true}

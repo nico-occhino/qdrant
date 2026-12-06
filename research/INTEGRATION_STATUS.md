@@ -27,7 +27,7 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
 | Persistence and clean reopen | yes, without retraining; corrupt state rejected | yes; stale or corrupt state falls back and is reconstructed | yes; state persisted at every flush; torn state rejected on open |
 | Snapshot / restore | tested (E2) | not tested | not tested |
 | Multi-node cluster (one shard per node) | not tested | yes (A10.3: 19 runs, S = 1, 2, 4) | in progress (A14.3 gate) |
-| Abrupt kill (SIGKILL) and restart | not tested | A15, in progress | A15, in progress |
+| Abrupt kill (SIGKILL) and restart | not tested | yes (A15: 8/8 trials, incl. kills during publication) | yes (A15: CLI and C-CLI, 32/32 each, incl. kills during a step) |
 
 **Evidence (tests and jobs):**
 - Static LMI: 36 integration tests and the v1.19 patch series (`muni-integration-repo`); the v1.20 port reproduced
@@ -72,10 +72,44 @@ filtered queries can underfill (costing stays conservative).
 - A learned index (static and dynamic) and a continually learned index can be integrated as database-owned physical
   indexes in both a vector database and a relational database: built, maintained, persisted, recovered after a clean
   restart and searched through each engine's own paths, with filters, and (Qdrant) across a real multi-node cluster.
-- Crash consistency under abrupt termination: only what A15 shows once complete (Qdrant), and the recovery tests the
-  PostgreSQL repository lists. Nothing beyond the tested failure points.
+- Recovery from an abrupt process kill at the tested points (A15, Qdrant: no lost acknowledged write, correct answers
+  after restart, maintenance resumes), and the recovery tests the PostgreSQL repository lists. Not power loss, not
+  filesystem faults, not every interleaving.
 - Not: production readiness, concurrent-service behaviour, or distributed lifecycle operations.
 
-## 6. A15 crash injection (Qdrant)
-In progress; protocol in `dli/final_benchmark/PREREGISTRATION.md` A15 (written before any trial). Results will be
-added here with every trial.
+## 6. A15 crash injection (Qdrant), 2026-12-06
+**Result: every arm passes every trial under the protocol's criteria.** Protocol: `dli/final_benchmark/PREREGISTRATION.md`
+A15 (written before any trial). Driver: `dli/final_benchmark/a10/crash_injection.py`. Trial records (every run, including
+the superseded ones): `dli/final_benchmark/a15/<run>/trials.jsonl` and `summary.json`.
+- **Setup.** One research server (`--features cli-research`, built from commit `13901809f`; binary sha256
+  `e6190eab…`), local disk, SIGKILL then restart on the same storage. Collections configured as the harness's arms.
+  Synthetic plans of `a10_3_synthetic_plan.py` (seed 1, 4 batches, 16 queries): 12,000 rows (plan sha256 `da7ca143…`)
+  and, for DLI-best, 60,000 rows (`d7cb14f0…`).
+
+| Arm | Plan | K1 after an acknowledged write | K2 during DLI maintenance | K3 during a CLI step (7 delays × 4 batches) | End of plan | Restart time |
+|---|---|---|---|---|---|---|
+| DLI-best | 60K | 4 / 4 | 4 / 4 (observed in every batch) | — | pass | 1.0–3.3 s |
+| CLI (MLP routing) | 12K | 4 / 4 | — | 28 / 28 | pass | 0.4–1.1 s |
+| C-CLI (centroid routing) | 12K | 4 / 4 | — | 28 / 28 | pass | ≤ 1.1 s |
+
+In every trial: the server restarted and loaded the collection with no maintenance error (criterion 1), every write
+acknowledged before the kill was present and nothing else (2), the learned search at the exhaustive budget had G1 recall
+30 against Qdrant's exact search for every query (3), and the plan then completed with maintenance working (4).
+
+**Earlier runs, kept and reported (`a15/*-strict`, `a15/dli-12k-run1-strict`):**
+- **DLI-best, 12K plan:** K1 4/4 and end of plan passed, but K2 was never observed: maintenance finished before a
+  once-per-write poll saw it. The driver then watched the maintenance state every 20 ms during each write, and the plan
+  was enlarged to 60K so a publication lasts long enough to be killed. The kill point, not the criteria, changed.
+- **First 60K DLI-best run and first CLI run, with a stricter checker than the protocol:** criterion 3 compared plain
+  top-30 sets instead of the protocol's G1 recall. DLI-best passed 8/8 even so. CLI failed 5 of 32 trials, all on query
+  8 at batches 0–1, where point 1593 (31st) and point 481 (30th) score 1.36·10⁻⁵ apart, below the G1 tie tolerance
+  ε = 768·2⁻²⁴ ≈ 4.6·10⁻⁵: the CLI's exhaustive search and Qdrant's exact scorer break that tie differently. The failures
+  begin exactly when the CLI is first built (K3 delays ≥ 200 ms in batch 0) and do not depend on the kill. The checker
+  was corrected to the protocol's G1 definition and every arm was rerun; recovery and durability passed in every trial
+  of every run.
+- **One attempt did not start any trial:** the driver read `/readyz` as JSON and timed out on the first start.
+
+**What it shows and what it does not.** The DLI and CLI integrations recover from an abrupt process kill at the tested
+points (after acknowledged writes, during DLI publication, during a CLI maintenance step) with no lost acknowledged write
+and correct answers. It does not test power loss or a kill of the operating system (the page cache survives a process
+kill), filesystem faults, or every interleaving inside a publication; and it runs on synthetic plans of 12K–60K points.

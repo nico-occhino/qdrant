@@ -1,0 +1,34 @@
+{
+ "arm": "dli",
+ "trials": 4,
+ "passed": 4,
+ "by_kill": {
+  "K1": [
+   4,
+   4
+  ],
+  "K2": [
+   0,
+   0
+  ],
+  "K3": [
+   0,
+   0
+  ]
+ },
+ "k2_not_observed": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "final": {
+  "final": true,
+  "maintenance_errors": [],
+  "correctness": true,
+  "durability": true,
+  "live": 11131,
+  "expected_last_batch_live": 11131,
+  "pass": true
+ }
+}

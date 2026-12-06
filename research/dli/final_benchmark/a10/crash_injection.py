@@ -90,16 +90,28 @@ def maintenance_errors(c, arm):
     return [e for _, b in blocks for e in (b.get("errors") or [])], len(blocks)
 
 
+# G1 tie tolerance of the final benchmark (PREREGISTRATION.md §2.3): ε = d · 2⁻²⁴ for cosine.
+EPS = 768 * 2.0 ** -24
+
+
 def correctness(c, queries):
-    """Criterion 3: learned search at the exhaustive budget returns exactly Qdrant's exact top 30, for every query."""
+    """Criterion 3 (A15): G1 recall of the learned search at the exhaustive budget against Qdrant's exact search is 30
+    for every query. The G1 set is every exactly-searched point scoring within EPS of the exact 30th score (ties count
+    as correct, as in every benchmark gate). A first version compared plain top-30 sets, stricter than the protocol;
+    it reported near-ties as failures (A15 report)."""
     bad = []
     for qi, q in enumerate(queries):
         v = q.tolist()
         learned = D.call("POST", f"{c.base}/points/search", {"vector": v, "limit": D.TOP, "params": {"dli_budget": EXHAUSTIVE}})
-        exact = D.call("POST", f"{c.base}/points/search", {"vector": v, "limit": D.TOP, "params": {"exact": True}})
-        a, b = [h["id"] for h in learned["result"]], [h["id"] for h in exact["result"]]
-        if set(a) != set(b):
-            bad.append({"query": qi, "missing": sorted(set(b) - set(a))[:5]})
+        exact = D.call("POST", f"{c.base}/points/search", {"vector": v, "limit": 2 * D.TOP, "params": {"exact": True}})
+        ex = exact["result"]
+        s30 = ex[min(D.TOP, len(ex)) - 1]["score"]
+        tie = {h["id"] for h in ex if h["score"] >= s30 - EPS}
+        got = [h["id"] for h in learned["result"]][: D.TOP]
+        g1 = min(D.TOP, len(set(got) & tie))
+        want = min(D.TOP, len(ex))
+        if g1 < want:
+            bad.append({"query": qi, "g1": g1, "missing": sorted({h["id"] for h in ex[:D.TOP]} - set(got))[:5]})
     return bad
 
 
