@@ -717,13 +717,25 @@ impl ShardReplicaSet {
             Option<segment::index::lmi_index::cli_core::MaintenanceRecord>,
         >,
     > {
+        self.local_cli_step().await
+    }
+
+    /// A14.3: one CLI maintenance step on this peer's local replica of the shard (research server; the driver calls
+    /// it on every peer after each plan batch, the harness's cadence). `None`: no local replica, or not a CLI shard.
+    #[cfg(feature = "cli-research")]
+    pub async fn local_cli_step(
+        &self,
+    ) -> Option<
+        segment::common::operation_error::OperationResult<
+            Option<segment::index::lmi_index::cli_core::MaintenanceRecord>,
+        >,
+    > {
         use crate::shards::shard::Shard;
         let local = self.local.read().await;
         let Some(Shard::Local(local)) = local.as_ref() else {
             return None;
         };
-        let maintenance = local.update_tracker.cli_maintenance.read().clone()?;
-        Some(maintenance.step(&local.segments()))
+        local.cli_step()
     }
 
     /// Stage C: the local shard's CLI diagnostics.

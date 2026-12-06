@@ -1,6 +1,8 @@
 """A10.3 main-run gates (PREREGISTRATION.md A10.3, §6) for one (arm, S[, query range]) job of the server driver.
 
-    a10_3_run_gates.py --run RUN_DIR --plan PLAN_JSON --arm DLI-best|HNSW [--set test] [--queries lo:hi] --out G.json
+    a10_3_run_gates.py --run RUN_DIR --plan PLAN_JSON --arm DLI-best|HNSW|CLI|C-CLI [--set test] [--queries lo:hi] --out G.json
+
+CLI and C-CLI (A14.3): known answer at the largest budget, as DLI-best; no route check applies (no fallbacks logged).
 
 * ledger: one log line per plan batch, live count and live-set sha256 equal to the plan's (the driver also asserts it);
 * completeness: every query of the range has a work row and a timed row at every knob (and the exact row for HNSW);
@@ -19,8 +21,8 @@ from pathlib import Path
 
 TOP = 30
 KNOWN = 0.999
-POLICY = {"DLI-best": "server", "HNSW": "server_hnsw"}
-EXACT = {"DLI-best": None, "HNSW": "server_hnsw_exact"}
+POLICY = {"DLI-best": "server", "HNSW": "server_hnsw", "CLI": "server_cli", "C-CLI": "server_cli"}  # CLI: A14.3
+EXACT = {"DLI-best": None, "HNSW": "server_hnsw_exact", "CLI": None, "C-CLI": None}
 ALLOWED_FALLBACKS = {"no_learned_member", "no_learned_bucket"}
 
 

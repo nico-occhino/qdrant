@@ -375,6 +375,19 @@ impl LocalShard {
         self.segments.clone()
     }
 
+    /// Stage C / A14.3: one CLI maintenance step on this shard; `None` when the shard runs no CLI.
+    #[cfg(feature = "cli-research")]
+    pub fn cli_step(
+        &self,
+    ) -> Option<
+        segment::common::operation_error::OperationResult<
+            Option<segment::index::lmi_index::cli_core::MaintenanceRecord>,
+        >,
+    > {
+        let maintenance = self.update_tracker.cli_maintenance.read().clone()?;
+        Some(maintenance.step(&self.segments))
+    }
+
     /// Recovers shard from disk.
     #[allow(clippy::too_many_arguments)]
     pub async fn load(

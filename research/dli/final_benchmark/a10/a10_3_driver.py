@@ -32,7 +32,16 @@ Main runs (A10.3 estimands, added 2026-12-04):
 * `--queries lo:hi`: only that query range is evaluated (24 h rule); every part replays the full stream.
 * `--timed`: after the work pass, one untimed warm pass and one timed pass (RUN_DIR/batch_NN/timed_rows.jsonl), as A11;
   the timed answers must equal the work pass's.
+
+A14.3 (frozen 2026-12-07), `--arm cli`: the collection config is the CLI harness's (`cli_collection_workload` with
+DLI_A10_3_CONFIG_ONLY=1: vectors, optimizers, `cli_experimental`). As that harness, inserts go one point per request
+in plan order (each shard's CLI then sees the harness's order) and deletes in chunks of 10,000; after the batch's
+writes the driver calls `POST /collections/{c}/research/cli_step` on every node (research server, feature
+`cli-research`), which runs one maintenance step on each shard the node holds; every shard must be stepped exactly
+once, without error, before evaluation. Knobs are `dli_budget` (policy `server_cli`); work is `usage.hardware.dli_scored`.
+Each shard's CLI diagnostics (telemetry `local.cli`) are logged per batch.
 """
+from concurrent.futures import ThreadPoolExecutor
 import argparse
 import hashlib
 import json
@@ -75,6 +84,34 @@ def find_dli(node, collection):
             if local.get("dli") is not None:
                 out.append((shard.get("id"), local["dli"]))
     return out
+
+
+def find_cli(node, collection):
+    """Per-shard `cli` telemetry blocks of one collection on one node (A14.3)."""
+    t = call("GET", f"{node}/telemetry?details_level=3")["result"]
+    out = []
+    for c in t["collections"].get("collections", []):
+        if c.get("id") != collection:
+            continue
+        for shard in c.get("shards", []):
+            local = shard.get("local") or {}
+            if local.get("cli") is not None:
+                out.append((shard.get("id"), local["cli"]))
+    return out
+
+
+def check_cli_steps(results, shards):
+    """Every shard stepped exactly once over all nodes, without error; returns {shard: step entry}."""
+    done = {}
+    for node, entries in results:
+        for e in entries:
+            if not e.get("local"):
+                continue
+            assert "error" not in e, f"CLI step failed on {node}: {e}"
+            assert e["shard"] not in done, f"shard {e['shard']} stepped twice"
+            done[e["shard"]] = {**e, "node": node}
+    assert sorted(done) == list(range(shards)), f"CLI steps covered shards {sorted(done)}, expected {shards}"
+    return done
 
 
 class Cluster:
@@ -133,6 +170,20 @@ class Cluster:
             if key(after) == key(before):
                 return
 
+    def cli(self):
+        out = []
+        for n in self.nodes:
+            out += find_cli(n, self.collection)
+        return sorted(out, key=lambda x: x[0])
+
+    def cli_step(self, shards):
+        """A14.3: one maintenance step on every shard, all nodes in parallel; returns (seconds, {shard: entry})."""
+        started = time.monotonic()
+        with ThreadPoolExecutor(len(self.nodes)) as ex:
+            res = list(ex.map(lambda n: (n, call("POST", f"{n}/collections/{self.collection}/research/cli_step")["result"]),
+                              self.nodes))
+        return time.monotonic() - started, check_cli_steps(res, shards)
+
     def fallbacks(self):
         total = {}
         for _, d in self.dli():
@@ -167,11 +218,12 @@ def main(argv=None):
                                         "80000,113000,160000,226000,320000,2000000")
     p.add_argument("--max-batches", type=int, default=10 ** 9)
     p.add_argument("--collection", default="a10d")
-    p.add_argument("--arm", choices=("dli", "hnsw"), default="dli")
+    p.add_argument("--arm", choices=("dli", "hnsw", "cli"), default="dli")
     p.add_argument("--queries", default=None, help="lo:hi, the query range evaluated (default all)")
     p.add_argument("--timed", action="store_true")
     a = p.parse_args(argv)
     dli = a.arm == "dli"
+    cli = a.arm == "cli"
     lo, hi = (int(x) for x in a.queries.split(":")) if a.queries else (0, 10 ** 9)
     a.out.mkdir(parents=True, exist_ok=False)
     plan = json.loads((a.plan / "plan.json").read_text())
@@ -180,6 +232,9 @@ def main(argv=None):
     config = json.loads(a.config.read_text())
     if dli:
         buffer_capacity = json.loads(config["dli_experimental"])["buffer_capacity"]
+    elif cli:
+        assert config.get("cli_experimental") and config.get("dli_experimental") is None, "the CLI arm's config"
+        buffer_capacity = 1  # one point per request, as the CLI harness (Stage C order)
     else:
         assert config.get("dli_experimental") is None, "the HNSW arm's config must not enable the DLI"
         config = {k: v for k, v in config.items() if k != "dli_experimental"}
@@ -209,7 +264,11 @@ def main(argv=None):
             if dli:
                 c.settle(a.shards)
         writes_s = time.monotonic() - started
-        settle_s = 0.0 if dli else c.settle_optimizers()
+        steps = {}
+        if cli:
+            settle_s, steps = c.cli_step(a.shards)
+        else:
+            settle_s = 0.0 if dli else c.settle_optimizers()
         live = live_digest(c.live_ids())
         assert live == (meta["live_count"], meta["live_sha256"]), f"batch {b} live set {live}"
         fallbacks_before = c.fallbacks() if dli else {}
@@ -217,10 +276,13 @@ def main(argv=None):
         out.mkdir()
         rows = open(out / "rows.jsonl", "w")
         eval_started = time.monotonic()
-        grid = [(("server" if dli else "server_hnsw"), k, {"dli_budget": k} if dli else {"hnsw_ef": k}) for k in budgets]
-        if not dli:
+        if cli:
+            grid = [("server_cli", k, {"dli_budget": k}) for k in budgets]
+        else:
+            grid = [(("server" if dli else "server_hnsw"), k, {"dli_budget": k} if dli else {"hnsw_ef": k}) for k in budgets]
+        if not dli and not cli:
             grid.append(("server_hnsw_exact", 0, {"exact": True}))
-        work_key = "dli_scored" if dli else "vectors_scored"
+        work_key = "dli_scored" if (dli or cli) else "vectors_scored"
         recalls = {}
         loaded = []
         for s in sets:
@@ -275,7 +337,8 @@ def main(argv=None):
         log.write(json.dumps({"batch": b, "live": live[0], "live_sha256": live[1], "writes_seconds": writes_s,
                               "settle_seconds": settle_s, "eval_seconds": time.monotonic() - eval_started,
                               "fallbacks": fallbacks, "shards": c.dli() if dli else [],
-                              "topology": None if dli else c.topology()}) + "\n")
+                              "cli_steps": steps, "cli": c.cli() if cli else [],
+                              "topology": None if (dli or cli) else c.topology()}) + "\n")
         log.flush()
         print(json.dumps({"batch": b, "writes_s": round(writes_s, 1)}), flush=True)
 

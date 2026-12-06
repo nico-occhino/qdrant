@@ -2698,16 +2698,20 @@ fn env_list(name: &str) -> Option<Vec<String>> {
 /// little-endian u32, the digest `phase3_plan.py` records per batch.
 async fn live_id_digest(collection: &Collection) -> (usize, String) {
     use sha2::{Digest, Sha256};
-    let holder = replica(collection).await.local_segments_for_test().await.unwrap();
+    // Every local shard (one in most harnesses; A14.3's CLI reference has several).
+    let replicas: Vec<_> = collection.shards_holder().read().await.all_shards().cloned().collect();
     let mut ids: Vec<u32> = Vec::new();
     let mut available = 0usize;
-    for (_, member) in holder.read().iter_original() {
-        let segment = member.read();
-        available += segment.available_point_count();
-        for id in segment.iter_points() {
-            match id {
-                segment::types::ExtendedPointId::NumId(n) => ids.push(u32::try_from(n).unwrap()),
-                other => panic!("unexpected id {other:?}"),
+    for replica in replicas {
+        let holder = replica.local_segments_for_test().await.unwrap();
+        for (_, member) in holder.read().iter_original() {
+            let segment = member.read();
+            available += segment.available_point_count();
+            for id in segment.iter_points() {
+                match id {
+                    segment::types::ExtendedPointId::NumId(n) => ids.push(u32::try_from(n).unwrap()),
+                    other => panic!("unexpected id {other:?}"),
+                }
             }
         }
     }
@@ -3931,6 +3935,9 @@ fn dli_a10_2_memory_eval() {
 /// DLI_P3_MAX_BATCHES, DLI_P3_TIMED, and for A14.2 (memory budget) DLI_P3_EVAL (batch indices to evaluate, default
 /// all; the others are ingested and maintained only) and DLI_P3_KEEP_COPY_DIR (after the last evaluated batch, the
 /// flushed shard storage is copied there: the snapshot `dli_a10_2_memory_eval` reopens with DLI_P3_SYSTEM=cli).
+/// A14.3: DLI_P3_SHARDS (default 1) local shards, each stepped once per batch (the in-process reference of the
+/// multi-node gate); `collection_config.json` is the REST body the server driver creates the collection from, and
+/// DLI_A10_3_CONFIG_ONLY=1 writes it and stops.
 #[cfg(feature = "cli-research")]
 #[tokio::test(flavor = "multi_thread", worker_threads = 8)]
 #[ignore = "CLI Stage C workload; requires DLI_P3_PLAN, DLI_P3_CORPUS, DLI_P3_OUTPUT, DLI_P3_SCRATCH"]
@@ -3997,14 +4004,32 @@ async fn cli_collection_workload() {
     config.optimizer_config.default_segment_number = 1;
     config.optimizer_config.max_optimization_threads = Some(0);
     config.cli_experimental = Some(crate::config::CliExperimentalConfig { params: params.clone(), maintain_every_points: None });
+    let shards: u32 = std::env::var("DLI_P3_SHARDS").map_or(1, |v| v.parse().unwrap());
+    config.params.shard_number = NonZeroU32::new(shards).unwrap();
     std::fs::write(
         output.join("collection_config.json"),
-        serde_json::to_vec_pretty(&serde_json::json!({"cli_experimental": config.cli_experimental})).unwrap(),
+        serde_json::to_vec_pretty(&serde_json::json!({
+            "vectors": config.params.vectors,
+            "hnsw_config": config.hnsw_config,
+            "optimizers_config": config.optimizer_config,
+            "wal_config": config.wal_config,
+            "cli_experimental": config.cli_experimental.as_ref().map(|c| serde_json::to_string(c).unwrap()),
+        }))
+        .unwrap(),
     )
     .unwrap();
+    if std::env::var("DLI_A10_3_CONFIG_ONLY").as_deref() == Ok("1") {
+        return;
+    }
+    assert!(shards == 1 || keep.is_none(), "DLI_P3_KEEP_COPY_DIR keeps shard 0 only: one shard");
     let root = tempfile::tempdir_in(&scratch).unwrap();
-    let collection = create_collection_with_config("cli", root.path(), config).await;
+    let collection = if shards == 1 {
+        create_collection_with_config("cli", root.path(), config).await
+    } else {
+        create_sharded_collection("cli", root.path(), config, shards).await
+    };
     let local = replica(&collection).await;
+    let replicas: Vec<_> = collection.shards_holder().read().await.all_shards().cloned().collect();
 
     let mut corpus = std::fs::File::open(env("DLI_P3_CORPUS")).unwrap();
     let mut read_rows = |ids: &[u32]| -> Vec<PointStructPersisted> {
@@ -4087,7 +4112,11 @@ async fn cli_collection_workload() {
         }
         let writes_seconds = started.elapsed().as_secs_f64();
         let step_started = Instant::now();
-        let record = local.local_cli_step_for_test().await.expect("CLI shard").expect("CLI maintenance");
+        let mut records = Vec::new();
+        for r in &replicas {
+            records.push(r.local_cli_step_for_test().await.expect("CLI shard").expect("CLI maintenance"));
+        }
+        let record = if shards == 1 { serde_json::json!(records[0]) } else { serde_json::json!(records) };
         let maintenance_seconds = step_started.elapsed().as_secs_f64();
         let (live, digest) = live_id_digest(&collection).await;
         assert_eq!(live as u64, batch["live_count"].as_u64().unwrap(), "batch {index} live count");
@@ -4097,7 +4126,7 @@ async fn cli_collection_workload() {
             writeln!(log, "{}", serde_json::json!({
                 "batch": index, "live": live, "live_sha256": digest, "writes_seconds": writes_seconds,
                 "maintenance_seconds": maintenance_seconds, "evaluated": false,
-                "maintenance": record, "cli": local.local_cli_diagnostics_for_test().await,
+                "maintenance": record, "cli": cli_diagnostics(&replicas).await,
             }))
             .unwrap();
             println!("CLI_COLLECTION batch={index} live={live} writes_s={writes_seconds:.1} maintenance_s={maintenance_seconds:.1} (not evaluated)");
@@ -4163,7 +4192,7 @@ async fn cli_collection_workload() {
         writeln!(log, "{}", serde_json::json!({
             "batch": index, "live": live, "live_sha256": digest, "writes_seconds": writes_seconds,
             "maintenance_seconds": maintenance_seconds, "eval_seconds": eval_started.elapsed().as_secs_f64(),
-            "maintenance": record, "cli": local.local_cli_diagnostics_for_test().await,
+            "maintenance": record, "cli": cli_diagnostics(&replicas).await,
         }))
         .unwrap();
         println!("CLI_COLLECTION batch={index} live={live} writes_s={writes_seconds:.1} maintenance_s={maintenance_seconds:.1}");
@@ -4177,6 +4206,16 @@ async fn cli_collection_workload() {
     collection.stop_gracefully().await;
 }
 
+
+/// The CLI diagnostics of every local shard (one shard: its object, as before A14.3; several: a list).
+#[cfg(feature = "cli-research")]
+async fn cli_diagnostics(replicas: &[Arc<crate::shards::replica_set::ShardReplicaSet>]) -> serde_json::Value {
+    let mut all = Vec::new();
+    for r in replicas {
+        all.push(serde_json::json!(r.local_cli_diagnostics_for_test().await));
+    }
+    if all.len() == 1 { all.pop().unwrap() } else { serde_json::Value::Array(all) }
+}
 
 /// A11: the query range of this job, `DLI_A11_QUERIES=lo:hi` (default all). A (workload, arm) whose evaluation does
 /// not fit 24 h is split by query range; every part replays the full stream (24 h rule, as A8 split W3 by panel).

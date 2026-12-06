@@ -6,7 +6,13 @@
 #
 # A10.3 main runs (PREREGISTRATION.md A10.3, frozen): one (arm, S[, query range]) on a real S-node Qdrant cluster.
 #   qsub -l select=S:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd -l place=scatter -l walltime=HH:MM:SS \
-#        -v IN=<staged dir>,ARM=DLI-best|HNSW,S=1|2|4[,QUERIES=lo:hi] a10_3_run.pbs
+#        -v IN=<staged dir>,ARM=DLI-best|HNSW|CLI|C-CLI,S=1|2|4[,QUERIES=lo:hi] a10_3_run.pbs
+# A14.3 (frozen 2026-12-07): ARM=CLI|C-CLI runs the collection-level CLI (A11's settings) on a server built with
+# `cli-research`; the driver steps every shard once per batch through the research endpoint.
+# A14.3 feasibility gate: GATE=1 (with S=2 and ARM=CLI or C-CLI) replays the 100K smoke plan (published by smoke job
+# 26219235) on the validation panel `val`: first the in-process reference (`cli_collection_workload`, 2 local shards),
+# then the same plan through the 2-node cluster, then `a10_3_gate_check.py` (G1 known answer 1.0 at the exhaustive
+# budget in both runs; the cluster's summed work equal to the reference's there; the whole grid reported).
 # S nodes, one research `qdrant` per node (Raft), the collection with S shards (one per peer, replication factor 1),
 # configured exactly as the harness's arm (`dli_a10_3_reference` with DLI_A10_3_CONFIG_ONLY=1). The driver
 # (`a10_3_driver.py`) replays the primary W1 plan (seed 20261201, 1 + 20 batches) through node 1 over REST and
@@ -19,6 +25,7 @@
 set -euo pipefail
 : "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}" "${ARM:?}" "${S:?}"
 QUERIES="${QUERIES:-}"
+GATE="${GATE:-}"
 ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
 A10="$ROOT/a10-20261202"
 BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
@@ -26,8 +33,14 @@ CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
 PREFIX_BYTES=1536000000
 PREFIX_SHA=6e1c72378fee6a1018b7c131d9f171e51dd6e167d81e25d62116fb5a229b1df2
 PLANDIR="$ROOT/final-benchmark-20261126/plans/W1-20261201"
+SETS=test
 EXPECTED_COMMIT=$(cat "$IN/native.commit")
 LABEL="a10-3-$ARM-S$S${QUERIES:+-q${QUERIES/:/-}}"
+if [[ "$GATE" == 1 ]]; then
+  [[ "$S" == 2 && ( "$ARM" == CLI || "$ARM" == C-CLI ) && -z "$QUERIES" ]] || { echo "GATE=1 needs S=2, ARM=CLI|C-CLI"; exit 2; }
+  PLANDIR="$A10/smoke/a10-smoke-4c4db9a5e2b2-26219235.pbs-m1.metacentrum.cz/plan-W1"
+  PREFIX_BYTES=153600000; PREFIX_SHA=""; SETS=val; LABEL="a10-3-gate-$ARM-S$S"
+fi
 OUT="$A10/a10_3/$LABEL-$PBS_JOBID"
 mkdir -p "$A10/a10_3"; mkdir "$OUT"
 exec > >(tee "$OUT/job.log") 2>&1
@@ -73,15 +86,16 @@ test -z "$(git -C "$W/qdrant" status --porcelain)"
 HERE="$W/qdrant/research/dli/final_benchmark"
 for t in test_a10_3_gate_check test_a10_3_run_gates test_a10_3_analyze; do "$PY" -I "$HERE/a10/$t.py"; done > "$OUT/python-tests.log"
 head -c "$PREFIX_BYTES" "$CORPUS" > "$W/data/vectors.f16"
-echo "$PREFIX_SHA  $W/data/vectors.f16" | sha256sum -c -
+if [[ -n "$PREFIX_SHA" ]]; then echo "$PREFIX_SHA  $W/data/vectors.f16" | sha256sum -c -
+else sha256sum "$W/data/vectors.f16" | tee "$OUT/corpus-prefix.sha256"; fi
 cp -r "$PLANDIR" "$W/plan"; chmod -R u+w "$W/plan"
 "$PY" -I -c "
 import json,sys,hashlib,pathlib
 d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
 bad=[f for f,h in m['files'].items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
 assert not bad, bad
-assert len(m['batches'])==21 and 'test' in m['batches'][0]['sets']
-print('plan verified:', len(m['files']), 'files')" "$W/plan" | tee "$OUT/plan-check.txt"
+assert len(m['batches'])==21 and sys.argv[2] in m['batches'][0]['sets']
+print('plan verified:', len(m['files']), 'files')" "$W/plan" "$SETS" | tee "$OUT/plan-check.txt"
 
 phase=build
 cd "$W/qdrant"
@@ -89,6 +103,11 @@ SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha2
 echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
 TEST_CACHE="$BINCACHE/$SRC_KEY"
 SERVER_CACHE="$BINCACHE/$SRC_KEY-server"
+TEST_FEATURES='testing,lmi-training,dli-research'; SERVER_FEATURES=dli-research
+if [[ "$ARM" == CLI || "$ARM" == C-CLI ]]; then   # cli-research implies dli-research
+  TEST_CACHE="$BINCACHE/$SRC_KEY-cli"; SERVER_CACHE="$BINCACHE/$SRC_KEY-server-cli"
+  TEST_FEATURES='testing,lmi-training,cli-research'; SERVER_FEATURES=cli-research
+fi
 need_vendor() { [[ -d "$W/vendor" ]] || { tar -C "$W" -xf "$IN/vendor.tar"; mkdir -p "$W/qdrant/.cargo";
   sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"; }; }
 export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
@@ -97,7 +116,7 @@ if [[ -f "$TEST_CACHE/collection.sha256" ]] && ( cd "$TEST_CACHE" && sha256sum -
 else
   need_vendor
   /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
-      --features 'testing,lmi-training,dli-research' --no-run > "$OUT/build-test.stdout" 2> "$OUT/build-test.stderr"
+      --features "$TEST_FEATURES" --no-run > "$OUT/build-test.stdout" 2> "$OUT/build-test.stderr"
   B=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
   mkdir -p "$TEST_CACHE.tmp-$PBS_JOBID"; cp "$B" "$TEST_CACHE.tmp-$PBS_JOBID/collection"
   ( cd "$TEST_CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
@@ -107,7 +126,7 @@ if [[ -f "$SERVER_CACHE/qdrant.sha256" ]] && ( cd "$SERVER_CACHE" && sha256sum -
   echo "server binary from cache" | tee -a "$OUT/source-key.txt"
 else
   need_vendor
-  /usr/bin/time -v cargo build --locked --offline --profile perf --bin qdrant --features dli-research \
+  /usr/bin/time -v cargo build --locked --offline --profile perf --bin qdrant --features "$SERVER_FEATURES" \
       > "$OUT/build-server.stdout" 2> "$OUT/build-server.stderr"
   mkdir -p "$SERVER_CACHE.tmp-$PBS_JOBID"; cp "$W/target/perf/qdrant" "$SERVER_CACHE.tmp-$PBS_JOBID/qdrant"
   ( cd "$SERVER_CACHE.tmp-$PBS_JOBID" && sha256sum qdrant > qdrant.sha256 )
@@ -134,13 +153,28 @@ case "$ARM" in
   DLI-best) CFG_ENV=(DLI_ARM=E1 DLI_P3_SYSTEM=dli DLI_P3_VARIANT=dlibest); DARM=dli; KNOBS=$DLI_BUDGETS ;;
   HNSW) CFG_ENV=(DLI_ARM=E1 DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
                  DLI_P3_STATIC_INDEXING_KB=20000); DARM=hnsw; KNOBS=$HNSW_EFS ;;
+  CLI|C-CLI) CFG_ENV=(CLI_ROUTING=$([[ $ARM == CLI ]] && echo mlp || echo centroid) CLI_SIGNAL=entropy CLI_BMAX=500
+                      CLI_THREADS="$NCPUS"); DARM=cli; KNOBS=$DLI_BUDGETS ;;
   *) echo "unknown ARM $ARM"; exit 2 ;;
 esac
+CFG_TEST=dli_a10_3_reference; [[ "$DARM" == cli ]] && CFG_TEST=cli_collection_workload
+# CLI arms: torch threads as in A11 (OMP_NUM_THREADS = the node's CPUs); nothing extra for DLI-best and HNSW.
+NODE_EXTRA=""; [[ "$DARM" == cli ]] && NODE_EXTRA="OMP_NUM_THREADS=$NCPUS"
 env "${CFG_ENV[@]}" DLI_A10_3_CONFIG_ONLY=1 DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$W/data/vectors.f16" \
     DLI_P3_OUTPUT="$OUT/config" DLI_P3_SCRATCH="$W/cfg-scratch" DLI_P3_SHARDS="$S" \
-    "$BIN" --ignored --exact tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_a10_3_reference --nocapture \
+    "$BIN" --ignored --exact "tests::lmi_lifecycle::dli_sisap_scaling_benchmark::$CFG_TEST" --nocapture \
     > "$OUT/config.log" 2>&1
 test -s "$OUT/config/collection_config.json"
+if [[ "$GATE" == 1 ]]; then
+  phase=reference
+  echo "REFERENCE $(date -u +%FT%TZ)"
+  env "${CFG_ENV[@]}" OMP_NUM_THREADS="$NCPUS" DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$W/data/vectors.f16" \
+      DLI_P3_OUTPUT="$OUT/reference" DLI_P3_SCRATCH="$W/ref-scratch" DLI_P3_SHARDS=2 DLI_P3_SETS=val \
+      DLI_FRONTIER_BUDGETS="$KNOBS" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 \
+      /usr/bin/time -v "$BIN" --ignored --exact "tests::lmi_lifecycle::dli_sisap_scaling_benchmark::$CFG_TEST" \
+      --nocapture > "$OUT/reference.log" 2>&1
+  rm -rf "$W/ref-scratch"
+fi
 
 phase=cluster
 echo "CLUSTER $(date -u +%FT%TZ)"
@@ -173,7 +207,7 @@ cd "\$dir"
 export QDRANT__CLUSTER__ENABLED=true QDRANT__SERVICE__HARDWARE_REPORTING=true QDRANT__SERVICE__MAX_REQUEST_SIZE_MB=512 \\
        QDRANT__TELEMETRY_DISABLED=true QDRANT__STORAGE__STORAGE_PATH="\$dir/storage" \\
        QDRANT__STORAGE__SNAPSHOTS_PATH="\$dir/snapshots" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 \\
-       QDRANT_DLI_BUILD_CPUS=$NCPUS QDRANT__LOG_LEVEL=INFO \\
+       QDRANT_DLI_BUILD_CPUS=$NCPUS QDRANT__LOG_LEVEL=INFO $NODE_EXTRA \\
        QDRANT__SERVICE__HTTP_PORT=$HTTP_PORT QDRANT__SERVICE__GRPC_PORT=$GRPC_PORT QDRANT__CLUSTER__P2P__PORT=$P2P_PORT
 exec "$OUT/bin/qdrant" --uri "http://\$host:$P2P_PORT" "\$@"
 EOS
@@ -200,8 +234,8 @@ phase=run
 echo "RUN $(date -u +%FT%TZ)"
 "$PY" -I "$HERE/a10/a10_3_driver.py" --url "http://${FQDN[0]}:$HTTP_PORT" --nodes "$NODES" --arm "$DARM" \
     --plan "$W/plan" --corpus "$W/data/vectors.f16" --config "$OUT/config/collection_config.json" \
-    --out "$OUT/run" --shards "$S" --sets test --budgets "$KNOBS" --timed ${QUERIES:+--queries "$QUERIES"} \
-    > "$OUT/driver.log" 2>&1
+    --out "$OUT/run" --shards "$S" --sets "$SETS" --budgets "$KNOBS" $([[ "$GATE" == 1 ]] || echo --timed) \
+    ${QUERIES:+--queries "$QUERIES"} > "$OUT/driver.log" 2>&1
 curl -s "http://${FQDN[0]}:$HTTP_PORT/collections/a10d/cluster" > "$OUT/collection-cluster.json"
 "$PY" -I -c "
 import json,sys; r=json.load(open(sys.argv[1]))['result']; s=int(sys.argv[2])
@@ -210,8 +244,12 @@ print('placement: local', [x['shard_id'] for x in r['local_shards']], 'remote', 
     "$OUT/collection-cluster.json" "$S" | tee "$OUT/placement.txt"
 
 phase=gates
-"$PY" -I "$HERE/a10/a10_3_run_gates.py" --run "$OUT/run" --plan "$W/plan/plan.json" --arm "$ARM" --set test \
-    ${QUERIES:+--queries "$QUERIES"} --out "$OUT/gates.json"
+if [[ "$GATE" == 1 ]]; then
+  "$PY" -I "$HERE/a10/a10_3_gate_check.py" --reference "$OUT/reference" --cluster "$OUT/run" --out "$OUT/gate.json"
+else
+  "$PY" -I "$HERE/a10/a10_3_run_gates.py" --run "$OUT/run" --plan "$W/plan/plan.json" --arm "$ARM" --set test \
+      ${QUERIES:+--queries "$QUERIES"} --out "$OUT/gates.json"
+fi
 
 phase=persist
 # Stop every server before hashing and removing bin/. Before this, the servers were stopped only by the exit trap: a

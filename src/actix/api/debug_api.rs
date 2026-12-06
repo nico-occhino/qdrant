@@ -126,10 +126,49 @@ mod staging {
     }
 }
 
+/// A14.3 (research builds only): one CLI maintenance step on every shard of the collection held by this peer.
+#[cfg(feature = "cli-research")]
+mod cli_research {
+    use actix_web::post;
+    use collection::operations::verification;
+    use storage::dispatcher::Dispatcher;
+
+    use super::*;
+    use crate::actix::helpers;
+
+    #[post("/collections/{collection_name}/research/cli_step")]
+    pub async fn cli_step(
+        dispatcher: web::Data<Dispatcher>,
+        path: web::Path<String>,
+        ActixAuth(auth): ActixAuth,
+    ) -> impl Responder {
+        helpers::time(async move {
+            let collection = path.into_inner();
+            let pass = verification::new_unchecked_verification_pass();
+            let collection_pass = auth.check_collection_access(
+                &collection,
+                AccessRequirements::new().write().manage(),
+                "cli_step",
+            )?;
+            let steps = dispatcher
+                .toc(&auth, &pass)
+                .get_collection(&collection_pass)
+                .await?
+                .cli_step_local()
+                .await;
+            Ok(steps)
+        })
+        .await
+    }
+}
+
 // Configure services
 pub fn config_debugger_api(cfg: &mut web::ServiceConfig) {
     cfg.service(get_debugger_config)
         .service(update_debugger_config);
+
+    #[cfg(feature = "cli-research")]
+    cfg.service(cli_research::cli_step);
 
     #[cfg(feature = "staging")]
     cfg.service(staging::get_shard_wal)

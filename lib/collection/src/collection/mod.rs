@@ -661,6 +661,28 @@ impl Collection {
         replica_set.get_wal_entries(count).await
     }
 
+    /// A14.3 (research server): one CLI maintenance step on every shard this peer holds locally, in shard order.
+    /// Per shard: the step's record, `None` when this peer has no local CLI replica of it, or the error text.
+    #[cfg(feature = "cli-research")]
+    pub async fn cli_step_local(&self) -> Vec<serde_json::Value> {
+        let shard_holder = self.shards_holder.read().await;
+        let mut shards: Vec<_> = shard_holder.get_shards().map(|(id, rs)| (id, rs.clone())).collect();
+        drop(shard_holder);
+        shards.sort_by_key(|(id, _)| *id);
+        let mut out = Vec::new();
+        for (id, replica_set) in shards {
+            let started = std::time::Instant::now();
+            let entry = match replica_set.local_cli_step().await {
+                None => serde_json::json!({"shard": id, "local": false}),
+                Some(Ok(record)) => serde_json::json!({"shard": id, "local": true, "record": record,
+                    "seconds": started.elapsed().as_secs_f64()}),
+                Some(Err(e)) => serde_json::json!({"shard": id, "local": true, "error": e.to_string()}),
+            };
+            out.push(entry);
+        }
+        out
+    }
+
     /// Get optimizations info from the local shard only.
     ///
     /// Used by the internal gRPC handler to serve requests from remote peers.
