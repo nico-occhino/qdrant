@@ -1549,6 +1549,35 @@ three different things; fixed-budget recall depends on soft budgets).
 - **Local check (synthetic plan, 3 batches, 4 threads):** DLI-best 656, HNSW 64 and IVF 80 rows per batch, all equal.
 - **On MetaCentrum,** the gate runs on the 1M W1 plan for every A13 arm before any 100M job.
 
+#### A13.8 Dated amendment, 2026-12-06 (DRAFT, awaiting the author's freeze; before any A13 data): a 10M fallback
+- **Why.** A13.1's sources are gone: the official 100M URL and the 2023 S3 bucket return 404, the organiser's server
+  for the 2024 queries and gold does not answer (job 26277053, 2026-12-04). The group's copy is most likely in the
+  project storage `fi-lmi-data`, which this account cannot read (checked 2026-12-06); access has been requested from
+  the supervisor. No VIBE collection reaches 100M (largest file 64 GB, about 20M vectors; checked 2026-12-06).
+- **Decision rule, fixed now.** If the 100M corpus is readable on MetaCentrum with its md5
+  (`9d8ee3347b1edf136b3ef38162ac05c3`) verified by **2026-12-13, 23:59 CET**, A13 runs at 100M as frozen (A13.1–A13.7).
+  Otherwise A13 runs at **10M** as below. The branch is decided once on that date, recorded in the manifest, and not
+  revisited; in particular it is not changed after any A13 row is read.
+- **The 10M branch** (A13-10M). Everything in A13.2–A13.7 and A13.6a holds, with these substitutions:
+  - **Corpus:** the SISAP 2023 LAION2B 10M file already on MetaCentrum (`laion2B-en-clip768v2-n=10M.h5`, md5
+    `c05e4b1d2b2a0c7663ac9767753e25e1`, 10,120,191 rows; flat Float16 corpus sha256 `f5868d6e…16e5`), its first
+    10,000,000 rows in corpus order. The primary's 1M corpus is the first 1M rows of the same file.
+  - **W1-10M:** batch 0 inserts the first 1M rows (10%), then 20 batches of 450,000 rows, ending at 10M live: the
+    primary W1 shape (100K + 20 × 45K) scaled by 10. Evaluated batches {0, 5, 10, 15, 20}, as A13.2.
+  - **Queries:** 1,000 test and 1,000 validation queries drawn (seed 20261213) from the 2023 public query set
+    (`public-queries-10k-clip768v2.h5`, md5 `257b9eb3f7f25776e0d33b22451b7b32`), disjoint from the corpus. These
+    queries also feed the primary's panels; A13-10M draws its own panels and is never pooled with the primary.
+  - **Gold:** G1 by the streaming pass of A13.2. The official 2023 10M gold (md5
+    `45b05e4d60b8a66088b378ae7e0d278f`) is compared at batch 20 descriptively only, as `check-official` does at 100M.
+  - **Families:** A-10M (size 1) and B-10M (size 4), defined as A13.5 with "100M" read as "10M".
+  - **Memory:** 10M Float16 vectors are about 15.4 GB, so the standing 96 GB per job applies; the A13.6 E-3 exception
+    (up to 384 GB) is not used.
+  - **Windows:** at most 24 h each; E-2 (reopen across jobs) only if a window would exceed 24 h.
+- **What A13-10M may claim.** Whether the primary's insert-only directions (DLI-best against E1, HNSW and IVF/5) hold at
+  ten times the primary's scale, on the same corpus family and at the prior theses' 10M scale. Not a 100M result; the
+  thesis states that 100M was not run and why.
+- **Stop rule** unchanged (A13.7).
+
 ### C1 Correction, 2026-12-04 (after all results so far; author decision "option 1"): the 0.90 comparison made exact
 - **Found by** the independent A12 check (PostgreSQL side, `429b6dae`): in W1 seed 20261201, HNSW, batch 3, the first
   grid point has 27,000 G1 hits of 30,000, a mean recall of exactly 0.90, which reaches the target under every rule
