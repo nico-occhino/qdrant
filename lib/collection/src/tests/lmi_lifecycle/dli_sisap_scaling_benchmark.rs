@@ -3863,7 +3863,7 @@ async fn dli_a10_3_reference() {
 /// (default 3) timed passes, rows tagged by pass, major page faults per pass and the process's peak RSS.
 /// The memory cap is the PBS job's limit; cache eviction before the process starts is the job's.
 ///
-/// Env: DLI_A10_2_COPY (snapshot), DLI_P3_PLAN, DLI_P3_OUTPUT, DLI_P3_SYSTEM (dli | static | hnsw),
+/// Env: DLI_A10_2_COPY (snapshot), DLI_P3_PLAN, DLI_P3_OUTPUT, DLI_P3_SYSTEM (dli | static | hnsw | cli),
 /// DLI_A10_2_BATCH (plan batch of the snapshot), DLI_A10_2_KNOB (budget, nprobe or ef), DLI_P3_SETS (default
 /// `test`), and for dli DLI_P3_TIMED_POLICIES (one native policy).
 #[test]
@@ -3910,7 +3910,8 @@ fn dli_a10_2_memory_eval() {
         }
         "static" => TimedSystem::Static,
         "hnsw" => TimedSystem::Hnsw,
-        other => panic!("DLI_P3_SYSTEM must be dli, static or hnsw, got {other}"),
+        "cli" => TimedSystem::Cli,
+        other => panic!("DLI_P3_SYSTEM must be dli, static, hnsw or cli, got {other}"),
     };
     let started = Instant::now();
     run_timed(&copy, &output, &sets, &system, &[knob], usize::MAX, TimedMode::Memory { passes });
@@ -3927,7 +3928,9 @@ fn dli_a10_2_memory_eval() {
 ///
 /// Env: CLI_BMAX (500), CLI_ROUTING (mlp | centroid), CLI_SIGNAL (entropy | imbalance), CLI_THREADS (8), CLI_SEED (42),
 /// DLI_P3_PLAN, DLI_P3_CORPUS, DLI_P3_OUTPUT, DLI_P3_SCRATCH, DLI_P3_SETS (val), DLI_FRONTIER_BUDGETS,
-/// DLI_P3_MAX_BATCHES, DLI_P3_TIMED.
+/// DLI_P3_MAX_BATCHES, DLI_P3_TIMED, and for A14.2 (memory budget) DLI_P3_EVAL (batch indices to evaluate, default
+/// all; the others are ingested and maintained only) and DLI_P3_KEEP_COPY_DIR (after the last evaluated batch, the
+/// flushed shard storage is copied there: the snapshot `dli_a10_2_memory_eval` reopens with DLI_P3_SYSTEM=cli).
 #[cfg(feature = "cli-research")]
 #[tokio::test(flavor = "multi_thread", worker_threads = 8)]
 #[ignore = "CLI Stage C workload; requires DLI_P3_PLAN, DLI_P3_CORPUS, DLI_P3_OUTPUT, DLI_P3_SCRATCH"]
@@ -3978,6 +3981,12 @@ async fn cli_collection_workload() {
     let sets = env_list("DLI_P3_SETS").unwrap_or_else(|| vec!["val".into()]);
     let max_batches = std::env::var("DLI_P3_MAX_BATCHES").map_or(usize::MAX, |v| v.parse().unwrap());
     let timed = std::env::var("DLI_P3_TIMED").as_deref() == Ok("1");
+    let eval: Option<HashSet<usize>> =
+        env_list("DLI_P3_EVAL").map(|v| v.iter().map(|s| s.parse().unwrap()).collect());
+    let keep = std::env::var_os("DLI_P3_KEEP_COPY_DIR").map(PathBuf::from);
+    let n_batches = plan["batches"].as_array().unwrap().len().min(max_batches);
+    let last_eval = eval.as_ref().map_or(n_batches - 1, |e| *e.iter().max().expect("DLI_P3_EVAL is empty"));
+    assert!(keep.is_none() || last_eval < n_batches, "DLI_P3_KEEP_COPY_DIR: the last evaluated batch is not run");
 
     let mut config = collection_config(false);
     {
@@ -4084,6 +4093,16 @@ async fn cli_collection_workload() {
         assert_eq!(live as u64, batch["live_count"].as_u64().unwrap(), "batch {index} live count");
         assert_eq!(digest, batch["live_sha256"].as_str().unwrap(), "batch {index} live set");
 
+        if eval.as_ref().is_some_and(|e| !e.contains(&index)) {
+            writeln!(log, "{}", serde_json::json!({
+                "batch": index, "live": live, "live_sha256": digest, "writes_seconds": writes_seconds,
+                "maintenance_seconds": maintenance_seconds, "evaluated": false,
+                "maintenance": record, "cli": local.local_cli_diagnostics_for_test().await,
+            }))
+            .unwrap();
+            println!("CLI_COLLECTION batch={index} live={live} writes_s={writes_seconds:.1} maintenance_s={maintenance_seconds:.1} (not evaluated)");
+            continue;
+        }
         let out = output.join(format!("batch_{index:02}"));
         std::fs::create_dir_all(&out).unwrap();
         let mut rows = std::fs::File::create(out.join("rows.jsonl")).unwrap();
@@ -4148,6 +4167,12 @@ async fn cli_collection_workload() {
         }))
         .unwrap();
         println!("CLI_COLLECTION batch={index} live={live} writes_s={writes_seconds:.1} maintenance_s={maintenance_seconds:.1}");
+        if let Some(keep) = keep.as_ref().filter(|_| index == last_eval) {
+            // A14.2: the snapshot the memory-budget evaluation reopens (its CLI state is persisted at the flush).
+            local.force_flush_local_for_test().await;
+            copy_dir(&root.path().join("storage/0"), keep);
+            println!("CLI_COLLECTION kept copy of batch {index} at {}", keep.display());
+        }
     }
     collection.stop_gracefully().await;
 }

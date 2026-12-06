@@ -15,6 +15,10 @@
 #          the page cache, then 3 timed passes at the knob (cold pass 1, warm pass 3), major faults, peak RSS; the
 #          answers must equal the build's timed replay (`a10_2_tools.py compare`).
 # Arms (A10.2): DLI-best, HNSW (m = 16, graph on disk) and S-LMI4, configured as in a10_f.pbs.
+# A14.2 (frozen 2026-12-07): CLI and C-CLI (collection-level CLI as in A11: b_max 500, entropy signal, MLP or centroid
+# routing, one step per batch), built by `cli_collection_workload` (binary with `cli-research`), evaluated by the same
+# `dli_a10_2_memory_eval` with DLI_P3_SYSTEM=cli. STEP=base with BASE_ARMS="CLI C-CLI" measures their process base on
+# the smoke plan (descriptive; the frozen A10.7 B is not changed).
 # Authorised by the author on 2026-12-03 ("start A10.2 engineering"); job submissions are recorded in the manifest.
 #   qsub -v IN=<staged>,STEP=base a10_2.pbs
 #   qsub -v IN=<staged>,STEP=build,ARM=DLI-best -l walltime=24:00:00 a10_2.pbs
@@ -88,8 +92,12 @@ print('plan verified:', len(m['files']), 'files, rows', m['rows'])" "$1"; }
 phase=binary
 cd "$W/qdrant"
 SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
-CACHE="$BINCACHE/$SRC_KEY"
-echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
+BASE_ARMS="${BASE_ARMS:-DLI-best S-LMI4 HNSW}"
+FEATURES='testing,lmi-training,dli-research'; CACHE="$BINCACHE/$SRC_KEY"
+if [[ "${ARM:-}" == CLI || "${ARM:-}" == C-CLI || ( "$STEP" == base && "$BASE_ARMS" == *CLI* ) ]]; then
+  FEATURES='testing,lmi-training,cli-research'; CACHE="$BINCACHE/$SRC_KEY-cli"   # the A11 CLI binary (cli implies dli)
+fi
+echo "source key $SRC_KEY features $FEATURES" | tee "$OUT/source-key.txt"
 if [[ -f "$CACHE/collection.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); then
   BIN="$CACHE/collection"; echo "binary from cache" | tee -a "$OUT/source-key.txt"
 else
@@ -98,7 +106,7 @@ else
   sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
   export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
   /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
-      --features 'testing,lmi-training,dli-research' --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+      --features "$FEATURES" --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
   BIN=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
   mkdir -p "$CACHE.tmp-$PBS_JOBID"; cp "$BIN" "$CACHE.tmp-$PBS_JOBID/collection"
   ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
@@ -127,6 +135,9 @@ arm_env() { # ARM -> ENVS (system and knob grid), POLICY, SYSTEM
     HNSW)     ENVS+=(DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
                      DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS DLI_P3_HNSW_ON_DISK=1)
               POLICY=hnsw_ef; SYSTEM=hnsw ;;
+    CLI|C-CLI) ENVS+=(CLI_ROUTING=$([[ $1 == CLI ]] && echo mlp || echo centroid) CLI_SIGNAL=entropy CLI_BMAX=500
+                      CLI_THREADS="$NCPUS" OMP_NUM_THREADS="$NCPUS" DLI_FRONTIER_BUDGETS=$DLI_BUDGETS)
+              POLICY=cli_budget; SYSTEM=cli ;;
     *) echo "unknown ARM $1"; exit 2 ;;
   esac
 }
@@ -136,9 +147,11 @@ build_arm() { # ARM PLAN CORPUS SET KEEP_DIR RUN_DIR
         DLI_BENCH_HEAD="$EXPECTED_COMMIT" DLI_BENCH_PUBLICATION_TIMEOUT_S=14400 QDRANT_DLI_BUILD_CPUS="$NCPUS"
         QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000)
   arm_env "$1"
+  TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload
+  # The CLI harness reads only its own settings (CLI_*, DLI_P3_*, DLI_FRONTIER_BUDGETS); the DLI ones are ignored.
+  [[ "$SYSTEM" == cli ]] && TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::cli_collection_workload
   printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$6.env.txt"
-  env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
-      tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload --nocapture > "$6.log" 2>&1
+  env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact "$TEST" --nocapture > "$6.log" 2>&1
   rm -rf "$W/run/scratch"; mkdir -p "$W/run/scratch"
   "$PY" -I "$TOOLS" knob --rows "$6/batch_$BATCH/rows.jsonl" --policy "$POLICY" --set "$4" --out "$6/knob.json"
 }
@@ -166,7 +179,7 @@ base)
   phase=base
   head -c 153600000 "$CORPUS" > "$W/data/corpus.f16"
   cp -r "$SMOKE_PLAN" "$W/plan"; chmod -R u+w "$W/plan"; verify_plan "$W/plan" | tee "$OUT/plan-check.txt"
-  for ARM in DLI-best S-LMI4 HNSW; do
+  for ARM in $BASE_ARMS; do
     echo "BASE $ARM $(date -u +%FT%TZ)"
     build_arm "$ARM" "$W/plan" "$W/data/corpus.f16" val "$W/snap-$ARM" "$OUT/build-$ARM"
     KNOB=$("$PY" -c "import json,sys; print(json.load(open(sys.argv[1]))['knob'])" "$OUT/build-$ARM/knob.json")
@@ -178,13 +191,14 @@ base)
   "$PY" -I -c "
 import json,re,sys,pathlib
 o=pathlib.Path(sys.argv[1]); arms={}
-for a in ('DLI-best','S-LMI4','HNSW'):
+for a in sys.argv[2].split():
     t=(o/f'eval-{a}.maxrss.txt').read_text(); kib=int(re.search(r'(\d+)',t).group(1))
     arms[a]={'peak_rss_kib_time':kib,'peak_rss_kib_vmhwm':json.load(open(o/f'eval-{a}/memory_passes.json'))['peak_rss_kib']}
 b=max(v['peak_rss_kib_time'] for v in arms.values())
-json.dump({'rule':'A10.7: B = peak resident memory of a full-memory evaluation on the smoke plan; the largest of the three arms',
-           'arms':arms,'B_kib':b}, open(o/'base.json','w'), indent=1)
-print('B_kib', b, arms)" "$OUT"
+rule=('A10.7: B = peak resident memory of a full-memory evaluation on the smoke plan; the largest of the three arms'
+      if sys.argv[2]=='DLI-best S-LMI4 HNSW' else 'A14.2: process base of these arms on the smoke plan (descriptive; the frozen A10.7 B is unchanged)')
+json.dump({'rule':rule,'arms':arms,'B_kib':b}, open(o/'base.json','w'), indent=1)
+print('B_kib', b, arms)" "$OUT" "$BASE_ARMS"
   ;;
 build)
   phase=build

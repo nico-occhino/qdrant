@@ -953,6 +953,8 @@ pub(super) enum TimedSystem<'a> {
     Static,
     /// HNSW: Qdrant segment search at `ef`.
     Hnsw,
+    /// CLI (A14.2): Qdrant segment search with `dli_budget` = knob; a CLI shell answers with its budgeted search.
+    Cli,
 }
 
 /// How `run_timed` measures.
@@ -1028,6 +1030,7 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
         TimedSystem::Dli { policies } => policies.iter().map(|(n, p)| (n.clone(), Some(*p))).collect(),
         TimedSystem::Static => vec![("static_nprobe".into(), None)],
         TimedSystem::Hnsw => vec![("hnsw_ef".into(), None)],
+        TimedSystem::Cli => vec![("cli_budget".into(), None)],
     };
     let search = |query: &[f32], policy: Option<RoutingPolicy>, knob: usize, filter: Option<&segment::types::Filter>| -> Vec<u64> {
         match system {
@@ -1047,7 +1050,7 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
                     CandidateResolution::ExactFallback(reason) => panic!("frozen topology must resolve: {reason:?}"),
                 }
             }
-            TimedSystem::Static | TimedSystem::Hnsw => {
+            TimedSystem::Static | TimedSystem::Hnsw | TimedSystem::Cli => {
                 let original = QueryVector::Nearest(VectorInternal::Dense(query.to_vec()));
                 let routed = QueryVector::Nearest(VectorInternal::Dense(distance().preprocess_vector::<f32>(query.to_vec())));
                 let mut hits: Vec<(f32, u64)> = Vec::new();
@@ -1081,7 +1084,11 @@ pub(super) fn run_timed(segments_dir: &Path, output: &Path, sets: &[QuerySet], s
                         hits.extend(found.into_iter().map(|h| (h.score, num(tracker.external_id(h.idx).expect("live offset")))));
                     } else {
                         drop(index);
-                        let params = SearchParams { hnsw_ef: Some(knob), ..Default::default() };
+                        let params = if matches!(system, TimedSystem::Cli) {
+                            SearchParams { dli_budget: Some(knob), ..Default::default() }
+                        } else {
+                            SearchParams { hnsw_ef: Some(knob), ..Default::default() }
+                        };
                         let found = segment
                             .search(DEFAULT_VECTOR_NAME, &original, &WithPayload::from(false), &WithVector::Bool(false), filter, TOP, Some(&params))
                             .unwrap();
