@@ -168,6 +168,7 @@ test -s "$OUT/config/collection_config.json"
 if [[ "$GATE" == 1 ]]; then
   phase=reference
   echo "REFERENCE $(date -u +%FT%TZ)"
+  mkdir -p "$W/ref-scratch"   # the harness makes its collection in a temporary directory here (26334163/64 lacked it)
   env "${CFG_ENV[@]}" OMP_NUM_THREADS="$NCPUS" DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$W/data/vectors.f16" \
       DLI_P3_OUTPUT="$OUT/reference" DLI_P3_SCRATCH="$W/ref-scratch" DLI_P3_SHARDS=2 DLI_P3_SETS=val \
       DLI_FRONTIER_BUDGETS="$KNOBS" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000 \
