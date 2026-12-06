@@ -1,0 +1,194 @@
+{
+ "a10_3": "PREREGISTRATION.md A10.3, A10.3a, A10.3b, A10.4",
+ "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json",
+ "note": "Runs whose completion is 'persist cleanup fault' exited 1 in the persist phase after their gates (script before 42999be7a); admission re-checks their SHA256SUMS except node-*.log.",
+ "runs": [
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26296599.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S1-q0-125-26296599.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "0:125"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26296600.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S1-q125-250-26296600.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "125:250"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26296601.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S1-q250-375-26296601.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "250:375"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26296602.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S1-q375-500-26296602.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "375:500"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26296603.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S1-q500-625-26296603.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "500:625"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26296604.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S1-q625-750-26296604.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "625:750"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26296605.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S1-q750-875-26296605.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "750:875"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26296606.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S1-q875-1000-26296606.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "875:1000"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 2,
+   "job": "26295509.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S2-q0-250-26295509.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "0:250"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 2,
+   "job": "26296291.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S2-q250-500-26296291.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "250:500"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 2,
+   "job": "26296292.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S2-q500-750-26296292.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "500:750"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 2,
+   "job": "26296293.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S2-q750-1000-26296293.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "750:1000"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 4,
+   "job": "26296294.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S4-q0-250-26296294.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "0:250"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 4,
+   "job": "26296295.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S4-q250-500-26296295.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed",
+   "queries": "250:500"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 4,
+   "job": "26299594.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S4-q500-750-26299594.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "complete",
+   "admission": "A10.3 gates passed",
+   "queries": "500:750"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 4,
+   "job": "26299595.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-DLI-best-S4-q750-1000-26299595.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "complete",
+   "admission": "A10.3 gates passed",
+   "queries": "750:1000"
+  },
+  {
+   "arm": "HNSW",
+   "S": 1,
+   "job": "26295517.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-HNSW-S1-26295517.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed"
+  },
+  {
+   "arm": "HNSW",
+   "S": 2,
+   "job": "26296298.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-HNSW-S2-26296298.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed"
+  },
+  {
+   "arm": "HNSW",
+   "S": 4,
+   "job": "26299596.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-HNSW-S4-26299596.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "complete",
+   "admission": "A10.3 gates passed"
+  }
+ ]
+}

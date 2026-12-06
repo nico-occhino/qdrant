@@ -918,7 +918,7 @@
    "replaces": "26278735.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('drop excl for A10.3, push and resubmit')",
-   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; to be admitted with its sibling parts by a10_3_make_inputs.py once they finish; full checksum and gate re-check in the analysis job.",
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted in a10/a10_3_inputs.json (2026-12-06); full checksum and gate re-check in the analysis job.",
    "node": "(2 nodes; building)"
   },
   {
@@ -1087,7 +1087,7 @@
    "replaces": "26295510.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 10:12 UTC); exit 1 in phase persist = the cleanup fault (script before 42999be7a). Data usable; admitted in a10/a10_3_inputs.json."
   },
   {
    "job": "26296292.pbs-m1.metacentrum.cz",
@@ -1101,7 +1101,7 @@
    "replaces": "26295511.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 10:12 UTC); exit 1 in phase persist = the cleanup fault (script before 42999be7a). Data usable; admitted in a10/a10_3_inputs.json."
   },
   {
    "job": "26296293.pbs-m1.metacentrum.cz",
@@ -1115,7 +1115,7 @@
    "replaces": "26295512.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 10:12 UTC); exit 1 in phase persist = the cleanup fault (script before 42999be7a). Data usable; admitted in a10/a10_3_inputs.json."
   },
   {
    "job": "26296294.pbs-m1.metacentrum.cz",
@@ -1129,7 +1129,7 @@
    "replaces": "26295513.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; to be admitted with its sibling parts by a10_3_make_inputs.py once they finish; full checksum and gate re-check in the analysis job."
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 ~00:20 UTC); exit 1 in phase persist = the cleanup fault recorded on 26295517 (script before 42999be7a). Data usable; admitted in a10/a10_3_inputs.json (2026-12-06); full checksum and gate re-check in the analysis job."
   },
   {
    "job": "26296295.pbs-m1.metacentrum.cz",
@@ -1143,7 +1143,7 @@
    "replaces": "26295514.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('push and resubmit')",
-   "status": "submitted"
+   "status": "RUN COMPLETE, gates PASS (21/21 batches; checked 2026-12-06 10:12 UTC); exit 1 in phase persist = the cleanup fault (script before 42999be7a). Data usable; admitted in a10/a10_3_inputs.json."
   },
   {
    "job": "26296296.pbs-m1.metacentrum.cz",
@@ -1343,7 +1343,7 @@
    "replaces": "26296296.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('fix the script, cancel and resubmit the queued jobs, push')",
-   "status": "submitted"
+   "status": "COMPLETE (COMPLETE.json, exit 0; 21/21 batches, gates PASS; checked 2026-12-06 10:12 UTC): the persist fix 42999be7a works on the cluster. Admitted in a10/a10_3_inputs.json."
   },
   {
    "job": "26299595.pbs-m1.metacentrum.cz",
@@ -1357,7 +1357,7 @@
    "replaces": "26296297.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('fix the script, cancel and resubmit the queued jobs, push')",
-   "status": "submitted"
+   "status": "COMPLETE (COMPLETE.json, exit 0; 21/21 batches, gates PASS; checked 2026-12-06 10:12 UTC): the persist fix 42999be7a works on the cluster. Admitted in a10/a10_3_inputs.json."
   },
   {
    "job": "26299596.pbs-m1.metacentrum.cz",
@@ -1371,7 +1371,7 @@
    "replaces": "26296299.pbs-m1.metacentrum.cz",
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('fix the script, cancel and resubmit the queued jobs, push')",
-   "status": "submitted"
+   "status": "COMPLETE (COMPLETE.json, exit 0; 21/21 batches, gates PASS; checked 2026-12-06 10:12 UTC): the persist fix 42999be7a works on the cluster. Admitted in a10/a10_3_inputs.json."
   }
  ],
  "gate_dry_run": {
