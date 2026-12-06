@@ -837,5 +837,17 @@
   "status": "COMPLETE 2026-12-04 (exit 0); keyed diffs in diff/. Census comparison C1_CENSUS_CHECK.md (2026-12-05): every change traced to the one boundary cell (W1/20261201 HNSW batch 3 ef 30), bootstrap or rounding; no decision changed. Two-analyzer agreement (A9.6d) 2026-12-05: PostgreSQL side 26296594 (A12 57/57 cells, 45/45 break-even, 1,289 checks, max 3.3e-15; A9 24 rows AGREE; primary DISAGREE on 4 CI endpoints, its checker restarted the bootstrap stream at HNSW whereas analyze_final.py carries one stream per seed) and primary-only retry 26301624 (AGREE, max 2.55e-16). PostgreSQL repo commits 87c88a5/f8478ca, docs/research/C1_A12_INDEPENDENT_2026-12-05.md. Printed values updated (RESULTS_A9_CROSS_DATASET.md, imagenet rows).",
   "output": "$ROOT/final-benchmark-20261126/c1/c1-fcce523ee...-26281195*/ (new/, diff/)",
   "agreement": "AGREE (A9.6d), 2026-12-05"
+ },
+ "a14_1": {
+  "job": "26333985.pbs-m1.metacentrum.cz",
+  "what": "A14.1: A12 for CLI and C-CLI from A8 rows; A12.2 on the production path from A11 runs (CLI, C-CLI, DLI-best, HNSW; W1, W2); checksums of every read run directory first",
+  "commit": "629ad7533",
+  "staging": "final-benchmark-20261126/a14/in-629ad753357c",
+  "script": "a14/pbs-629ad753357c/a14_1.pbs",
+  "select": "1:ncpus=4:mem=96gb:scratch_ssd=20gb:cpu_vendor=amd",
+  "walltime": "12:00:00",
+  "authorised": "2026-12-07 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen)",
+  "status": "submitted",
+  "agreement": "two-analyzer rule (A12.4) before reporting"
  }
 }
