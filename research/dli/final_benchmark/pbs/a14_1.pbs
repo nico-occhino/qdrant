@@ -1,0 +1,59 @@
+#!/bin/bash
+#PBS -N a14-1-cli
+#PBS -l select=1:ncpus=4:mem=96gb:scratch_ssd=20gb:cpu_vendor=amd
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#
+# A14.1 (PREREGISTRATION.md, frozen 2026-12-07): A12 for the CLI arms, from existing rows (no new runs).
+#  Part 1: A12.1 for CLI and C-CLI from the A8 runs of derived/primary_A8_cli_manifest.json.
+#  Part 2: A12.2 on the production path from the A11 runs of a10/a11_inputs.json (admitted by A11's analysis job
+#          26295335; re-checked here by their SHA256SUMS before reading).
+# Only the small JSON output is kept, on MetaCentrum.
+#   qsub -v IN=<staged dir> a14_1.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+OUT="$ROOT/final-benchmark-20261126/a14/a14-1-${EXPECTED_COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$(dirname "$OUT")"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+trap 'rc=$?; [[ $rc -ne 0 ]] && echo "{\"job\":\"$PBS_JOBID\",\"exit\":$rc}" > "$OUT/FAILED.json"; rm -rf "${W:?}"; exit $rc' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) commit=$EXPECTED_COMMIT"
+( cd "$IN" && sha256sum -c --quiet inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+PY="$SISAP23_PYTHON_ENV/bin/python"
+"$PY" -c "import numpy; print('numpy', numpy.__version__)" | tee "$OUT/toolchain.txt"
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+FB="$W/qdrant/research/dli/final_benchmark"
+"$PY" -I "$FB/test_a14_1_cli.py" > "$OUT/python-tests.log"
+sha256sum "$FB/derived/primary_A8_cli_manifest.json" "$FB/a10/a11_inputs.json" | tee "$OUT/inputs.sha256"
+
+echo "CHECK $(date -u +%FT%TZ)"
+# Every A8 CLI / C-CLI run and every A11 part this job reads: its job-directory checksums must hold.
+"$PY" -I - "$FB/derived/primary_A8_cli_manifest.json" "$FB/a10/a11_inputs.json" "$ROOT" <<'EOF'
+import json, os, subprocess, sys
+a8, a11, root = sys.argv[1:]
+dirs = [r["dir"].replace("$ROOT", root) for r in json.load(open(a8))["runs"] if r["arm"] in ("CLI", "C-CLI")]
+dirs += [os.path.dirname(r["path"].replace("$ROOT", root)) for r in json.load(open(a11))["runs"]]
+bad = []
+for d in dirs:
+    p = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=d, capture_output=True, text=True)
+    if p.returncode != 0:
+        bad.append((d, (p.stdout + p.stderr)[-300:]))
+print(len(dirs), "run directories checked;", len(bad), "failed", flush=True)
+for b in bad:
+    print("FAIL", b)
+sys.exit(1 if bad else 0)
+EOF
+
+echo "ANALYZE $(date -u +%FT%TZ)"
+/usr/bin/time -v "$PY" -I "$FB/a14_1_cli.py" --a8 "$FB/derived/primary_A8_cli_manifest.json" \
+    --a11 "$FB/a10/a11_inputs.json" --root "$ROOT" --out "$OUT/A14_1.json" > "$OUT/analyze.log" 2>&1
+( cd "$OUT" && sha256sum A14_1.json > SHA256SUMS )
+echo "COMPLETE $(date -u +%FT%TZ)"
