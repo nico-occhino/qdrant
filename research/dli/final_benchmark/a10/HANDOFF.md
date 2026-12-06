@@ -99,7 +99,12 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
    imagenet rows of `RESULTS_A9_CROSS_DATASET.md` are updated; outcome in the final-benchmark manifest.
 4. **A12:** cross-check AGREED (A12.4, 26296594). `RESULTS_A12_SECONDARIES.md` RELEASED 2026-12-05 (secondaries,
    amortized cost, translation table; author reviewed); journal Part XXIII updated.
-5. **A13:** blocked on the 100M data (the author asks Procházka / Slanináková for the group's
+5. **A13:** blocked on the 100M data. **Checked 2026-12-06:** the group's wiki lists the SISAP24 LAION files (300K, 10M,
+   100M; 2024 public queries; gold per size) under Procházka's storage. `.../prochazka/datasets` has no `sisap24`
+   folder; the data are most likely in the project storage `/storage/brno12-cerit/projects/fi-lmi-data` (linked as
+   `.../prochazka/fi-lmi-data`, group `fi-lmi-data`, mode `drwxrws---`). Our account is only in group `meta`, so every
+   path inside is "Permission denied" (existence not confirmable). Needed: the author asks Procházka to add the account
+   to the `fi-lmi-data` project group (or to copy the three files to a readable path). Previously: blocked on the 100M data (the author asks Procházka / Slanináková for the group's
    `laion2B-en-clip768v2-n=100M.h5` path, the 2024 public queries and the 100M gold). Then verify md5
    `9d8ee3347b1edf136b3ef38162ac05c3`; `qsub -v MODE=prepare,...` (32 CPUs, 384 GB, 24 h); selection pilot; `window` jobs
    per arm (≤ 24 h each). Stop rule: not complete by ~2027-01-10 → reported as not completed.
