@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-06 (updated ~10:30 UTC)
+# Session handoff, 2026-12-06 (updated ~16:40 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -6,7 +6,32 @@ Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `
 SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend (`ssh -O check metacentrum`). If it has dropped,
 the author restores it with `ssh -M -S ~/.ssh/metacentrum-control -fN <user>@perian.metacentrum.cz`.
 The Kerberos ticket on the frontend lasts ~10 h and cannot be renewed past that; when it expires (`klist`), the author
-logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
+logs in again. Current ticket: valid until 2026-12-06 21:43 CET.
+
+## Current state (2026-12-06, ~16:40 UTC): read this first
+- **Released since 5 Dec:** A10.3 distributed (`RESULTS_A10_DISTRIBUTED.md`, Codex AGREE 26326767). Task 4.3 is
+  answered on Qdrant (A10.1 filtering, A10.2 memory, A10.3 distributed). A12 secondaries released 5 Dec.
+- **A13 (scale):** amendment A13.8 FROZEN 2026-12-06: 100M if the corpus is readable with md5 verified by
+  2026-12-13 23:59 CET, else the 10M LAION corpus already on MetaCentrum (first 10M rows; W1-10M = primary W1 × 10).
+  100M access: the data are most likely in the group project storage `fi-lmi-data` (`drwxrws---`), which this account
+  cannot read; the author asked Procházka for group access. On 14 Dec: record the branch, then the plan-and-gold job.
+- **A14 (CLI and C-CLI in A12 and Task 4.3), FROZEN 2026-12-06** (`PREREGISTRATION.md` A14):
+
+  | Part | State | Jobs |
+  |---|---|---|
+  | A14.1 A12 for CLI (A8 rows; A12.2 on the production path from A11) | COMPLETE, held for the independent check | 26333985 (`A14_1.json` 1b5e613c…) |
+  | A14.2 memory (A10.2 design) | base done (B_CLI 272,756 KiB, B_C-CLI 269,796 KiB, both below the frozen B 307,012; reopen equality 192/192); builds running | base 26334069/70; builds 26334071/72; then 6 evals at B + {1, 0.5, 0.25}·F |
+  | A14.3 distributed (A10.3 design) | engineering done (research endpoint `POST /collections/{c}/research/cli_step`; driver `--arm cli`; run script `GATE=1`); local 2-shard server = in-process, 384/384 rows | gates 26334163/64 queued; then main runs (S = 1, 2, 4), sized from the gates |
+  | A14.4 filtering (A10.1 design) | filtered CLI route built and tested (`lib/segment/tests/cli_filtered.rs`); harness, gates and `a10_f.pbs` take CLI | 34 runs 26336633–68 running (W1 6 sets × 2 query ranges, W2 5 sets, per arm; work only) |
+
+  Analyses ready: `a10/a14_3_analyze.py` (Family D-CLI, 16), `a10/a14_4_analyze.py` (Family F-CLI, 22), with tests.
+  Next: A14.2 evals when builds finish; A14.3 main runs after the gates; re-project the A14.4 walltimes from their first
+  batches (estimate 10–11 h each from A11's CLI timing, 24 h limit); input lists, analysis jobs, Codex cross-checks.
+- **PostgreSQL (Codex), Task 4.3 under the author's standing authorisation (2026-12-06):** cluster runtime built in
+  the R3 container (26336124 interactive, 26336463 sealed, smoke 26336500 passed). Timing 26336570 stopped at the F-PG
+  coverage gate (HNSW strict_order, W1 batch 0, correlated 1%: 3 exact neighbours missing). Diagnostic 26336710
+  (strict vs relaxed). Advice sent: run it on every validation set; then a dated amendment before the rehearsal
+  ((a) relaxed_order with exact rerank, or (b) correlated-set coverage reported as a finding). D-PG gate 2026-12-20.
 
 ## Standing rules (unchanged)
 - Never invent measurements. Preregister before primary data; never move a threshold after seeing data.
@@ -26,7 +51,7 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 - Everything is pushed, including the scratch-path fix (`fe1c14a24`) and the persist fix (`42999be7a`) with their
   resubmission records.
 
-## Job state (2026-12-05, ~15:55 UTC)
+## Job state (2026-12-05, ~15:55 UTC; historical)
 | Job | What | State |
 |---|---|---|
 | 26295505–08 | A10.3 DLI-best, S = 1, 250-query ranges | **cancelled** after 3 batches (~2 h): projected 23.6–28.9 h against the 20 h walltime; split (author: "cancel and split") |
@@ -90,7 +115,7 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
    (26326767, 552 checks, max 3.15e-14); released as `RESULTS_A10_DISTRIBUTED.md`. Task 4.3 is answered on Qdrant.
    Earlier notes on the main runs: no watcher is running (author: "no need to monitor"); check on request. On each new start, check
    `ports.txt`, `cluster.json` (all S peers present, one leader) and the RUN phase. If the S = 4 jobs are still queued
-   by ~2026-12-07, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
+   by ~2026-12-06, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
    finish: write `a10/a10_3_inputs.json` with `a10_3_make_inputs.py --a10 $A10 --root $ROOT --jobs <admitted job
    numbers>` (frontend; reads only small files; refuses failed gates, other failures and incomplete query coverage),
    commit it, stage, and run `pbs/a10_3_analyze.pbs` (needs authorisation): it re-checks every run's checksums (except
@@ -103,7 +128,7 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
    imagenet rows of `RESULTS_A9_CROSS_DATASET.md` are updated; outcome in the final-benchmark manifest.
 4. **A12:** cross-check AGREED (A12.4, 26296594). `RESULTS_A12_SECONDARIES.md` RELEASED 2026-12-05 (secondaries,
    amortized cost, translation table; author reviewed); journal Part XXIII updated.
-5. **A13:** amendment A13.8 (FROZEN by the author 2026-12-07): 100M if readable with md5 verified by
+5. **A13:** amendment A13.8 (FROZEN by the author 2026-12-06): 100M if readable with md5 verified by
    2026-12-13 23:59 CET, else the 10M LAION corpus already on MetaCentrum. blocked on the 100M data. **Checked 2026-12-06:** the group's wiki lists the SISAP24 LAION files (300K, 10M,
    100M; 2024 public queries; gold per size) under Procházka's storage. `.../prochazka/datasets` has no `sisap24`
    folder; the data are most likely in the project storage `/storage/brno12-cerit/projects/fi-lmi-data` (linked as

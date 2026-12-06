@@ -8,7 +8,7 @@
 # only its set group, so a (workload, arm) whose sets do not fit one 24 h job is split by set group (24 h rule).
 # Authorised by the author on 2026-12-02 ("... you can go on to the end monitoring jobs").
 #   qsub -l walltime=HH:MM:SS -v IN=<staged dir>,WL=W1,ARM=E1,GROUP=g1,SETS=test_ind_1,test_ind_0.3 a10_f.pbs
-# A14.4 (frozen 2026-12-07): ARM=CLI|C-CLI runs the collection-level CLI (A11's settings, cli-research binary) with the
+# A14.4 (frozen 2026-12-06): ARM=CLI|C-CLI runs the collection-level CLI (A11's settings, cli-research binary) with the
 # filtered CLI route; work only (no timed pass, Family F-CLI has no latency family); QUERIES=lo:hi evaluates a query
 # range (every part replays the full stream; 24 h rule). The stored-vector oracle is the DLI harness's and does not
 # apply to the CLI harness; the gates (a10_gates.py) apply unchanged, on the part's query range.

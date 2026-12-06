@@ -48,7 +48,7 @@ their tracks:
 13i. [Part XX: Task 4.3, filtering, memory and distribution (A10)](#part-xx-task-43-filtering-memory-and-distribution-a10-23-december)
 13j. [Part XXI: the PostgreSQL track since 22 November](#part-xxi-the-postgresql-track-since-22-november-codex)
 13k. [Part XXII: A10.1 results, and the A11 and A10.3 jobs](#part-xxii-a101-results-and-the-a11-and-a103-jobs-34-december)
-13l. [Part XXIII: A11 results, A10.3 on shared nodes, A12, A13 and C1](#part-xxiii-a11-results-a103-on-shared-nodes-a12-a13-and-c1-45-december)
+13l. [Part XXIII: A11 results, A10.3, A12, A13, C1 and A14](#part-xxiii-a11-results-a103-a12-a13-c1-and-a14-46-december)
 14. [Cross-cutting lessons](#14-cross-cutting-lessons)
 15. [Register of negative results and dead ends](#15-register-of-negative-results-and-dead-ends)
 16. [Documentation audit: sources, gaps and inconsistencies](#16-documentation-audit)
@@ -1257,7 +1257,7 @@ PostgreSQL repository is the record.*
 
 ---
 
-## Part XXIII: A11 results, A10.3 on shared nodes, A12, A13 and C1 (4–5 December)
+## Part XXIII: A11 results, A10.3, A12, A13, C1 and A14 (4–6 December)
 
 *Sources: `RESULTS_A11_LATENCY.md`, `RESULTS_A10_MEMORY.md`, `RESULTS_A12_SECONDARIES.md`, `C1_CENSUS_CHECK.md`, `PREREGISTRATION.md` §A10.3a, §A12,
 §A13, A13.6a, C1; `a10/PBS_MANIFEST.json`, `a13/PBS_MANIFEST.json`; PostgreSQL repo `docs/research/`.*
@@ -1329,6 +1329,26 @@ PostgreSQL repository is the record.*
   shard keeps an unindexed plain tail that each query scans (upper bound, not decidable).
 - The server path reproduces the in-process benchmark (DLI-best S = 1 work 16,830 against the primary's 16,829).
 - With A10.1 (filtering) and A10.2 (memory), Task 4.3 is answered on Qdrant.
+
+### A13.8 and A14: two amendments (6 December)
+- **A13.8 (frozen 6 Dec):** the 100M sources are gone (official URL and S3 bucket 404; the organiser's server silent)
+  and the group's copy sits in the `fi-lmi-data` project storage, which this account cannot read; no VIBE collection
+  reaches 100M (the largest is about 20M vectors). Rule fixed before any A13 data: 100M if readable with md5 verified by
+  13 Dec, else 10M on the LAION corpus already used (the primary's 1M is its first million rows).
+- **A14 (frozen 6 Dec, author's request):** the CLI arms entered after the A10 arms were fixed, so CLI and C-CLI were
+  added to A12 and to all three Task 4.3 questions, each in the original study's design and with its own family.
+  - **Why CLI filtering needed new code:** Stage B/C implemented CLI's budgeted search for unfiltered queries only; a
+    filtered request fell through to exact search. A filtered CLI route was built on the DLI filtered-route contract
+    (filter-agnostic width from the budget, the static LMI break-even between the exact and routed plans, doubling
+    until min(k, live) hits, work summed over steps) and tested against brute force.
+  - **Why distributed CLI needed new code:** a CLI maintenance step could only be triggered from test code; a research
+    endpoint (`POST /collections/{c}/research/cli_step`) now steps every shard a peer holds, so the driver keeps the
+    harness's one-step-per-batch cadence. A local 2-shard server matched the in-process harness on 384/384 rows.
+  - **Memory:** the CLI harness keeps the end-of-W1 snapshot; reopened CLI answers equal the build's (also at a low
+    budget, where exact search would differ); both CLI process bases are below the frozen B.
+  - **A14.1** (A12 for CLI) is computed and held for the independent check; A14.2–A14.4 jobs are running.
+- **Lesson:** a protocol clause that "the arm falls back to exact" can hide a missing feature; the coverage table
+  (which arm answered which question) belongs in the thesis's limits.
 
 ### A12 secondaries (computed 4 December, released 5 December)
 - Frozen 4 Dec. Concurrent service runs are recorded as not run (the author's option ii, a deviation from §4). Peak
@@ -1575,6 +1595,13 @@ you can see what an archive holds without connecting the disk.
 against Sommerová's reported results; CLI; and finally external API tests across Plain, HNSW, LMI, DLI and CLI with
 filtering, against one `main` build.
 
+
+**Next priorities (updated 6 December).** Results freeze about 10 January 2027; submission 10 March 2027.
+- A14: A14.2 capped evaluations, A14.3 gates then main runs, A14.4 runs (34, running); analyses and Codex's checks.
+- A13: the branch decision on 14 Dec (100M or 10M), then the plan-and-gold job.
+- PostgreSQL (Codex): F-PG coverage diagnostic and amendment, then the 100K rehearsal and the F-PG freeze; M-PG; D-PG
+  gate by 20 Dec.
+- Writing: the stable chapters from the released results.
 
 **Next priorities (updated 5 December).** Results freeze about 10 January 2027; submission 10 March 2027.
 - A10.3: the 15 multi-node runs (6 running, 9 resubmitted after the scratch fix), then the gates, the analysis job

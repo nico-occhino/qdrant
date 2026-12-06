@@ -1381,8 +1381,8 @@
    "staging": "a10-20261202/in-9bae902903e2",
    "script": "pbs-9bae902903e2/a10_2.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
-   "deviation": "none (A14.2, frozen 2026-12-07)",
-   "authorised": "2026-12-07 (author: 'push and go on with the engineering'; A14 frozen)",
+   "deviation": "none (A14.2, frozen 2026-12-06)",
+   "authorised": "2026-12-06 (author: 'push and go on with the engineering'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1393,8 +1393,8 @@
    "staging": "a10-20261202/in-9bae902903e2",
    "script": "pbs-9bae902903e2/a10_2.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
-   "deviation": "none (A14.2, frozen 2026-12-07)",
-   "authorised": "2026-12-07 (author: 'push and go on with the engineering'; A14 frozen)",
+   "deviation": "none (A14.2, frozen 2026-12-06)",
+   "authorised": "2026-12-06 (author: 'push and go on with the engineering'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1405,8 +1405,8 @@
    "staging": "a10-20261202/in-9bae902903e2",
    "script": "pbs-9bae902903e2/a10_2.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
-   "deviation": "none (A14.2, frozen 2026-12-07)",
-   "authorised": "2026-12-07 (author: 'push and go on with the engineering'; A14 frozen)",
+   "deviation": "none (A14.2, frozen 2026-12-06)",
+   "authorised": "2026-12-06 (author: 'push and go on with the engineering'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1417,8 +1417,8 @@
    "staging": "a10-20261202/in-9bae902903e2",
    "script": "pbs-9bae902903e2/a10_2.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
-   "deviation": "none (A14.2, frozen 2026-12-07)",
-   "authorised": "2026-12-07 (author: 'push and go on with the engineering'; A14 frozen)",
+   "deviation": "none (A14.2, frozen 2026-12-06)",
+   "authorised": "2026-12-06 (author: 'push and go on with the engineering'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1430,8 +1430,8 @@
    "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
    "place": "scatter",
    "walltime": "12:00:00",
-   "deviation": "none (A14.3, frozen 2026-12-07)",
-   "authorised": "2026-12-07 (author: 'next' after 'go on with the engineering'; A14 frozen)",
+   "deviation": "none (A14.3, frozen 2026-12-06)",
+   "authorised": "2026-12-06 (author: 'next' after 'go on with the engineering'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1443,8 +1443,8 @@
    "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
    "place": "scatter",
    "walltime": "12:00:00",
-   "deviation": "none (A14.3, frozen 2026-12-07)",
-   "authorised": "2026-12-07 (author: 'next' after 'go on with the engineering'; A14 frozen)",
+   "deviation": "none (A14.3, frozen 2026-12-06)",
+   "authorised": "2026-12-06 (author: 'next' after 'go on with the engineering'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1455,8 +1455,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1467,8 +1467,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1479,8 +1479,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1491,8 +1491,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1503,8 +1503,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1515,8 +1515,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1527,8 +1527,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1539,8 +1539,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1551,8 +1551,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1563,8 +1563,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1575,8 +1575,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1587,8 +1587,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1599,8 +1599,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1611,8 +1611,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1623,8 +1623,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1635,8 +1635,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1647,8 +1647,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1659,8 +1659,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1671,8 +1671,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1683,8 +1683,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1695,8 +1695,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1707,8 +1707,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1719,8 +1719,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1731,8 +1731,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1743,8 +1743,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1755,8 +1755,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1767,8 +1767,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1779,8 +1779,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1791,8 +1791,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1803,8 +1803,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1815,8 +1815,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1827,8 +1827,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1839,8 +1839,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   },
   {
@@ -1851,8 +1851,8 @@
    "script": "pbs-f92aebb895dd/a10_f.pbs",
    "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
    "walltime": "24:00:00",
-   "deviation": "none (A14.4, frozen 2026-12-07); work pass only (Family F-CLI has no latency family)",
-   "authorised": "2026-12-07 (author: 'go on'; A14 frozen)",
+   "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
+   "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
    "status": "submitted"
   }
  ],

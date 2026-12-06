@@ -134,6 +134,29 @@ In the job:
   `a10_3_make_inputs.py` from the admitted jobs, and `pbs/a10_3_analyze.pbs` re-checks every run (checksums and
   gates on the published plan) before `a10_3_analyze.py`.
 
+## CLI arms in the research builds (A11, A14; added 2026-12-06)
+
+- **Features.** `cli-research` (root crate, `storage`, `collection`, `segment`) implies `dli-research`. Binaries built
+  with it are cached under the source key with a suffix: `<key>-cli` (collection test binary,
+  `--features 'testing,lmi-training,cli-research'`) and `<key>-server-cli` (`cargo build --profile perf --bin qdrant
+  --features cli-research`). The DLI-only binaries keep `<key>` and `<key>-server`.
+- **Collection setting** `cli_experimental` (JSON text in `CreateCollection`, carried by Raft): one appendable LMI-shell
+  segment per shard, `max_optimization_threads = 0`, replication 1. Budget: `SearchParams.dli_budget`; work:
+  `usage.hardware.dli_scored`.
+- **Maintenance step through the server (A14.3):** `POST /collections/{c}/research/cli_step` runs one CLI step on
+  every shard the peer holds and returns each shard's record (`LocalShard::cli_step`). Research builds only; the
+  driver calls it on every node after each batch.
+- **Filtered CLI search (A14.4):** a filtered dense query on a CLI shell takes `CliHost::filtered_search` (width from
+  the budget, static LMI break-even between the exact plan through the payload index and the routed plan, doubling
+  until min(k, live) hits). Test builds also record each request's plan choices in
+  `cli_host::FILTERED_TRACE` (never compiled into a server); the harness drains it per request.
+- **Harness `cli_collection_workload`** (one point per update, in plan order): `CLI_ROUTING` (mlp | centroid),
+  `CLI_SIGNAL`, `CLI_BMAX` (500), `CLI_THREADS`, `CLI_SEED`; `DLI_P3_SETS` (filtered A10.1 sets included: payload
+  inserted and indexed); `DLI_P3_TIMED`; `DLI_A11_QUERIES=lo:hi`; `DLI_P3_EVAL` and `DLI_P3_KEEP_COPY_DIR` (A10.2
+  snapshot); `DLI_P3_SHARDS` (several local shards, each stepped per batch); `DLI_A10_3_CONFIG_ONLY=1` (write the REST
+  collection body and stop). Set `OMP_NUM_THREADS` to the job's CPUs, as A11 did.
+- **Tests:** `cargo test -p segment --features testing,lmi-training,cli-research --test cli_segment --test cli_filtered`.
+
 ## Regression suites
 
 The LMI/DLI regression suites used before merging into `main`:

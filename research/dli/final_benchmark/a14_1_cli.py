@@ -1,4 +1,4 @@
-"""A14.1 (PREREGISTRATION.md, frozen 2026-12-07): A12 for the CLI arms. No new runs.
+"""A14.1 (PREREGISTRATION.md, frozen 2026-12-06): A12 for the CLI arms. No new runs.
 
     a14_1_cli.py --a8 derived/primary_A8_cli_manifest.json --a11 a10/a11_inputs.json --root ROOT --out A14_1.json
 
@@ -144,7 +144,7 @@ def main():
     a = p.parse_args()
     c1 = part1(json.loads(Path(a.a8).read_text()), a.root)
     c2, be = part2(json.loads(Path(a.a11).read_text()), a.root)
-    out = {"a14_1": "PREREGISTRATION.md A14.1 (frozen 2026-12-07)", "fixed_work": S.FIXED_WORK, "I": S.I,
+    out = {"a14_1": "PREREGISTRATION.md A14.1 (frozen 2026-12-06)", "fixed_work": S.FIXED_WORK, "I": S.I,
            "QF_grid": S.QF_GRID, "a12_1_cli_cells": c1, "production_path_cells": c2, "production_path_break_even": be}
     Path(a.out).write_text(json.dumps(out, indent=1))
     print(len(c1), "A12.1 CLI cells;", len(c2), "production-path cells;", len(be), "break-even rows")

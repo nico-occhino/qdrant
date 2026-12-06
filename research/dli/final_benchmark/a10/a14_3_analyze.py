@@ -1,4 +1,4 @@
-"""A14.3 analysis, Family D-CLI (PREREGISTRATION.md A14.3, frozen 2026-12-07): the CLI arms on the multi-node server.
+"""A14.3 analysis, Family D-CLI (PREREGISTRATION.md A14.3, frozen 2026-12-06): the CLI arms on the multi-node server.
 
     a14_3_analyze.py --inputs a14_3_inputs.json --a10-3 a10_3_inputs.json --root ROOT --out OUT.json [--resamples 10000]
 

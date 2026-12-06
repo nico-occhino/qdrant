@@ -4,7 +4,7 @@
 #PBS -l walltime=12:00:00
 #PBS -j oe
 #
-# A14.1 (PREREGISTRATION.md, frozen 2026-12-07): A12 for the CLI arms, from existing rows (no new runs).
+# A14.1 (PREREGISTRATION.md, frozen 2026-12-06): A12 for the CLI arms, from existing rows (no new runs).
 #  Part 1: A12.1 for CLI and C-CLI from the A8 runs of derived/primary_A8_cli_manifest.json.
 #  Part 2: A12.2 on the production path from the A11 runs of a10/a11_inputs.json (admitted by A11's analysis job
 #          26295335; re-checked here by their SHA256SUMS before reading).

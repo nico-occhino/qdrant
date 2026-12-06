@@ -1,4 +1,4 @@
-"""A14.4 analysis, Family F-CLI (PREREGISTRATION.md A14.4, frozen 2026-12-07): the CLI arms under a filter.
+"""A14.4 analysis, Family F-CLI (PREREGISTRATION.md A14.4, frozen 2026-12-06): the CLI arms under a filter.
 
     a14_4_analyze.py --inputs a14_4_inputs.json --a10 a10_inputs.json --root ROOT --plan-w1 P1 --plan-w2 P2
                      --out OUT.json [--resamples 10000]

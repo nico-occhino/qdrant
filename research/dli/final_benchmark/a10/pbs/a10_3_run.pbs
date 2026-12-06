@@ -7,7 +7,7 @@
 # A10.3 main runs (PREREGISTRATION.md A10.3, frozen): one (arm, S[, query range]) on a real S-node Qdrant cluster.
 #   qsub -l select=S:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd -l place=scatter -l walltime=HH:MM:SS \
 #        -v IN=<staged dir>,ARM=DLI-best|HNSW|CLI|C-CLI,S=1|2|4[,QUERIES=lo:hi] a10_3_run.pbs
-# A14.3 (frozen 2026-12-07): ARM=CLI|C-CLI runs the collection-level CLI (A11's settings) on a server built with
+# A14.3 (frozen 2026-12-06): ARM=CLI|C-CLI runs the collection-level CLI (A11's settings) on a server built with
 # `cli-research`; the driver steps every shard once per batch through the research endpoint.
 # A14.3 feasibility gate: GATE=1 (with S=2 and ARM=CLI or C-CLI) replays the 100K smoke plan (published by smoke job
 # 26219235) on the validation panel `val`: first the in-process reference (`cli_collection_workload`, 2 local shards),

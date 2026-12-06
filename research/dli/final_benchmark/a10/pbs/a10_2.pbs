@@ -15,7 +15,7 @@
 #          the page cache, then 3 timed passes at the knob (cold pass 1, warm pass 3), major faults, peak RSS; the
 #          answers must equal the build's timed replay (`a10_2_tools.py compare`).
 # Arms (A10.2): DLI-best, HNSW (m = 16, graph on disk) and S-LMI4, configured as in a10_f.pbs.
-# A14.2 (frozen 2026-12-07): CLI and C-CLI (collection-level CLI as in A11: b_max 500, entropy signal, MLP or centroid
+# A14.2 (frozen 2026-12-06): CLI and C-CLI (collection-level CLI as in A11: b_max 500, entropy signal, MLP or centroid
 # routing, one step per batch), built by `cli_collection_workload` (binary with `cli-research`), evaluated by the same
 # `dli_a10_2_memory_eval` with DLI_P3_SYSTEM=cli. STEP=base with BASE_ARMS="CLI C-CLI" measures their process base on
 # the smoke plan (descriptive; the frozen A10.7 B is not changed).

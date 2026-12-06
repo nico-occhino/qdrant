@@ -27,7 +27,7 @@ sys.path.insert(0, str(HERE.parent))
 import analyze_final as A  # noqa: E402
 
 GATE_ARM = {"S-LMI4": "S-LMI"}
-# A14.4 (frozen 2026-12-07): the CLI arms' rows carry policy `cli_budget` (collection-level CLI). Registered here, as
+# A14.4 (frozen 2026-12-06): the CLI arms' rows carry policy `cli_budget` (collection-level CLI). Registered here, as
 # this module already redirects `A.load_rows`; analyze_final.py itself is unchanged.
 A.ARM_POLICY.setdefault("CLI", "cli_budget")
 A.ARM_POLICY.setdefault("C-CLI", "cli_budget")

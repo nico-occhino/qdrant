@@ -33,7 +33,7 @@ Main runs (A10.3 estimands, added 2026-12-04):
 * `--timed`: after the work pass, one untimed warm pass and one timed pass (RUN_DIR/batch_NN/timed_rows.jsonl), as A11;
   the timed answers must equal the work pass's.
 
-A14.3 (frozen 2026-12-07), `--arm cli`: the collection config is the CLI harness's (`cli_collection_workload` with
+A14.3 (frozen 2026-12-06), `--arm cli`: the collection config is the CLI harness's (`cli_collection_workload` with
 DLI_A10_3_CONFIG_ONLY=1: vectors, optimizers, `cli_experimental`). As that harness, inserts go one point per request
 in plan order (each shard's CLI then sees the harness's order) and deletes in chunks of 10,000; after the batch's
 writes the driver calls `POST /collections/{c}/research/cli_step` on every node (research server, feature

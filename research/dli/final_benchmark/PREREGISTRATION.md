@@ -1549,7 +1549,7 @@ three different things; fixed-budget recall depends on soft budgets).
 - **Local check (synthetic plan, 3 batches, 4 threads):** DLI-best 656, HNSW 64 and IVF 80 rows per batch, all equal.
 - **On MetaCentrum,** the gate runs on the 1M W1 plan for every A13 arm before any 100M job.
 
-#### A13.8 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-07, before any A13 data): a 10M fallback
+#### A13.8 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A13 data): a 10M fallback
 - **Why.** A13.1's sources are gone: the official 100M URL and the 2023 S3 bucket return 404, the organiser's server
   for the 2024 queries and gold does not answer (job 26277053, 2026-12-04). The group's copy is most likely in the
   project storage `fi-lmi-data`, which this account cannot read (checked 2026-12-06); access has been requested from
@@ -1578,8 +1578,8 @@ three different things; fixed-budget recall depends on soft budgets).
   thesis states that 100M was not run and why.
 - **Stop rule** unchanged (A13.7).
 
-### A14 Dated amendment, 2026-12-07 (FROZEN by the author 2026-12-07, before any A14 data): the CLI arms in A12 and Task 4.3
-- **Why.** Requested by the author on 2026-12-07 ("prepare and start jobs ... for cli and c-cli ... consistently, in
+### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
+- **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
   order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed
   (2026-12-02), so A10.1–A10.3 and A12 cover E1, DLI-best, S-LMI, IVF and HNSW only.
 - **Arms.** CLI and C-CLI exactly as in A11 (collection-level CLI, Stage C: b_max 500, entropy signal, MLP or centroid
@@ -1633,6 +1633,10 @@ three different things; fixed-budget recall depends on soft budgets).
 - **Family F-CLI (exploratory, size 22, fixed now):** R(arm, DLI-best) for arm ∈ {CLI, C-CLI} at the 11 (workload,
   selectivity) cells of A10.1, on work; §5.2 rule with A2. No latency family (latency on the in-process harness, as
   A10.1).
+
+#### Date correction (recorded 2026-12-06)
+A13.8 and A14 were first written with the date 2026-12-07; both were drafted and frozen on 2026-12-06 (the clock of
+the MetaCentrum frontend and every job record of that day). The dates were corrected the same day; no content changed.
 
 ### C1 Correction, 2026-12-04 (after all results so far; author decision "option 1"): the 0.90 comparison made exact
 - **Found by** the independent A12 check (PostgreSQL side, `429b6dae`): in W1 seed 20261201, HNSW, batch 3, the first
