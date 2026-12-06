@@ -1395,6 +1395,6 @@
   "output": "$ROOT/a10-20261202/analysis/a10-3-54b9379465b7-26326666*/A10_3.json",
   "authorised": "2026-12-06 ('submit')",
   "status": "COMPLETE 2026-12-06 10:22 UTC (exit 0, 5 min 39 s, max RSS 0.47 GB): admission 19/19 runs pass (SHA256SUMS and a10_3_run_gates.py on the published plan); python tests ok; 18 comparisons, 12 run (each 20/20 batches attained, 0 resamples not reached, no null field), 6 S=8 rows 'not run'. A10_3.json sha256 5bb7f74d...ab63. Held for the independent cross-check.",
-  "agreement": "held until the PostgreSQL side's independent analyzer agrees (A9.6d / A10.4)"
+  "agreement": "AGREE (A9.6d / A10.4), 2026-12-06: PostgreSQL-side job 26326767, 19/19 admitted by its own gate, 18 rows, 552 numeric checks, max relative 3.15e-14, no decision mismatch; own hashes committed before opening ours; a first comparison flagged 24 differences in two optional unshared fields (schema-only correction disclosed). Released as RESULTS_A10_DISTRIBUTED.md."
  }
 }

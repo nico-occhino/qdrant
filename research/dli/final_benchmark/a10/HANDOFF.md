@@ -86,8 +86,8 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
 ## Next steps, in order
 1. **A10.3 (2026-12-06):** all 19 runs complete with gates passed (every node AMD EPYC 7543; 26299594–96 on the persist
    fix wrote COMPLETE.json). Inputs `a10/a10_3_inputs.json` (`54b937946`). Analysis **26326666 COMPLETE**: admission
-   19/19, 12 comparisons each 20/20 batches, 6 S = 8 rows "not run"; `A10_3.json` sha256 `5bb7f74d…ab63`, **held** until
-   Codex's independent analyzer agrees (it must produce its output before opening ours). Then: results document.
+   19/19, 12 comparisons each 20/20 batches, 6 S = 8 rows "not run"; `A10_3.json` sha256 `5bb7f74d…ab63`, Codex **AGREED**
+   (26326767, 552 checks, max 3.15e-14); released as `RESULTS_A10_DISTRIBUTED.md`. Task 4.3 is answered on Qdrant.
    Earlier notes on the main runs: no watcher is running (author: "no need to monitor"); check on request. On each new start, check
    `ports.txt`, `cluster.json` (all S peers present, one leader) and the RUN phase. If the S = 4 jobs are still queued
    by ~2026-12-07, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
@@ -103,7 +103,8 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
    imagenet rows of `RESULTS_A9_CROSS_DATASET.md` are updated; outcome in the final-benchmark manifest.
 4. **A12:** cross-check AGREED (A12.4, 26296594). `RESULTS_A12_SECONDARIES.md` RELEASED 2026-12-05 (secondaries,
    amortized cost, translation table; author reviewed); journal Part XXIII updated.
-5. **A13:** blocked on the 100M data. **Checked 2026-12-06:** the group's wiki lists the SISAP24 LAION files (300K, 10M,
+5. **A13:** draft amendment A13.8 (`a545491d1`, awaiting the author's freeze): 100M if readable with md5 verified by
+   2026-12-13 23:59 CET, else the 10M LAION corpus already on MetaCentrum. blocked on the 100M data. **Checked 2026-12-06:** the group's wiki lists the SISAP24 LAION files (300K, 10M,
    100M; 2024 public queries; gold per size) under Procházka's storage. `.../prochazka/datasets` has no `sisap24`
    folder; the data are most likely in the project storage `/storage/brno12-cerit/projects/fi-lmi-data` (linked as
    `.../prochazka/fi-lmi-data`, group `fi-lmi-data`, mode `drwxrws---`). Our account is only in group `meta`, so every

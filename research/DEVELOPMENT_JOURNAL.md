@@ -1321,6 +1321,15 @@ PostgreSQL repository is the record.*
 - **Lesson:** whole-node requests had hidden a host-layout assumption; any relaxation of placement needs the
   start script checked against heterogeneous nodes.
 
+### A10.3 distributed scale (released 6 December)
+- All 19 runs complete with gates passed, every node an AMD EPYC 7543; analysis 26326666, agreed by Codex (26326767,
+  552 checks, max 3.15e-14). `RESULTS_A10_DISTRIBUTED.md`.
+- DLI-best's work at W@0.90 grows 2.2× (S = 2) and 2.6× (S = 4); its latency follows the work per shard: 9% slower at
+  S = 2, 35% faster at S = 4 (the only "better" cell). HNSW stays 5.9–10× faster; its work grows with S because every
+  shard keeps an unindexed plain tail that each query scans (upper bound, not decidable).
+- The server path reproduces the in-process benchmark (DLI-best S = 1 work 16,830 against the primary's 16,829).
+- With A10.1 (filtering) and A10.2 (memory), Task 4.3 is answered on Qdrant.
+
 ### A12 secondaries (computed 4 December, released 5 December)
 - Frozen 4 Dec. Concurrent service runs are recorded as not run (the author's option ii, a deviation from §4). Peak
   RSS per primary job was never recorded and is reported as such.
