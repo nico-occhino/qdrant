@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-05 (updated ~15:55 UTC)
+# Session handoff, 2026-12-06 (updated ~10:30 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -84,7 +84,11 @@ logs in again. Current ticket: valid until 2026-12-05 21:40 CET.
   must switch to C1).
 
 ## Next steps, in order
-1. **A10.3 main runs:** no watcher is running (author: "no need to monitor"); check on request. On each new start, check
+1. **A10.3 (2026-12-06):** all 19 runs complete with gates passed (every node AMD EPYC 7543; 26299594–96 on the persist
+   fix wrote COMPLETE.json). Inputs `a10/a10_3_inputs.json` (`54b937946`). Analysis **26326666 COMPLETE**: admission
+   19/19, 12 comparisons each 20/20 batches, 6 S = 8 rows "not run"; `A10_3.json` sha256 `5bb7f74d…ab63`, **held** until
+   Codex's independent analyzer agrees (it must produce its output before opening ours). Then: results document.
+   Earlier notes on the main runs: no watcher is running (author: "no need to monitor"); check on request. On each new start, check
    `ports.txt`, `cluster.json` (all S peers present, one leader) and the RUN phase. If the S = 4 jobs are still queued
    by ~2026-12-07, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
    finish: write `a10/a10_3_inputs.json` with `a10_3_make_inputs.py --a10 $A10 --root $ROOT --jobs <admitted job
