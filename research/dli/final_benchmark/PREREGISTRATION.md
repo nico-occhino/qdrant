@@ -1578,6 +1578,62 @@ three different things; fixed-budget recall depends on soft budgets).
   thesis states that 100M was not run and why.
 - **Stop rule** unchanged (A13.7).
 
+### A14 Dated amendment, 2026-12-07 (DRAFT, awaiting the author's freeze; before any A14 data): the CLI arms in A12 and Task 4.3
+- **Why.** Requested by the author on 2026-12-07 ("prepare and start jobs ... for cli and c-cli ... consistently, in
+  order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed
+  (2026-12-02), so A10.1–A10.3 and A12 cover E1, DLI-best, S-LMI, IVF and HNSW only.
+- **Arms.** CLI and C-CLI exactly as in A11 (collection-level CLI, Stage C: b_max 500, entropy signal, MLP or centroid
+  routing, one maintenance step per plan batch, budget through `SearchParams.dli_budget`, work = `dli_scored`). CLI-I
+  is not added.
+- **Status.** Everything in A14 is descriptive or exploratory unless a family below says otherwise; nothing changes
+  any frozen family, decision or threshold of A8–A13.
+- **Order and stop rule.** A14.1, then A14.2, A14.3, A14.4, each behind its own gate. A part that cannot complete by
+  the results freeze (about 2027-01-10) is reported as not completed. A14 never delays A13.
+
+#### A14.1 A12 for the CLI arms (no new runs)
+- **A12.1a, A12.1b (and A12.1d's scored count)** for CLI and C-CLI from the A8 rows (Stage B), on every A8 workload and
+  seed (W1, W2 on both seeds; W3 mq, ids, ood on both seeds; W4; W5), with A12's definitions unchanged.
+- **A12.2 on the production path (new cells, descriptive).** For CLI, C-CLI, DLI-best and HNSW on W1 and W2 (seed
+  20261201), from the A11 runs:
+  - SC = the mean over batches 1–20 of A11's per-batch median latency at the arm's W@0.90 grid point (A11.json);
+  - MC = the mean over batches 1–20 of writes plus maintenance seconds per batch, averaged over the arm's query-range
+    parts (each part replays the whole stream);
+  - AC(QF) and QF* as A12.2, for every pair among the four arms.
+  These cells sit beside, not inside, A12's in-process AC table; A11's host caveat (five CPU models) applies.
+- **Agreement:** the two-analyzer rule (A12.4).
+
+#### A14.2 Memory budget for the CLI arms (A10.2 design)
+- CLI and C-CLI added to A10.2 unchanged: on-disk vectors, the end-of-W1 snapshot (1M live), one build job per arm with
+  full memory, budgets B + {1.0, 0.5, 0.25} · F, each arm's frozen unlimited-memory W@0.90 knob (from its build job),
+  cold and warm latency, major page faults. The A10.2 exception to the 96 GB rule covers these evaluation jobs.
+- **Engineering gate:** the CLI's state reopens from the saved storage (Stage C recovery) and, at full memory, its
+  rows at the knob equal the build job's rows for the same snapshot.
+
+#### A14.3 Distributed scale for the CLI arms (A10.3 design)
+- CLI and C-CLI on the research server (feature `cli-research`) at S ∈ {1, 2, 4}, one shard per node, the A10.3 driver
+  and plan, A10.3a/A10.3b resources, the persist fix. **Cadence:** one CLI maintenance step per plan batch on every
+  shard, triggered by the driver after each batch's writes and awaited before evaluation (as the harness does).
+- **Feasibility gate:** a 2-node job on the 100K smoke plan whose rows (work and recall) equal the in-process
+  collection-level CLI with 2 local shards on the same plan, with the known answer at the exhaustive budget.
+- **Family D-CLI (size 16, fixed now):** for S ∈ {2, 4} and arm ∈ {CLI, C-CLI}: R(arm at S, arm at 1) and R(arm, HNSW)
+  at S (HNSW from A10.3), on work and latency; §5.2 rule with A2. Latency ratios against HNSW are valid only if the
+  CLI runs run on the same CPU model as A10.3 (AMD EPYC 7543); otherwise those latency rows are reported descriptive.
+
+#### A14.4 Filtering for the CLI arms (A10.1 design; needs a new search path)
+- **Today a filtered CLI query is exact.** Stage B/C implemented CLI's budgeted search for unfiltered queries only;
+  a filtered request falls through to the segment's exact path (`lmi_index/mod.rs`, search). So A10.1's question
+  cannot be asked of CLI without a filtered CLI route.
+- **The route, fixed now (the DLI filtered-route contract of A10.1):** buckets in the router's order; a bucket's
+  members are tested against the payload predicate through the payload index before scoring; widening continues while
+  fewer than k_eff matches are found and the request budget is not spent; work = vectors scored; no exact fallback
+  except where the DLI route's planner would choose the exact plan, using the same planner rule.
+- **Gates:** filtered known answer at the exhaustive budget (1.0), A10.8 monotone work, completeness, and a local
+  equality test of the route against exact filtered search at full width.
+- **Runs:** CLI and C-CLI on W1 and W2 with A10.1's selectivities and payload, test panels.
+- **Family F-CLI (exploratory, size 22, fixed now):** R(arm, DLI-best) for arm ∈ {CLI, C-CLI} at the 11 (workload,
+  selectivity) cells of A10.1, on work; §5.2 rule with A2. No latency family (latency on the in-process harness, as
+  A10.1).
+
 ### C1 Correction, 2026-12-04 (after all results so far; author decision "option 1"): the 0.90 comparison made exact
 - **Found by** the independent A12 check (PostgreSQL side, `429b6dae`): in W1 seed 20261201, HNSW, batch 3, the first
   grid point has 27,000 G1 hits of 30,000, a mean recall of exactly 0.90, which reaches the target under every rule
