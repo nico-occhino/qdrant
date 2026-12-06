@@ -632,6 +632,37 @@ impl VectorIndexRead for LmiIndex {
                 })
                 .collect());
         }
+        // A14.4: filtered dense nearest queries on a CLI shell take the filtered CLI route (`CliHost::filtered_search`);
+        // work is the vectors it scored, reported like the unfiltered CLI's.
+        #[cfg(all(feature = "cli-research", feature = "lmi-training"))]
+        if let Some(filter) = filter
+            && let Some(host) = &self.cli
+            && !params.is_some_and(|p| p.exact)
+            && vectors.iter().all(|q| matches!(q, QueryVector::Nearest(VectorInternal::Dense(_))))
+        {
+            let budget = params.and_then(|p| p.dli_budget.or(p.hnsw_ef)).unwrap_or(50_000).max(top);
+            let tracker = self.id_tracker.borrow();
+            let storage = self.vector_storage.borrow();
+            let payload_index = self.payload_index.borrow();
+            return payload_index.with_view(|view| {
+                let checker = view.filter_context(filter)?;
+                vectors
+                    .iter()
+                    .map(|q| {
+                        let QueryVector::Nearest(VectorInternal::Dense(v)) = q else { unreachable!() };
+                        let mut x = v.clone();
+                        let n = x.iter().map(|a| a * a).sum::<f32>().sqrt();
+                        if n > 0.0 {
+                            x.iter_mut().for_each(|a| *a /= n);
+                        }
+                        let (scored, hits, _plans) =
+                            host.filtered_search(&x, budget, top, filter, &view, &checker, &tracker, &storage)?;
+                        common::ambient::hw::HwMetric::DliScored.bump(scored);
+                        Ok(hits.into_iter().map(|(idx, score)| ScoredPointOffset { idx, score }).collect())
+                    })
+                    .collect()
+            });
+        }
         let _ = (&query_context,);
         if let Some(filter) = filter
             && let Some(state) = &self.routing_state

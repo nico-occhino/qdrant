@@ -140,6 +140,64 @@ impl CliHost {
         self.core.search_scored(query, budgets, k, &|id| visible(tracker, storage, id))
     }
 
+    /// A14.4 (PREREGISTRATION.md A14.4): the filtered CLI route, on the DLI filtered-route contract of A10.1.
+    /// `budget` is the starting width, selected as unfiltered search selects it (filter-agnostic). The planner (the
+    /// static LMI break-even rule, threshold = the candidates this width selected) chooses the exact plan (score every
+    /// matching visible point; exact, independent of the width) or the routed plan (score the selected candidates
+    /// that match). While fewer than `min(k, live points)` hits are found, the width doubles, up to every live point.
+    /// Returns (vectors scored over all steps, top `k` by cosine with ties by lower id, the plans taken).
+    #[allow(clippy::too_many_arguments)]
+    pub fn filtered_search<P, C>(
+        &self,
+        query: &[f32],
+        budget: usize,
+        k: usize,
+        filter: &crate::types::Filter,
+        payload_index: &P,
+        checker: &C,
+        tracker: &IdTrackerEnum,
+        storage: &VectorStorageEnum,
+    ) -> OperationResult<(usize, Vec<(u32, f32)>, Vec<super::filtered::FilteredPlan>)>
+    where
+        P: crate::index::PayloadIndexRead,
+        C: common::condition_checker::ConditionChecker<Error = OperationError>,
+    {
+        use super::filtered::{FilteredPlan, choose_filtered_plan_with_threshold};
+        let is_visible = |id: u32| visible(tracker, storage, id);
+        let needed = k.min(tracker.available_point_count());
+        let ceiling = self.core.visible_live_ids(&is_visible).len().max(1);
+        let mut width = budget.max(1).min(ceiling);
+        let mut scored = 0usize;
+        let mut plans = Vec::new();
+        loop {
+            let candidates = self.core.select_candidates(query, width, &is_visible);
+            let decision = choose_filtered_plan_with_threshold(payload_index, filter, tracker, storage, candidates.len())?;
+            plans.push(decision.plan);
+            if decision.plan == FilteredPlan::ExactMatches {
+                let mut matching = Vec::new();
+                for id in self.core.visible_live_ids(&is_visible) {
+                    if checker.check(id)? {
+                        matching.push(id);
+                    }
+                }
+                scored += matching.len();
+                return Ok((scored, self.core.score_top(query, &matching, k), plans));
+            }
+            let mut matching = Vec::with_capacity(candidates.len());
+            for id in candidates {
+                if checker.check(id)? {
+                    matching.push(id);
+                }
+            }
+            scored += matching.len();
+            let hits = self.core.score_top(query, &matching, k);
+            if hits.len() >= needed || width >= ceiling {
+                return Ok((scored, hits, plans));
+            }
+            width = width.saturating_mul(2).min(ceiling);
+        }
+    }
+
     pub fn core(&self) -> &CliCore<StorageVectors> {
         &self.core
     }

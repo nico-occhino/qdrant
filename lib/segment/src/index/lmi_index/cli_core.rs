@@ -779,6 +779,39 @@ impl<V: CliVectors> CliCore<V> {
         out
     }
 
+    /// A14.4: the candidates the router selects at width `width`, filter-agnostic, as `search_scored` selects them:
+    /// whole buckets by logit (ties by lower id) until the visible live candidates reach `width`. In selection order.
+    pub fn select_candidates(&self, query: &[f32], width: usize, visible: &dyn Fn(u32) -> bool) -> Vec<u32> {
+        let z = self.logits(query);
+        let mut order: Vec<usize> = (0..z.len()).collect();
+        order.sort_by(|&a, &b| z[b].total_cmp(&z[a]).then(a.cmp(&b)));
+        let mut out = Vec::new();
+        for b in order {
+            if out.len() >= width {
+                break;
+            }
+            for &id in &self.buckets[b] {
+                if self.live[id as usize] && self.assign[id as usize] == b as u32 && visible(id) {
+                    out.push(id);
+                }
+            }
+        }
+        out
+    }
+
+    /// A14.4: every visible live id, ascending (the exact plan's population before the filter).
+    pub fn visible_live_ids(&self, visible: &dyn Fn(u32) -> bool) -> Vec<u32> {
+        (0..self.live.len() as u32).filter(|&id| self.live[id as usize] && visible(id)).collect()
+    }
+
+    /// A14.4: the top `k` of `ids` by cosine (ties by lower id), as `search_scored` ranks.
+    pub fn score_top(&self, query: &[f32], ids: &[u32], k: usize) -> Vec<(u32, f32)> {
+        let mut v: Vec<(f32, u32)> = ids.iter().map(|&id| (dot(query, &*self.vectors.row(id)), id)).collect();
+        v.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+        v.truncate(k);
+        v.into_iter().map(|(s, id)| (id, s)).collect()
+    }
+
     /// Stage B: Qdrant deletes never reach the vector index (CLI_QDRANT_DESIGN.md F2). Before maintenance, every id
     /// the core still holds as live but that is no longer `visible` is deleted, so censuses are live counts.
     /// Returns the number removed.
