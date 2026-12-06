@@ -1634,6 +1634,32 @@ three different things; fixed-budget recall depends on soft budgets).
   selectivity) cells of A10.1, on work; §5.2 rule with A2. No latency family (latency on the in-process harness, as
   A10.1).
 
+### A15 Dated addition, 2026-12-06 (author: "yes, do both"; written before any trial): crash injection
+- **Why.** The integration was shown to survive clean close/reopen and to reject a torn CLI state, but never an abrupt
+  process kill. This is an engineering test of Task 4.2's claim; it has no performance estimand.
+- **System under test.** The research server (`qdrant`, features `cli-research`) at the commit of the trials, one node,
+  storage on local disk; collections configured exactly as the harness's arm (`DLI_A10_3_CONFIG_ONLY`): DLI-best
+  (`dli_experimental`) and CLI and C-CLI (`cli_experimental`). Plan: the synthetic plan of `a10_3_synthetic_plan.py`
+  (12,000 rows, 4 batches, 16 queries; seed 1). A pipeline test, not a measurement of any benchmark corpus.
+- **Kill points** (SIGKILL to the server process; the driver waits for the server to stop, restarts it on the same
+  storage, and waits for it to be ready):
+  - **K1, after acknowledged writes:** immediately after an upsert or delete request returned with `wait=true`;
+  - **K2, during DLI maintenance:** while telemetry reports a DLI shard `running` or `scheduled > published`;
+  - **K3, during a CLI maintenance step:** a fixed delay after `POST .../research/cli_step` was sent, over a fixed
+    schedule of delays (0, 50, 100, 200, 400, 800, 1600 ms), before the response.
+  Each kill point is exercised in every batch of the plan (K2 when maintenance is observed running), for each arm.
+- **Pass criteria, per trial, after the restart (all must hold):**
+  1. **Recovery:** the server starts and the collection loads within 10 minutes; telemetry reports no maintenance error.
+  2. **Durability:** every write acknowledged before the kill is present: the live set (count and sha256 of the sorted
+     ids) equals the set implied by the acknowledged operations (K3: no write is in flight).
+  3. **Correctness:** at the exhaustive budget the learned search's answers equal Qdrant's exact search
+     (`params.exact`) for every query (G1 recall against the exact answer = 30 for every query).
+  4. **Liveness:** the plan continues from the next operation to the end, maintenance completes (DLI settles; every
+     CLI step after the restart succeeds), and criterion 3 holds at the end of the plan.
+- **Reporting.** Every trial is reported (kill point, batch, delay, pass or the failed criterion and its evidence).
+  A failure is a finding, not a reason to change the criteria; any fix is a dated engineering change, and the failing
+  trials are rerun only after it, with both runs reported.
+
 #### Date correction (recorded 2026-12-06)
 A13.8 and A14 were first written with the date 2026-12-07; both were drafted and frozen on 2026-12-06 (the clock of
 the MetaCentrum frontend and every job record of that day). The dates were corrected the same day; no content changed.
