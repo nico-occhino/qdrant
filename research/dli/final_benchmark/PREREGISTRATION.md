@@ -1549,7 +1549,7 @@ three different things; fixed-budget recall depends on soft budgets).
 - **Local check (synthetic plan, 3 batches, 4 threads):** DLI-best 656, HNSW 64 and IVF 80 rows per batch, all equal.
 - **On MetaCentrum,** the gate runs on the 1M W1 plan for every A13 arm before any 100M job.
 
-#### A13.8 Dated amendment, 2026-12-06 (DRAFT, awaiting the author's freeze; before any A13 data): a 10M fallback
+#### A13.8 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-07, before any A13 data): a 10M fallback
 - **Why.** A13.1's sources are gone: the official 100M URL and the 2023 S3 bucket return 404, the organiser's server
   for the 2024 queries and gold does not answer (job 26277053, 2026-12-04). The group's copy is most likely in the
   project storage `fi-lmi-data`, which this account cannot read (checked 2026-12-06); access has been requested from
