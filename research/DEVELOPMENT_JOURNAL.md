@@ -1374,6 +1374,17 @@ PostgreSQL repository is the record.*
 - **Lesson:** a protocol clause that "the arm falls back to exact" can hide a missing feature; the coverage table
   (which arm answered which question) belongs in the thesis's limits.
 
+### A15 crash injection and the integration status (6 December)
+- **Protocol first** (A15, written before any trial): SIGKILL after acknowledged writes, during DLI publication, and
+  during a CLI maintenance step; restart on the same storage; criteria recovery, durability, correctness (G1 against
+  exact search), liveness.
+- **Result:** DLI-best 8/8 (kills during publication in every batch), CLI 32/32, C-CLI 32/32; restarts in 0.4–3.3 s.
+- **Two driver errors found on the way, both reported:** maintenance on a 12K plan was too fast to be caught (a 20 ms
+  watcher and a 60K plan fixed that), and a checker stricter than the protocol counted a G1 near-tie as a failure.
+- **`research/INTEGRATION_STATUS.md`** replaces the November DLI status: what each engine's integration does, the
+  evidence for each claim, and what is not supported (distributed lifecycle, quantization and other vector types,
+  sustained concurrency, a typed public API).
+
 ### A12 secondaries (computed 4 December, released 5 December)
 - Frozen 4 Dec. Concurrent service runs are recorded as not run (the author's option ii, a deviation from §4). Peak
   RSS per primary job was never recorded and is reported as such.
