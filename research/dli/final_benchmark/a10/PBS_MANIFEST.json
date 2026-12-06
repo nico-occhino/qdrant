@@ -1383,5 +1383,18 @@
   "a10_8": "2026-12-02, after the author froze A10.8: a10_gates.py with the A10.8 rule re-run on the 8 smoke runs (validation panel, batches 0-4): all 8 pass. Accepted: S-LMI4 W1 val_ind_0.003 batch 4 nprobe 32->64 (plan_switch, 58 queries); E1 and DLI-best W1 val_ind_0.003 batch 0 (widening_restart, 64 queries per step, old binary). No unexplained drop."
  },
  "a10_1_status": "2026-12-03 19:15 UTC: all A10.1 F jobs complete (13 runs; E1 W1 g2 replaced by g2a/g2b); analysis next",
- "a10_2_status": "2026-12-03: all 9 capped evaluations complete (3 arms x 3 budgets); summary analysis next"
+ "a10_2_status": "2026-12-03: all 9 capped evaluations complete (3 arms x 3 budgets); summary analysis next",
+ "a10_3_analysis": {
+  "job": "26326666.pbs-m1.metacentrum.cz",
+  "what": "A10.3 analysis (Family D, 18): admission re-check of the 19 runs of a10/a10_3_inputs.json (SHA256SUMS, excluding node-*.log for persist-fault runs; a10_3_run_gates.py on the published W1 plan), then a10_3_analyze.py",
+  "commit": "54b937946",
+  "staging": "a10-20261202/in-54b9379465b7",
+  "script": "pbs-54b9379465b7/a10_3_analyze.pbs",
+  "select": "1:ncpus=4:mem=96gb:scratch_ssd=20gb:cpu_vendor=amd",
+  "walltime": "12:00:00",
+  "output": "$ROOT/a10-20261202/analysis/a10-3-54b9379465b7-26326666*/A10_3.json",
+  "authorised": "2026-12-06 ('submit')",
+  "status": "submitted 2026-12-06 ~10:15 UTC",
+  "agreement": "held until the PostgreSQL side's independent analyzer agrees (A9.6d / A10.4)"
+ }
 }
