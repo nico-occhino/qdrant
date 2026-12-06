@@ -27,6 +27,12 @@ use crate::data_types::named_vectors::CowVector;
 use crate::id_tracker::{IdTrackerEnum, IdTrackerRead};
 use crate::vector_storage::{VectorStorageEnum, VectorStorageRead};
 
+/// A14.4 research trace (test builds only): per filtered CLI search, (exact plans taken, steps), in call order. The
+/// benchmark harness drains it after each request it issues (one request at a time), to record each query's plan
+/// choices as A10.8 needs them. Never compiled into a server.
+#[cfg(feature = "testing")]
+pub static FILTERED_TRACE: std::sync::Mutex<Vec<(usize, usize)>> = std::sync::Mutex::new(Vec::new());
+
 /// Reads normalized rows from Qdrant's vector storage (Cosine storage holds normalized vectors).
 pub struct StorageVectors {
     storage: Arc<AtomicRefCell<VectorStorageEnum>>,
@@ -165,7 +171,8 @@ impl CliHost {
         use super::filtered::{FilteredPlan, choose_filtered_plan_with_threshold};
         let is_visible = |id: u32| visible(tracker, storage, id);
         let needed = k.min(tracker.available_point_count());
-        let ceiling = self.core.visible_live_ids(&is_visible).len().max(1);
+        // A width this large selects every bucket (the visible points bound the live candidates).
+        let ceiling = tracker.available_point_count().max(1);
         let mut width = budget.max(1).min(ceiling);
         let mut scored = 0usize;
         let mut plans = Vec::new();
@@ -174,12 +181,17 @@ impl CliHost {
             let decision = choose_filtered_plan_with_threshold(payload_index, filter, tracker, storage, candidates.len())?;
             plans.push(decision.plan);
             if decision.plan == FilteredPlan::ExactMatches {
+                // The matching points through the payload index (as the Plain filtered path enumerates them), kept
+                // when visible and live in the core; each is checked against the full filter.
+                let stopped = std::sync::atomic::AtomicBool::new(false);
                 let mut matching = Vec::new();
-                for id in self.core.visible_live_ids(&is_visible) {
-                    if checker.check(id)? {
+                for id in payload_index.query_points(filter, &stopped)? {
+                    if is_visible(id) && self.core.is_live(id) && checker.check(id)? {
                         matching.push(id);
                     }
                 }
+                matching.sort_unstable();
+                matching.dedup();
                 scored += matching.len();
                 return Ok((scored, self.core.score_top(query, &matching, k), plans));
             }

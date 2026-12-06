@@ -8,6 +8,10 @@
 # only its set group, so a (workload, arm) whose sets do not fit one 24 h job is split by set group (24 h rule).
 # Authorised by the author on 2026-12-02 ("... you can go on to the end monitoring jobs").
 #   qsub -l walltime=HH:MM:SS -v IN=<staged dir>,WL=W1,ARM=E1,GROUP=g1,SETS=test_ind_1,test_ind_0.3 a10_f.pbs
+# A14.4 (frozen 2026-12-07): ARM=CLI|C-CLI runs the collection-level CLI (A11's settings, cli-research binary) with the
+# filtered CLI route; work only (no timed pass, Family F-CLI has no latency family); QUERIES=lo:hi evaluates a query
+# range (every part replays the full stream; 24 h rule). The stored-vector oracle is the DLI harness's and does not
+# apply to the CLI harness; the gates (a10_gates.py) apply unchanged, on the part's query range.
 set -euo pipefail
 : "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${IN:?}" "${WL:?}" "${ARM:?}" "${GROUP:?}" "${SETS:?}"
 ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
@@ -18,7 +22,8 @@ PREFIX_BYTES=1536000000
 PREFIX_SHA=6e1c72378fee6a1018b7c131d9f171e51dd6e167d81e25d62116fb5a229b1df2
 EXPECTED_COMMIT=$(cat "$IN/native.commit")
 PLANDIR="$A10/plans/$WL"
-LABEL="a10f-$WL-$ARM-$GROUP"
+QUERIES="${QUERIES:-}"
+LABEL="a10f-$WL-$ARM-$GROUP${QUERIES:+-q${QUERIES/:/-}}"
 OUT="$A10/results/$LABEL-$PBS_JOBID"
 mkdir -p "$A10/results"; mkdir "$OUT"
 exec > >(tee "$OUT/job.log") 2>&1
@@ -77,15 +82,21 @@ mkdir -p "$W/qdrant/.cargo"
 sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
 cd "$W/qdrant"
 SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
-CACHE="$BINCACHE/$SRC_KEY"
-echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
+CACHE="$BINCACHE/$SRC_KEY"; FEATURES='testing,lmi-training,dli-research'
+if [[ "$ARM" == CLI || "$ARM" == C-CLI ]]; then CACHE="$BINCACHE/$SRC_KEY-cli"; FEATURES='testing,lmi-training,cli-research'; fi
+echo "source key $SRC_KEY features $FEATURES" | tee "$OUT/source-key.txt"
 if [[ -f "$CACHE/collection.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); then
   BIN="$CACHE/collection"; echo "binary from cache $CACHE" | tee -a "$OUT/source-key.txt"
 else
   export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
   /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
-      --features 'testing,lmi-training,dli-research' --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+      --features "$FEATURES" --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
   BIN=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
+  # Publish for the other jobs of this source key (atomic; as a10_2.pbs).
+  mkdir -p "$CACHE.tmp-$PBS_JOBID"; cp "$BIN" "$CACHE.tmp-$PBS_JOBID/collection"
+  ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
+  [[ -e "$CACHE" ]] || mv "$CACHE.tmp-$PBS_JOBID" "$CACHE"; rm -rf "$CACHE.tmp-$PBS_JOBID"
+  ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); BIN="$CACHE/collection"
 fi
 sha256sum "$BIN" | tee "$OUT/binary.sha256"
 phase=unit_tests
@@ -116,21 +127,29 @@ case "$ARM" in
                    DLI_P3_STATIC_REBUILD_EVERY=4 LMI_RESEARCH_ROUTER=mlp) ;;
   HNSW)     ENVS+=(DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
                    DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS) ;;
+  CLI|C-CLI) ENVS+=(CLI_ROUTING=$([[ $ARM == CLI ]] && echo mlp || echo centroid) CLI_SIGNAL=entropy CLI_BMAX=500
+                     CLI_THREADS="$NCPUS" OMP_NUM_THREADS="$NCPUS" DLI_FRONTIER_BUDGETS=$DLI_BUDGETS DLI_P3_TIMED=0
+                     ${QUERIES:+DLI_A11_QUERIES=$QUERIES}) ;;
   *) echo "unknown ARM $ARM"; exit 2 ;;
 esac
+TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload
+[[ "$ARM" == CLI || "$ARM" == C-CLI ]] && TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::cli_collection_workload
 printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$OUT/run-env.txt"
 
 phase=run
-env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
-    tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload --nocapture > "$W/run/run.log" 2>&1
+env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact "$TEST" --nocapture > "$W/run/run.log" 2>&1
 shopt -s nullglob; cp "$W/run/run.log" "$W/run"/*.jsonl "$OUT/run/"; shopt -u nullglob
 
 phase=oracle
-"$PY" -I "$HERE/oracle_check.py" --corpus "$W/data/vectors.f16" --run "$OUT/run" --out "$OUT/oracle.json" > /dev/null
+if [[ "$TEST" == *cli_collection_workload ]]; then
+  echo '{"oracle": "not applicable: the CLI harness writes no stored-vector sample (A14.4)"}' > "$OUT/oracle.json"
+else
+  "$PY" -I "$HERE/oracle_check.py" --corpus "$W/data/vectors.f16" --run "$OUT/run" --out "$OUT/oracle.json" > /dev/null
+fi
 
 phase=gates
 "$PY" -I "$HERE/a10/a10_gates.py" --run "$OUT/run" --plan "$W/plan/plan.json" --workload "$WL" --arm "$ARM" \
-    --sets "$SETS" --out "$OUT/gates.json"
+    --sets "$SETS" ${QUERIES:+--queries "$QUERIES"} --out "$OUT/gates.json"
 
 phase=persist
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )

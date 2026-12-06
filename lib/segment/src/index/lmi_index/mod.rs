@@ -657,6 +657,11 @@ impl VectorIndexRead for LmiIndex {
                         }
                         let (scored, hits, _plans) =
                             host.filtered_search(&x, budget, top, filter, &view, &checker, &tracker, &storage)?;
+                        #[cfg(feature = "testing")]
+                        cli_host::FILTERED_TRACE.lock().unwrap().push((
+                            _plans.iter().filter(|p| **p == FilteredPlan::ExactMatches).count(),
+                            _plans.len(),
+                        ));
                         common::ambient::hw::HwMetric::DliScored.bump(scored);
                         Ok(hits.into_iter().map(|(idx, score)| ScoredPointOffset { idx, score }).collect())
                     })

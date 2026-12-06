@@ -1,7 +1,7 @@
 """A10.1 gates for one filtered run (PREREGISTRATION.md A10.1 item 4 and A10.4: "Gates as §6 per job, plus the
 A10.1 filtered known answer").
 
-    a10_gates.py --run RUN_DIR --plan PLAN_JSON --workload W1 --arm E1|DLI-best|S-LMI4|HNSW --sets a,b,... --out G.json
+    a10_gates.py --run RUN_DIR --plan PLAN_JSON --workload W1 --arm E1|DLI-best|S-LMI4|HNSW|CLI|C-CLI --sets a,b,... --out G.json
 
 The primary gates (`analyze_final.gates`) run unchanged, on rows loaded by `load_rows_keff`: G1 recall of a query is
 recall30_g1 / k_eff (A10.1: k_eff = min(30, live matches)), and a batch whose filter has no live match (k_eff = 0)
@@ -27,6 +27,10 @@ sys.path.insert(0, str(HERE.parent))
 import analyze_final as A  # noqa: E402
 
 GATE_ARM = {"S-LMI4": "S-LMI"}
+# A14.4 (frozen 2026-12-07): the CLI arms' rows carry policy `cli_budget` (collection-level CLI). Registered here, as
+# this module already redirects `A.load_rows`; analyze_final.py itself is unchanged.
+A.ARM_POLICY.setdefault("CLI", "cli_budget")
+A.ARM_POLICY.setdefault("C-CLI", "cli_budget")
 # (batch, set) -> the plan's k_eff. Timed rows (timed_rows.jsonl) do not carry k_eff; it is a property of the plan.
 PLAN_KEFF = {}
 
@@ -112,7 +116,8 @@ def filtered_transitions(run_dir, plan, policy, points):
     return accepted, rest
 
 
-def gates(run_dir, plan_path, workload, arm, sets):
+def gates(run_dir, plan_path, workload, arm, sets, queries=None):
+    """`queries` = (lo, hi): a query-range part (A14.4); completeness then expects exactly the range's queries."""
     plan = json.loads(Path(plan_path).read_text())
     PLAN_KEFF.clear()
     PLAN_KEFF.update({(m["index"], s): m["sets"][s]["k_eff"] for m in plan["batches"] for s in sets})
@@ -137,7 +142,8 @@ def gates(run_dir, plan_path, workload, arm, sets):
         for s in sets:
             e = meta["sets"][s]
             keys = [k for k in got if k[0] == s and k[1] == policy]
-            if not keys or any(len(got[k]) != e["n"] for k in keys):
+            want = set(range(*queries)) if queries else set(range(e["n"]))
+            if not keys or any(set(got[k]) != want for k in keys):
                 missing.append([b, s])
                 continue
             keff_bad += sum(r["k_eff"] != e["k_eff"] for k in keys for r in got[k].values())
@@ -168,9 +174,11 @@ def main():
     p.add_argument("--workload", required=True)
     p.add_argument("--arm", required=True)
     p.add_argument("--sets", required=True)
+    p.add_argument("--queries", default=None, help="lo:hi, a query-range part (A14.4)")
     p.add_argument("--out", required=True)
     a = p.parse_args()
-    g = gates(a.run, a.plan, a.workload, a.arm, a.sets.split(","))
+    q = tuple(int(x) for x in a.queries.split(":")) if a.queries else None
+    g = gates(a.run, a.plan, a.workload, a.arm, a.sets.split(","), q)
     Path(a.out).write_text(json.dumps(g, indent=1))
     print(json.dumps({k: v for k, v in g.items() if not isinstance(v, list)}))
     sys.exit(0 if g["pass"] else 1)

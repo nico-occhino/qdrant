@@ -4030,6 +4030,19 @@ async fn cli_collection_workload() {
     };
     let local = replica(&collection).await;
     let replicas: Vec<_> = collection.shards_holder().read().await.all_shards().cloned().collect();
+    // A14.4 (A10.1 design): every payload field of the plan is indexed (integer) before batch 0, as for every arm.
+    let payload_fields = load_payload_fields(&plan_dir, &plan);
+    for (key, _) in &payload_fields {
+        collection
+            .create_payload_index_with_wait(
+                key.parse().unwrap(),
+                segment::types::PayloadFieldSchema::FieldType(segment::types::PayloadSchemaType::Integer),
+                true,
+            )
+            .measured(AmbientContext::new())
+            .await
+            .expect("payload index");
+    }
 
     let mut corpus = std::fs::File::open(env("DLI_P3_CORPUS")).unwrap();
     let mut read_rows = |ids: &[u32]| -> Vec<PointStructPersisted> {
@@ -4038,7 +4051,14 @@ async fn cli_collection_workload() {
                 let mut bytes = vec![0u8; dim * 2];
                 corpus.seek(SeekFrom::Start(((id as usize - 1) * dim * 2) as u64)).unwrap();
                 corpus.read_exact(&mut bytes).unwrap();
-                point_from_row(0, id as u64, &bytes)
+                let mut point = point_from_row(0, id as u64, &bytes);
+                if !payload_fields.is_empty() {
+                    let row = id as usize - 1;
+                    let map: serde_json::Map<String, serde_json::Value> =
+                        payload_fields.iter().map(|(k, v)| (k.clone(), v[row].into())).collect();
+                    point.payload = Some(map.into());
+                }
+                point
             })
             .collect()
     };
@@ -4049,10 +4069,10 @@ async fn cli_collection_workload() {
         ExtendedPointId::NumId(n) => n,
         other => panic!("unexpected id {other:?}"),
     };
-    let search = |query: Vec<f32>, budget: usize| {
+    let search = |query: Vec<f32>, budget: usize, filter: Option<segment::types::Filter>| {
         let request = CoreSearchRequest {
             query: QueryEnum::Nearest(NamedQuery::default_dense(query)),
-            filter: None,
+            filter,
             params: Some(segment::types::SearchParams { dli_budget: Some(budget), ..Default::default() }),
             limit: 30,
             offset: 0,
@@ -4127,6 +4147,7 @@ async fn cli_collection_workload() {
                 "batch": index, "live": live, "live_sha256": digest, "writes_seconds": writes_seconds,
                 "maintenance_seconds": maintenance_seconds, "evaluated": false,
                 "maintenance": record, "cli": cli_diagnostics(&replicas).await,
+                "segments": segment_topology(&collection).await,
             }))
             .unwrap();
             println!("CLI_COLLECTION batch={index} live={live} writes_s={writes_seconds:.1} maintenance_s={maintenance_seconds:.1} (not evaluated)");
@@ -4143,8 +4164,18 @@ async fn cli_collection_workload() {
                 set,
                 &plan_dir.join(spec["queries"].as_str().unwrap()),
                 &plan_dir.join(spec["gold"].as_str().unwrap()),
-            )
-            .with_ties(&plan_dir.join(spec["tie"].as_str().unwrap()), &plan_dir.join(spec["tie_offsets"].as_str().unwrap()));
+            );
+            // A14.4: A10.1 filtered sets carry their payload filter (gold padded to 30 with id 0, k_eff per query).
+            let panel = match plan_filter(spec) {
+                Some(filter) => {
+                    assert!(!payload_fields.is_empty(), "set {set} has a filter but the plan has no payload");
+                    panel.with_filter(filter)
+                }
+                None => panel,
+            };
+            let panel = panel
+                .with_ties(&plan_dir.join(spec["tie"].as_str().unwrap()), &plan_dir.join(spec["tie_offsets"].as_str().unwrap()));
+            let filter = panel.filter.clone();
             let ties = panel.ties.as_ref().unwrap();
             let mut recalls: HashMap<(usize, usize), usize> = HashMap::new();
             for (qi, (q, gold)) in panel.queries.iter().zip(&panel.gold).enumerate() {
@@ -4152,11 +4183,21 @@ async fn cli_collection_workload() {
                     continue;
                 }
                 for &budget in &budgets {
-                    let (ids, scored, elapsed) = search(q.clone(), budget).await;
+                    segment::index::lmi_index::cli_host::FILTERED_TRACE.lock().unwrap().clear();
+                    let (ids, scored, elapsed) = search(q.clone(), budget, filter.clone()).await;
+                    // A14.4 / A10.8: this request's filtered-route plan choices (one entry per CLI segment searched).
+                    let trace: Vec<(usize, usize)> =
+                        std::mem::take(&mut *segment::index::lmi_index::cli_host::FILTERED_TRACE.lock().unwrap());
+                    let route = filter.as_ref().map(|_| {
+                        let steps: usize = trace.iter().map(|t| t.1).sum();
+                        serde_json::json!({"exact_members": trace.iter().map(|t| t.0).sum::<usize>(),
+                            "widenings": steps.saturating_sub(trace.len()), "segments": trace.len()})
+                    });
                     let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
                     recalls.insert((qi, budget), g1);
                     writeln!(rows, "{}", serde_json::json!({
-                        "set": set, "query": qi, "policy": "cli_budget", "budget": budget, "k_eff": 30,
+                        "set": set, "query": qi, "policy": "cli_budget", "budget": budget, "k_eff": panel.k_eff(qi),
+                        "filtered": filter.is_some(), "filtered_route": route,
                         "recall30": gold[..30].iter().filter(|g| ids.contains(g)).count(), "recall30_g1": g1,
                         "scored_total": scored, "elapsed_ns": elapsed,
                     }))
@@ -4169,7 +4210,7 @@ async fn cli_collection_workload() {
                         continue;
                     }
                     for &budget in &budgets {
-                        std::hint::black_box(search(q.clone(), budget).await);
+                        std::hint::black_box(search(q.clone(), budget, filter.clone()).await);
                     }
                 }
                 for (qi, q) in panel.queries.iter().enumerate() {
@@ -4177,7 +4218,7 @@ async fn cli_collection_workload() {
                         continue;
                     }
                     for &budget in &budgets {
-                        let (ids, _, elapsed) = search(q.clone(), budget).await;
+                        let (ids, _, elapsed) = search(q.clone(), budget, filter.clone()).await;
                         let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
                         assert_eq!(g1, recalls[&(qi, budget)], "timed answer differs from the work replay");
                         writeln!(timed_rows, "{}", serde_json::json!({
@@ -4193,6 +4234,7 @@ async fn cli_collection_workload() {
             "batch": index, "live": live, "live_sha256": digest, "writes_seconds": writes_seconds,
             "maintenance_seconds": maintenance_seconds, "eval_seconds": eval_started.elapsed().as_secs_f64(),
             "maintenance": record, "cli": cli_diagnostics(&replicas).await,
+                "segments": segment_topology(&collection).await,
         }))
         .unwrap();
         println!("CLI_COLLECTION batch={index} live={live} writes_s={writes_seconds:.1} maintenance_s={maintenance_seconds:.1}");
