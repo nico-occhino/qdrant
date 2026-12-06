@@ -1372,6 +1372,54 @@
    "deviation": "PREREGISTRATION.md A10.3a (nodes not exclusive; per-job ports)",
    "authorised": "2026-12-05 ('fix the script, cancel and resubmit the queued jobs, push')",
    "status": "COMPLETE (COMPLETE.json, exit 0; 21/21 batches, gates PASS; checked 2026-12-06 10:12 UTC): the persist fix 42999be7a works on the cluster. Admitted in a10/a10_3_inputs.json."
+  },
+  {
+   "job": "26334069.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 base (process base, smoke plan, validation panel): CLI",
+   "walltime": "12:00:00",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "deviation": "none (A14.2, frozen 2026-12-07)",
+   "authorised": "2026-12-07 (author: 'push and go on with the engineering'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26334070.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 base (process base, smoke plan, validation panel): C-CLI",
+   "walltime": "12:00:00",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "deviation": "none (A14.2, frozen 2026-12-07)",
+   "authorised": "2026-12-07 (author: 'push and go on with the engineering'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26334071.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 build CLI: primary W1 to batch 20, snapshot, knob, F",
+   "walltime": "24:00:00",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "deviation": "none (A14.2, frozen 2026-12-07)",
+   "authorised": "2026-12-07 (author: 'push and go on with the engineering'; A14 frozen)",
+   "status": "submitted"
+  },
+  {
+   "job": "26334072.pbs-m1.metacentrum.cz",
+   "kind": "A14.2 build C-CLI: primary W1 to batch 20, snapshot, knob, F",
+   "walltime": "24:00:00",
+   "commit": "9bae90290",
+   "staging": "a10-20261202/in-9bae902903e2",
+   "script": "pbs-9bae902903e2/a10_2.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "deviation": "none (A14.2, frozen 2026-12-07)",
+   "authorised": "2026-12-07 (author: 'push and go on with the engineering'; A14 frozen)",
+   "status": "submitted"
   }
  ],
  "gate_dry_run": {
