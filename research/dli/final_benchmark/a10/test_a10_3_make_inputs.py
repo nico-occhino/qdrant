@@ -75,7 +75,17 @@ def test_rejections():
         expect_error(lambda: M.make(a10, [over], root, partial=True), "end at 1250")
 
 
+def test_cli_design():
+    with tempfile.TemporaryDirectory() as root:
+        a10 = f"{root}/a10"
+        jobs = [job(a10, arm, s, 700 + 10 * i + s) for i, arm in enumerate(("CLI", "C-CLI")) for s in (1, 2, 4)]
+        out = M.make(a10, jobs, root, design=M.DESIGN_CLI)
+        assert len(out["runs"]) == 6 and {r["arm"] for r in out["runs"]} == {"CLI", "C-CLI"}
+        expect_error(lambda: M.make(a10, jobs, root), "no admitted job")  # the A10.3 design wants DLI-best and HNSW
+
+
 if __name__ == "__main__":
     test_full_design()
     test_rejections()
-    print("ok 2")
+    test_cli_design()
+    print("ok 3")

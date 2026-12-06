@@ -1,0 +1,95 @@
+#!/bin/bash
+#PBS -N a14-3-analyze
+#PBS -l select=1:ncpus=4:mem=96gb:scratch_ssd=20gb:cpu_vendor=amd
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#
+# A14.3 analysis, Family D-CLI (PREREGISTRATION.md A14.3, frozen 2026-12-06; A10.3 design): only small JSON kept.
+# The CLI runs come from a10/a14_3_inputs.json (built with a10_3_make_inputs.py --design cli); HNSW from the A10.3
+# frozen list a10/a10_3_inputs.json, read but not re-admitted here (admitted by A10.3's analysis job 26326666).
+#  1. Admission: every CLI run of the frozen input list (a10/a14_3_inputs.json, written by a10_3_make_inputs.py) is
+#     re-checked before analysis; any failure stops the job:
+#     - SHA256SUMS of its job directory: all files for runs that wrote COMPLETE.json; all except node-*.log for runs
+#       with the persist cleanup fault (script before 42999be7a: the servers kept writing their logs after hashing);
+#     - a10_3_run_gates.py on its kept rows and the published W1 plan (query range for split parts).
+#  2. a14_3_analyze.py (Family D-CLI, 16 comparisons; §5 bootstrap, 10,000 resamples, seed 20261204).
+# A partial input list (a10_3_make_inputs.py --partial) runs as a pipeline check only and says so in its output path.
+#   qsub -v IN=<staged dir> a14_3_analyze.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?}" "${IN:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A10="$ROOT/a10-20261202"
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+W="$SCRATCHDIR/work"
+mkdir -p "$W"
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+( cd "$IN" && sha256sum -c --quiet inputs.sha256 )
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+H="$W/qdrant/research/dli/final_benchmark/a10"
+INPUTS="$H/a14_3_inputs.json"
+KIND=a14-3
+grep -q '"partial"' "$INPUTS" && KIND=a14-3-PIPELINE-CHECK
+OUT="$A10/analysis/$KIND-${EXPECTED_COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$A10/analysis"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+trap 'rc=$?; [[ $rc -ne 0 ]] && echo "{\"job\":\"$PBS_JOBID\",\"exit\":$rc}" > "$OUT/FAILED.json"; rm -rf "${W:?}"; exit $rc' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) commit=$EXPECTED_COMMIT kind=$KIND"
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+PY="$SISAP23_PYTHON_ENV/bin/python"
+"$PY" -c "import numpy; print('numpy', numpy.__version__)" | tee "$OUT/toolchain.txt"
+for t in test_a14_3_analyze test_a10_3_analyze test_a10_3_run_gates test_a10_3_make_inputs; do "$PY" -I "$H/$t.py"; done \
+    > "$OUT/python-tests.log"
+PLAN="$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json"
+sha256sum "$INPUTS" | tee "$OUT/inputs.sha256"
+sha256sum "$PLAN" | tee "$OUT/plan.sha256"
+
+echo "ADMISSION $(date -u +%FT%TZ)"
+mkdir -p "$OUT/gates"
+"$PY" -I - "$INPUTS" "$ROOT" "$H" "$PLAN" "$OUT/gates" <<'EOF'
+import json, os, subprocess, sys
+inputs, root, h, plan, out = sys.argv[1:]
+spec = json.load(open(inputs))
+bad = []
+for r in spec["runs"]:
+    run = r["path"].replace("$ROOT", root)
+    jobdir = os.path.dirname(run)
+    num = r["job"].split(".")[0]
+    tag = f"{r['arm']}-S{r['S']}-{r.get('queries', 'all').replace(':', '-')}-{num}"
+    problems = []
+    complete = os.path.exists(f"{jobdir}/COMPLETE.json")
+    if complete != (r["completion"] == "complete"):
+        problems.append(f"completion on disk differs from the input list ({r['completion']})")
+    if not complete:
+        f = json.load(open(f"{jobdir}/FAILED.json"))
+        if f.get("phase") != "persist":
+            problems.append(f"FAILED.json phase {f.get('phase')}")
+    lines = open(f"{jobdir}/SHA256SUMS").read().splitlines()
+    if not complete:
+        lines = [x for x in lines if not (x.split("  ", 1)[1].startswith("./node-") and x.endswith(".log"))]
+    c = subprocess.run(["sha256sum", "-c", "--quiet", "-"], input="\n".join(lines) + "\n", cwd=jobdir,
+                       capture_output=True, text=True)
+    if c.returncode != 0:
+        problems.append("SHA256SUMS: " + (c.stdout + c.stderr).strip()[-300:])
+    g = f"{out}/{tag}.json"
+    cmd = [sys.executable, "-I", f"{h}/a10_3_run_gates.py", "--run", run, "--plan", plan, "--arm", r["arm"],
+           "--set", "test", "--out", g] + (["--queries", r["queries"]] if "queries" in r else [])
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    if p.returncode != 0:
+        problems.append("gates: " + (p.stdout + p.stderr).strip()[-300:])
+    print(tag, f"checksums {len(lines)} files", "pass" if not problems else "FAIL", problems, flush=True)
+    if problems:
+        bad.append({"job": r["job"], "problems": problems})
+json.dump({"failed": bad, "runs": len(spec["runs"]), "partial": "partial" in spec}, open(f"{out}/admission.json", "w"),
+          indent=1)
+sys.exit(1 if bad else 0)
+EOF
+
+echo "ANALYZE $(date -u +%FT%TZ)"
+/usr/bin/time -v "$PY" -I "$H/a14_3_analyze.py" --inputs "$INPUTS" --a10-3 "$H/a10_3_inputs.json" --root "$ROOT" \
+    --out "$OUT/A14_3.json" > "$OUT/analyze.log" 2>&1
+( cd "$OUT" && sha256sum A14_3.json gates/admission.json > SHA256SUMS )
+echo "COMPLETE $(date -u +%FT%TZ)"

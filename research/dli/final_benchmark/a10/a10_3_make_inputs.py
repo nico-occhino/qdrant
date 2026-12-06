@@ -23,8 +23,10 @@ from collections import defaultdict
 from pathlib import Path
 
 DESIGN = [("DLI-best", 1), ("DLI-best", 2), ("DLI-best", 4), ("HNSW", 1), ("HNSW", 2), ("HNSW", 4)]
+# A14.3 (frozen 2026-12-06): the CLI arms at S in {1, 2, 4}, with --design cli.
+DESIGN_CLI = [("CLI", 1), ("CLI", 2), ("CLI", 4), ("C-CLI", 1), ("C-CLI", 2), ("C-CLI", 4)]
 PANEL = 1000
-LABEL = re.compile(r"^a10-3-(DLI-best|HNSW)-S(\d+)(?:-q(\d+)-(\d+))?-(\d+)\.")
+LABEL = re.compile(r"^a10-3-(DLI-best|HNSW|CLI|C-CLI)-S(\d+)(?:-q(\d+)-(\d+))?-(\d+)\.")
 ADMITTED = "A10.3 gates passed"
 
 
@@ -60,16 +62,16 @@ def entry(d, root_prefix):
     return e
 
 
-def check_cover(entries, partial):
+def check_cover(entries, partial, design=DESIGN):
     cells = defaultdict(list)
     for e in entries:
         cells[(e["arm"], e["S"])].append(e)
-    for key in DESIGN:
+    for key in design:
         if key not in cells and not partial:
             raise ValueError(f"{key}: no admitted job")
     for key, es in cells.items():
-        if key not in DESIGN:
-            raise ValueError(f"{key}: not in the A10.3 design")
+        if key not in design:
+            raise ValueError(f"{key}: not in the design")
         if len(es) == 1 and "queries" not in es[0]:
             continue
         if any("queries" not in e for e in es):
@@ -84,7 +86,7 @@ def check_cover(entries, partial):
             raise ValueError(f"{key}: query ranges {spans} end at {at}, not {PANEL}")
 
 
-def make(a10, jobs, root, partial=False):
+def make(a10, jobs, root, partial=False, design=DESIGN):
     a10 = str(Path(a10))
     if not a10.startswith(root):
         raise ValueError(f"{a10} is not under {root}")
@@ -92,7 +94,7 @@ def make(a10, jobs, root, partial=False):
     entries = [entry(job_dir(a10, j), prefix) for j in jobs]
     if len({e["job"] for e in entries}) != len(entries):
         raise ValueError("a job is listed twice")
-    check_cover(entries, partial)
+    check_cover(entries, partial, design)
     entries.sort(key=lambda e: (e["arm"], e["S"], int(e.get("queries", "0:0").split(":")[0])))
     out = {"a10_3": "PREREGISTRATION.md A10.3, A10.3a, A10.3b, A10.4",
            "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json",
@@ -111,8 +113,12 @@ def main():
     p.add_argument("--jobs", required=True, help="comma-separated PBS job numbers")
     p.add_argument("--out", required=True)
     p.add_argument("--partial", action="store_true")
+    p.add_argument("--design", choices=("a10.3", "cli"), default="a10.3", help="cli: the A14.3 CLI arms")
     a = p.parse_args()
-    out = make(a.a10, [j.strip() for j in a.jobs.split(",") if j.strip()], a.root.rstrip("/"), a.partial)
+    out = make(a.a10, [j.strip() for j in a.jobs.split(",") if j.strip()], a.root.rstrip("/"), a.partial,
+               DESIGN_CLI if a.design == "cli" else DESIGN)
+    if a.design == "cli":
+        out["a10_3"] = "PREREGISTRATION.md A14.3 (frozen 2026-12-06); HNSW comes from a10_3_inputs.json"
     Path(a.out).write_text(json.dumps(out, indent=1) + "\n")
     print(len(out["runs"]), "runs;", "partial" if a.partial else "complete design")
 
