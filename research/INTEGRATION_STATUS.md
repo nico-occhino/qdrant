@@ -12,8 +12,8 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
   cluster layers. They are enabled by build features (`lmi-training`, `dli-research`, `cli-research`) and by
   experimental collection settings passed as JSON text. A default build is unchanged and upstream-compatible.
 - **PostgreSQL: research integration as native access methods** (`lmi`, `dli` with a temporal format, CLI) in
-  PostgreSQL 18.6 with pgvector 0.8.7, with WAL logging, MVCC visibility, transactional publication and a planner cost
-  estimator. Built from source for each runtime (since 6 Dec, inside a pinned container for the cluster).
+  PostgreSQL 18.6 with pgvector 0.8.7, with WAL logging, MVCC visibility, transactional publication; a temporal planner
+  cost estimator exists only on an unmerged engineering branch (§3). Built from source for each runtime (since 6 Dec, inside a pinned container for the cluster).
 
 ## 2. Qdrant (Task 4.2)
 
@@ -55,14 +55,24 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
 | Native access method, WAL-logged | yes | yes | yes |
 | MVCC visibility, VACUUM, update/delete | yes | yes (tested) | yes (deferred cleanup) |
 | Transactional publication | rebuild (REINDEX) | transactional selector; committed and interrupted publications recovered (tests) | transactional selector |
-| Planner | default planner rejects it at full probes | cost estimator: chosen unforced at bounded budgets | as `dli` |
-| Background maintenance | — | worker after commit (locked variant chosen) | out-of-process trainer |
-| Trained publication survives restart | — | yes (6,000-vector gate, generation 1 → 2, 6 Dec) | — |
+| Planner | default planner rejects it at full probes | research branch / Task 4.3 build: no temporal cost estimator; the index plan is forced and audited. A cost estimator chosen unforced at bounded budgets exists only on `engineering/dli-planner-20261124` (not merged) | its own generic cost estimate (`cli_scan.c`), not as `dli` |
+| Background maintenance | — | research branch: external maintainer process, one per index. The in-server worker (locked variant, chosen after the five-pair study) exists only on the planner branch | out-of-process trainer |
+| Trained publication survives restart | — | yes, for a disposable 6,000-vector local fixture (generation 2 after an immediate stop, 6 Dec); not tested at scale | — |
 | Router identity with Qdrant | 0 ULP on 128 probes | routers importable (Q4 parity: identical results) | — |
 
 Untested there (stated in `native/dli/README.md`): posting/directory corruption and mixed-generation fault injection,
-long-running writer contention, search during maintenance. Open: the drained-buffer page leak fix is not re-measured;
-filtered queries can underfill (costing stays conservative).
+long-running writer contention, search during maintenance.
+- **Page leak:** the drained-buffer leak fix (`b658474`, `c97983c`, `9400b52`) is only on the engineering branches,
+  not in the research build. The only 10M count is 2,039,405 unreachable pages, before the fix; a local census on the
+  Task 4.3 build confirms the leak is present there (11,082 unreachable pages on a 60,000-row stream). A re-measurement
+  is proposed and awaits the author.
+- **Task 4.3:** F-PG is frozen and its primary's first wave is queued; M-PG has 4 of 6 1M builds passed, its 18 capped
+  evaluations await authorisation; D-PG's 25 main parts are running. No Task 4.3 result exists before two-analyzer
+  agreement.
+- Filtered queries can underfill (costing stays conservative).
+
+*Column corrected 2026-12-07 from the PostgreSQL session's audit (PostgreSQL repository `5c343af`): two rows had
+described the planner branch, which is not merged and not in the Task 4.3 build.*
 
 ## 4. Not supported (limits of both integrations)
 - **Qdrant scope:** one dense Float16 cosine vector per collection; no quantization, named multi-vectors or sparse

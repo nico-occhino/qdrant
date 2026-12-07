@@ -22,7 +22,7 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | They survive an abrupt process kill (after acknowledged writes, during DLI publication, during a CLI step) | `INTEGRATION_STATUS.md` §6; `FB/a15/` | PR A15 | E (DLI-best 8/8, CLI 32/32, C-CLI 32/32) |
 | They survive snapshot, restore and shard transfer between nodes, with their trained state (snapshot method) and every acknowledged write | `FB/results/RESULTS_A16_SNAPSHOTS_TRANSFER.md`; `INTEGRATION_STATUS.md` §7 | PR A16 | E (8/8, after two defects found and fixed) |
 | A multi-node Qdrant cluster answers exactly as the in-process reference | `FB/results/RESULTS_A10_DISTRIBUTED.md` (DLI-best gate 24,192/24,192 rows); A14.3 gates for CLI and C-CLI (24,192/24,192) | PR A10.3, A14 | E |
-| The PostgreSQL integration: native access methods (`lmi`, `dli`, CLI), WAL-logged, MVCC-visible, with transactional publication and a planner cost estimator | `INTEGRATION_STATUS.md` §3 and the PostgreSQL repository's `native/*/README.md`, `docs/research/` | that repository's tests | E |
+| The PostgreSQL integration: native access methods (`lmi`, `dli`, CLI), WAL-logged, MVCC-visible, with transactional publication (the temporal planner cost estimator is on an unmerged branch only, §3 there) | `INTEGRATION_STATUS.md` §3 and the PostgreSQL repository's `native/*/README.md`, `docs/research/` | that repository's tests | E |
 | Cross-engine agreement: with shared routers and topology, Qdrant and PostgreSQL agree to ≤ 0.1 pp (Q4) | `FB/results/COMPARISON_WITH_PRIOR_THESES.md` §3; PostgreSQL repository | Q4 | D |
 | **Not claimable:** production readiness, sustained concurrent service, replication factor > 1, resharding, power loss | `INTEGRATION_STATUS.md` §4–§5 | — | — |
 
