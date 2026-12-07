@@ -34,7 +34,7 @@ Repository `research/final-benchmark-20261126` at `09068ec7b` or later; `$ROOT` 
 - **Inputs:** `a10/a14_4_inputs.json` (sha256 `547df981…dedb`; 34 parts, W1 split into query ranges 0:500 and
   500:1000, merged per batch); DLI-best from `a10/a10_inputs.json` (`3f4d50c4…7300`, A10.1's frozen list); plans
   `$A10/plans/{W1,W2}/plan.json`. CLI rows: policy `cli_budget`, `scored_total`, `recall30_g1`, `k_eff`.
-- **Qdrant output:** `$A10/analysis/a14-4-97218572c57d-26364106*/A14_4.json` (job 26364106, running).
+- **Qdrant output:** `$A10/analysis/a14-4-97218572c57d-26364106*/A14_4.json` (job 26364106, COMPLETE 2026-12-07 10:32 UTC; sha256 `8d06460a…1d90`).
 - **Compare:** R, ci95, ci_bonferroni, decision, attained batches and per-batch X/Y for all 22 rows.
 
 ## A14.3 distributed for the CLI arms, Family D-CLI (runs in progress)
