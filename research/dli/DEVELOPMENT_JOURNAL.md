@@ -1,5 +1,8 @@
 # Temporal DLI development journal
 
+**Status: the continuation-by-continuation log of the DLI's development (12–28 November 2026), kept as written.**
+The project-wide account, including everything after 28 November, is `research/DEVELOPMENT_JOURNAL.md`.
+
 ## 2026-11-12 — Isolation and initial status
 
 Research objective: evaluate temporal hierarchies over Qdrant-owned segments against an encapsulated hierarchy, preserving visibility, durability and model/posting generation consistency. Temporal DLI is distinct from continual classifier adaptation (CLI). Cross-segment placement is the preferred direction subject to feasibility evidence; no production implementation is yet authorized by the gates.

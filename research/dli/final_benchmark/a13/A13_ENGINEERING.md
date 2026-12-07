@@ -4,7 +4,7 @@ Started 2026-12-04 at the author's request, before the 100M data are available.
 
 | Piece | Where | State |
 |---|---|---|
-| A13.1 data | `pbs/a13_download.pbs` | **blocked:** the official 100M URL returns 404 and the organiser's server does not answer (job 26277053); the author asks the supervisors for the group's MetaCentrum copy |
+| A13.1 data | the CODA group's copy (`/auto/projects-du-praha/coda/datasets/sisap24`) | **available since 2026-12-07:** md5 verified on MetaCentrum (job 26376629), 100M branch recorded (A13.9). The download job 26277053 had failed (official URL 404) |
 | HDF5 → flat Float16 corpus / float32 queries | `a13_plan.py convert` (rows or column-major datasets, dataset found by shape) | done, tested |
 | W1-100M plan and gold (A13.2) | `a13_plan.py plan`: 10% + 20 batches insert-only, gold at batches {0, 5, 10, 15, 20} in one streaming pass | done, tested |
 | Official-gold overlap at batch 20 (descriptive) | `a13_plan.py check-official` | done |

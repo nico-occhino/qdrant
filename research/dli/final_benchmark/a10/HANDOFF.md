@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-07 (updated ~10:00 UTC)
+# Session handoff, 2026-12-07 (updated ~21:00 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -8,7 +8,7 @@ the author restores it with `ssh -M -S ~/.ssh/metacentrum-control -fN <user>@per
 The Kerberos ticket on the frontend lasts ~10 h and cannot be renewed past that; when it expires (`klist`), the author
 logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 
-## Current state (2026-12-07, ~10:00 UTC): read this first
+## Current state (2026-12-07, ~21:00 UTC): read this first
 - **Released:** primary, A8, A9, A10.1, A10.2, A10.3, A11, A12 (each with two-analyzer agreement). Task 4.3 is answered
   on Qdrant. **Integration:** `research/INTEGRATION_STATUS.md` (both engines; A15 crash injection passed every trial:
   DLI-best 8/8, CLI 32/32, C-CLI 32/32).
@@ -16,16 +16,18 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   descriptor in shard snapshots and restores; snapshots of DLI/CLI collections hold back segment updates so no stray
   temporary segment); two-node cluster runs 8/8 pass (`a16/summary.json`, `INTEGRATION_STATUS.md` §7). Local build
   only (debug server); documented in `RESULTS_A16_SNAPSHOTS_TRANSFER.md`, pushed 7 Dec.
-- **A13 (scale):** A13.8 frozen 2026-12-06: 100M if readable with md5 verified by 2026-12-13 23:59 CET, else the 10M
-  LAION corpus already on MetaCentrum. 100M data: group project storage `fi-lmi-data`, no group access yet (the author
-  asked Procházka). On 14 Dec: record the branch, then the plan-and-gold job.
+- **A13 (scale), 7 Dec:** 100M data in the CODA group folder (`/auto/projects-du-praha/coda/datasets/sisap24`), md5
+  verified (job 26376629), branch recorded (A13.9). A13.10 frozen: CLI and C-CLI added, IVF/5 jobs up to 60 h, no
+  S-LMI. Jobs: prepare 26377668 (plan over the first 100M of 102.1M rows), CLI/C-CLI parity gates 26377826/28 (staging
+  `a13-20261204/in-0d0b3a47529b`). Next: when prepare passes, six `pilot` jobs (one per arm; validation panel only),
+  then the grid note, then the windows. See `a13/A13_ENGINEERING.md`.
 - **A14 (CLI and C-CLI in A12 and Task 4.3), frozen 2026-12-06:**
 
   | Part | State | Jobs |
   |---|---|---|
   | A14.1 A12 for CLI | complete, held for the independent check | 26333985 (`A14_1.json` 1b5e613c…) |
   | A14.2 memory | complete: base, builds (CLI knob 20,000, C-CLI 7,000), 6 evaluations on EPYC 9474F at B + {1, 0.5, 0.25}·F, each 3,000/3,000 consistent; values held | 26334069–72, 26347795–800 |
-  | A14.3 distributed | gates PASSED (24,192/24,192 rows, CLI and C-CLI; reruns of 26334163/64, which lacked a scratch directory); 40 main runs submitted 7 Dec (per arm: S = 1 8×125, S = 2 8×125, S = 4 4×250 queries; turin = EPYC 7543); 26364108 died on node turin52 before its script ran (Exit −2, no data) and was rerun as 26366195 | 26347786/89; 26364108–47, 26366195 |
+  | A14.3 distributed | gates PASSED (24,192/24,192 rows, CLI and C-CLI; reruns of 26334163/64, which lacked a scratch directory); 40 main runs submitted 7 Dec (per arm: S = 1 8×125, S = 2 8×125, S = 4 4×250 queries; turin = EPYC 7543); 26364108 died on node turin52 before its script ran (Exit −2, no data) and was rerun as 26366195; the 17 still queued were lowered to 48 GB per node (author, A10.3b deviation in the manifest) | 26347786/89; 26364108–47, 26366195 |
   | A14.4 filtering | 34/34 runs complete with gates; analysis COMPLETE (`A14_4.json` 8d06460a…1d90), held for the independent check | 26336633–68; analysis 26364106 |
 
   Next: A14.4 analysis output → Codex cross-check (Family F-CLI, 22) → results document; A14.3: re-project the main
@@ -131,16 +133,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
    imagenet rows of `RESULTS_A9_CROSS_DATASET.md` are updated; outcome in the final-benchmark manifest.
 4. **A12:** cross-check AGREED (A12.4, 26296594). `RESULTS_A12_SECONDARIES.md` RELEASED 2026-12-05 (secondaries,
    amortized cost, translation table; author reviewed); journal Part XXIII updated.
-5. **A13:** amendment A13.8 (FROZEN by the author 2026-12-06): 100M if readable with md5 verified by
-   2026-12-13 23:59 CET, else the 10M LAION corpus already on MetaCentrum. blocked on the 100M data. **Checked 2026-12-06:** the group's wiki lists the SISAP24 LAION files (300K, 10M,
-   100M; 2024 public queries; gold per size) under Procházka's storage. `.../prochazka/datasets` has no `sisap24`
-   folder; the data are most likely in the project storage `/storage/brno12-cerit/projects/fi-lmi-data` (linked as
-   `.../prochazka/fi-lmi-data`, group `fi-lmi-data`, mode `drwxrws---`). Our account is only in group `meta`, so every
-   path inside is "Permission denied" (existence not confirmable). Needed: the author asks Procházka to add the account
-   to the `fi-lmi-data` project group (or to copy the three files to a readable path). Previously: blocked on the 100M data (the author asks Procházka / Slanináková for the group's
-   `laion2B-en-clip768v2-n=100M.h5` path, the 2024 public queries and the 100M gold). Then verify md5
-   `9d8ee3347b1edf136b3ef38162ac05c3`; `qsub -v MODE=prepare,...` (32 CPUs, 384 GB, 24 h); selection pilot; `window` jobs
-   per arm (≤ 24 h each). Stop rule: not complete by ~2027-01-10 → reported as not completed.
+5. **A13:** UNBLOCKED 2026-12-07. The data are in the CODA group folder (not `fi-lmi-data`); md5 verified (26376629);
+   100M branch recorded (A13.9); A13.10 frozen (CLI/C-CLI added, IVF/5 jobs up to 60 h, no S-LMI). Prepare 26377668
+   (32 CPUs, 128 GB) and CLI/C-CLI parity gates 26377826/28 submitted; then six `pilot` jobs, the grid note, `window`
+   jobs per arm (≤ 24 h; IVF/5 ≤ 60 h). Stop rule: not complete by ~2027-01-10 → reported as not completed.
 6. **Docs:** `BUILD_ENVIRONMENT.md` updated 2026-12-05 (vectors_scored, eval_map / parity, resume, A10.3 server jobs).
 7. **Writing:** the author writes; agents review on request. Results chapters can be drafted from the released
    documents (primary, A8, A9, A10.1, A10.2).

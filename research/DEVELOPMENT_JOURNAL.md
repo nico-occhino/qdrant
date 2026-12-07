@@ -97,6 +97,12 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
   inserted point, and than Qdrant's HNSW only below 0.03–0.10 (never on W3–W5).
 - **Still running (6 Dec):** A14 (CLI and C-CLI added to A12 and to all three Task 4.3 questions); A13 (scale, 100M or
   the frozen 10M fallback, decided on 13 Dec); PostgreSQL's own Task 4.3 (F-PG, M-PG, D-PG).
+- **Status, 7 Dec** (added; the bullets above are kept as written):
+  - **Integration:** abrupt kills (A15) and snapshots, restore and shard transfer between nodes (A16) now pass for
+    DLI and CLI; A16 found and fixed two defects (`INTEGRATION_STATUS.md`).
+  - **A13 runs at 100M:** the CODA group's copy was opened to this account and its md5 verified, so the 100M branch
+    is recorded (A13.9); CLI and C-CLI join A13 and IVF/5 may use 60 h jobs (A13.10, frozen); S-LMI is not run.
+  - **A14:** A14.1, A14.2 and A14.4 computed and held for the independent check; A14.3 main runs on the cluster.
 
 **Timeline.**
 
@@ -124,6 +130,8 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 3–5 Dec | A11 | Every arm timed through `Collection::search` (22 jobs), two-analyzer agreement | HNSW 12–46× faster than every learned arm |
 | 4–5 Dec | A12, A13, C1 | Secondaries and amortized cost; 100M study frozen (data missing); exact 0.90 rule | A12 released; C1: one boundary cell, no decision changed |
 | 6 Dec | A13.8, A14 | 10M fallback frozen; CLI and C-CLI added to A12, memory, distributed and filtering (new filtered CLI route, server step endpoint) | A14.1 computed; A14.2–A14.4 jobs running |
+| 6–7 Dec | A15, A16 | Crash injection; snapshots, restore and shard transfer (two defects fixed) | Every trial and run passes |
+| 7 Dec | A13 | 100M data available and verified; branch recorded; CLI arms and 60 h IVF jobs added (A13.10); prepare and parity jobs submitted | 100M study under way |
 
 ---
 
@@ -1392,6 +1400,21 @@ PostgreSQL repository is the record.*
 - **A14.2:** all six capped evaluations ran under their exact limits on the A10.2 CPU model, each consistent on
   3,000/3,000 query-passes; values held for the independent check.
 - **A14.4:** all 34 filtered runs passed their gates; the Family F-CLI analysis is running.
+
+### A13 at 100M: data, branch and the CLI arms (7 December)
+- **Data:** the supervisor opened the CODA group's dataset folder to this account. The SISAP 2024 100M file is there
+  with its queries and official gold; a job verified the frozen md5 (and the group's sha256) in 15 minutes. The
+  file holds 102,144,212 rows; A13 uses the first 100M, and the plan job now says so explicitly (without it, the
+  10% + 20-batch split fails).
+- **A13.9:** the 100M branch is recorded a week before the frozen date (the condition cannot change; no A13 row exists).
+- **A13.10 (frozen):** CLI and C-CLI join A13 (Family CLI-100M); IVF/5 may run in jobs of up to 60 h so a rebuild is
+  never split; S-LMI is not run.
+- **Engineering:** the CLI harness gained resume across jobs and a parallel work pass with the parity gate; split and
+  uninterrupted runs are identical on every row, and 8 threads evaluate 5–9× faster. A `pilot` mode evaluates the
+  validation panel only, so the grids are fixed before any test row (A13.4).
+- **Jobs:** prepare 26377668; CLI and C-CLI parity gates 26377826/28. Six pilots follow the prepare job.
+- **Risk recorded before data:** the CLI harness inserts one point per update (reproducible offsets), about 45 h of
+  writes per CLI arm at 100M; MLP-routed CLI must cope with about 200,000 buckets at b_max = 500.
 
 ### A16 snapshots and shard transfer (7 December)
 - **Protocol first for the cluster runs** (A16). In-process tests written first found two real defects:

@@ -1,7 +1,10 @@
 # The final benchmark against the prior FI MU theses (Sommerová 2026, Plhák 2026)
 
-**Status: draft (2026-11-29).** It compares the partial primary results ([RESULTS_PRIMARY.md](RESULTS_PRIMARY.md),
-`e657df435`) with:
+**Status: draft (2026-11-29), numbers re-checked against the complete primary on 2026-12-07.** It compares the primary
+results ([RESULTS_PRIMARY.md](RESULTS_PRIMARY.md), complete since 2026-12-01; first written on the partial results at
+`e657df435`) with the two theses below. Three ranges written on the partial results were stale and are corrected in
+place (S-LMI ratio, Shift ratio, W3 mq verdict); every other number matches the final tables. Not yet folded in: A9
+(other datasets), A10–A12 (Task 4.3, latency, amortized cost) and A13 (100M, running). The two theses:
 - **E. Sommerová**, *Temporally Dynamic Learned Index for Similarity Search over Complex Data*, MSc thesis, FI MU,
   2026: the DLI framework that our E1 reproduces. Cited as [ES §/Table].
 - **Š. Plhák**, *A High-Performance Dynamic Learned Index for Complex Data in Rust*, MSc thesis, FI MU, 2026: the
@@ -27,7 +30,8 @@
    - **Sommerová:** her periodically rebuilt LMI has the highest recall at the same 50K budget in every scenario.
      For example, Insert-only is 96.65 against DLI OPT's 92.18, and Shift-M 90.28 against 68.78 [ES Table 4.8].
      Under deletes it is 96.72–98.84 against 92.27–96.35 [ES Table 4.9].
-   - **Ours:** DLI-best needs **4–15×** S-LMI's work to reach 0.90 (W1, W2, W3, W5).
+   - **Ours:** DLI-best needs **4–17×** S-LMI's work to reach 0.90 (W1–W5; 3.98× on W3 ood seed 1 to 17.2× on W3
+     ids seed 2; `RESULTS_PRIMARY.md` §2).
    - **The difference.** Our S-LMI is rebuilt every batch, a stronger baseline than every 4 batches.
 2. **IVF beats DLI on search quality.**
    - **Plhák:** "IVFFlat attains the highest recall overall" and "IVFFlat maintains a better recall" [SP §5.2.1];
@@ -52,12 +56,13 @@
 5. **DLI is more fragile under shift and OOD queries.**
    - **Sommerová:** Shift-OOD recall is 53.63 for DLI OPT, against 83.94 for LMI [ES Table 4.8], and she names OOD
      sensitivity as open [ES §5.0.1].
-   - **Ours:** under Shift, DLI-best's advantage over E1 is smallest on the drifting-cluster panel (R = 0.933, not
-     supported), and the work ratio to S-LMI and IVF is largest on Shift.
+   - **Ours:** under Shift, DLI-best's advantage over E1 is smallest on the drifting-cluster panel, where the two
+     seeds split (R = 0.933, not supported, on seed 1; 0.835, supported, on seed 2), and the work ratio to S-LMI and
+     IVF is largest on Shift.
 
 ## 3. What is new here
 1. **DLI-best improves on Sommerová's E1, and the improvement replicates.** It needs **0.65–0.83×** E1's work on the
-   uniform and delete workloads, on both seeds where both exist, and 0.84–0.93× under Shift.
+   uniform and delete workloads, on both seeds where both exist, and 0.65–0.93× under Shift (panels and seeds).
    - **What it is.** The two prior theses tune within Sommerová's design space; DLI-best is a new combination of
      threshold rebuild, consolidation and proportional allocation.
    - **How it was tested.** Preregistered and replicated.
@@ -83,7 +88,8 @@
   [ES Table 4.9]; our estimate puts HNSW's index structure at 20–25× the DLI's. The prior theses' memory figures are
   process-level; ours estimate the index structure only, so only the direction is comparable, not the GB values.
 - **So the honest summary is a trade-off.**
-  - **Static rebuilding** buys 4–15× cheaper searches with about 55–200× more index maintenance.
+  - **Static rebuilding** buys 4–17× cheaper searches with about 55–200× more index maintenance (55–470× counting
+    W4's rebuilds, A12).
   - **DLI** buys cheap maintenance and the smallest index with more search work.
   - **This matches the prior theses' "balance" framing,** now with both sides measured on the same workloads.
 

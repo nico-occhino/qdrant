@@ -67,8 +67,10 @@ every query at every budget through `Collection::search` with `dli_budget` (rows
   run on all 864 rows, work and G1 recall alike. The collection layer changes nothing in what CLI computes.
 - **Cost of single-point writes:** about 0.35 ms per point locally (about 6 min per 1M points).
 
-## What remains (C6)
+## What remains (C6): done since
 
-- The PBS job for the collection-level runs (the harness exists: `cli_collection_workload`).
-- A preregistered amendment before any data: what the collection-level CLI runs measure (latency on the production
-  path; work compared with Stage B's), on which workloads and seeds, and the gates.
+- **Done.** The amendment (`PREREGISTRATION.md` A11, frozen 2026-12-03) and its jobs: the collection-level CLI
+  timed on the production path (`RESULTS_A11_LATENCY.md`).
+- **Added after Stage C.** The CLI in A12 and every Task 4.3 question (A14: filtered CLI route, research step
+  endpoint, multi-node runs), crash injection (A15), snapshots and shard transfer (A16), and the 100M arms (A13.10:
+  resume across jobs and parallel evaluation in `cli_collection_workload`).

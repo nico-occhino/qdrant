@@ -1,5 +1,9 @@
 # Test matrix — initial research
 
+**Status: historical record of the DLI continuations (12–28 November 2026), kept as written.** "Current" below means
+current at that date. The current evidence for each integration claim is in `research/INTEGRATION_STATUS.md`
+(including A15 crash injection and A16 snapshots and shard transfer).
+
 ## Current integrated evidence (continuation 22)
 
 | Gate | Status | Evidence and limitation |
