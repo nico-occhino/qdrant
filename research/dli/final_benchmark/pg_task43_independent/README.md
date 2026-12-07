@@ -1,0 +1,40 @@
+# Independent analyzer for the PostgreSQL Task 4.3 studies (F-PG, M-PG, D-PG)
+
+**Qdrant side, written 2026-12-07** at the author's request ("yes start the analyzer"), as the second analyzer of the
+PostgreSQL repository's `docs/research/task43/TASK43_CROSS_CHECK_REQUEST.md` (the A9.6d / A10.4 rule: 1e-9 relative on
+every value, identical decisions).
+
+## Independence
+- Written from that request and `docs/research/task43/PREREGISTRATION_TASK43_DRAFT.md` (with its dated notes of 6-7
+  December: the F-PG latency estimator, F-PG-CLI, the D-PG HNSW-build note) only, read at PostgreSQL commit
+  `c388532`. The PostgreSQL analysis code (`native/dli/experiments/analyze_task43.py`) was **not** opened.
+- The bootstrap follows the shared convention both engines already agree on (Qdrant `analyze_final.ratio`); a test
+  checks that this implementation reproduces it exactly on the same data. Latency follows the PostgreSQL protocol's
+  approved order statistic s[floor(n/2)] (not `np.median`).
+- **No PostgreSQL output exists at the time of this commit.** These hashes are committed before any is opened:
+
+| File | sha256 |
+|---|---|
+| `t43_independent.py` | `f63be71d113d45d110bcbff9b28313129b16115b98af353fd7b8fddb0cb80075` |
+| `test_t43_independent.py` | `1b1256427070a4e8e1fda46f3b1b9e8355c7e34882d17b87573f09df2477a802` |
+
+## What it computes
+- **F-PG:** F-PG-A (11, F-A rule), F-PG-B (22, work and latency), F-PG-IVF (22), F-PG-CLI (22), §5.2 + A2 + C1; the
+  W1 correlated rows as descriptive; the index-only ratio beside every total-work ratio. Gates re-derived from the rows:
+  hits recomputed from `ids` against the oracle tie sets and k_eff, `index_scored + rerank_scored == scored_total`,
+  no duplicate (batch, query, budget) across windows and parts, G1 recall 1.0 at the exhaustive knob of every exhaustive
+  arm on the independent sets.
+- **D-PG:** the 18 comparisons (S = 8 "not run"); `scored_total == sum(shard_scored)`; the DLI-best exhaustive gate.
+- **M-PG:** each build's knob (C1), F and the three budgets; the evaluation tables are added when those runs exist.
+
+## Tests and format check
+- 7 tests on synthetic data with planted answers pass (C1 boundary, interpolation, upper bound, A2 bound rule, the
+  latency order statistic, planted ratios and decisions, window and part merging with its gates, and exact agreement
+  with the shared bootstrap).
+- Format check on MetaCentrum (2026-12-07, nothing copied off): the six F-PG 1M timing runs (validation panel, 64
+  queries, 21 batches) and the D-PG 100K gate (validation). Every gate passes: 0 hit, sum and duplicate mismatches, and
+  every exhaustive arm's known answer holds in every batch. No ratio value was printed or recorded: these are
+  validation rows and a format check only.
+
+## Attempts
+Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
