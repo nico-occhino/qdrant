@@ -69,6 +69,23 @@
    "rerun_cause": "ordered rank_depth map (HashMap iteration order), see the failed job's status",
    "authorised": "2026-12-04 ('resubmit parity')",
    "status": "PASSED (24 min run): COMPLETE.json, parity-batches.txt = 2 (EVAL_PARITY batches 5 and 10, 19,000 rows each)"
+  },
+  {
+   "job": "26377668.pbs-m1.metacentrum.cz",
+   "kind": "A13 prepare (A13.2): HDF5 -> flat Float16 corpus, W1-100M plan over the first 100,000,000 of 102,144,212 rows, test/val panels (seed 20261213), streamed G1 gold at batches 0,5,10,15,20, descriptive overlap with the official 100M gold",
+   "commit": "c3d2e2a0d",
+   "staging": "a13-20261204/in-c3d2e2a0d8d9 (vendor.tar and cargo-config.toml hard-linked from in-328d9ef72f20; Cargo.lock unchanged)",
+   "script": "pbs-c3d2e2a0d8d9/a13.pbs (sha256 18eda58e...0b78)",
+   "inputs": {
+    "H5": "CODA group sisap24/laion2B-en-clip768v2-n=100M.h5 (md5 verified, job 26376629)",
+    "QH5": "sisap24/public-queries-2024-laion2B-en-clip768v2-n=10k.h5",
+    "GH5": "sisap24/gold-standard-dbsize=100M--public-queries-2024-laion2B-en-clip768v2-n=10k.h5"
+   },
+   "select": "1:ncpus=32:mem=128gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "deviation": "Memory 128 GB instead of the script comment's 384 GB: the step streams the corpus in chunks; within A13 E-3 (up to 384 GB, sized to need). Above the standing 96 GB under the A13 exception.",
+   "authorised": "2026-12-07 (author: 'go on with step 1 and 2')",
+   "status": "submitted 2026-12-07 19:55 UTC"
   }
  ]
 }
