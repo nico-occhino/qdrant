@@ -1973,7 +1973,22 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07"
+   "status": "FAILED before the script ran (node fault): started 2026-12-07 10:51 UTC on turin52, Exit_status -2, Stageout_status 1, stdout only 'Could not chdir to home directory'; no output directory, no measurement. Rerun as 26366195."
+  },
+  {
+   "job": "26366195.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=0:125",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-07 (author: 'push and go on and check the jobs'; identical resubmission of a run that never started)",
+   "status": "submitted 2026-12-07 11:22 UTC (same script sha256 becb9851…496b, same staging and arguments)",
+   "rerun_of": "26364108"
   },
   {
    "job": "26364109.pbs-m1.metacentrum.cz",

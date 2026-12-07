@@ -21,8 +21,8 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   |---|---|---|
   | A14.1 A12 for CLI | complete, held for the independent check | 26333985 (`A14_1.json` 1b5e613c…) |
   | A14.2 memory | complete: base, builds (CLI knob 20,000, C-CLI 7,000), 6 evaluations on EPYC 9474F at B + {1, 0.5, 0.25}·F, each 3,000/3,000 consistent; values held | 26334069–72, 26347795–800 |
-  | A14.3 distributed | gates PASSED (24,192/24,192 rows, CLI and C-CLI; reruns of 26334163/64, which lacked a scratch directory); 40 main runs submitted 7 Dec (per arm: S = 1 8×125, S = 2 8×125, S = 4 4×250 queries; turin = EPYC 7543) | 26347786/89; 26364108–47 |
-  | A14.4 filtering | 34/34 runs complete with gates; analysis submitted | 26336633–68; analysis 26364106 |
+  | A14.3 distributed | gates PASSED (24,192/24,192 rows, CLI and C-CLI; reruns of 26334163/64, which lacked a scratch directory); 40 main runs submitted 7 Dec (per arm: S = 1 8×125, S = 2 8×125, S = 4 4×250 queries; turin = EPYC 7543); 26364108 died on node turin52 before its script ran (Exit −2, no data) and was rerun as 26366195 | 26347786/89; 26364108–47, 26366195 |
+  | A14.4 filtering | 34/34 runs complete with gates; analysis COMPLETE (`A14_4.json` 8d06460a…1d90), held for the independent check | 26336633–68; analysis 26364106 |
 
   Next: A14.4 analysis output → Codex cross-check (Family F-CLI, 22) → results document; A14.3: re-project the main
   runs after their first batches, then inputs (`a10_3_make_inputs.py --design cli`), `pbs/a14_3_analyze.pbs`, Codex
