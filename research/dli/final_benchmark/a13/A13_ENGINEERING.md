@@ -30,3 +30,18 @@ Started 2026-12-04 at the author's request, before the 100M data are available.
 - 100M Float16 vectors: ~154 GB; each window's scratch holds the collection plus, at an evaluated batch, the flushed
   copy the frontier reads, so ~800 GB of SSD scratch is requested.
 - Window lengths are set from the first window's measured ingest and evaluation times, each ≤ 24 h.
+
+## A13.10 additions (2026-12-07)
+
+- **Data:** the CODA group's SISAP 2024 copy (md5 verified, job 26376629); 102,144,212 rows, plan over the first 100M
+  (`--rows 100000000`). `prepare` job 26377668.
+- **CLI and C-CLI arms** (`cli_collection_workload`, built with `cli-research`, cache key `<key>-cli`): E-2 resume
+  (`DLI_P3_COLLECTION_ROOT`, `DLI_P3_BATCH_WINDOW`, reopen gate on the live-set digest and the CLI state) and E-1
+  parallel work pass with the parity gate (`DLI_EVAL_THREADS`, `DLI_EVAL_PARITY`). Local checks on a synthetic plan
+  (12,000 rows, 3 batches, 16 queries): for C-CLI and for CLI, a run split into two jobs equals the uninterrupted run
+  on every row (48/48 per batch, maintenance paths and bucket counts equal), and the parity gate passes on every batch.
+  The parallel work pass on 8 threads took 0.75-2.1 s against 6.9-10.6 s on one thread.
+- **`pilot` mode** (A13.4): batches 0-5, validation panel only at batches 0 and 5; no test row, no timed pass, no state.
+- **Known cost:** the CLI harness inserts one point per update (reproducible offsets); A14.3 measured about 1.6 ms per
+  point, so about 45 h of writes per CLI arm at 100M, spread over several windows.
+

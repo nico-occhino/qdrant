@@ -3938,6 +3938,9 @@ fn dli_a10_2_memory_eval() {
 /// A14.3: DLI_P3_SHARDS (default 1) local shards, each stepped once per batch (the in-process reference of the
 /// multi-node gate); `collection_config.json` is the REST body the server driver creates the collection from, and
 /// DLI_A10_3_CONFIG_ONLY=1 writes it and stops.
+/// A13.10 (100M): DLI_P3_COLLECTION_ROOT and DLI_P3_BATCH_WINDOW=lo:hi resume across jobs with the reopen gate (live
+/// set digest, CLI state attached), DLI_EVAL_THREADS runs the work pass concurrently (rows in input order), and
+/// DLI_EVAL_PARITY=1 re-evaluates each batch on one thread into `parity_sequential/` and requires equal rows.
 #[cfg(feature = "cli-research")]
 #[tokio::test(flavor = "multi_thread", worker_threads = 8)]
 #[ignore = "CLI Stage C workload; requires DLI_P3_PLAN, DLI_P3_CORPUS, DLI_P3_OUTPUT, DLI_P3_SCRATCH"]
@@ -4022,17 +4025,46 @@ async fn cli_collection_workload() {
         return;
     }
     assert!(shards == 1 || keep.is_none(), "DLI_P3_KEEP_COPY_DIR keeps shard 0 only: one shard");
-    let root = tempfile::tempdir_in(&scratch).unwrap();
-    let collection = if shards == 1 {
-        create_collection_with_config("cli", root.path(), config).await
+    // A13.10 (E-2 for the CLI arms): `DLI_P3_COLLECTION_ROOT` keeps the collection at a fixed path and loads it when
+    // present (the CLI reopens its state persisted at the last flush, WAL replay applies the rest);
+    // `DLI_P3_BATCH_WINDOW=lo:hi` runs plan batches lo <= t < hi only. Both unset: unchanged behaviour.
+    let fixed_root = std::env::var_os("DLI_P3_COLLECTION_ROOT").map(PathBuf::from);
+    let window: Option<(usize, usize)> = std::env::var("DLI_P3_BATCH_WINDOW").ok().map(|v| {
+        let (lo, hi) = v.split_once(':').expect("DLI_P3_BATCH_WINDOW=lo:hi");
+        (lo.parse().unwrap(), hi.parse().unwrap())
+    });
+    assert!(fixed_root.is_none() || shards == 1, "DLI_P3_COLLECTION_ROOT: one shard");
+    let temp_root = fixed_root.is_none().then(|| tempfile::tempdir_in(&scratch).unwrap());
+    let root_path: PathBuf = fixed_root.clone().unwrap_or_else(|| temp_root.as_ref().unwrap().path().to_path_buf());
+    let resumed = root_path.join("storage").join(crate::config::COLLECTION_CONFIG_FILE).exists();
+    let collection = if resumed {
+        Collection::load(
+            "cli".into(),
+            1,
+            &root_path.join("storage"),
+            &root_path.join("snapshots"),
+            Arc::new(SharedStorageConfig::default()),
+            ChannelService::default(),
+            dummy_on_replica_failure(),
+            dummy_request_shard_transfer(),
+            dummy_abort_shard_transfer(),
+            None,
+            None,
+            ResourceBudget::default(),
+            None,
+        )
+        .await
+    } else if shards == 1 {
+        create_collection_with_config("cli", &root_path, config).await
     } else {
-        create_sharded_collection("cli", root.path(), config, shards).await
+        create_sharded_collection("cli", &root_path, config, shards).await
     };
     let local = replica(&collection).await;
     let replicas: Vec<_> = collection.shards_holder().read().await.all_shards().cloned().collect();
-    // A14.4 (A10.1 design): every payload field of the plan is indexed (integer) before batch 0, as for every arm.
+    // A14.4 (A10.1 design): every payload field of the plan is indexed (integer) before batch 0, as for every arm
+    // (a resumed collection has them).
     let payload_fields = load_payload_fields(&plan_dir, &plan);
-    for (key, _) in &payload_fields {
+    for (key, _) in payload_fields.iter().filter(|_| !resumed) {
         collection
             .create_payload_index_with_wait(
                 key.parse().unwrap(),
@@ -4094,8 +4126,30 @@ async fn cli_collection_workload() {
         }
     };
     let mut log = std::fs::File::create(output.join("batches.jsonl")).unwrap();
-    for batch in plan["batches"].as_array().unwrap().iter().take(max_batches) {
+    let all_batches = plan["batches"].as_array().unwrap();
+    let (window_lo, window_hi) = window.unwrap_or((0, usize::MAX));
+    if resumed {
+        // The reopen gate: the reloaded collection holds exactly the plan's live set after batch window_lo - 1.
+        assert!(window_lo > 0, "a resumed collection needs a window starting after batch 0");
+        let before = &all_batches[window_lo - 1];
+        let (live, digest) = live_id_digest(&collection).await;
+        assert_eq!(live as u64, before["live_count"].as_u64().unwrap(), "resume: live count after batch {}", window_lo - 1);
+        assert_eq!(digest, before["live_sha256"].as_str().unwrap(), "resume: live set after batch {}", window_lo - 1);
+        assert!(cli_diagnostics(&replicas).await["attached"].as_bool() == Some(true), "resume: the CLI state reloaded");
+        println!("RESUME_OK after_batch={} live={live}", window_lo - 1);
+    } else {
+        assert_eq!(window_lo, 0, "a new collection starts at batch 0");
+    }
+    let parity = std::env::var("DLI_EVAL_PARITY").as_deref() == Ok("1");
+    let eval_threads = || {
+        let forced = super::dli_selection_frontier::EVAL_THREADS_OVERRIDE.load(std::sync::atomic::Ordering::Relaxed);
+        if forced > 0 { forced } else { std::env::var("DLI_EVAL_THREADS").map_or(1, |v| v.parse().expect("DLI_EVAL_THREADS")) }
+    };
+    for batch in all_batches.iter().take(max_batches) {
         let index = batch["index"].as_u64().unwrap() as usize;
+        if index < window_lo || index >= window_hi {
+            continue;
+        }
         let dir = plan_dir.join(format!("batch_{index:02}"));
         let started = Instant::now();
         // One point per update, in plan order. Within one upsert operation Qdrant inserts new points in hash-map
@@ -4154,10 +4208,19 @@ async fn cli_collection_workload() {
             continue;
         }
         let out = output.join(format!("batch_{index:02}"));
-        std::fs::create_dir_all(&out).unwrap();
-        let mut rows = std::fs::File::create(out.join("rows.jsonl")).unwrap();
-        let mut timed_rows = timed.then(|| std::fs::File::create(out.join("timed_rows.jsonl")).unwrap());
         let eval_started = Instant::now();
+        // A13.10 E-1 for the CLI: the work pass runs DLI_EVAL_THREADS searches at once (rows in input order; each
+        // request's work is its own counter). With DLI_EVAL_PARITY=1 the same collection state is evaluated again on
+        // one thread into `parity_sequential/` and every row must match once `elapsed_ns` is removed. The timed pass
+        // stays sequential and runs in the main pass only.
+        let passes: Vec<(PathBuf, usize)> =
+            if parity { vec![(out.clone(), 0), (out.join("parity_sequential"), 1)] } else { vec![(out.clone(), 0)] };
+        for (pass_out, forced) in &passes {
+        super::dli_selection_frontier::EVAL_THREADS_OVERRIDE.store(*forced, std::sync::atomic::Ordering::Relaxed);
+        let main_pass = *forced == 0;
+        std::fs::create_dir_all(pass_out).unwrap();
+        let mut rows = std::fs::File::create(pass_out.join("rows.jsonl")).unwrap();
+        let mut timed_rows = (timed && main_pass).then(|| std::fs::File::create(pass_out.join("timed_rows.jsonl")).unwrap());
         for set in &sets {
             let spec = &batch["sets"][set];
             let panel = super::dli_selection_frontier::read_set(
@@ -4178,16 +4241,39 @@ async fn cli_collection_workload() {
             let filter = panel.filter.clone();
             let ties = panel.ties.as_ref().unwrap();
             let mut recalls: HashMap<(usize, usize), usize> = HashMap::new();
-            for (qi, (q, gold)) in panel.queries.iter().zip(&panel.gold).enumerate() {
-                if !a11_query_range().contains(&qi) {
-                    continue;
-                }
-                for &budget in &budgets {
-                    segment::index::lmi_index::cli_host::FILTERED_TRACE.lock().unwrap().clear();
-                    let (ids, scored, elapsed) = search(q.clone(), budget, filter.clone()).await;
-                    // A14.4 / A10.8: this request's filtered-route plan choices (one entry per CLI segment searched).
-                    let trace: Vec<(usize, usize)> =
-                        std::mem::take(&mut *segment::index::lmi_index::cli_host::FILTERED_TRACE.lock().unwrap());
+            let threads = eval_threads().max(1);
+            // The filtered-route trace is one global list: filtered sets are evaluated one request at a time.
+            assert!(threads == 1 || filter.is_none(), "parallel CLI evaluation is for unfiltered sets only");
+            let tasks: Vec<(usize, usize)> = (0..panel.queries.len())
+                .filter(|qi| a11_query_range().contains(qi))
+                .flat_map(|qi| budgets.iter().map(move |&b| (qi, b)))
+                .collect();
+            let results: Vec<_> = {
+                use futures::StreamExt;
+                futures::stream::iter(tasks.iter().copied())
+                    .map(|(qi, budget)| {
+                        let (query, filter, search) = (panel.queries[qi].clone(), filter.clone(), &search);
+                        async move {
+                            if threads == 1 {
+                                segment::index::lmi_index::cli_host::FILTERED_TRACE.lock().unwrap().clear();
+                            }
+                            let answer = search(query, budget, filter).await;
+                            // A14.4 / A10.8: this request's filtered-route plan choices (one entry per CLI segment).
+                            let trace: Vec<(usize, usize)> = if threads == 1 {
+                                std::mem::take(&mut *segment::index::lmi_index::cli_host::FILTERED_TRACE.lock().unwrap())
+                            } else {
+                                Vec::new()
+                            };
+                            (qi, budget, answer, trace)
+                        }
+                    })
+                    .buffered(threads)
+                    .collect()
+                    .await
+            };
+            for (qi, budget, (ids, scored, elapsed), trace) in results {
+                let gold = &panel.gold[qi];
+                {
                     let route = filter.as_ref().map(|_| {
                         let steps: usize = trace.iter().map(|t| t.1).sum();
                         serde_json::json!({"exact_members": trace.iter().map(|t| t.0).sum::<usize>(),
@@ -4230,8 +4316,16 @@ async fn cli_collection_workload() {
                 }
             }
         }
+        }
+        super::dli_selection_frontier::EVAL_THREADS_OVERRIDE.store(0, std::sync::atomic::Ordering::Relaxed);
+        let parity_rows = parity.then(|| {
+            let checked = super::dli_selection_frontier::assert_rows_equal_but_timing(&out, &out.join("parity_sequential"));
+            println!("EVAL_PARITY batch={index} rows={checked}");
+            checked
+        });
         writeln!(log, "{}", serde_json::json!({
             "batch": index, "live": live, "live_sha256": digest, "writes_seconds": writes_seconds,
+            "eval_parity_rows": parity_rows,
             "maintenance_seconds": maintenance_seconds, "eval_seconds": eval_started.elapsed().as_secs_f64(),
             "maintenance": record, "cli": cli_diagnostics(&replicas).await,
                 "segments": segment_topology(&collection).await,
@@ -4241,7 +4335,7 @@ async fn cli_collection_workload() {
         if let Some(keep) = keep.as_ref().filter(|_| index == last_eval) {
             // A14.2: the snapshot the memory-budget evaluation reopens (its CLI state is persisted at the flush).
             local.force_flush_local_for_test().await;
-            copy_dir(&root.path().join("storage/0"), keep);
+            copy_dir(&root_path.join("storage/0"), keep);
             println!("CLI_COLLECTION kept copy of batch {index} at {}", keep.display());
         }
     }

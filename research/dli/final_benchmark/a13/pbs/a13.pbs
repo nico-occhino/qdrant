@@ -17,6 +17,15 @@
 #     qsub -l select=1:ncpus=32:mem=384gb:scratch_ssd=400gb:cpu_vendor=amd -l walltime=24:00:00 \
 #          -v MODE=prepare,H5=<corpus.h5>,QH5=<queries.h5>,GH5=<gold.h5 or empty>,IN=<staged dir> a13.pbs
 #
+#   pilot    A13.4 selection pilot (2026-12-07): a fresh collection of one arm ingests batches 0-5 of W1-100M and the
+#            validation panel only is evaluated at batches 0 and 5 (work pass; no test row, no timed pass, no state).
+#     qsub -l select=1:ncpus=16:mem=384gb:scratch_ssd=800gb:cpu_vendor=amd -l walltime=24:00:00 \
+#          -v MODE=pilot,ARM=<arm>,IN=<staged dir> a13.pbs
+#
+#   Arms: DLI-best, E1, HNSW, IVF5 and (A13.10, 2026-12-07) CLI, C-CLI (collection-level CLI as A8/A14: b_max 500,
+#   entropy signal, MLP or centroid routing, one step per batch; `cli_collection_workload`, built with cli-research).
+#   IVF5 windows may run up to 60 h (A13.10); every other window <= 24 h.
+#
 #   window   one ingest/evaluation window of one arm (E-2): the collection state is copied from $A13/state/<arm> to
 #            local scratch (absent for the first window), batches lo <= t < hi are run (DLI_P3_BATCH_WINDOW), the
 #            evaluated batches among them are evaluated (work pass on all threads, timed pass single-threaded), and the
@@ -88,7 +97,13 @@ else
   phase=build
   cd "$W/qdrant"
   SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
-  CACHE="$BINCACHE/$SRC_KEY"
+  if [[ "$ARM" == CLI || "$ARM" == C-CLI ]]; then
+    FEATURES='testing,lmi-training,cli-research'; CACHE="$BINCACHE/$SRC_KEY-cli"      # cli implies dli
+    TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::cli_collection_workload
+  else
+    FEATURES='testing,lmi-training,dli-research'; CACHE="$BINCACHE/$SRC_KEY"
+    TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload
+  fi
   echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
   if ! { [[ -f "$CACHE/collection.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); }; then
     tar -C "$W" -xf "$IN/vendor.tar"
@@ -96,7 +111,7 @@ else
     sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
     export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
     /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
-        --features 'testing,lmi-training,dli-research' --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+        --features "$FEATURES" --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
     B=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
     mkdir -p "$CACHE.tmp-$PBS_JOBID"; cp "$B" "$CACHE.tmp-$PBS_JOBID/collection"
     ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
@@ -119,11 +134,14 @@ else
     PLANDIR="$FB/plans/W1-20261201"; CORPUS_SRC="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
     head -c 1536000000 "$CORPUS_SRC" > "$W/vectors.f16"
     echo "6e1c72378fee6a1018b7c131d9f171e51dd6e167d81e25d62116fb5a229b1df2  $W/vectors.f16" | sha256sum -c -
-    CORPUS="$W/vectors.f16"; EVAL=5,10; EXTRA=(DLI_EVAL_PARITY=1)
+    CORPUS="$W/vectors.f16"; EVAL=5,10; SETS=test; EXTRA=(DLI_EVAL_PARITY=1)
   elif [[ "$MODE" = window ]]; then
     : "${WINDOW:?}"
-    PLANDIR="$A13/plans/W1-100M"; CORPUS="$A13/data/corpus-100m.f16"; EVAL=0,5,10,15,20
+    PLANDIR="$A13/plans/W1-100M"; CORPUS="$A13/data/corpus-100m.f16"; EVAL=0,5,10,15,20; SETS=test
     EXTRA=(DLI_P3_COLLECTION_ROOT="$W/coll" DLI_P3_BATCH_WINDOW="$WINDOW" DLI_P3_TIMED=1)
+  elif [[ "$MODE" = pilot ]]; then
+    PLANDIR="$A13/plans/W1-100M"; CORPUS="$A13/data/corpus-100m.f16"; EVAL=0,5; SETS=val
+    EXTRA=(DLI_P3_MAX_BATCHES=6)
   else
     echo "unknown MODE $MODE"; exit 2
   fi
@@ -134,7 +152,7 @@ d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
 bad=[f for f,h in m['files'].items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
 assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan" | tee "$OUT/plan-check.txt"
   ENVS=(DLI_ARM=E1 DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$CORPUS" DLI_P3_OUTPUT="$OUT/run" DLI_P3_SCRATCH="$W/run/scratch"
-        DLI_P3_SETS=test DLI_P3_EVAL="$EVAL" DLI_P3_STATIC_BATCHES= DLI_BENCH_HEAD="$EXPECTED_COMMIT"
+        DLI_P3_SETS="$SETS" DLI_P3_EVAL="$EVAL" DLI_P3_STATIC_BATCHES= DLI_BENCH_HEAD="$EXPECTED_COMMIT"
         DLI_BENCH_PUBLICATION_TIMEOUT_S=14400 QDRANT_DLI_BUILD_CPUS="$NCPUS" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000
         DLI_EVAL_THREADS="$NCPUS" "${EXTRA[@]}")
   case "$ARM" in
@@ -144,6 +162,8 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
                      DLI_FRONTIER_POLICIES=proportional_native DLI_P3_TIMED_POLICIES=proportional_native) ;;
     IVF5)     ENVS+=(DLI_P3_SYSTEM=static DLI_P3_STATIC_BUCKETS=10000 DLI_P3_STATIC_SEGMENTS=1 DLI_P3_STATIC_INDEXING_KB=20000
                      DLI_P3_STATIC_NPROBES="$(nprobes 10000)" LMI_RESEARCH_ROUTER=centroid DLI_P3_STATIC_REBUILD_EVERY=5) ;;
+    CLI|C-CLI) ENVS+=(CLI_ROUTING=$([[ $ARM == CLI ]] && echo mlp || echo centroid) CLI_SIGNAL=entropy CLI_BMAX=500
+                     DLI_FRONTIER_BUDGETS=$DLI_BUDGETS) ;;
     HNSW)     ENVS+=(DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
                      DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS) ;;
     *) echo "unknown ARM $ARM"; exit 2 ;;
@@ -157,7 +177,7 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
   fi
   phase=run
   env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
-      tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload --nocapture > "$OUT/run.log" 2>&1
+      "$TEST" --nocapture > "$OUT/run.log" 2>&1
   if [[ "$MODE" = window ]]; then
     phase=save_state
     mkdir -p "$A13/state"
@@ -167,7 +187,7 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
     rm -rf "$STATE.old-$PBS_JOBID"
     printf '{"arm":"%s","after_window":"%s","job":"%s","utc":"%s"}\n' "$ARM" "$WINDOW" "$PBS_JOBID" "$(date -u +%FT%TZ)" \
       > "$STATE/A13_STATE.json"
-  else
+  elif [[ "$MODE" = parity ]]; then
     grep -c "EVAL_PARITY" "$OUT/run.log" | tee "$OUT/parity-batches.txt"
     [[ $(cat "$OUT/parity-batches.txt") -eq 2 ]]
   fi
