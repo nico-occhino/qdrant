@@ -64,13 +64,15 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | Filtering: DLI-best keeps its edge over E1 down to 10% selectivity; HNSW leads wherever decidable | `FB/RESULTS_A10_FILTERING.md` | PR A10.1 | 2A |
 | Memory: under a cap DLI-best collapses (125–191× its in-memory latency) while HNSW degrades 12–14× | `FB/RESULTS_A10_MEMORY.md` | PR A10.2 | D, cross-checked |
 | Distribution (real cluster, 1–4 nodes): sharding multiplies DLI-best's work (2.2–2.6×) but latency follows the work per shard (4 nodes 35% faster than 1); HNSW stays 6–10× faster | `FB/RESULTS_A10_DISTRIBUTED.md` | PR A10.3 | 2A |
+| CLI arms under filters (Family F-CLI, exploratory): C-CLI needs 0.24–0.51× DLI-best's work at s ≥ 0.1; CLI's edge is smaller and gone by s = 0.03 | `FB/RESULTS_A14_4_FILTERING_CLI.md` | PR A14.4 | 2A |
+| CLI arms under a memory cap: C-CLI degrades like DLI-best (17× and 34× at f = 0.5 and 0.25); the MLP-routed CLI does not fit B + F even at f = 1.0 | `FB/RESULTS_A14_2_MEMORY_CLI.md` | PR A14.2, A14.5 | D, 2A |
+| A12 for the CLI arms: C-CLI is the cheapest learned arm per query on the production path but the slowest to maintain; CLI is never cheaper than DLI-best; HNSW is cheaper than every learned arm at every QF on W1 | `FB/RESULTS_A14_1_A12_CLI.md` | PR A14.1 | D, 2A |
 | PostgreSQL's Task 4.3 (F-PG, M-PG, D-PG) | PostgreSQL repository | its preregistration | **running** |
 
 ## 6. Not yet claimable (running or held)
 
 | Study | State (7 Dec) | Where it will be |
 |---|---|---|
-| A14.1 (A12 for CLI), A14.2 (memory), A14.4 (filtering) | computed; the independent analyzer agrees on all three (PostgreSQL repo `docs/research/a14_independent/`); results documents to write | `FB/RESULTS_A14_*.md` |
 | A14.3 (distributed CLI) | 40 main runs on the cluster | after analysis and agreement |
 | A13 (100M scale; DLI-best, E1, HNSW, IVF/5, CLI, C-CLI) | data verified, prepare and parity jobs queued | stop rule: not complete by about 10 Jan → reported as not completed |
 | PostgreSQL F-PG, M-PG, D-PG | F-PG frozen; D-PG main and M-PG builds running | PostgreSQL repository |

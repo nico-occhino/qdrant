@@ -1,0 +1,914 @@
+{
+ "a14_1": "PREREGISTRATION.md A14.1 (frozen 2026-12-07)",
+ "fixed_work": 50000,
+ "I": 45000,
+ "QF_grid": [
+  0.001,
+  0.01,
+  0.1,
+  1,
+  10,
+  100,
+  1000
+ ],
+ "a12_1_cli_cells": [
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9772862381454537,
+    "min": 0.9649596762307405,
+    "max": 0.9958248965255683,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.916635,
+    "recall_source_gold": 0.9140916666666667,
+    "scored": 14782.326000000001
+   },
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261201-CLI-26159196.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.8728574847928003,
+    "min": 0.8062922919409417,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9189033333333334,
+    "recall_source_gold": 0.9168266666666666,
+    "scored": 84040.16770000002
+   },
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI",
+   "panel": "ood",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-ood-26159205.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9940717780320222,
+    "min": 0.9921782898139041,
+    "max": 0.9977364036813879,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.91394,
+    "recall_source_gold": 0.9114350000000002,
+    "scored": 5684.936799999999
+   },
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261201-C-CLI-26159222.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9459844850602981,
+    "min": 0.9210873630891896,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9168566666666667,
+    "recall_source_gold": 0.9147866666666667,
+    "scored": 34293.568
+   },
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "panel": "ood",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-C-CLI-ood-26159230.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9777700451915721,
+    "min": 0.9656828207315635,
+    "max": 0.9958883222200603,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9139133333333334,
+    "recall_source_gold": 0.9114216666666668,
+    "scored": 13680.591
+   },
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261205-CLI-26159197.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9174186094692713,
+    "min": 0.8694058997209694,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.913705,
+    "recall_source_gold": 0.9112383333333334,
+    "scored": 52278.8632
+   },
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI",
+   "panel": "ood",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-ood-26159208.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9940717780320222,
+    "min": 0.9921782898139041,
+    "max": 0.9977364036813879,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.91394,
+    "recall_source_gold": 0.9114350000000002,
+    "scored": 5684.936799999999
+   },
+   "workload": "W1",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W1-20261205-C-CLI-26159223.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9686509476379553,
+    "min": 0.956025626889736,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.911405,
+    "recall_source_gold": 0.9088283333333333,
+    "scored": 18891.2752
+   },
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "panel": "ood",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-C-CLI-ood-26159233.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.998251137938626,
+    "min": 0.9976188209632757,
+    "max": 0.9988417285499728,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9204783333333333,
+    "recall_source_gold": 0.9180866666666668,
+    "scored": 6891.97635
+   },
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261201-CLI-26159198.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9789590133229618,
+    "min": 0.9666388347085684,
+    "max": 0.9959825470266198,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9158416666666666,
+    "recall_source_gold": 0.91324,
+    "scored": 13982.796400000001
+   },
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W4-20261201-CLI-26159200.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.999283721181827,
+    "min": 0.999054423951575,
+    "max": 0.9994872829934821,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9090433333333333,
+    "recall_source_gold": 0.9069966666666668,
+    "scored": 3666.8354
+   },
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261201-C-CLI-26159224.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9942023831301163,
+    "min": 0.9924842590196563,
+    "max": 0.9980042172511132,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9115499999999999,
+    "recall_source_gold": 0.9090883333333333,
+    "scored": 5584.09055
+   },
+   "workload": "W4",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W4-20261201-C-CLI-26159226.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9980826648359107,
+    "min": 0.9975765575804993,
+    "max": 0.9984822260611811,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9173483333333333,
+    "recall_source_gold": 0.9150166666666667,
+    "scored": 7295.3376499999995
+   },
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261205-CLI-26159199.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9848417852921886,
+    "min": 0.9746331958320734,
+    "max": 0.9968694685721202,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9126033333333332,
+    "recall_source_gold": 0.9104133333333335,
+    "scored": 11282.0064
+   },
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W5-20261201-CLI-26159202.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9992875473473408,
+    "min": 0.9990869253196958,
+    "max": 0.9994226002952473,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.90858,
+    "recall_source_gold": 0.9065850000000001,
+    "scored": 3663.5209499999996
+   },
+   "workload": "W2",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W2-20261205-C-CLI-26159225.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9954356502395564,
+    "min": 0.9938520436077857,
+    "max": 0.9984805794786937,
+    "kinds": {
+     "interpolated": 20
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9128950000000001,
+    "recall_source_gold": 0.9106966666666665,
+    "scored": 5109.1615
+   },
+   "workload": "W5",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "panel": "test",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W5-20261201-C-CLI-26159227.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9729277969885001,
+    "min": 0.9532125250390858,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9145616666666667,
+    "recall_source_gold": 0.91202,
+    "scored": 18145.89625
+   },
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI",
+   "panel": "ids",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-ids-26159204.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9918291942422941,
+    "min": 0.9882512601681844,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9129683333333336,
+    "recall_source_gold": 0.9102550000000003,
+    "scored": 7649.54615
+   },
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "panel": "ids",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-C-CLI-ids-26159229.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9775112745056587,
+    "min": 0.9570205663134691,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9157833333333334,
+    "recall_source_gold": 0.9135950000000002,
+    "scored": 14911.6731
+   },
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI",
+   "panel": "ids",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-ids-26159207.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9928595136830731,
+    "min": 0.9868843452785148,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9153216666666669,
+    "recall_source_gold": 0.9130699999999999,
+    "scored": 6914.407150000001
+   },
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "panel": "ids",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-C-CLI-ids-26159232.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9262766588437866,
+    "min": 0.8833244929209736,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9139700000000002,
+    "recall_source_gold": 0.9120033333333334,
+    "scored": 45290.8963
+   },
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "CLI",
+   "panel": "mq",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-CLI-mq-26159203.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.976776023421503,
+    "min": 0.9696829510687066,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9114816666666667,
+    "recall_source_gold": 0.9096116666666669,
+    "scored": 15146.434750000004
+   },
+   "workload": "W3",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "panel": "mq",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261201-C-CLI-mq-26159228.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9541480083240079,
+    "min": 0.9155284245562912,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9150750000000001,
+    "recall_source_gold": 0.9115533333333332,
+    "scored": 28732.989900000004
+   },
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "CLI",
+   "panel": "mq",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-CLI-mq-26159206.pbs-m1.metacentrum.cz"
+  },
+  {
+   "batches": 20,
+   "recall_at_50k": {
+    "mean": 0.9864144904561194,
+    "min": 0.9727982717422361,
+    "max": 1.0,
+    "kinds": {
+     "<= 50K": 1,
+     "interpolated": 19
+    }
+   },
+   "at_w090": {
+    "batches_attained": 20,
+    "recall_g1": 0.9178816666666668,
+    "recall_source_gold": 0.9144600000000003,
+    "scored": 13471.746450000002
+   },
+   "workload": "W3",
+   "seed": 20261205,
+   "arm": "C-CLI",
+   "panel": "mq",
+   "source": "A8 (Stage B)",
+   "dir": "$ROOT/cli-20261128/results/cli-primary-W3-20261205-C-CLI-mq-26159231.pbs-m1.metacentrum.cz"
+  }
+ ],
+ "production_path_cells": [
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "CLI",
+   "source": "A11 (production path)",
+   "parts": 5,
+   "batches": 20,
+   "attained": 20,
+   "mean_W": 12171.677801502045,
+   "SC_seconds": 0.03025535985,
+   "MC_seconds_per_batch": 48.729591311,
+   "MC_per_part": [
+    47.811856084199995,
+    50.454942626350004,
+    47.95876227264999,
+    49.6705388567,
+    47.75185671509999
+   ],
+   "AC_seconds": {
+    "0.001": 1.1131351667611111,
+    "0.01": 0.13854334054111112,
+    "0.1": 0.04108415791911111,
+    "1": 0.03133823965691111,
+    "10": 0.03036364783069111,
+    "100": 0.03026618864806911,
+    "1000": 0.03025644272980691
+   },
+   "translation": {
+    "QPS_single_thread": 33.05199491785255,
+    "IPS": 923.46352163725,
+    "DPS": null
+   }
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "source": "A11 (production path)",
+   "parts": 5,
+   "batches": 20,
+   "attained": 20,
+   "mean_W": 4880.292005089922,
+   "SC_seconds": 0.010012212224999999,
+   "MC_seconds_per_batch": 178.91825499165003,
+   "MC_per_part": [
+    242.02677615675003,
+    254.2071999089,
+    154.85109633995,
+    134.98127431525,
+    108.52492823740002
+   ],
+   "AC_seconds": {
+    "0.001": 3.985973434261667,
+    "0.01": 0.40760833442866673,
+    "0.1": 0.04977182444536667,
+    "1": 0.013988173447036668,
+    "10": 0.010409808347203666,
+    "100": 0.010051971837220366,
+    "1000": 0.010016188186222035
+   },
+   "translation": {
+    "QPS_single_thread": 99.87802670653039,
+    "IPS": 251.5115073199217,
+    "DPS": null
+   }
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "source": "A11 (production path)",
+   "parts": 3,
+   "batches": 20,
+   "attained": 20,
+   "mean_W": 16828.639675984326,
+   "SC_seconds": 0.026207866425,
+   "MC_seconds_per_batch": 13.102370755233332,
+   "MC_per_part": [
+    12.711932041299999,
+    14.019705600300004,
+    12.5754746241
+   ],
+   "AC_seconds": {
+    "0.001": 0.3173716609857407,
+    "0.01": 0.05532424588107407,
+    "0.1": 0.029119504370607407,
+    "1": 0.02649903021956074,
+    "10": 0.026236982804456074,
+    "100": 0.026210778062945608,
+    "1000": 0.02620815758879456
+   },
+   "translation": {
+    "QPS_single_thread": 38.15648262943251,
+    "IPS": 3434.492950981879,
+    "DPS": null
+   }
+  },
+  {
+   "workload": "W1",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "source": "A11 (production path)",
+   "parts": 1,
+   "batches": 20,
+   "attained": 20,
+   "mean_W": 0.0,
+   "SC_seconds": 0.000652168125,
+   "MC_seconds_per_batch": 6.5142505568999995,
+   "MC_per_part": [
+    6.5142505568999995
+   ],
+   "AC_seconds": {
+    "0.001": 0.14541329161166663,
+    "0.01": 0.015128280473666666,
+    "0.1": 0.0020997793598666664,
+    "1": 0.0007969292484866666,
+    "10": 0.0006666442373486666,
+    "100": 0.0006536157362348667,
+    "1000": 0.0006523128861234867
+   },
+   "translation": {
+    "QPS_single_thread": 1533.3469417874417,
+    "IPS": 6907.932018723976,
+    "DPS": null
+   }
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "CLI",
+   "source": "A11 (production path)",
+   "parts": 3,
+   "batches": 20,
+   "attained": 20,
+   "mean_W": 5732.216491703245,
+   "SC_seconds": 0.014271743925,
+   "MC_seconds_per_batch": 19.369897105766665,
+   "MC_per_part": [
+    28.907038092649998,
+    12.289709023799999,
+    16.91294420085
+   ],
+   "AC_seconds": {
+    "0.001": 0.4447139018309259,
+    "0.01": 0.057315959715592585,
+    "0.1": 0.018576165504059258,
+    "1": 0.014702186082905926,
+    "10": 0.014314788140790593,
+    "100": 0.01427604834657906,
+    "1000": 0.014272174367157907
+   },
+   "translation": {
+    "QPS_single_thread": 70.06852177667558,
+    "IPS": 2323.192516422967,
+    "DPS": 2323.192516422967
+   }
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "C-CLI",
+   "source": "A11 (production path)",
+   "parts": 3,
+   "batches": 20,
+   "attained": 20,
+   "mean_W": 3433.2821609999364,
+   "SC_seconds": 0.007892457075,
+   "MC_seconds_per_batch": 35.534719319666664,
+   "MC_per_part": [
+    45.770948570849995,
+    31.684281451599997,
+    29.148927936550002
+   ],
+   "AC_seconds": {
+    "0.001": 0.7975528864009258,
+    "0.01": 0.08685850000759258,
+    "0.1": 0.015789061368259256,
+    "1": 0.008682117504325926,
+    "10": 0.007971423117932593,
+    "100": 0.00790035367929326,
+    "1000": 0.007893246735429325
+   },
+   "translation": {
+    "QPS_single_thread": 126.70325482891525,
+    "IPS": 1266.3671153607447,
+    "DPS": 1266.3671153607447
+   }
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "DLI-best",
+   "source": "A11 (production path)",
+   "parts": 1,
+   "batches": 20,
+   "attained": 20,
+   "mean_W": 7339.150465680505,
+   "SC_seconds": 0.00874892065,
+   "MC_seconds_per_batch": 7.844478393600002,
+   "MC_per_part": [
+    7.844478393600002
+   ],
+   "AC_seconds": {
+    "0.001": 0.18307066273000003,
+    "0.01": 0.026181094858000006,
+    "0.1": 0.010492138070800001,
+    "1": 0.00892324239208,
+    "10": 0.008766352824208,
+    "100": 0.0087506638674208,
+    "1000": 0.00874909497174208
+   },
+   "translation": {
+    "QPS_single_thread": 114.29981365758529,
+    "IPS": 5736.519082863905,
+    "DPS": 5736.519082863905
+   }
+  },
+  {
+   "workload": "W2",
+   "seed": 20261201,
+   "arm": "HNSW",
+   "source": "A11 (production path)",
+   "parts": 1,
+   "batches": 20,
+   "attained": 20,
+   "mean_W": 0.0,
+   "SC_seconds": 0.000657350025,
+   "MC_seconds_per_batch": 10.896372687549999,
+   "MC_per_part": [
+    10.896372687549999
+   ],
+   "AC_seconds": {
+    "0.001": 0.24279896530388886,
+    "0.01": 0.024871511552888886,
+    "0.1": 0.003078766177788889,
+    "1": 0.0008994916402788889,
+    "10": 0.0006815641865278889,
+    "100": 0.000659771441152789,
+    "1000": 0.0006575921666152789
+   },
+   "translation": {
+    "QPS_single_thread": 1521.2595450954764,
+    "IPS": 4129.814690664554,
+    "DPS": 4129.814690664554
+   }
+  }
+ ],
+ "production_path_break_even": [
+  {
+   "workload": "W1",
+   "X": "CLI",
+   "Y": "C-CLI",
+   "QF_star": 0.14291657941340316,
+   "reading": "CLI cheaper below QF*"
+  },
+  {
+   "workload": "W1",
+   "X": "CLI",
+   "Y": "DLI-best",
+   "QF_star": null,
+   "reading": "never cheaper"
+  },
+  {
+   "workload": "W1",
+   "X": "CLI",
+   "Y": "HNSW",
+   "QF_star": null,
+   "reading": "never cheaper"
+  },
+  {
+   "workload": "W1",
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "QF_star": 0.22751766504596813,
+   "reading": "C-CLI cheaper above QF*"
+  },
+  {
+   "workload": "W1",
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "QF_star": null,
+   "reading": "never cheaper"
+  },
+  {
+   "workload": "W1",
+   "X": "DLI-best",
+   "Y": "HNSW",
+   "QF_star": null,
+   "reading": "never cheaper"
+  },
+  {
+   "workload": "W2",
+   "X": "CLI",
+   "Y": "C-CLI",
+   "QF_star": 0.056310098584138754,
+   "reading": "CLI cheaper below QF*"
+  },
+  {
+   "workload": "W2",
+   "X": "CLI",
+   "Y": "DLI-best",
+   "QF_star": null,
+   "reading": "never cheaper"
+  },
+  {
+   "workload": "W2",
+   "X": "CLI",
+   "Y": "HNSW",
+   "QF_star": null,
+   "reading": "never cheaper"
+  },
+  {
+   "workload": "W2",
+   "X": "C-CLI",
+   "Y": "DLI-best",
+   "QF_star": 0.7184645152549836,
+   "reading": "C-CLI cheaper above QF*"
+  },
+  {
+   "workload": "W2",
+   "X": "C-CLI",
+   "Y": "HNSW",
+   "QF_star": null,
+   "reading": "never cheaper"
+  },
+  {
+   "workload": "W2",
+   "X": "DLI-best",
+   "Y": "HNSW",
+   "QF_star": 0.008381546221613656,
+   "reading": "DLI-best cheaper below QF*"
+  }
+ ]
+}
