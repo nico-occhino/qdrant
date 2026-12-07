@@ -20,10 +20,10 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | Static LMI is a native Qdrant index on v1.20.2: built by the optimizer, persisted, reopened without retraining, snapshot-restored, searched on the normal path, including filtered search | `INTEGRATION_STATUS.md` §2; `v120-validation/README.md` (9,980/9,980 identical rankings after the port) | test suites listed in §2 | E |
 | The DLI (E1, DLI-best) and the collection-level CLI (CLI, C-CLI) run inside Qdrant's storage, write path, optimizer, persistence, search and cluster layers | `INTEGRATION_STATUS.md` §2 | test suites listed there | E |
 | They survive an abrupt process kill (after acknowledged writes, during DLI publication, during a CLI step) | `INTEGRATION_STATUS.md` §6; `FB/a15/` | PR A15 | E (DLI-best 8/8, CLI 32/32, C-CLI 32/32) |
-| They survive snapshot, restore and shard transfer between nodes, with their trained state (snapshot method) and every acknowledged write | `FB/RESULTS_A16_SNAPSHOTS_TRANSFER.md`; `INTEGRATION_STATUS.md` §7 | PR A16 | E (8/8, after two defects found and fixed) |
-| A multi-node Qdrant cluster answers exactly as the in-process reference | `FB/RESULTS_A10_DISTRIBUTED.md` (DLI-best gate 24,192/24,192 rows); A14.3 gates for CLI and C-CLI (24,192/24,192) | PR A10.3, A14 | E |
+| They survive snapshot, restore and shard transfer between nodes, with their trained state (snapshot method) and every acknowledged write | `FB/results/RESULTS_A16_SNAPSHOTS_TRANSFER.md`; `INTEGRATION_STATUS.md` §7 | PR A16 | E (8/8, after two defects found and fixed) |
+| A multi-node Qdrant cluster answers exactly as the in-process reference | `FB/results/RESULTS_A10_DISTRIBUTED.md` (DLI-best gate 24,192/24,192 rows); A14.3 gates for CLI and C-CLI (24,192/24,192) | PR A10.3, A14 | E |
 | The PostgreSQL integration: native access methods (`lmi`, `dli`, CLI), WAL-logged, MVCC-visible, with transactional publication and a planner cost estimator | `INTEGRATION_STATUS.md` §3 and the PostgreSQL repository's `native/*/README.md`, `docs/research/` | that repository's tests | E |
-| Cross-engine agreement: with shared routers and topology, Qdrant and PostgreSQL agree to ≤ 0.1 pp (Q4) | `FB/COMPARISON_WITH_PRIOR_THESES.md` §3; PostgreSQL repository | Q4 | D |
+| Cross-engine agreement: with shared routers and topology, Qdrant and PostgreSQL agree to ≤ 0.1 pp (Q4) | `FB/results/COMPARISON_WITH_PRIOR_THESES.md` §3; PostgreSQL repository | Q4 | D |
 | **Not claimable:** production readiness, sustained concurrent service, replication factor > 1, resharding, power loss | `INTEGRATION_STATUS.md` §4–§5 | — | — |
 
 ## 2. Static learned index science (September – November)
@@ -42,31 +42,31 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 |---|---|---|---|
 | E1 reproduces Sommerová's DLI inside Qdrant, at 1M and 10M | `dli/emma_path/RESULTS_PILOT.md`, `dli/emma_path/RESULTS_10M.md` | `dli/emma_path/PREREGISTRATION.md`, `PHASE3_PREREGISTRATION.md` | P |
 | The DLI-best policy choices (vacuum, consolidation, proportional allocation) | `dli/policy_replay/RESULTS_POLICY_REPLAY.md`; `dli/allocation_tiebreak/RESULTS_TIEBREAK.md`; `dli/dli_best/RESULTS_INTEGRATION_PILOT.md` | their PREREGISTRATION files | P |
-| **DLI-best needs 7–35% less work than E1 at matched recall** (11 of 12 decisions supported; replicated on W2 and W3; W3 mq split by seed) | `FB/RESULTS_PRIMARY.md` §2 | PR §1–§13, A1–A7 | 2A via the C1 census (`FB/C1_CENSUS_CHECK.md`: independent recount, ≤ 2.1e-15) |
-| …but on other datasets only in 6 of 14 cells | `FB/RESULTS_A9_CROSS_DATASET.md` | PR A9 | 2A |
-| The CLI arms beat both DLI variants everywhere; centroid-routed C-CLI beats MLP-routed CLI in every cell | `FB/RESULTS_A8_CLI.md` | PR A8 | 2A via the C1 census (`FB/C1_CENSUS_CHECK.md`: independent recount, ≤ 4.4e-15) |
+| **DLI-best needs 7–35% less work than E1 at matched recall** (11 of 12 decisions supported; replicated on W2 and W3; W3 mq split by seed) | `FB/results/RESULTS_PRIMARY.md` §2 | PR §1–§13, A1–A7 | 2A via the C1 census (`FB/results/C1_CENSUS_CHECK.md`: independent recount, ≤ 2.1e-15) |
+| …but on other datasets only in 6 of 14 cells | `FB/results/RESULTS_A9_CROSS_DATASET.md` | PR A9 | 2A |
+| The CLI arms beat both DLI variants everywhere; centroid-routed C-CLI beats MLP-routed CLI in every cell | `FB/results/RESULTS_A8_CLI.md` | PR A8 | 2A via the C1 census (`FB/results/C1_CENSUS_CHECK.md`: independent recount, ≤ 4.4e-15) |
 
 ## 4. Learned versus classical indexes at matched recall
 
 | Claim | Evidence | Protocol | Level |
 |---|---|---|---|
-| DLI-best needs 4–17× the work of a static LMI rebuilt per batch, 9–35× IVF's and about 27× HNSW's graph on insert-only data | `FB/RESULTS_PRIMARY.md` §2 | PR | 2A |
-| What it buys: maintenance 55–200× cheaper than rebuilding (55–470× with W4's rebuilds), and an index of 5–8 B per point against HNSW's about 140 B | `FB/RESULTS_PRIMARY.md` §4 (descriptive); `FB/RESULTS_A12_SECONDARIES.md` | PR §4; A12 | D (A12 agreed) |
-| Under deletes, Qdrant HNSW's system-level work rises only through an unindexed tail; the graph's work stays flat | `FB/RESULTS_PRIMARY.md` §3a | PR (decomposition descriptive) | D |
-| On the production search path HNSW is 12–46× faster than every learned arm; less work does not mean less time (CLI scores fewer vectors than DLI-best but is slower) | `FB/RESULTS_A11_LATENCY.md` | PR A11 | D, 2A |
-| Amortized cost: DLI-best is cheaper per query than per-batch rebuilds only below about 2–34 queries per inserted point, and than Qdrant's HNSW only below 0.03–0.10 (never on W3–W5) | `FB/RESULTS_A12_SECONDARIES.md` | PR A12 (A12.2–A12.3 post hoc) | 2A (post hoc parts labelled) |
-| How these results relate to Sommerová's and Plhák's | `FB/COMPARISON_WITH_PRIOR_THESES.md` (numbers re-checked 2026-12-07) | — | D |
+| DLI-best needs 4–17× the work of a static LMI rebuilt per batch, 9–35× IVF's and about 27× HNSW's graph on insert-only data | `FB/results/RESULTS_PRIMARY.md` §2 | PR | 2A |
+| What it buys: maintenance 55–200× cheaper than rebuilding (55–470× with W4's rebuilds), and an index of 5–8 B per point against HNSW's about 140 B | `FB/results/RESULTS_PRIMARY.md` §4 (descriptive); `FB/results/RESULTS_A12_SECONDARIES.md` | PR §4; A12 | D (A12 agreed) |
+| Under deletes, Qdrant HNSW's system-level work rises only through an unindexed tail; the graph's work stays flat | `FB/results/RESULTS_PRIMARY.md` §3a | PR (decomposition descriptive) | D |
+| On the production search path HNSW is 12–46× faster than every learned arm; less work does not mean less time (CLI scores fewer vectors than DLI-best but is slower) | `FB/results/RESULTS_A11_LATENCY.md` | PR A11 | D, 2A |
+| Amortized cost: DLI-best is cheaper per query than per-batch rebuilds only below about 2–34 queries per inserted point, and than Qdrant's HNSW only below 0.03–0.10 (never on W3–W5) | `FB/results/RESULTS_A12_SECONDARIES.md` | PR A12 (A12.2–A12.3 post hoc) | 2A (post hoc parts labelled) |
+| How these results relate to Sommerová's and Plhák's | `FB/results/COMPARISON_WITH_PRIOR_THESES.md` (numbers re-checked 2026-12-07) | — | D |
 
 ## 5. Task 4.3: filters, memory, distribution
 
 | Claim | Evidence | Protocol | Level |
 |---|---|---|---|
-| Filtering: DLI-best keeps its edge over E1 down to 10% selectivity; HNSW leads wherever decidable | `FB/RESULTS_A10_FILTERING.md` | PR A10.1 | 2A |
-| Memory: under a cap DLI-best collapses (125–191× its in-memory latency) while HNSW degrades 12–14× | `FB/RESULTS_A10_MEMORY.md` | PR A10.2 | D, cross-checked |
-| Distribution (real cluster, 1–4 nodes): sharding multiplies DLI-best's work (2.2–2.6×) but latency follows the work per shard (4 nodes 35% faster than 1); HNSW stays 6–10× faster | `FB/RESULTS_A10_DISTRIBUTED.md` | PR A10.3 | 2A |
-| CLI arms under filters (Family F-CLI, exploratory): C-CLI needs 0.24–0.51× DLI-best's work at s ≥ 0.1; CLI's edge is smaller and gone by s = 0.03 | `FB/RESULTS_A14_4_FILTERING_CLI.md` | PR A14.4 | 2A |
-| CLI arms under a memory cap: C-CLI degrades like DLI-best (17× and 34× at f = 0.5 and 0.25); the MLP-routed CLI does not fit B + F even at f = 1.0 | `FB/RESULTS_A14_2_MEMORY_CLI.md` | PR A14.2, A14.5 | D, 2A |
-| A12 for the CLI arms: C-CLI is the cheapest learned arm per query on the production path but the slowest to maintain; CLI is never cheaper than DLI-best; HNSW is cheaper than every learned arm at every QF on W1 | `FB/RESULTS_A14_1_A12_CLI.md` | PR A14.1 | D, 2A |
+| Filtering: DLI-best keeps its edge over E1 down to 10% selectivity; HNSW leads wherever decidable | `FB/results/RESULTS_A10_FILTERING.md` | PR A10.1 | 2A |
+| Memory: under a cap DLI-best collapses (125–191× its in-memory latency) while HNSW degrades 12–14× | `FB/results/RESULTS_A10_MEMORY.md` | PR A10.2 | D, cross-checked |
+| Distribution (real cluster, 1–4 nodes): sharding multiplies DLI-best's work (2.2–2.6×) but latency follows the work per shard (4 nodes 35% faster than 1); HNSW stays 6–10× faster | `FB/results/RESULTS_A10_DISTRIBUTED.md` | PR A10.3 | 2A |
+| CLI arms under filters (Family F-CLI, exploratory): C-CLI needs 0.24–0.51× DLI-best's work at s ≥ 0.1; CLI's edge is smaller and gone by s = 0.03 | `FB/results/RESULTS_A14_4_FILTERING_CLI.md` | PR A14.4 | 2A |
+| CLI arms under a memory cap: C-CLI degrades like DLI-best (17× and 34× at f = 0.5 and 0.25); the MLP-routed CLI does not fit B + F even at f = 1.0 | `FB/results/RESULTS_A14_2_MEMORY_CLI.md` | PR A14.2, A14.5 | D, 2A |
+| A12 for the CLI arms: C-CLI is the cheapest learned arm per query on the production path but the slowest to maintain; CLI is never cheaper than DLI-best; HNSW is cheaper than every learned arm at every QF on W1 | `FB/results/RESULTS_A14_1_A12_CLI.md` | PR A14.1 | D, 2A |
 | PostgreSQL's Task 4.3 (F-PG, M-PG, D-PG) | PostgreSQL repository | its preregistration | **running** |
 
 ## 6. Not yet claimable (running or held)

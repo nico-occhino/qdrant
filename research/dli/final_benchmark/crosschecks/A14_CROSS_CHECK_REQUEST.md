@@ -52,7 +52,7 @@ Repository `research/final-benchmark-20261126` at `09068ec7b` or later; `$ROOT` 
 
 ## A14.3 distributed for the CLI arms, Family D-CLI (runs in progress)
 - 40 main runs (26364108–47) are queued; the inputs (`a10_3_make_inputs.py --design cli`) and the Qdrant analysis
-  (`pbs/a14_3_analyze.pbs`, Family D-CLI 16) will follow. Estimator as A10.3 (bootstrap restarted per comparison;
+  (`../a10/pbs/a14_3_analyze.pbs`, Family D-CLI 16) will follow. Estimator as A10.3 (bootstrap restarted per comparison;
   latency rows against HNSW are decisions only on EPYC 7543, else "descriptive (CPU model differs)"). Prepare the
   analyzer now; inputs and hashes will be added here.
 

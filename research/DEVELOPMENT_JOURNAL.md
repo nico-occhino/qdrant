@@ -12,7 +12,7 @@ It is written from an audit of every surviving document (§16 lists them). Numbe
 Where a document is the only source of a claim, it is named. Two narrower journals remain the detailed records for
 their tracks:
 - `Progress_Ladder/STATIC_LMI_RESEARCH_REPORT.md` (Windows side), for static LMI up to 12 November;
-- `research/dli/DEVELOPMENT_JOURNAL.md`, for the dynamic index, continuation by continuation.
+- `research/dli/history/DEVELOPMENT_JOURNAL.md`, for the dynamic index, continuation by continuation.
 
 **Evidence labels.**
 - **Accepted:** passed an explicit final validator on immutable artifacts.
@@ -1130,7 +1130,7 @@ HNSW m = 16 27× on W1. Latency is worse in every comparison but one unreplicate
 
 ## Part XIX: comparison with the prior FI MU theses (29 November – 1 December)
 
-*Source: `research/dli/final_benchmark/COMPARISON_WITH_PRIOR_THESES.md`.*
+*Source: `research/dli/final_benchmark/results/COMPARISON_WITH_PRIOR_THESES.md`.*
 
 - **Method.** Sommerová and Plhák report recall at a fixed 50K budget; this thesis holds recall fixed (W@0.90) and
   compares work, with CIs and replication.

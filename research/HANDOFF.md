@@ -31,7 +31,7 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   | A14.4 filtering | 34/34 runs complete with gates; analysis COMPLETE (`A14_4.json` 8d06460a…1d90), held for the independent check | 26336633–68; analysis 26364106 |
 
   Next: A14.4 analysis output → Codex cross-check (Family F-CLI, 22) → results document; A14.3: re-project the main
-  runs after their first batches, then inputs (`a10_3_make_inputs.py --design cli`), `pbs/a14_3_analyze.pbs`, Codex
+  runs after their first batches, then inputs (`a10_3_make_inputs.py --design cli`), `dli/final_benchmark/a10/pbs/a14_3_analyze.pbs`, Codex
   cross-check; A14.1 and A14.2: Codex cross-check, then results documents.
 - **PostgreSQL (Codex):** F-PG amendment (HNSW relaxed_order after the diagnostic: coverage failures 20.1% strict vs 2.3%
   relaxed; coverage-gate scope) and grids decided by the author 6 Dec; 100K rehearsal running (40 single-set jobs,
@@ -40,7 +40,7 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 
 ## Standing rules (unchanged)
 - Never invent measurements. Preregister before primary data; never move a threshold after seeing data.
-- Report failed gates. Never rerun silently: every rerun is recorded in the campaign's `PBS_MANIFEST.json`.
+- Report failed gates. Never rerun silently: every rerun is recorded in the campaign's `dli/final_benchmark/a10/PBS_MANIFEST.json`.
 - Commit by explicit paths (never `-a`). Push only when the author's current message says "push". Never force-push.
 - Never delete branches, datasets or evidence without permission. No usernames or local paths in tracked files.
 - Every job submission needs the author's explicit authorisation. Jobs run in windows of ≤ 24 h (split, never extend).
@@ -105,7 +105,7 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   unaffected; latency ratios carry a co-location caveat). Commit `6f350a390`, staging `$A10/in-6f350a3901e3`.
 - **A13.6a parity:** the failures (exit 101) came from HashMap iteration order in
   `dli_selection_frontier.rs`; fixed with an ordered BTreeMap (`328d9ef72`); reruns passed.
-- **A11 analysis** run on MetaCentrum (26295335); CPU models differ across query parts (noted in `a11_inputs.json`).
+- **A11 analysis** run on MetaCentrum (26295335); CPU models differ across query parts (noted in `dli/final_benchmark/a10/a11_inputs.json`).
 - **C1:** `C1_CENSUS_CHECK.md`. Exactly one boundary cell (W1, seed 20261201, HNSW, batch 3, ef 30); every change in the
   C1 diffs is traced (cell, bootstrap, or rounding ≤ 1e-12); no decision changed. Still needs Codex's independent
   recomputation of: primary W1 HNSW latency R and CIs; the A12 W1 HNSW cell and break-even (QF*); A9 imagenet CIs.
@@ -123,8 +123,8 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
    by ~2026-12-06, propose to the author allowing a second AMD cluster for them (another recorded deviation). When jobs
    finish: write `a10/a10_3_inputs.json` with `a10_3_make_inputs.py --a10 $A10 --root $ROOT --jobs <admitted job
    numbers>` (frontend; reads only small files; refuses failed gates, other failures and incomplete query coverage),
-   commit it, stage, and run `pbs/a10_3_analyze.pbs` (needs authorisation): it re-checks every run's checksums (except
-   `node-*.log` for persist-fault runs) and gates on the published plan, then `a10_3_analyze.py` (Family D, 18; S = 8
+   commit it, stage, and run `dli/final_benchmark/a10/pbs/a10_3_analyze.pbs` (needs authorisation): it re-checks every run's checksums (except
+   `node-*.log` for persist-fault runs) and gates on the published plan, then `dli/final_benchmark/a10/a10_3_analyze.py` (Family D, 18; S = 8
    "not run"). Codex's independent analyzer (PostgreSQL repo `a10_3_independent/`) then cross-checks. Both tools were
    tested 2026-12-05 (synthetic runs; the builder also on the two real HNSW runs with `--partial`).
 2. **A11:** released (`RESULTS_A11_LATENCY.md`, journal Part XXIII), including the Stage B equality share (§2a,

@@ -1,6 +1,6 @@
 # Selection pilot, stage 1 (W1), result
 
-Status: **COMPLETE.** The choices are recorded in amendment A3 (`PREREGISTRATION.md` §13). Plan seed 20261202,
+Status: **COMPLETE.** The choices are recorded in amendment A3 (`../PREREGISTRATION.md` §13). Plan seed 20261202,
 validation panel `val` (64 queries), and G1 gold. No test panel was read.
 
 ## Jobs
@@ -32,4 +32,4 @@ validation panel `val` (64 queries), and G1 gold. No test panel was read.
     storage (87 files each, identical).
   - Archives on C: are `Research-Results/2026-11-26-final-benchmark-stage1` (884 files) and
     `…-a1` (283 files), each with a verified `STORAGE_SHA256.txt`.
-- **Analysis.** `analyze_final.py --manifest` in pilot mode, at this revision. The derived JSON is `derived/selection_W1.json`.
+- **Analysis.** `analyze_final.py --manifest` in pilot mode, at this revision. The derived JSON is `../derived/selection_W1.json`.

@@ -5,8 +5,8 @@ recomputed all 9 rows from the job outputs and they match at the printed precisi
 A10.7b budget rounded up to MiB, and every consistency check is 3,000 of 3,000 (PostgreSQL repo `3102966`,
 `A10_INDEPENDENT_REVIEW_2026-12-04.md`). It also confirmed that S-LMI4's peak RSS above its limit (§3) is the
 process's `VmHWM` and GNU `time`'s peak alike, and that the archived files do not establish its cause.
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A10.2 and A10.7b; engineering in
-  [`a10/A10_2_ENGINEERING.md`](a10/A10_2_ENGINEERING.md). Descriptive only, no decision family.
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A10.2 and A10.7b; engineering in
+  [`../a10/A10_2_ENGINEERING.md`](../a10/A10_2_ENGINEERING.md). Descriptive only, no decision family.
 - **Snapshot.** The end of the primary W1 plan (seed 20261201, batch 20, 1M live points), as each arm's build job
   left it: vectors memory-mapped on disk, HNSW graph on disk, learned-index files as Qdrant stores them.
 - **Budgets.** The evaluation job's PBS memory limit (the cgroup limit, page cache included) is B + f·F with
@@ -24,7 +24,7 @@ process's `VmHWM` and GNU `time`'s peak alike, and that the archived files do no
 - **Every evaluation job ran under the cgroup limit it requested** (`memory-limit.txt`), and **every pass of every
   job returned the same answers as the build's full-memory timed replay** (consistency gate: 3,000 of 3,000
   query-passes per job, no mismatch). The cap changes cost, never answers.
-- Derived per-job data: [`derived/a10_2_memory.json`](derived/a10_2_memory.json).
+- Derived per-job data: [`../derived/a10_2_memory.json`](../derived/a10_2_memory.json).
 
 ## 1. Recall, latency and page faults per budget
 Recall@30 (G1) is the same in every pass and budget for an arm: DLI-best 0.9011, HNSW 0.9210, S-LMI4 0.9358.

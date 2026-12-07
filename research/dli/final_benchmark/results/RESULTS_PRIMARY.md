@@ -5,7 +5,7 @@
 - **Corrections in this version:**
   - W1's two seeds are one plan (§2);
   - HNSW's cost under deletes is Qdrant's unindexed tail, not graph degradation (§3a).
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md), with amendments A1–A7 (A8 CLI and A9 cross-dataset are reported
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md), with amendments A1–A7 (A8 CLI and A9 cross-dataset are reported
   separately). Test panels, G1 recall.
 - **The metric.** W@0.90: vectors scored to reach mean Recall@30 = 0.90, by the first measured crossing.
 - **Ratios.** R(X, Y) = mean_t W_X / mean_t W_Y, from a batch-stratified paired query bootstrap (10,000 resamples,
@@ -26,11 +26,11 @@
   - **How it is reported (A7.5):** as a failed completeness gate; its comparisons are descriptive only, with no
     verdict.
 - **Analysis files:**
-  - `derived/primary_W1W2.json` (`95a61795…`);
-  - `derived/primary_W3W4W5.json` (`538b8b95…`);
-  - `derived/primary_delete_rate_trend.json` (`12cdcf24…`);
-  - `derived/primary_W3r_W4.json` (`0eb88c6d…`): the W3 replication and the complete W4, with its manifest;
-  - `derived/primary_W3r_IVF_partial_descriptive.json` (`deead92e…`): W3 seed 20261205 with the failed IVF arm,
+  - `../derived/primary_W1W2.json` (`95a61795…`);
+  - `../derived/primary_W3W4W5.json` (`538b8b95…`);
+  - `../derived/primary_delete_rate_trend.json` (`12cdcf24…`);
+  - `../derived/primary_W3r_W4.json` (`0eb88c6d…`): the W3 replication and the complete W4, with its manifest;
+  - `../derived/primary_W3r_IVF_partial_descriptive.json` (`deead92e…`): W3 seed 20261205 with the failed IVF arm,
     descriptive.
 - **Where they were computed:** on MetaCentrum (job 26183052); only these small JSON outputs are kept here.
 - **The underlying runs** are archived on MetaCentrum storage with their `SHA256SUMS`. This analysis read only the
@@ -139,7 +139,7 @@ Mean W@0.90 per arm, over the batches of each comparison where both arms attain:
 
 ## 4. Memory footprint and maintenance (descriptive; not preregistered estimands)
 From the same 34 completed arms (33 analysed above, plus W3 HNSW seed 20261205), by
-[`space_maintenance.py`](space_maintenance.py); output `derived/primary_space_maintenance.json` (`79350a45…`).
+[`../space_maintenance.py`](../space_maintenance.py); output `../derived/primary_space_maintenance.json` (`79350a45…`).
 
 - **Maintenance** is the measured wall time of each batch's ingest after the build: writes, plus the arm's index
   maintenance (DLI insert/retrain, or the full S-LMI/IVF rebuild, or HNSW insertion). It sums batches 1–20, divided
@@ -196,6 +196,6 @@ From the same 34 completed arms (33 analysed above, plus W3 HNSW seed 20261205),
 
 ## 6. Still to come
 - **The CLI arms (A8):** analysis running; reported in `research/dli/cli/RESULTS_CLI_PRIMARY.md`.
-- **The cross-dataset study (A9):** preparation done, smoke runs in progress (`a9/A9_ENGINEERING.md`).
+- **The cross-dataset study (A9):** preparation done, smoke runs in progress (`../a9/A9_ENGINEERING.md`).
 - **§4 (memory and maintenance)** does not yet include the 6 arms that finished last: W3 seed 20261205 E1, IVF (failed gate),
   DLI-best and S-LMI, and W4 S-LMI and IVF.

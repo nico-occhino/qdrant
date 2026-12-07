@@ -1,0 +1,55 @@
+# Research documentation (Qdrant side): start here
+
+The thesis *Integration and Evaluation of Learned Indexes in Vector Database Systems* (due 2027-03-10; results freeze
+about 2027-01-10). This folder holds every protocol, result and engineering record of the Qdrant side. The PostgreSQL
+side lives in its own repository (`postgresql-learned-indexes`, branch `research/cli-postgresql-20261128`, folder
+`docs/research/`); its documents are indexed there.
+
+**Reading order:** this page → [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) (what the thesis may claim, and the evidence) →
+[INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) (what each integration does) →
+[DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md) §0 (the project in one page) → the results documents.
+
+**Conventions.** Documents are never deleted. A superseded document stays, with a status line naming what replaced
+it. Every study folder keeps its protocol, results, scripts and data together; the job scripts and the Rust sources
+cite several documents by path, so those stay where they are.
+
+## 1. Current state (read first)
+| Document | What it is |
+|---|---|
+| [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) | Each claim the thesis may make: document, protocol section, verification level |
+| [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) | What the Qdrant and PostgreSQL integrations do, the tests behind each claim, what is not supported (incl. A15 crash injection, A16 snapshots and shard transfer) |
+| [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md) | The project-wide account, September – December: summary, timeline, every phase, negative results, lessons |
+| [HANDOFF.md](HANDOFF.md) | Operational state for the next working session: jobs, staging, rules, what to do next |
+| [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md) | How to build and test locally (WSL) and on MetaCentrum |
+
+## 2. The final benchmark (26 November → now): [dli/final_benchmark/](dli/final_benchmark/README.md)
+The preregistered evaluation that the thesis's results chapters rest on: protocol, amendments A1–A16 and C1, results,
+engineering and cross-checks. Its own index lists every document.
+
+## 3. The dynamic learned index before the final benchmark: [dli/](dli/README.md)
+Design (`dli/design/`), the November development log (`dli/history/`), and the studies that led to DLI-best and the
+CLI: the Sommerová-faithful E1 (`emma_path/`), policy replay, allocation tie-break, the DLI-best pilot, static Qdrant
+LMI against the DLI, the 10M scaling and search-optimisation work, and the collection-level CLI (`cli/`). Its own index
+lists every document.
+
+## 4. The static learned index (September – November): `lmi/`
+| Document | What it is | Status |
+|---|---|---|
+| [lmi/LMI_VS_IVF_ROUTING_ABLATION.md](lmi/LMI_VS_IVF_ROUTING_ABLATION.md) | Does the learned router help? Static LMI against IVF, Tiers 1–3B (1M to 10M) | complete; IVF wins |
+| [lmi/ivf_ablation/](lmi/ivf_ablation/) | Its preregistrations (Tier 1 with Amendment 01, Tier 2, Tier 3) | frozen |
+| [lmi/supervised_routing/FINAL_SCIENTIFIC_REPORT.md](lmi/supervised_routing/FINAL_SCIENTIFIC_REPORT.md) | Nearest-neighbour-supervised routers over IVF (design, preregistration, training, 1M results, open issues, reproduce in the same folder) | complete; negative |
+| [lmi/filtering/FILTER_PROBING_REPORT.md](lmi/filtering/FILTER_PROBING_REPORT.md) | Filtered-search probing policies (with its preregistration and the 300K baseline) | complete |
+| [lmi/STATIC_LMI_INDEPENDENT_AUDIT.md](lmi/STATIC_LMI_INDEPENDENT_AUDIT.md) | Independent audit of the static LMI in the v1.20 fork | complete |
+| [lmi/STATIC_LMI_RESEARCH_OPPORTUNITIES.md](lmi/STATIC_LMI_RESEARCH_OPPORTUNITIES.md) | Research opportunities, prior work and reuse audit (planning note, 18 Nov) | historical |
+| [v120-validation/README.md](v120-validation/README.md) | The port to Qdrant v1.20: 9,980/9,980 identical rankings | complete |
+
+The September–October phases (native integration, Phases F–G, the SISAP23 10M campaign) are told in
+[DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md) Parts I–VI; their raw records are on the archive tags (journal §17).
+
+## 5. Where else things are
+- **Job records:** every campaign's `PBS_MANIFEST.json` (beside its scripts), e.g.
+  `dli/final_benchmark/a10/PBS_MANIFEST.json`, `dli/final_benchmark/a13/PBS_MANIFEST.json`.
+- **Small derived data** (the numbers behind released documents): `dli/final_benchmark/derived/` and each study's
+  `derived/`. Large outputs stay on MetaCentrum.
+- **Older worktrees** in `~/work` (`qdrant-cli`, `qdrant-uniform`) hold older commits of this same folder; this branch
+  (`research/final-benchmark-20261126`) is the current one.

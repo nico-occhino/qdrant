@@ -2,9 +2,9 @@
 
 **Status: COMPLETE (2026-12-07), exploratory.** Analysis agreed by two independent analyzers (A9.6d): the PostgreSQL
 side's analyzer reproduced all 22 comparisons, 1,078 values plus 88 upper-bound batch lists, to 3.1e-13 relative
-(limit 1e-9), with identical decisions (`a10/A14_CROSS_CHECK_REQUEST.md`; PostgreSQL repository
+(limit 1e-9), with identical decisions (`../crosschecks/A14_CROSS_CHECK_REQUEST.md`; PostgreSQL repository
 `docs/research/a14_independent/README.md`).
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A14 and A14.4 (frozen 2026-12-06, before any A14 data), with
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A14 and A14.4 (frozen 2026-12-06, before any A14 data), with
   A10.1's design: test panels only, filtered G1 gold, W@0.90 (first crossing), R(X, Y) = mean_t W_X / mean_t W_Y over
   the batches t ≥ 1 where both arms reach 0.90, batch-stratified paired query bootstrap (10,000 resamples), one seed.
 - **What is compared.** R(arm, DLI-best) on work (vectors scored), arm ∈ {CLI (MLP routing), C-CLI (centroid
@@ -22,11 +22,11 @@ side's analyzer reproduced all 22 comparisons, 1,078 values plus 88 upper-bound 
   the static-LMI break-even rule choosing between the exact and routed plans. Its local test equals exact filtered
   search at full width (`lib/segment/tests/cli_filtered.rs`).
 - **Runs.** 34 jobs (26336633–68), CLI and C-CLI on W1 and W2. The W1 runs are split into query ranges 0:500 and
-  500:1000 to fit 24 h. Frozen input list [`a10/a14_4_inputs.json`](a10/a14_4_inputs.json).
+  500:1000 to fit 24 h. Frozen input list [`../a10/a14_4_inputs.json`](../a10/a14_4_inputs.json).
 - **Gates.** Every run was re-gated in the analysis job (admission): **34 of 34 pass** (A10.8 monotone work, filtered
   known answer 1.0 at the exhaustive budget, k_eff consistent with the plan, completeness).
-- **Analysis.** `a10/a14_4_analyze.py` at `97218572c` (estimator `analyze_final.py`, unchanged), MetaCentrum job
-  26364106. Output [`derived/a14_4.json`](derived/a14_4.json), sha256 `8d06460a…1d90`.
+- **Analysis.** `../a10/a14_4_analyze.py` at `97218572c` (estimator `../analyze_final.py`, unchanged), MetaCentrum job
+  26364106. Output [`../derived/a14_4.json`](../derived/a14_4.json), sha256 `8d06460a…1d90`.
 
 ## 1. Results
 Decisions: **better 12, equivalent 3, inconclusive 1, not decidable (upper bound) 6**. Every comparison has 20 batches

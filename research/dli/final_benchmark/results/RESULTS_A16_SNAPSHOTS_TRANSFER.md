@@ -1,7 +1,7 @@
 # A16 results: snapshots, restore and shard transfer of DLI and CLI collections (Qdrant)
 
-**Date:** 2026-12-07. **Protocol:** `PREREGISTRATION.md` A16 (written before any cluster run).
-**Code:** commit `b27b02a1c` (fixes and tests); records in `a16/`.
+**Date:** 2026-12-07. **Protocol:** `../PREREGISTRATION.md` A16 (written before any cluster run).
+**Code:** commit `b27b02a1c` (fixes and tests); records in `../a16/`.
 **Kind of result:** an engineering pass/fail test of Task 4.2's integration claim, like A15. There is no performance
 estimand, and no number here enters a benchmark family. Every run is reported.
 
@@ -64,11 +64,11 @@ collection is designed to keep one segment, so the extra segment was outside bot
 **Setup.**
 - Two research-server nodes (`qdrant`, debug build, features `cli-research`, from `b27b02a1c`; binary sha256 prefix
   `cefd7ba0e6f17d5d`), in cluster mode on one machine, with local disk.
-- Collections configured as the in-process tests (`a16/config-dli.json`, `a16/config-cli.json`): one shard,
+- Collections configured as the in-process tests (`../a16/config-dli.json`, `../a16/config-cli.json`): one shard,
   replication factor 1.
 - Data: 3,000 points in 10 batches with maintenance, then 300 deletes, leaving 2,700 live; 12 queries.
 - Each run moves the shard to the other node with `move_shard`.
-- Driver: `a10/shard_transfer_check.py`.
+- Driver: `../a10/shard_transfer_check.py`.
 
 **Result: 8 of 8 runs pass every criterion.**
 
@@ -124,7 +124,7 @@ How to read the columns:
   collection causes was not measured.
 - **Build.** The cluster runs used a debug build, so the transfer times only show that the transfers complete; they are
   not performance numbers.
-- **Analysis.** One analyzer, as A15: these are pass/fail checks computed by the driver. The per-run records in `a16/`
+- **Analysis.** One analyzer, as A15: these are pass/fail checks computed by the driver. The per-run records in `../a16/`
   allow an independent re-check.
 
 ## 6. Reproduce

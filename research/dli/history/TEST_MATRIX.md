@@ -34,7 +34,7 @@ Earlier continuation entries below retain their historical status at the time wr
 
 | Evidence | Status | Scope and limitation |
 |---|---|---|
-| Global budget control (`prototypes/budget_control.rs`) | PASS | Mock-only, one deterministic test; whole-bucket budget 5 selects counts 4+3 and differs from fixed per-level probing. No Qdrant data, router or scoring. |
+| Global budget control (`../prototypes/budget_control.rs`) | PASS | Mock-only, one deterministic test; whole-bucket budget 5 selects counts 4+3 and differs from fixed per-level probing. No Qdrant data, router or scoring. |
 | Native holder replacement control | PASS | Native Qdrant holder and segment objects: new holder ID and retained old handle, using equivalent fixture contents. Not an optimizer, query, concurrent update or LMI test. |
 | Plain buffer plus two LMI levels; oracle, mutations, reopen | NOT RUN | No native topology or coordinator built. |
 | Concurrent optimizer replacement, reads and writes | NOT RUN | Native protocol source inspected only. |

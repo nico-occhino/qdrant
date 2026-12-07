@@ -2,14 +2,14 @@
 
 **Status: COMPLETE (2026-12-07), descriptive.** Values agreed by two independent analyzers (A12.4): the PostgreSQL
 side's analyzer recomputed all 366 values (24 A12.1 cells, 8 production-path cells, 12 break-even rows) to 4.0e-15
-relative, with no mismatch (`a10/A14_CROSS_CHECK_REQUEST.md`; PostgreSQL repository
+relative, with no mismatch (`../crosschecks/A14_CROSS_CHECK_REQUEST.md`; PostgreSQL repository
 `docs/research/a14_independent/README.md`).
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A14.1 (frozen 2026-12-06, before any A14 data), with A12's
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A14.1 (frozen 2026-12-06, before any A14 data), with A12's
   definitions unchanged ([RESULTS_A12_SECONDARIES.md](RESULTS_A12_SECONDARIES.md) gives them in full). No new runs.
 - **Sources.** A12.1 cells: the A8 rows of CLI (MLP routing) and C-CLI (centroid routing), Stage B harness, on every
   A8 workload and seed. Production-path cells: the A11 runs (`Collection::search`) of CLI, C-CLI, DLI-best and HNSW on
   W1 and W2, seed 20261201.
-- **Analysis.** MetaCentrum job 26333985. Output [`derived/a14_1.json`](derived/a14_1.json), sha256 `1b5e613c…7706`.
+- **Analysis.** MetaCentrum job 26333985. Output [`../derived/a14_1.json`](../derived/a14_1.json), sha256 `1b5e613c…7706`.
 
 ## 1. A12.1 for the CLI arms: recall at the fixed budget, and the work at 0.90
 - **R@30 at 50K** (A12.1a): mean, minimum and maximum over batches 1–20, by interpolation in mean work.

@@ -9,13 +9,13 @@ Status: **COMPLETE** (2026-12-01).
     branch).
   - **The CLI specification:** Stage B, spec v3, b_max = 500.
 - **The baselines.** E1, DLI-best, S-LMI, IVF and HNSW, read from the primary rows.
-- **The analysis.** `a8_analyze.py` (commit `64a7950fd`), run as 8 parts on MetaCentrum (job 26183741).
+- **The analysis.** `../a8_analyze.py` (commit `64a7950fd`), run as 8 parts on MetaCentrum (job 26183741).
   - **The estimand:** W@0.90 under G1, the 10,000-resample paired batch-stratified bootstrap (seed 20261204), and
     the Family B rule at 0.95 / 1.05, with the A2 upper-bound rule.
   - **The family:** 204 decisions, with a Bonferroni family size of 204.
   - **Work only.** Latency is not compared (A8.4).
-- **The derived data.** `derived/primary_A8_cli.json`, with every comparison. Its manifest,
-  `derived/primary_A8_cli_manifest.json`, has the storage root replaced by `$ROOT`.
+- **The derived data.** `../derived/primary_A8_cli.json`, with every comparison. Its manifest,
+  `../derived/primary_A8_cli_manifest.json`, has the storage root replaced by `$ROOT`.
 - **Check.** Every comparison is `ok`, and both arms reached 0.90 in every batch (`attained_share` = 1).
 
 ## Decisions (counts out of 12 cells)

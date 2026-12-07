@@ -59,7 +59,7 @@ identical decisions).
 cells, 45/45 break-even rows, 1,289 checks, maximum relative difference 3.3e-15) and the A9 values (24 rows, 0
 mismatches). Its primary check disagreed on the four CI endpoints of the W1 HNSW latency ratio (up to 3.1e-4
 relative; R and all 20 batches equal): its checker restarted the seeded bootstrap stream at HNSW, whereas the frozen
-estimator (`analyze_final.py`) creates one stream per plan seed and carries it through the comparisons in order.
+estimator (`../analyze_final.py`) creates one stream per plan seed and carries it through the comparisons in order.
 After that correction, retry 26301624 agreed (maximum 2.55e-16). Both attempts are disclosed in the PostgreSQL repo
 (`docs/research/C1_A12_INDEPENDENT_2026-12-05.md`, commits 87c88a5 and f8478ca).
 - **Printed values updated:** only `RESULTS_A9_CROSS_DATASET.md` printed values that move (seven imagenet rows). The

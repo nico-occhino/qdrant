@@ -4,13 +4,13 @@
 the PostgreSQL side recomputed every A12.1a, A12.1b and A12.2 value from the same rows and logs (job 26296594, 57/57
 cells, 45/45 break-even rows, 1,289 checks, maximum relative difference 3.3e-15; PostgreSQL repo
 `docs/research/C1_A12_INDEPENDENT_2026-12-05.md`).
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A12 (frozen 2026-12-04, before any A12 number was
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A12 (frozen 2026-12-04, before any A12 number was
   computed). A12.1 fulfils §4's promise of secondaries made before any data; **A12.2 and A12.3 are post hoc and
   descriptive**: their definitions and grids were fixed before computing, every cell is reported, no decision follows.
 - **Values.** The C1 re-run of A12 (job 26281195, `new/A12.json`, sha256 `27cc1ff1…6caa`), which supersedes the first
   A12 job 26277124 only in the W1 seed 20261201 HNSW cell and its break-even (the C1 boundary batch;
   `C1_CENSUS_CHECK.md`). Code
-  `a12_secondaries.py`, inputs `a12_inputs.json`.
+  `../a12_secondaries.py`, inputs `../a12_inputs.json`.
 - **Scope.** The 39 admitted primary runs (W1, W2, W3 on both seeds; W4, W5 on seed 20261201), test panels, batches
   1–20 (W3: its three panels mq, ids, ood). That gives 57 cells and 45 break-even rows. W3 seed 20261205 IVF failed its
   gate (A7.5) and is not among the admitted runs, so it has no cell.

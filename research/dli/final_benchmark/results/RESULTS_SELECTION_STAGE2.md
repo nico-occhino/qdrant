@@ -3,8 +3,8 @@
 Status: **COMPLETE. Every gate passes.** Plan seed 20261202, validation panels only (W2 `val`; W3 `mq_val`,
 `ids_val` and `ood_val`, 64 queries each), G1 gold. No test panel was read. The configurations are A3's: S-LMI
 10,000 buckets, IVF 10,000 buckets, HNSW m = 16.
-- **The analysis.** `analyze_final.py` in pilot mode, over the manifest `derived/selection_stage2_manifest.json`.
-  The output is `derived/selection_stage2.json`, SHA-256 `0ddab7d72e7b4edddca2…`.
+- **The analysis.** `../analyze_final.py` in pilot mode, over the manifest `../derived/selection_stage2_manifest.json`.
+  The output is `../derived/selection_stage2.json`, SHA-256 `0ddab7d72e7b4edddca2…`.
 - **The data.** Local copies verified against every job's `SHA256SUMS`.
 
 ## Jobs

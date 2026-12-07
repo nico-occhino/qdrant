@@ -5,8 +5,8 @@ analyzer (job 26326767) admitted the same 19 runs with its own gate and recomput
 checks, maximum relative difference 3.15e-14, no decision mismatch. Its output hashes were committed before it
 opened ours; its first comparison flagged 24 differences in two optional fields that only one side writes, and the
 schema-only correction is disclosed (PostgreSQL repo `docs/research/A10_3_INDEPENDENT_READINESS_2026-12-06.md`).
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A10.3, A10.3a (nodes shared, per-job ports), A10.3b (96 GB
-  and 8 CPUs per node), A10.4. Estimator `analyze_final.py` unchanged, with the C1 exact 0.90 rule.
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A10.3, A10.3a (nodes shared, per-job ports), A10.3b (96 GB
+  and 8 CPUs per node), A10.4. Estimator `../analyze_final.py` unchanged, with the C1 exact 0.90 rule.
 - **Design.** A real Qdrant cluster (Raft, peer-to-peer gRPC) on S PBS nodes, S ∈ {1, 2, 4}; one shard per node,
   points placed by Qdrant's hash; queries sent to node 1, which fans out and merges. Arms DLI-best and HNSW (m = 16).
   The primary W1 plan (insert-only, 100K + 20 × 45K, seed 20261201), test panel (1,000 queries), batches 1–20.
@@ -20,7 +20,7 @@ schema-only correction is disclosed (PostgreSQL repo `docs/research/A10_3_INDEPE
 ## 0. Jobs, gates and analysis
 - **Feasibility gate (A10.3):** passed on 4 Dec (26276908; 26270001 failed in its start script, fixed): 24,192 of
   24,192 rows equal to the in-process 2-shard reference.
-- **19 run jobs** (manifest `a10/PBS_MANIFEST.json`): DLI-best S = 1 in eight 125-query parts, S = 2 and S = 4 in four
+- **19 run jobs** (manifest `../a10/PBS_MANIFEST.json`): DLI-best S = 1 in eight 125-query parts, S = 2 and S = 4 in four
   250-query parts each; HNSW S = 1, 2, 4 on the whole panel. Every part replays the full stream and times only its
   query range; parts are merged per batch before the knob is chosen.
   - **Every node of every run was an AMD EPYC 7543**, so S = 1, 2 and 4 are compared on one CPU model.
@@ -31,7 +31,7 @@ schema-only correction is disclosed (PostgreSQL repo `docs/research/A10_3_INDEPE
   - **Cleanup fault:** 16 runs exited 1 in the final persist step, after their gates (the servers were stopped after
     hashing; fixed `42999be7a`, and the three runs on the fix wrote `COMPLETE.json`). Their data and gates are
     complete; admission excludes only the server logs from their checksums.
-- **Analysis:** job 26326666 (`a10/pbs/a10_3_analyze.pbs`, inputs `a10/a10_3_inputs.json` at `54b937946`). Admission
+- **Analysis:** job 26326666 (`../a10/pbs/a10_3_analyze.pbs`, inputs `../a10/a10_3_inputs.json` at `54b937946`). Admission
   re-checked all 19 runs (checksums, and `a10_3_run_gates.py` on the published plan: ledger, completeness, known answer
   at the exhaustive knob, work recorded, DLI route): **19 of 19 pass**. Output `A10_3.json` (sha256 `5bb7f74d…ab63`):
   12 comparisons run, each attaining all 20 batches with no resample failing to reach 0.90.

@@ -5,8 +5,8 @@ side's analyzer recomputed all 120 values (F, knob and its recall, B, each job's
 RSS, the consistency check, and per pass G1 recall, p50, p95 and major faults) to 1.2e-16 relative. Its first attempt
 differed on 36 latency percentiles, only through the percentile estimator; the author fixed the convention
 (PREREGISTRATION.md A14.5, the order statistic s[⌊p·n⌋] already used by A10.2), and its rerun agreed
-(`a10/A14_CROSS_CHECK_REQUEST.md`).
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A14.2 (frozen 2026-12-06): A10.2's design for CLI (MLP
+(`../crosschecks/A14_CROSS_CHECK_REQUEST.md`).
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A14.2 (frozen 2026-12-06): A10.2's design for CLI (MLP
   routing) and C-CLI (centroid routing), the collection-level CLI of A11 (b_max 500, entropy signal, one maintenance
   step per batch). Descriptive only, no decision family.
 - **Snapshot.** The end of the primary W1 plan (seed 20261201, batch 20, 1M live points), as each arm's build job left
@@ -26,7 +26,7 @@ differed on 36 latency percentiles, only through the percentile estimator; the a
 - **Every evaluation ran under the limit it requested** (`memory-limit.txt`; ceil((B + f·F)/MiB) equals the recorded
   cgroup limit in all six jobs), and **every pass returned the same answers as the build's full-memory replay**
   (3,000 of 3,000 query-passes per job, no mismatch). The cap changes cost, never answers.
-- Derived data: [`derived/a14_2_memory.json`](derived/a14_2_memory.json) (sha256 `c6a2315c…c306`).
+- Derived data: [`../derived/a14_2_memory.json`](../derived/a14_2_memory.json) (sha256 `c6a2315c…c306`).
 
 ## 1. Recall, latency and page faults per budget
 Recall@30 (G1) is the same in every pass and budget for an arm: CLI 0.9142, C-CLI 0.9245.

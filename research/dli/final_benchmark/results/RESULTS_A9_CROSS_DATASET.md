@@ -5,7 +5,7 @@
   by both analyzers (PostgreSQL side 26296594: 24 rows, 0 mismatches). Only bootstrap quantities of seven imagenet
   rows moved (§ tables: CI bounds by at most 0.2%, dropped resamples 194 → 190, 201 → 198, 870 → 858); no R and no
   decision changed. See `C1_CENSUS_CHECK.md`.
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A9, with A9.4b, the CLI-best note, A9.6a–e and A7.5.
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A9, with A9.4b, the CLI-best note, A9.6a–e and A7.5.
   Test panels only, G1 gold, W@0.90 (first crossing), R(X, Y) = mean_t W_X / mean_t W_Y over the batches where both
   arms reach 0.90, batch-stratified paired bootstrap (10,000 resamples, seed 20261204), one seed.
 - **Datasets** (A9.2): imagenet-align-640 (anchor, 1M subset), arxiv-nomic-768 (drawn, 1M subset),
@@ -22,8 +22,8 @@
     batches 1–19 are **descriptive only**, with the paired arm cut to the same batches. No rerun (A9.4).
   - **agnews W1 E1** failed in its harness (exit 101, not a gate) and was resubmitted once, unchanged (A9.6a,
     job 26190059); the resubmission passed.
-- **Analysis.** `a9/a9_analyze.py` at `82d5cff00` (estimator `analyze_final.py`), MetaCentrum job 26210329, NumPy
-  1.26.4, on the frozen input list (sha256 `78acc083…`). Output: [`derived/primary_A9.json`](derived/primary_A9.json)
+- **Analysis.** `../a9/a9_analyze.py` at `82d5cff00` (estimator `../analyze_final.py`), MetaCentrum job 26210329, NumPy
+  1.26.4, on the frozen input list (sha256 `78acc083…`). Output: [`../derived/primary_A9.json`](../derived/primary_A9.json)
   (sha256 `4bea05cd…`), 150 comparisons.
 - **Agreement (A9.6d).** The independent PostgreSQL-side analyzer first disagreed on 76 rows, all from departures
   on its side (A9.6e). After alignment it was rerun once (job 26211610, postgresql-learned-indexes `6af6c08`):
@@ -123,8 +123,8 @@
 - **landmark W1 against S-LMI/4 (A7.5, descriptive):** C-CLI 0.045, CLI 0.094.
 
 ## 4. Descriptive items (A9.5; definitions A9.6f)
-Computed by [`a9/a9_descriptive.py`](a9/a9_descriptive.py) at `7f7c5dedd` on MetaCentrum (job 26214503, exit 0; the first
-attempt 26214346 crashed while loading inputs and computed nothing). Output: [`derived/primary_A9_descriptive.json`](derived/primary_A9_descriptive.json)
+Computed by [`../a9/a9_descriptive.py`](../a9/a9_descriptive.py) at `7f7c5dedd` on MetaCentrum (job 26214503, exit 0; the first
+attempt 26214346 crashed while loading inputs and computed nothing). Output: [`../derived/primary_A9_descriptive.json`](../derived/primary_A9_descriptive.json)
 (sha256 `5004b57f…`). Inputs: the 76 primary runs of the frozen input list (`78acc083…`), each file checked against its
 run's checksum manifest. These items decide nothing.
 
@@ -223,7 +223,7 @@ segment; HNSW links (m = 16) per segment indexed as HNSW; 0 for plain and append
 
 ## 5. Plain-tail fractions (A9.6b)
 Share of the live set in Qdrant's unindexed plain segment after each batch, for the static-arm runs labelled
-*partially unindexed* (from `derived/a9_plain_tail.json`). A9.6b Finding 1: the other 5 datasets leave no plain
+*partially unindexed* (from `../derived/a9_plain_tail.json`). A9.6b Finding 1: the other 5 datasets leave no plain
 tail after any scheduled rebuild. llama W2 (not shown) is unindexed in every batch.
 
 | Run | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | mean |
@@ -238,7 +238,7 @@ tail after any scheduled rebuild. llama W2 (not shown) is unindexed in every bat
 | primary llama W1 S-LMI4 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.10 | 0.18 | 0.25 | 0.30 | 0.35 | 0.39 | 0.43 | 0.46 | 0.00 | 0.05 | 0.10 | 0.14 | 0.18 | 0.497 |
 
 ## Appendix A. Every comparison
-Generated from `derived/primary_A9.json`. Decisions in bold are *supported*, *better* or *worse*. Notes:
+Generated from `../derived/primary_A9.json`. Decisions in bold are *supported*, *better* or *worse*. Notes:
 **PU** partially unindexed (plain-tail mean, max over batches 1–20); **UX** static arm unindexed (exact scan);
 **A7.5** killed arm, descriptive; **EXP** exploratory (C-CLI); **HW** work only against HNSW, never reported on its
 own; **f16q** sensitivity (A9.6c); **UB** number of batches where each arm's W is an upper bound (A2);

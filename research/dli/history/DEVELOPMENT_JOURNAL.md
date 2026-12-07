@@ -19,7 +19,7 @@ Local PDFs matching the temporal DLI, Rust DLI and CLI topics are present in `Le
 
 The [Plhák reference repository](https://github.com/simonplhak/DynamicLearnedIndex) reports master revision `4e756476ae9352fcef7896cf5ef551282751c32b` and LGPL-3.0 metadata. Its README identifies `dynamic_learned_index` as the library, a buffer, arity, level model configuration, Bentley–Saxe compaction and several rebuild strategies; its source-level implementation and license terms still need inspection. No code was copied.
 
-Initial Qdrant findings are in [the preliminary audit](QDRANT_ARCHITECTURE_AUDIT.md): search fans out over holder segments, while `swap_new` assigns a fresh segment ID. This exposes a concrete registry coordination question, not proof of an insurmountable incompatibility. G1 and G2 remain NOT RUN as complete gates; G3–G10 remain NOT RUN.
+Initial Qdrant findings are in [the preliminary audit](../design/QDRANT_ARCHITECTURE_AUDIT.md): search fans out over holder segments, while `swap_new` assigns a fresh segment ID. This exposes a concrete registry coordination question, not proof of an insurmountable incompatibility. G1 and G2 remain NOT RUN as complete gates; G3–G10 remain NOT RUN.
 
 Mirror synchronization attempted with `cp` to the requested Windows path; it failed with `Read-only file system`. The mount is readable but outside writable roots. No unrelated file was overwritten. The journal here remains authoritative; retry synchronization when the mount is writable.
 
@@ -31,9 +31,9 @@ Next: inspect the actual paper contents and reference source; trace optimizer re
 
 ## 2026-11-12 — Literature and optimizer investigation
 
-Extracted all pages of the three local PDFs using a project-specific pure Python reader. See [literature notes](LITERATURE_AND_REFERENCE.md) for source hashes, page references, scope and an observed potential reference indexing discrepancy. The initial package install via `uv pip` failed because DNS/network access was unavailable; GitHub connector retrieval of pure-Python source provided a workaround. No diagrams have been visually inspected, so the literature gate remains incomplete. Reference source was read selectively; it declares MIT in its crate manifest while its root LICENSE contains LGPL-3.0, requiring clarification before direct reuse.
+Extracted all pages of the three local PDFs using a project-specific pure Python reader. See [literature notes](../design/LITERATURE_AND_REFERENCE.md) for source hashes, page references, scope and an observed potential reference indexing discrepancy. The initial package install via `uv pip` failed because DNS/network access was unavailable; GitHub connector retrieval of pure-Python source provided a workaround. No diagrams have been visually inspected, so the literature gate remains incomplete. Reference source was read selectively; it declares MIT in its crate manifest while its root LICENSE contains LGPL-3.0, requiring clarification before direct reuse.
 
-[Audit](QDRANT_ARCHITECTURE_AUDIT.md), [comparison](ARCHITECTURE_COMPARISON.md) and [ADR](ADR_001_DLI_HIERARCHY_PLACEMENT.md) record source-derived findings. A registry update detached from optimizer publication is unsafe; whether an integrated registry can be made crash-consistent is unresolved. Search needs a generation-bound routing/selection/scoring interface for a true global bucket budget. One local shard is the initial scope.
+[Audit](../design/QDRANT_ARCHITECTURE_AUDIT.md), [comparison](../design/ARCHITECTURE_COMPARISON.md) and [ADR](../design/ADR_001_DLI_HIERARCHY_PLACEMENT.md) record source-derived findings. A registry update detached from optimizer publication is unsafe; whether an integrated registry can be made crash-consistent is unresolved. Search needs a generation-bound routing/selection/scoring interface for a true global bucket budget. One local shard is the initial scope.
 
 A clean-target native test build was started offline. The first 35-second bounded compile timed out (exit 124), without running tests. A longer bounded continuation uses the same isolated target. A small holder replacement control was added in test code; it does not establish concurrent update or full DLI correctness. Results to follow.
 
@@ -71,7 +71,7 @@ Revised gates for this continuation: G0 PASS; G1 and G2 CONDITIONAL PASS (figure
 
 Verified clean starting HEAD `67e63b615a802f74b07b153598fb8a1efe6a80b9`. Existing fixture and evidence were inspected; approximately 586 GiB disk and 22 GiB memory available. Reusing the existing target. New logs: `continuation-02`.
 
-Identity and synchronization investigation is recorded in [generation specification](DLI_GENERATION_AND_PUBLICATION_SPEC.md). The experimental adapter serializes capture and controlled holder replacement, pins native handles and fails closed after bypassing replacement. It rejects proxy members and does not join production optimizer publication. View generation is membership consistency, not point-in-time data visibility. New native holder integration tests are compiling; no result is claimed yet.
+Identity and synchronization investigation is recorded in [generation specification](../design/DLI_GENERATION_AND_PUBLICATION_SPEC.md). The experimental adapter serializes capture and controlled holder replacement, pins native handles and fails closed after bypassing replacement. It rejects proxy members and does not join production optimizer publication. View generation is membership consistency, not point-in-time data visibility. New native holder integration tests are compiling; no result is claimed yet.
 
 First holder test build failed with E0603 because the test imported the private `update::points` module. Source inspection showed public re-exports in `shard::update`; the import was corrected to that supported seam. The failed log is `continuation-02/test.log`, retry output is `continuation-02/retry.log`. This was a test import error, not a native contract failure.
 
@@ -89,7 +89,7 @@ The real `execute_optimization` installs finalized proxies before calling `Optim
 
 M1 investigation encountered two test-only construction errors: `ProgressTracker` uses `new_for_test` and telemetry aggregation uses `OperationDurationsAggregator::new`; then a dummy CPU permit failed a native merge debug assertion. Following `SegmentOptimizer::optimize_for_test`, the worker now uses a real `ResourceBudget::new(1,1)` with an acquired IO permit. Failed logs `proxy.log` and `proxy-retry.log` are retained. Corrected `permit-fix.log`: all 4 holder integration tests PASS, including new native proxy publication and cancellation cases. Final oracle includes updated ID11, deleted ID12 and new ID99; other levels and buffer remain present. The pause is at builder creation after proxy installation, before copying source data. Late propagation/finalization writes are not tested.
 
-M2 source review found that the native manifest is explicitly a superset-biased listing, not a topology transaction, and LocalShard restart scans directories and deduplicates source/destination point versions before constructing the holder. A hierarchy cannot safely derive exclusive logical membership from that listing alone. The candidate durable approaches and untested failure boundaries are recorded in [recovery matrix](DLI_RECOVERY_MATRIX.md). A source/output coexistence assertion is being executed to document the retained-preimage boundary. No production registry or loader patch is justified yet; M2 remains unestablished and dependent compaction/configuration/evaluation are gated.
+M2 source review found that the native manifest is explicitly a superset-biased listing, not a topology transaction, and LocalShard restart scans directories and deduplicates source/destination point versions before constructing the holder. A hierarchy cannot safely derive exclusive logical membership from that listing alone. The candidate durable approaches and untested failure boundaries are recorded in [recovery matrix](../design/DLI_RECOVERY_MATRIX.md). A source/output coexistence assertion is being executed to document the retained-preimage boundary. No production registry or loader patch is justified yet; M2 remains unestablished and dependent compaction/configuration/evaluation are gated.
 
 Final M1/recovery-boundary run: 4/4 PASS, 0.04s debug runtime. It confirms native retained source and new output directories coexist after swap before safe flush. [Test matrix](TEST_MATRIX.md) records hashes and commands. [Final status](FINAL_IMPLEMENTATION_STATUS.md) classifies the implementation PARTIAL. No production DLI is exposed and no dynamic evaluation is justified. This session stops the affected M2 path because neither candidate durable registry scheme has an established logical commit/recovery contract; dependent implementation remains gated. Source inspection and executable evidence are sufficient to reject a naive manifest/scan patch, not to prove B impossible. Windows mirror remains unavailable under the read-only mount; canonical journal preserved.
 
@@ -149,7 +149,7 @@ Scheduler passed 3/3 standalone Rust tests and 3/3 collection-crate tests (`cont
 
 Extended the clean native collection fixture to feed an actual persisted LMI router's predictions/posting occupancies into the new planner, then score its chosen bucket using Qdrant candidate scoring. A budget of 2 selected an estimated 97 candidates and all 97 scored fixture points matched the independent score oracle. This is a one-LMI-level test, not production global DLI search. Combined `cargo test --locked --offline -p collection --lib --features 'testing,lmi-training,dli-research' dli_ -- --nocapture` passed 8/8 (`continuation-08/all-dli.log`), including scheduler, bucket policy, existing exact fallback and collection recovery control. Source SHA256: scheduler `1b7761660ad52682804f3053a3f82a25afe897218b80d722b80a22d9d832b965`, planner `312722b0cd227fdd73128b5f224ec890d8d19174cca59b4d284c964ca692c946`, fixture `0e9899432cb2e27061b113d5a3c190e247637b323744dd94406a69fdeeaf23fe`; debug binary `884d8d079edb0bdbb64686a286ee9fadaeaae25f801e715209dab193247b497a`. No performance measurement is implied by test runtime.
 
-This independent algorithm work does not change the prior recovery finding. Actual LocalShard DLI selection, full topology/level validation, integrated global routing, native compaction build, concurrent publication, durable metadata and recovery remain absent. The correct next task is a native-generation-bound search adapter that feeds the planner from multiple pinned LMI segments and merges native visibility/version results, plus a separate native segment builder adapter; neither may publish a temporal level until the optimizer and recovery contracts are implemented. See [compaction policy](DLI_COMPACTION_SPEC.md) and [bucket policy](DLI_SEARCH_SPEC.md).
+This independent algorithm work does not change the prior recovery finding. Actual LocalShard DLI selection, full topology/level validation, integrated global routing, native compaction build, concurrent publication, durable metadata and recovery remain absent. The correct next task is a native-generation-bound search adapter that feeds the planner from multiple pinned LMI segments and merges native visibility/version results, plus a separate native segment builder adapter; neither may publish a temporal level until the optimizer and recovery contracts are implemented. See [compaction policy](../design/DLI_COMPACTION_SPEC.md) and [bucket policy](../design/DLI_SEARCH_SPEC.md).
 
 Local commits: `f0942e1cc60c22fd0584dd8ce8b926402559fb45` (scheduler and allocation), `e250883fa1f4edf83d41eedd815169984ec516af` (native scoring control), `222bbac375928352bf489feff532196179227f30` (research evidence). A normal non-force `git push github research/dli-cross-segment-20261112` failed before authentication with `Bad owner or permissions on /etc/ssh/ssh_config.d/20-systemd-ssh-proxy.conf`; no host settings were altered. No build processes remain. The existing target occupies 21 GiB. The branch remains ahead of its tracked remote; `/mnt/c` mirror remains unavailable under the previously documented read-only mount.
 
@@ -410,7 +410,7 @@ Continuation40 fallback-accounting follow-up at `b8d4b9157`: native exact fallba
 
 ## Continuation41 — independent code audit and correctness hardening (Claude Code)
 
-Started clean at `be2e58f1e` (Codex handoff); no Cargo/benchmark process was running. Reviewed `e043de079..be2e58f1e` against the eleven earlier findings; full matrix, root causes and limits in [INDEPENDENT_CODE_AUDIT.md](unified_architecture/INDEPENDENT_CODE_AUDIT.md). Commits:
+Started clean at `be2e58f1e` (Codex handoff); no Cargo/benchmark process was running. Reviewed `e043de079..be2e58f1e` against the eleven earlier findings; full matrix, root causes and limits in [INDEPENDENT_CODE_AUDIT.md](../unified_architecture/INDEPENDENT_CODE_AUDIT.md). Commits:
 - `58ff5f9d7`: `dli-research` no longer enables static `lmi-research` (new `segment/lmi-scorer-profile`).
 - `7a499ea92`: one final `dli_request` event per logical request (`learned` | `exact_fallback` | `error`), labelled after the underfill check, with attempt work (including partial work before routing errors) and request-local exact work kept separate. Diagnostic I/O now runs after segment guards are released, off the async executor. JSONL lines are written atomically. `DLI_QUANTIZED_SHORTLIST` is parsed once, and invalid values no longer force exact fallback.
 - `593225584`: destination quantization derived from the current shortlist, not `sources.first()`.
@@ -435,18 +435,18 @@ Remaining risks:
 
 **PBS cleanup.** Deleted the ten verified obsolete held jobs, 25014350–25014544, from the Oct 27 chain. Before/after state is in `hpc-pbs-cleanup-20261117/`. `qstat -u nico` is empty afterwards.
 
-**Static LMI** ([audit](../lmi/STATIC_LMI_INDEPENDENT_AUDIT.md)).
+**Static LMI** ([audit](../../lmi/STATIC_LMI_INDEPENDENT_AUDIT.md)).
 - Fixed an underfill defect (`15727cc2e`): learned search returned fewer than `min(top, live)` hits when the top-`nprobe` buckets were small or empty, or contained deletions. The probe now doubles until filled, in both the mutable and read-only indexes.
 - The accepted Nov 3 latency gap to HNSW is about 91% candidate scoring (117K candidates per query at nprobe 30) and about 8.5% routing.
 
-**Selection frontier** ([report](selection_frontier/CANDIDATE_SELECTION_REPORT.md); `continuation-42/`).
+**Selection frontier** ([report](../selection_frontier/CANDIDATE_SELECTION_REPORT.md); `continuation-42/`).
 - Native replay on the frozen continuation40 65K topology plus a static LMI built in-run, with a new DLI-unseen 256-query test set and exact oracle.
 - Static beats every DLI policy at equal scored work (+0.011 to +0.239 R@30, CIs exclude 0). It needs about 32% less work for val-locked R@30 ≥ 0.95.
 - Router ranking costs about 3.5× over the gold-bucket oracle; DLI cross-level allocation adds about 1.8×.
 - T=2 helps only at ≤ 3K work. Proportional allocation gives +0.6 to +1.2 pp at ≥ 4K and is not promoted.
 - The harness was validated on the retained continuation25 10M topology.
 
-**Concurrency** ([report](concurrency/CONCURRENT_WORKLOAD_REPORT.md); `continuation-43/`).
+**Concurrency** ([report](../concurrency/CONCURRENT_WORKLOAD_REPORT.md); `continuation-43/`).
 - Tier A: 26,681 concurrent reads at 1/4/8 readers with 12 publications each. Zero linearizability violations, and the final state was exact at quiescence and after reopen.
 - `busy` fallback rises from 2% to 15% with readers (F8 mechanism).
 - F12, found and fixed (`072be2e0c`): graceful stop left retired segments to reload beside their replacement, so DLI failed closed and rebuilt. DLI shards now flush at graceful stop.
@@ -473,7 +473,7 @@ Remaining risks:
 
 **Completeness.** All 8,064 rows are present (288 queries × 4 policies × 7 budgets), with no duplicates and 0 invariant violations.
 
-**H-10M: SUPPORTED** (`selection_frontier/TEN_MILLION_VECTOR_ANALYSIS.md`).
+**H-10M: SUPPORTED** (`../selection_frontier/TEN_MILLION_VECTOR_ANALYSIS.md`).
 
 | Policy | W(R@30 = 0.90) | Static saving |
 |---|---|---|
@@ -524,15 +524,15 @@ Details are in `emma_path/{PREREGISTRATION,IMPLEMENTATION,REPRODUCE}.md`.
 
 ## 2026-11-21 — Emma path: pilot passes, first 10M attempt fails on a search timeout
 
-Pilot 25813227 passed its gate (`emma_path/RESULTS_PILOT.md`). 10M job 25814270 failed after 2:49 (exit 101, phase ingest-G0). G0 ingestion itself completed: 10,120,191 points, 40 publications, 6,502 s on zenon3 (EPYC 7351), against 2,577 s for H-10M. The harness's 100-query collection pass then panicked: the first query hit Qdrant's default 60 s search timeout. The job had 16.2M major page faults; this repeats the October cold-read timeout. Fix (Amendment 2): an explicit 1,800 s timeout for that pass and arm order E1, G0. No estimand data existed when the fix was made.
+Pilot 25813227 passed its gate (`../emma_path/RESULTS_PILOT.md`). 10M job 25814270 failed after 2:49 (exit 101, phase ingest-G0). G0 ingestion itself completed: 10,120,191 points, 40 publications, 6,502 s on zenon3 (EPYC 7351), against 2,577 s for H-10M. The harness's 100-query collection pass then panicked: the first query hit Qdrant's default 60 s search timeout. The job had 16.2M major page faults; this repeats the October cold-read timeout. Fix (Amendment 2): an explicit 1,800 s timeout for that pass and arm order E1, G0. No estimand data existed when the fix was made.
 
 **Second 10M attempt (25820728) failed too — harness wait, not the arm.** On elmu1-3 (EPYC 9474F) E1 reached 5.25M points in 1,203 s with 1,099 publications. Publication 1100, the first fresh level 4 (5.5M points, 10,000 buckets, 400K sample), exceeded the harness's hard-coded 30-minute publication wait and the test panicked. The pilot projection had predicted 2,717 s for exactly that publication; only the total was checked. Fix (Amendment 3): configurable wait, 4 h in the job, and a gate rule comparing the wait with the longest projected publication. Peak RSS was 94.9 GB of 128 GB.
 
 ## 2026-11-22 — Emma path 10M result (job 25827532)
 
-The fourth attempt completed (exit 0, 4:24, 167 GB peak; 16 build CPUs after Amendment 4). G0 reproduces H-10M exactly at every shared budget. **H1 supported**: E1 (`mdn_code`) needs 72.4% less work than G0 (`slot`) at test R@30 = 0.90 [67.5, 77.8]. **H2 supported**: Plain is 0.21% of E1 work. **H3 not supported**: E1 trains 1,543 s against G0's 1,522 s, and a single fresh level-4 build (10,000 buckets) accounts for 1,337 s. **H4**: E1 still needs 2.4× the work of a static LMI with the same 11,100 buckets (34K vs 82K). The buffer penalty is solved, and a multi-level penalty remains. Write amplification 14.4 vs 3.1. Report: `emma_path/RESULTS_10M.md`.
+The fourth attempt completed (exit 0, 4:24, 167 GB peak; 16 build CPUs after Amendment 4). G0 reproduces H-10M exactly at every shared budget. **H1 supported**: E1 (`mdn_code`) needs 72.4% less work than G0 (`slot`) at test R@30 = 0.90 [67.5, 77.8]. **H2 supported**: Plain is 0.21% of E1 work. **H3 not supported**: E1 trains 1,543 s against G0's 1,522 s, and a single fresh level-4 build (10,000 buckets) accounts for 1,337 s. **H4**: E1 still needs 2.4× the work of a static LMI with the same 11,100 buckets (34K vs 82K). The buffer penalty is solved, and a multi-level penalty remains. Write amplification 14.4 vs 3.1. Report: `../emma_path/RESULTS_10M.md`.
 
-**2026-11-22 — multi-level penalty diagnosis and Phase 3 Part B.** The oracle costs from job 25827532 show that E1's remaining 2.4× gap to the matched static index is structural (oracle 29.5K vs 12.1K), not selection. G0's had been selection. The cause is L3's coarse buckets (4.4M in 1,000 buckets). A planner simulation (`emma_path/consolidation_sim.py`) predicts that merging co-resident large levels into the deepest one (ρ = 0.25) reaches static granularity at 10M without extra write amplification, but the gain depends on the snapshot. Preregistered as Phase 3 Part B: E1C (consolidation) and E1L (calibrated level-aware allocation), on unseen queries 8000–8999, averaged over 20 batches. Diagnosis: `emma_path/MULTILEVEL_DIAGNOSIS.md`. This supersedes the mechanism suggested in RESULTS_10M.md point 2 ("each level's router must succeed independently").
+**2026-11-22 — multi-level penalty diagnosis and Phase 3 Part B.** The oracle costs from job 25827532 show that E1's remaining 2.4× gap to the matched static index is structural (oracle 29.5K vs 12.1K), not selection. G0's had been selection. The cause is L3's coarse buckets (4.4M in 1,000 buckets). A planner simulation (`../emma_path/consolidation_sim.py`) predicts that merging co-resident large levels into the deepest one (ρ = 0.25) reaches static granularity at 10M without extra write amplification, but the gain depends on the snapshot. Preregistered as Phase 3 Part B: E1C (consolidation) and E1L (calibrated level-aware allocation), on unseen queries 8000–8999, averaged over 20 batches. Diagnosis: `../emma_path/MULTILEVEL_DIAGNOSIS.md`. This supersedes the mechanism suggested in RESULTS_10M.md point 2 ("each level's router must succeed independently").
 
 **2026-11-22 (evening) — Phase 3 ready.** All tooling M1–M12 is in place, plus the vacuum arm E1V.
 - **Preflight 25842074** (100K) passed the pipeline but exposed a buffer-dominated B\* and an inert Greedy rule. The
@@ -554,4 +554,4 @@ running during this audit, with 15 E1C batch records and no aggregate result.
 The separate static-vs-DLI Pilot 2 diagnosis is recorded at `1a1e5253b`.
 Its D-only discrepancies were exact duplicate ties at the top-30 cutoff.
 Storage rounding explains most of the shared discrepancies in the reference
-rescore. See [the audit and evidence paths](emma_path/PHASE3_PRIMARY_JOB_AUDIT_2026-11-23.md).
+rescore. See [the audit and evidence paths](../emma_path/PHASE3_PRIMARY_JOB_AUDIT_2026-11-23.md).

@@ -7,8 +7,8 @@ per-batch X/Y medians are equal exactly (PostgreSQL repo `d62ea28`, `docs/resear
 jobs 26296303 and 26296437). Its two earlier attempts are disclosed there: 26295993 stopped on an input field
 before reading rows; 26296022 disagreed (it selected HNSW's exact-search audit row as a knob and reported grid-point
 work as W@0.90); each correction is tied to a frozen clause, not to this output.
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A11 (frozen 2026-12-03, before any A11 run); estimator
-  `analyze_final.py` unchanged, with the C1 exact 0.90 comparison (analysis commit `0c625c7ae`).
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A11 (frozen 2026-12-03, before any A11 run); estimator
+  `../analyze_final.py` unchanged, with the C1 exact 0.90 comparison (analysis commit `0c625c7ae`).
 - **What is measured.** Single-query latency of `Collection::search` (one untimed warm pass, then a timed pass) for
   every arm on the same path: CLI and C-CLI (collection-level CLI, Stage C), DLI-best (server DLI path) and HNSW
   m = 16. W1 and W2 primary plans, seed 20261201, test panels, 1 + 20 batches.

@@ -1,6 +1,6 @@
 # Integration status: learned indexes in Qdrant and PostgreSQL (Tasks 4.1 and 4.2)
 
-**As of 2026-12-07.** This document replaces `research/dli/FINAL_IMPLEMENTATION_STATUS.md` (a November record of the
+**As of 2026-12-07.** This document replaces `research/dli/history/FINAL_IMPLEMENTATION_STATUS.md` (a November record of the
 DLI continuations, kept as history). It states what each integration does, the evidence behind each claim, and what
 is not supported. Performance is not covered here; it is in the results documents (`dli/final_benchmark/RESULTS_*`).
 The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-20261128`, `native/*/README.md`,
@@ -124,7 +124,7 @@ kill), filesystem faults, or every interleaving inside a publication; and it run
 
 ## 7. A16 snapshots and shard transfer (Qdrant), 2026-12-07
 **Result: two defects found and fixed in-process; then every cluster run passes every criterion (8/8).** Protocol:
-`dli/final_benchmark/PREREGISTRATION.md` A16 (written before any cluster run). Records: `dli/final_benchmark/a16/`; results document `dli/final_benchmark/RESULTS_A16_SNAPSHOTS_TRANSFER.md`.
+`dli/final_benchmark/PREREGISTRATION.md` A16 (written before any cluster run). Records: `dli/final_benchmark/a16/`; results document `dli/final_benchmark/results/RESULTS_A16_SNAPSHOTS_TRANSFER.md`.
 - **Defects (in-process tests, before the fixes).** (1) A DLI shard restored from a snapshot answered by exact search
   and would have retrained every level: the hierarchy descriptor (`dli_hierarchy.json`) was neither archived in shard
   snapshots nor moved on restore, and a stale one was left in a replaced shard. (2) A snapshot taken while writes

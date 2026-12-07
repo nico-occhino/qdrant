@@ -1,6 +1,6 @@
 # A10 draft: filter selectivity, memory budget and distributed scale (supervisor Task 4.3)
 
-**Status: FROZEN (2026-12-02) as A10 in `PREREGISTRATION.md`.** This draft is kept for history; the frozen text
+**Status: FROZEN (2026-12-02) as A10 in `../PREREGISTRATION.md`.** This draft is kept for history; the frozen text
 there governs.
 
 ## A10.0 Why, and what it may claim
@@ -47,7 +47,7 @@ there governs.
      - **The research entry points already exist** (`filtered_plan_at`, `filtered_search_research`; static-LMI
        study 2026-11-19); A10 wires the same into the request path behind the research feature.
   2. **Payload:** harness inserts carry r; each collection creates the payload index on r before batch 0.
-  3. **Filtered gold** in `fb_plan.py`, with known-answer tests at small n.
+  3. **Filtered gold** in `../fb_plan.py`, with known-answer tests at small n.
   4. **Gates as §6,** plus: at the exhaustive budget, filtered G1 recall = 1.0 for every arm and every s.
 - **Jobs:** 4 arms × 2 workloads = 8. Each job sweeps all 6 selectivities in its evaluation phase, so the index is
   built once per arm.
@@ -128,7 +128,7 @@ there governs.
 
 ## A10.4 Gates, analysis and agreement
 - **Gates** as §6 per job, plus the A10.1 filtered known answer.
-- **Analysis.** `analyze_final.py` unchanged, with the new families added as A9 did.
+- **Analysis.** `../analyze_final.py` unchanged, with the new families added as A9 did.
 - **Agreement.** The two-analyzer agreement (A9.6d) applies again before any A10 result is reported.
 
 ## A10.5 Timeline (author's decision, 2026-12-02: the results freeze moves to about 10 January 2027)

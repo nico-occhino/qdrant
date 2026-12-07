@@ -2,7 +2,7 @@
 
 **Status: FROZEN, 2026-11-26, by the author's go-ahead.**
 - The frozen revision is the commit that introduces this status line. Its hash is recorded in
-  [FREEZE.md](FREEZE.md) by the next commit.
+  [FREEZE.md](protocol/FREEZE.md) by the next commit.
 - From here on, any change is a dated amendment that says whether it came before or after data.
 - **Nothing has run:** no selection-pilot or primary job exists. The only data so far are local smoke tests on
   20K–30K-row plans, used to test the implementation (§10). They are not results.
@@ -490,7 +490,7 @@ Authorised by the author ("accept, write A2 and push"). This resolves A1.3.
     estimates and intervals are unchanged; only the decision label changes.
 
 ### A3 (2026-11-27, after the A1 jobs' validation data; validation panels only, no test panel read)
-Authorised by the author ("analyze, document and try again"). Details are in `RESULTS_SELECTION_W1.md`.
+Authorised by the author ("analyze, document and try again"). Details are in `results/RESULTS_SELECTION_W1.md`.
 
 - **A3.1 What happened to the A1 jobs.**
   - **DLI-best rerun (26027409).** It completed and passed every gate in 46 min on another host. The EBADF in
@@ -538,7 +538,7 @@ Authorised by the author ("analyze, document and try again"). Details are in `RE
     primary, A4.2 replaces this with 48 h.
 
 ### A4 (2026-11-28, after the stage-2 validation data; validation panels only, no test panel read)
-- **A4.1 What stage 2 showed** ([RESULTS_SELECTION_STAGE2.md](RESULTS_SELECTION_STAGE2.md)).
+- **A4.1 What stage 2 showed** ([RESULTS_SELECTION_STAGE2.md](results/RESULTS_SELECTION_STAGE2.md)).
   - Every gate passes.
   - The pilot evaluated 64 queries per validation panel; the primary evaluates the 1,000-query test panels.
   - Per batch, the records separate ingest (`ingest_seconds`) from query evaluation (`frontier_seconds` +
@@ -704,7 +704,7 @@ Frozen by the author on 2026-11-30 ("freeze and submit"). Source: the A8 draft a
   is being confirmed with support. A7.5 applies if either job is killed.
 
 ### A9 (2026-11-30, before any A9 data): the cross-dataset study
-Frozen by the author on 2026-11-30 ("freeze A9"). Source: `A9_CROSS_DATASET_DRAFT.md` (`895324b62`), copied here
+Frozen by the author on 2026-11-30 ("freeze A9"). Source: `protocol/A9_CROSS_DATASET_DRAFT.md` (`895324b62`), copied here
 without its §A9.8 checklist. Its decisions: S-LMI/4 replaces per-batch S-LMI and IVF; DreaMS is used, with the
 owner informed; Euclidean and inner product enter under the 8 December gate; 100M is deferred (possible A10); one
 seed. The dataset draw (A9.2) runs after this commit, and its script and output are committed before any dataset
@@ -872,7 +872,7 @@ Float32, from the group's MetaCentrum storage).
     dataset, not about the metric in general.
   - **Single seed:** stated as a limit.
 - **Descriptive, not decided:**
-  - maintenance seconds per batch and estimated index overhead (as `RESULTS_PRIMARY.md` §4);
+  - maintenance seconds per batch and estimated index overhead (as `results/RESULTS_PRIMARY.md` §4);
   - each dataset's difficulty, from VIBE's local relative contrast if available;
   - the share of queries with an exact duplicate in the live set.
 
@@ -1097,16 +1097,16 @@ Float32, from the group's MetaCentrum storage).
     labels, which cannot be approached by tuning.
 - **A9.6f (2026-12-02): definitions of the A9.5 descriptive items, fixed before they are computed.** Authorised by
   the author ("prepare the descriptive job and submit it"). The A9 decisions are reported
-  (`RESULTS_A9_CROSS_DATASET.md`); these items were not yet computed, and they decide nothing. Code:
+  (`results/RESULTS_A9_CROSS_DATASET.md`); these items were not yet computed, and they decide nothing. Code:
   `a9/a9_descriptive.py`, tested in `a9/test_a9_descriptive.py`. Inputs: the primary runs of the frozen input list
   (sha256 `78acc083…`), with each file read checked against its run's `SHA256SUMS`.
-  - **Maintenance** is as in `RESULTS_PRIMARY.md` §4.
+  - **Maintenance** is as in `results/RESULTS_PRIMARY.md` §4.
     - **Native arms:** `ingest_seconds` over the run's analysis batches (1–20; 1–19 for the A7.5 arm), per batch.
       For S-LMI/4 it is also split into rebuild batches and the other batches.
     - **CLI arms:** the CLI's `maintenance_seconds`, and the non-evaluation batch time.
     - **Comparison across arm types:** CLI arms run in a different harness, so their maintenance is not set beside
       the native arms' as equal.
-  - **Index overhead** is the `RESULTS_PRIMARY.md` §4 estimate, computed from the last analysis batch's topology.
+  - **Index overhead** is the `results/RESULTS_PRIMARY.md` §4 estimate, computed from the last analysis batch's topology.
     - **What counts:** the MLP router, postings and offsets per learned segment, and HNSW links for segments whose
       topology says `hnsw`.
     - **What counts as zero:** plain and appendable segments.
@@ -1123,7 +1123,7 @@ Float32, from the group's MetaCentrum storage).
     - **Scaled copies** are not counted.
 
 ### A10 (2026-12-02, before any A10 data): filter selectivity, memory budget and distributed scale (Task 4.3)
-Frozen by the author on 2026-12-02 ("freeze A10"). Source: `A10_TASK43_DRAFT.md` (`f4a5d2782`), copied here with
+Frozen by the author on 2026-12-02 ("freeze A10"). Source: `protocol/A10_TASK43_DRAFT.md` (`f4a5d2782`), copied here with
 its two open items settled as rules (A10.7). No A10 code that reads data exists, and no A10 data exist.
 
 #### A10.0 Why, and what it may claim
@@ -1426,7 +1426,7 @@ its two open items settled as rules (A10.7). No A10 code that reads data exists,
     one axis, which is exactly the trade-off this thesis concludes with.
 
 #### A12.1 The §4 secondaries (from data already on MetaCentrum; no new runs except item e)
-Scope: the primary runs (W1–W5, both seeds where they exist, every arm in `RESULTS_PRIMARY.md`), test panels, batches
+Scope: the primary runs (W1–W5, both seeds where they exist, every arm in `results/RESULTS_PRIMARY.md`), test panels, batches
 1–20 (W3: 0–19), the same admitted runs as the primary analysis. Reported per arm, workload, panel and seed.
 a. **Recall@30 (G1) at 50K vectors scored.** Per batch: the arm's mean recall and mean work at each grid point; linear
    interpolation of mean recall in mean work between the two grid points bracketing 50,000. If every grid point does

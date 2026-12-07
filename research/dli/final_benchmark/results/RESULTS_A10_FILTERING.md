@@ -1,7 +1,7 @@
 # A10.1 filter selectivity, results (Qdrant)
 
 **Status: COMPLETE (2026-12-04).** Analysis agreed by two independent analyzers (A9.6d, applied by A10.4).
-- **Protocol.** [PREREGISTRATION.md](PREREGISTRATION.md) §A10.1, A10.4, A10.6, A10.7a and A10.8. Test panels only,
+- **Protocol.** [PREREGISTRATION.md](../PREREGISTRATION.md) §A10.1, A10.4, A10.6, A10.7a and A10.8. Test panels only,
   filtered G1 gold, W@0.90 (first crossing), R(X, Y) = mean_t W_X / mean_t W_Y over the batches t ≥ 1 where both arms
   reach 0.90, batch-stratified paired query bootstrap (10,000 resamples, seed 20261204), one seed (plan seed 20261201).
 - **Corpus and workloads.** SISAP23 LAION 1M, the primary's plan stream. W1 (insert-only) and W2 (constant size,
@@ -15,7 +15,7 @@
 
 ## 0. Jobs, gates and analysis
 - **Runs.** 14 run jobs cover the 8 (workload, arm) pairs; W1 arms were split by selectivity group to stay within
-  24 h. The frozen input list is [`a10/a10_inputs.json`](a10/a10_inputs.json).
+  24 h. The frozen input list is [`../a10/a10_inputs.json`](../a10/a10_inputs.json).
   - **E1 W1 g2** (job 26235206) ran out of its 20 h walltime, as projected; it was replaced by g2a/g2b (26248905,
     26248906), recorded in the manifest. It is excluded from the inputs.
   - **The filtered DLI route** re-scored the exact-plan members on every widening (found by the smoke gate). It was
@@ -23,8 +23,8 @@
 - **Gates.** Every run was re-gated inside the analysis job (admission) with the frozen A10.8 monotone rule and the
   A10.1 filtered known answer: **14 of 14 pass**. Every filtered known-answer check is 1.0 at the exhaustive
   budget, k_eff is consistent with the plan, and every segment carries the payload index.
-- **Analysis.** `a10/a10_analyze.py` at `8c36b568b` (estimator `analyze_final.py`, unchanged), MetaCentrum job
-  26260691. Output: [`derived/primary_A10_F.json`](derived/primary_A10_F.json) (sha256 `7c6c48d8…d64a`),
+- **Analysis.** `../a10/a10_analyze.py` at `8c36b568b` (estimator `../analyze_final.py`, unchanged), MetaCentrum job
+  26260691. Output: [`../derived/primary_A10_F.json`](../derived/primary_A10_F.json) (sha256 `7c6c48d8…d64a`),
   65 comparisons. The job exited 1 after writing every output: its final checksum line named `admission.json` at
   the wrong path (fixed in `0d7b58ecd`, not rerun; checksums in the manifest).
 - **Agreement (A9.6d).** Codex's independent analyzer (`codex-analyzer/independent-primary-20261203`, on the

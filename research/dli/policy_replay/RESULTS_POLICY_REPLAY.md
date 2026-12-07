@@ -79,7 +79,7 @@ Validation panels (32 queries, descriptive) point the same way:
    batch 11 onwards. The withheld cluster's nearest neighbours are spread across the old, large levels, which
    proportional covers three times more densely. Its misses in level 3 fall from 2.92 to 1.19 per query.
 3. **Under drift (`mq`), the problem is not allocation.** Most misses sit in level 2, whose reused router collapses
-   the drifting cluster into a few oversized buckets ([SHIFT_MECHANISM.md](../emma_path/SHIFT_MECHANISM.md), on the
+   the drifting cluster into a few oversized buckets (`SHIFT_MECHANISM.md`, on branch `research/dli-emma-path-20261120` at `edf36eb8a`, not merged into this branch; on the
    Emma branch). Neither policy can buy its way out of that, so they come out equivalent.
 4. **Proportional loses when the relevant data are in a small, recent level.** Its per-batch ratio on `mq` is worse at
    batches 18–19 (1.50, 1.79). That is when the queries' own cluster arrives and lives in the newest small levels,

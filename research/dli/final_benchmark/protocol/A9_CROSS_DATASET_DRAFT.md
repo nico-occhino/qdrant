@@ -1,10 +1,10 @@
 # Draft: final-benchmark amendment A9, the cross-dataset study
 
-**Status: FROZEN as `PREREGISTRATION.md` A9 (2026-11-30); results released 2026-12-05 (`RESULTS_A9_CROSS_DATASET.md`).**
+**Status: FROZEN as `../PREREGISTRATION.md` A9 (2026-11-30); results released 2026-12-05 (`../results/RESULTS_A9_CROSS_DATASET.md`).**
 A9 there governs; this file is kept as the draft record, as written before any data. Its dates (the 20 December
 freeze) predate the move of the results freeze to about 10 January 2027 (A10.5). Original status line: No A9 data
 exists: no VIBE dataset has been downloaded,
-planned or run. Once frozen, it is recorded in `PREREGISTRATION.md` as A9. Points marked **[DECIDE]** are the
+planned or run. Once frozen, it is recorded in `../PREREGISTRATION.md` as A9. Points marked **[DECIDE]** are the
 author's.
 
 ## A9.1 Question
@@ -169,7 +169,7 @@ Float32, from the group's MetaCentrum storage).
     dataset, not about the metric in general.
   - **Single seed:** stated as a limit.
 - **Descriptive, not decided:**
-  - maintenance seconds per batch and estimated index overhead (as `RESULTS_PRIMARY.md` §4);
+  - maintenance seconds per batch and estimated index overhead (as `../results/RESULTS_PRIMARY.md` §4);
   - each dataset's difficulty, from VIBE's local relative contrast if available;
   - the share of queries with an exact duplicate in the live set.
 
@@ -189,10 +189,10 @@ Float32, from the group's MetaCentrum storage).
 1. **HDF5 → Float16 converter, run on MetaCentrum.** It records n, d, the SHA-256 and the query count, and does
    the 1M-row subsetting of any dataset above 1M (seed 20261208), and the DreaMS query hold-out.
 2. **Remove the 768-dimension constants:**
-   - `emma_path/phase3_plan.py` and `fb_plan.py`: DIM from the corpus header or an argument; ε = d · 2⁻²⁴;
+   - `emma_path/phase3_plan.py` and `../fb_plan.py`: DIM from the corpus header or an argument; ε = d · 2⁻²⁴;
    - `lib/collection/src/tests/lmi_lifecycle/dli_sisap_scaling_benchmark.rs`: the `DIMENSIONS` constant, read from
      the plan;
-   - `pbs/fb.pbs`: corpus path, prefix bytes and SHA as parameters per dataset;
+   - `../pbs/fb.pbs`: corpus path, prefix bytes and SHA as parameters per dataset;
    - `lib/segment/tests/cli_stage_b.rs` (`DIM`) and `cli_primary.pbs`, for the CLI-best arm.
 3. **Known-answer tests at d = 384, 512 and 768** for the G1 preprocessing model, against Qdrant's own
    preprocessing (unit test, synthetic data).
@@ -219,5 +219,5 @@ Float32, from the group's MetaCentrum storage).
   Euclidean and inner product enter under the 8 December gate; 100M is deferred; there is one seed.
 - **The pool rules and strata** (A9.2): keep them, or change them now. Once frozen, they are not changed after the
   draw.
-- **Freezing:** this text, with the decisions filled in, is copied into `PREREGISTRATION.md` as A9 and committed.
+- **Freezing:** this text, with the decisions filled in, is copied into `../PREREGISTRATION.md` as A9 and committed.
   The draw script then runs and its output is committed, before step 1 of A9.7 touches any dataset file.
