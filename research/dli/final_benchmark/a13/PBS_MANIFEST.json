@@ -81,11 +81,12 @@
     "QH5": "sisap24/public-queries-2024-laion2B-en-clip768v2-n=10k.h5",
     "GH5": "sisap24/gold-standard-dbsize=100M--public-queries-2024-laion2B-en-clip768v2-n=10k.h5"
    },
-   "select": "1:ncpus=32:mem=128gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "select": "1:ncpus=16:mem=128gb:scratch_ssd=400gb:cpu_vendor=amd",
    "walltime": "24:00:00",
    "deviation": "Memory 128 GB instead of the script comment's 384 GB: the step streams the corpus in chunks; within A13 E-3 (up to 384 GB, sized to need). Above the standing 96 GB under the A13 exception.",
    "authorised": "2026-12-07 (author: 'go on with step 1 and 2')",
-   "status": "submitted 2026-12-07 19:55 UTC"
+   "status": "submitted 2026-12-07 19:55 UTC",
+   "resource_change": "2026-12-07 21:15 UTC, while queued (qalter, same job id): 32 -> 16 CPUs (author decision); no node had 32 free CPUs. Only the gold pass is slower; nothing it computes depends on the CPU count."
   },
   {
    "job": "26377826.pbs-m1.metacentrum.cz",

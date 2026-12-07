@@ -2170,7 +2170,22 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07"
+   "status": "FAILED at 2026-12-07 20:19:22 UTC (exit 1, phase run): 'Temporary failure in name resolution' in the driver while the Qdrant nodes logged their peer unavailable; the other failed A14.3 run died in the same second on other nodes (MetaCentrum DNS outage, not our code). 10 of 21 batches had completed; no resume in the A10.3 driver, so a full rerun: 26379178."
+  },
+  {
+   "job": "26379178.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=625:750",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=48gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-07 (author: 'Rerun unchanged'; same script sha256 becb9851..., staging and arguments; 48 GB per node as the other queued runs)",
+   "status": "submitted 2026-12-07 21:15 UTC",
+   "rerun_of": "26364121"
   },
   {
    "job": "26364122.pbs-m1.metacentrum.cz",
@@ -2415,8 +2430,23 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07",
+   "status": "FAILED at 2026-12-07 20:19:22 UTC (exit 1, phase run): 'Temporary failure in name resolution' in the driver while the Qdrant nodes logged their peer unavailable; the other failed A14.3 run died in the same second on other nodes (MetaCentrum DNS outage, not our code). no batch completed; no resume in the A10.3 driver, so a full rerun: 26379179.",
    "resource_change": "2026-12-07 ~17:00 UTC, while queued (qalter, same job id): mem 96gb -> 48gb per node. Deviation from A10.3b (96 GB per node), author's decision ('48 GB per node'). Reason: the queued S=2/S=4 runs need 2-4 turin nodes with 96 GB free at once; only 2 turin nodes had that free. Measured peak of A14.3 jobs: gates ~10 GB (run + in-process reference), main runs 4.9-7.9 GB. CPU model (EPYC 7543, cl_turin), 8 CPUs per node, scratch, place=scatter and walltime unchanged; the memory request is not a limit the runs approach, so the measurements are unaffected. Running jobs keep 96 GB."
+  },
+  {
+   "job": "26379179.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=250:375",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=48gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-07 (author: 'Rerun unchanged'; same script sha256 becb9851..., staging and arguments; 48 GB per node as the other queued runs)",
+   "status": "submitted 2026-12-07 21:15 UTC",
+   "rerun_of": "26364138"
   },
   {
    "job": "26364139.pbs-m1.metacentrum.cz",
