@@ -1,0 +1,276 @@
+{
+ "what": "A14.2 memory budget for CLI and C-CLI, per evaluation job (PREREGISTRATION A14.2, A10.2 design, A10.7b rule); descriptive; held for the independent check",
+ "source": "$A10/a10_2/build-{CLI,C-CLI}-*/{footprint.json,run/knob.json}, eval-{CLI,C-CLI}-*/{summary,compare}.json, memory-limit.txt, hardware.txt",
+ "builds": [
+  {
+   "arm": "CLI",
+   "job": "26334071",
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "F_bytes": 1719578010,
+   "knob": 20000,
+   "knob_mean_recall": 0.9141666666666667
+  },
+  {
+   "arm": "C-CLI",
+   "job": "26334072",
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "F_bytes": 1727926956,
+   "knob": 7000,
+   "knob_mean_recall": 0.9244666666666667
+  }
+ ],
+ "evals": [
+  {
+   "arm": "CLI",
+   "f": 1.0,
+   "job": "26347795",
+   "limit_bytes": 2034237440,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 436.280044,
+     "p95_ms": 571.413984,
+     "major_faults": 5435614
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 427.701831,
+     "p95_ms": 561.564976,
+     "major_faults": 5330973
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 424.112577,
+     "p95_ms": 581.506944,
+     "major_faults": 5312540
+    }
+   ],
+   "peak_rss_kib": 1364172,
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1719578010,
+   "B_bytes": 314380288,
+   "knob": "budget 20,000"
+  },
+  {
+   "arm": "CLI",
+   "f": 0.5,
+   "job": "26347796",
+   "limit_bytes": 1174405120,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 703.386593,
+     "p95_ms": 891.747441,
+     "major_faults": 8954978
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 704.93504,
+     "p95_ms": 881.316489,
+     "major_faults": 8929900
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 698.709283,
+     "p95_ms": 899.507215,
+     "major_faults": 8925698
+    }
+   ],
+   "peak_rss_kib": 1141968,
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1719578010,
+   "B_bytes": 314380288,
+   "knob": "budget 20,000"
+  },
+  {
+   "arm": "CLI",
+   "f": 0.25,
+   "job": "26347797",
+   "limit_bytes": 744488960,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 1288.477436,
+     "p95_ms": 1436.565891,
+     "major_faults": 16381988
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 1280.747204,
+     "p95_ms": 1416.432317,
+     "major_faults": 16288122
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9141666666666667,
+     "p50_ms": 1284.575715,
+     "p95_ms": 1429.717226,
+     "major_faults": 16265591
+    }
+   ],
+   "peak_rss_kib": 706560,
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1719578010,
+   "B_bytes": 314380288,
+   "knob": "budget 20,000"
+  },
+  {
+   "arm": "C-CLI",
+   "f": 1.0,
+   "job": "26347798",
+   "limit_bytes": 2042626048,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 17.190802,
+     "p95_ms": 199.526627,
+     "major_faults": 371467
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 15.840094,
+     "p95_ms": 16.816296,
+     "major_faults": 69
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 15.958772,
+     "p95_ms": 17.199506,
+     "major_faults": 0
+    }
+   ],
+   "peak_rss_kib": 1703880,
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1727926956,
+   "B_bytes": 314380288,
+   "knob": "budget 7,000"
+  },
+  {
+   "arm": "C-CLI",
+   "f": 0.5,
+   "job": "26347799",
+   "limit_bytes": 1178599424,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 267.868561,
+     "p95_ms": 369.545434,
+     "major_faults": 3473242
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 265.627404,
+     "p95_ms": 352.874069,
+     "major_faults": 3381486
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 269.97951,
+     "p95_ms": 379.371921,
+     "major_faults": 3381990
+    }
+   ],
+   "peak_rss_kib": 1117020,
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1727926956,
+   "B_bytes": 314380288,
+   "knob": "budget 7,000"
+  },
+  {
+   "arm": "C-CLI",
+   "f": 0.25,
+   "job": "26347800",
+   "limit_bytes": 746586112,
+   "cpu": "AMD EPYC 9474F 48-Core Processor",
+   "passes": [
+    {
+     "pass": 1,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 542.828441,
+     "p95_ms": 576.122374,
+     "major_faults": 6931970
+    },
+    {
+     "pass": 2,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 545.902985,
+     "p95_ms": 581.116295,
+     "major_faults": 6919966
+    },
+    {
+     "pass": 3,
+     "queries": 1000,
+     "recall30_g1": 0.9244666666666668,
+     "p50_ms": 542.862603,
+     "p95_ms": 577.600895,
+     "major_faults": 6917567
+    }
+   ],
+   "peak_rss_kib": 537244,
+   "compare": {
+    "checked": 3000,
+    "mismatch_count": 0,
+    "pass": true
+   },
+   "F_bytes": 1727926956,
+   "B_bytes": 314380288,
+   "knob": "budget 7,000"
+  }
+ ]
+}
