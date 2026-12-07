@@ -102,7 +102,10 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
     DLI and CLI; A16 found and fixed two defects (`INTEGRATION_STATUS.md`).
   - **A13 runs at 100M:** the CODA group's copy was opened to this account and its md5 verified, so the 100M branch
     is recorded (A13.9); CLI and C-CLI join A13 and IVF/5 may use 60 h jobs (A13.10, frozen); S-LMI is not run.
-  - **A14:** A14.1, A14.2 and A14.4 computed and held for the independent check; A14.3 main runs on the cluster.
+  - **A14:** A14.1, A14.2 and A14.4 released after the independent check agreed (A14.2 after the author fixed the
+    latency percentile convention, A14.5); A14.3 main runs on the cluster. Under filters C-CLI keeps its edge to
+    s = 0.03; under a memory cap the MLP-routed CLI does not fit B + F even at f = 1.0; on the production path C-CLI is
+    the cheapest learned arm per query and the slowest to maintain.
 
 **Timeline.**
 

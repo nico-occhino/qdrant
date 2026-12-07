@@ -9,7 +9,7 @@ The Kerberos ticket on the frontend lasts ~10 h and cannot be renewed past that;
 logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 
 ## Current state (2026-12-07, ~21:00 UTC): read this first
-- **Released:** primary, A8, A9, A10.1, A10.2, A10.3, A11, A12 (each with two-analyzer agreement). Task 4.3 is answered
+- **Released:** primary, A8, A9, A10.1, A10.2, A10.3, A11, A12, and (7 Dec) A14.1, A14.2, A14.4 (each with two-analyzer agreement). Task 4.3 is answered
   on Qdrant. **Integration:** `research/INTEGRATION_STATUS.md` (both engines; A15 crash injection passed every trial:
   DLI-best 8/8, CLI 32/32, C-CLI 32/32).
 - **A16 (snapshots and shard transfer), 2026-12-07:** two defects found in-process and fixed (`b27b02a1c`: DLI
