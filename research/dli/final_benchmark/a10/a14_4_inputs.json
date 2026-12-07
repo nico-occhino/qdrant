@@ -1,0 +1,301 @@
+{
+ "a14_4": "PREREGISTRATION.md A14.4 (frozen 2026-12-06)",
+ "runs": [
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.003",
+   "job": "26336661.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.003-q0-500-26336661.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.003",
+   "job": "26336662.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.003-q500-1000-26336662.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.01",
+   "job": "26336659.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.01-q0-500-26336659.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.01",
+   "job": "26336660.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.01-q500-1000-26336660.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.03",
+   "job": "26336657.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.03-q0-500-26336657.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.03",
+   "job": "26336658.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.03-q500-1000-26336658.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.1",
+   "job": "26336655.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.1-q0-500-26336655.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.1",
+   "job": "26336656.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.1-q500-1000-26336656.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.3",
+   "job": "26336653.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.3-q0-500-26336653.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_0.3",
+   "job": "26336654.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s0.3-q500-1000-26336654.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_1",
+   "job": "26336651.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s1-q0-500-26336651.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "set": "test_ind_1",
+   "job": "26336652.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-C-CLI-s1-q500-1000-26336652.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.003",
+   "job": "26336644.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.003-q0-500-26336644.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.003",
+   "job": "26336645.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.003-q500-1000-26336645.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.01",
+   "job": "26336642.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.01-q0-500-26336642.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.01",
+   "job": "26336643.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.01-q500-1000-26336643.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.03",
+   "job": "26336640.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.03-q0-500-26336640.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.03",
+   "job": "26336641.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.03-q500-1000-26336641.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.1",
+   "job": "26336637.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.1-q0-500-26336637.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.1",
+   "job": "26336639.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.1-q500-1000-26336639.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.3",
+   "job": "26336635.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.3-q0-500-26336635.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_0.3",
+   "job": "26336636.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s0.3-q500-1000-26336636.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_1",
+   "job": "26336633.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s1-q0-500-26336633.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "0:500"
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "set": "test_ind_1",
+   "job": "26336634.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W1-CLI-s1-q500-1000-26336634.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed",
+   "queries": "500:1000"
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "set": "test_ind_0.01",
+   "job": "26336668.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-C-CLI-s0.01-26336668.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "set": "test_ind_0.03",
+   "job": "26336666.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-C-CLI-s0.03-26336666.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "set": "test_ind_0.1",
+   "job": "26336665.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-C-CLI-s0.1-26336665.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "set": "test_ind_0.3",
+   "job": "26336664.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-C-CLI-s0.3-26336664.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "set": "test_ind_1",
+   "job": "26336663.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-C-CLI-s1-26336663.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "set": "test_ind_0.01",
+   "job": "26336650.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-CLI-s0.01-26336650.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "set": "test_ind_0.03",
+   "job": "26336649.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-CLI-s0.03-26336649.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "set": "test_ind_0.1",
+   "job": "26336648.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-CLI-s0.1-26336648.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "set": "test_ind_0.3",
+   "job": "26336647.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-CLI-s0.3-26336647.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "set": "test_ind_1",
+   "job": "26336646.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/results/a10f-W2-CLI-s1-26336646.pbs-m1.metacentrum.cz/run",
+   "admission": "A10.8 gates passed"
+  }
+ ]
+}
