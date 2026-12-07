@@ -26,7 +26,7 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
 | Filtered search | adaptive (exact or routed) | filtered DLI route (A10.1) | filtered CLI route (A14.4, 6 Dec) |
 | Persistence and clean reopen | yes, without retraining; corrupt state rejected | yes; stale or corrupt state falls back and is reconstructed | yes; state persisted at every flush; torn state rejected on open |
 | Snapshot / restore | tested (E2) | not tested | not tested |
-| Multi-node cluster (one shard per node) | not tested | yes (A10.3: 19 runs, S = 1, 2, 4) | in progress (A14.3 gate) |
+| Multi-node cluster (one shard per node) | not tested | yes (A10.3: 19 runs, S = 1, 2, 4) | yes: 2-node gate equals the in-process reference on 24,192/24,192 rows for CLI and C-CLI (A14.3); main runs S = 1, 2, 4 running |
 | Abrupt kill (SIGKILL) and restart | not tested | yes (A15: 8/8 trials, incl. kills during publication) | yes (A15: CLI and C-CLI, 32/32 each, incl. kills during a step) |
 
 **Evidence (tests and jobs):**
@@ -40,7 +40,8 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
   unflushed step invisible after reload; torn state refused), `lib/segment/tests/cli_filtered.rs` (filtered route =
   brute force at full width), `lib/collection/src/tests/lmi_lifecycle/cli_collection.rs` (collection lifecycle, exact
   reopen, automatic cadence, generic optimizers refused); a local server holding 2 shards equals the in-process
-  2-shard harness on 384 of 384 rows (A14.3).
+  2-shard harness on 384 of 384 rows, and on MetaCentrum the 2-node gate equals the in-process reference on 24,192 of
+  24,192 rows for both CLI and C-CLI (A14.3, jobs 26347786/89).
 - Concurrency: one study (Tier A, the geometric DLI): 0 visibility violations with 1, 4 and 8 readers under a writer.
 
 ## 3. PostgreSQL (Task 4.1), from the PostgreSQL repository

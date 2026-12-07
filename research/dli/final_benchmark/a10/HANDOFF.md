@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-06 (updated ~16:40 UTC)
+# Session handoff, 2026-12-07 (updated ~10:00 UTC)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -6,32 +6,31 @@ Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `
 SSH: control socket `~/.ssh/metacentrum-control` to the perian frontend (`ssh -O check metacentrum`). If it has dropped,
 the author restores it with `ssh -M -S ~/.ssh/metacentrum-control -fN <user>@perian.metacentrum.cz`.
 The Kerberos ticket on the frontend lasts ~10 h and cannot be renewed past that; when it expires (`klist`), the author
-logs in again. Current ticket: valid until 2026-12-06 21:43 CET.
+logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 
-## Current state (2026-12-06, ~16:40 UTC): read this first
-- **Released since 5 Dec:** A10.3 distributed (`RESULTS_A10_DISTRIBUTED.md`, Codex AGREE 26326767). Task 4.3 is
-  answered on Qdrant (A10.1 filtering, A10.2 memory, A10.3 distributed). A12 secondaries released 5 Dec.
-- **A13 (scale):** amendment A13.8 FROZEN 2026-12-06: 100M if the corpus is readable with md5 verified by
-  2026-12-13 23:59 CET, else the 10M LAION corpus already on MetaCentrum (first 10M rows; W1-10M = primary W1 × 10).
-  100M access: the data are most likely in the group project storage `fi-lmi-data` (`drwxrws---`), which this account
-  cannot read; the author asked Procházka for group access. On 14 Dec: record the branch, then the plan-and-gold job.
-- **A14 (CLI and C-CLI in A12 and Task 4.3), FROZEN 2026-12-06** (`PREREGISTRATION.md` A14):
+## Current state (2026-12-07, ~10:00 UTC): read this first
+- **Released:** primary, A8, A9, A10.1, A10.2, A10.3, A11, A12 (each with two-analyzer agreement). Task 4.3 is answered
+  on Qdrant. **Integration:** `research/INTEGRATION_STATUS.md` (both engines; A15 crash injection passed every trial:
+  DLI-best 8/8, CLI 32/32, C-CLI 32/32).
+- **A13 (scale):** A13.8 frozen 2026-12-06: 100M if readable with md5 verified by 2026-12-13 23:59 CET, else the 10M
+  LAION corpus already on MetaCentrum. 100M data: group project storage `fi-lmi-data`, no group access yet (the author
+  asked Procházka). On 14 Dec: record the branch, then the plan-and-gold job.
+- **A14 (CLI and C-CLI in A12 and Task 4.3), frozen 2026-12-06:**
 
   | Part | State | Jobs |
   |---|---|---|
-  | A14.1 A12 for CLI (A8 rows; A12.2 on the production path from A11) | COMPLETE, held for the independent check | 26333985 (`A14_1.json` 1b5e613c…) |
-  | A14.2 memory (A10.2 design) | base done (B_CLI 272,756 KiB, B_C-CLI 269,796 KiB, both below the frozen B 307,012; reopen equality 192/192); builds running | base 26334069/70; builds 26334071/72; then 6 evals at B + {1, 0.5, 0.25}·F |
-  | A14.3 distributed (A10.3 design) | engineering done (research endpoint `POST /collections/{c}/research/cli_step`; driver `--arm cli`; run script `GATE=1`); local 2-shard server = in-process, 384/384 rows | gates 26334163/64 queued; then main runs (S = 1, 2, 4), sized from the gates |
-  | A14.4 filtering (A10.1 design) | filtered CLI route built and tested (`lib/segment/tests/cli_filtered.rs`); harness, gates and `a10_f.pbs` take CLI | 34 runs 26336633–68 running (W1 6 sets × 2 query ranges, W2 5 sets, per arm; work only) |
+  | A14.1 A12 for CLI | complete, held for the independent check | 26333985 (`A14_1.json` 1b5e613c…) |
+  | A14.2 memory | complete: base, builds (CLI knob 20,000, C-CLI 7,000), 6 evaluations on EPYC 9474F at B + {1, 0.5, 0.25}·F, each 3,000/3,000 consistent; values held | 26334069–72, 26347795–800 |
+  | A14.3 distributed | gates PASSED (24,192/24,192 rows, CLI and C-CLI; reruns of 26334163/64, which lacked a scratch directory); 40 main runs submitted 7 Dec (per arm: S = 1 8×125, S = 2 8×125, S = 4 4×250 queries; turin = EPYC 7543) | 26347786/89; 26364108–47 |
+  | A14.4 filtering | 34/34 runs complete with gates; analysis submitted | 26336633–68; analysis 26364106 |
 
-  Analyses ready: `a10/a14_3_analyze.py` (Family D-CLI, 16), `a10/a14_4_analyze.py` (Family F-CLI, 22), with tests.
-  Next: A14.2 evals when builds finish; A14.3 main runs after the gates; re-project the A14.4 walltimes from their first
-  batches (estimate 10–11 h each from A11's CLI timing, 24 h limit); input lists, analysis jobs, Codex cross-checks.
-- **PostgreSQL (Codex), Task 4.3 under the author's standing authorisation (2026-12-06):** cluster runtime built in
-  the R3 container (26336124 interactive, 26336463 sealed, smoke 26336500 passed). Timing 26336570 stopped at the F-PG
-  coverage gate (HNSW strict_order, W1 batch 0, correlated 1%: 3 exact neighbours missing). Diagnostic 26336710
-  (strict vs relaxed). Advice sent: run it on every validation set; then a dated amendment before the rehearsal
-  ((a) relaxed_order with exact rerank, or (b) correlated-set coverage reported as a finding). D-PG gate 2026-12-20.
+  Next: A14.4 analysis output → Codex cross-check (Family F-CLI, 22) → results document; A14.3: re-project the main
+  runs after their first batches, then inputs (`a10_3_make_inputs.py --design cli`), `pbs/a14_3_analyze.pbs`, Codex
+  cross-check; A14.1 and A14.2: Codex cross-check, then results documents.
+- **PostgreSQL (Codex):** F-PG amendment (HNSW relaxed_order after the diagnostic: coverage failures 20.1% strict vs 2.3%
+  relaxed; coverage-gate scope) and grids decided by the author 6 Dec; 100K rehearsal running (40 single-set jobs,
+  26347802–42; above the 12-job cap, recorded as the author's choice). M-PG, D-PG next; D-PG gate 2026-12-20. Open: the
+  page-leak re-measurement.
 
 ## Standing rules (unchanged)
 - Never invent measurements. Preregister before primary data; never move a threshold after seeing data.

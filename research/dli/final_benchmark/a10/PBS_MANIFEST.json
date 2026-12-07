@@ -1459,7 +1459,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-07 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336634.pbs-m1.metacentrum.cz",
@@ -1471,7 +1471,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-07 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336635.pbs-m1.metacentrum.cz",
@@ -1603,7 +1603,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-07 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336647.pbs-m1.metacentrum.cz",
@@ -1663,7 +1663,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-07 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336652.pbs-m1.metacentrum.cz",
@@ -1675,7 +1675,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-07 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336653.pbs-m1.metacentrum.cz",
@@ -1687,7 +1687,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-07 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336654.pbs-m1.metacentrum.cz",
@@ -1807,7 +1807,7 @@
    "walltime": "24:00:00",
    "deviation": "none (A14.4, frozen 2026-12-06); work pass only (Family F-CLI has no latency family)",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-07 (COMPLETE.json: in-job a10_gates.py passed on the part's range)"
   },
   {
    "job": "26336664.pbs-m1.metacentrum.cz",
@@ -1868,7 +1868,7 @@
    "walltime": "12:00:00",
    "replaces": "26334163.pbs-m1.metacentrum.cz",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "PASSED 2026-12-07 ~02:10 UTC (COMPLETE.json): the 2-node cluster equals the in-process 2-shard reference on 24,192/24,192 rows in work and recall; known answer at the exhaustive budget in both; work equal at the exhaustive budget."
   },
   {
    "job": "26347789.pbs-m1.metacentrum.cz",
@@ -1881,7 +1881,7 @@
    "walltime": "12:00:00",
    "replaces": "26334164.pbs-m1.metacentrum.cz",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "PASSED 2026-12-07 ~02:10 UTC (COMPLETE.json): the 2-node cluster equals the in-process 2-shard reference on 24,192/24,192 rows in work and recall; known answer at the exhaustive budget in both; work equal at the exhaustive budget."
   },
   {
    "job": "26347795.pbs-m1.metacentrum.cz",
@@ -1894,7 +1894,7 @@
    "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
    "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06/07: ran under its requested limit (memory-limit.txt), AMD EPYC 9474F; consistency gate 3,000/3,000 query-passes equal to the build's answers. Values held for the independent check."
   },
   {
    "job": "26347796.pbs-m1.metacentrum.cz",
@@ -1907,7 +1907,7 @@
    "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
    "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06/07: ran under its requested limit (memory-limit.txt), AMD EPYC 9474F; consistency gate 3,000/3,000 query-passes equal to the build's answers. Values held for the independent check."
   },
   {
    "job": "26347797.pbs-m1.metacentrum.cz",
@@ -1920,7 +1920,7 @@
    "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
    "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06/07: ran under its requested limit (memory-limit.txt), AMD EPYC 9474F; consistency gate 3,000/3,000 query-passes equal to the build's answers. Values held for the independent check."
   },
   {
    "job": "26347798.pbs-m1.metacentrum.cz",
@@ -1933,7 +1933,7 @@
    "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
    "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06/07: ran under its requested limit (memory-limit.txt), AMD EPYC 9474F; consistency gate 3,000/3,000 query-passes equal to the build's answers. Values held for the independent check."
   },
   {
    "job": "26347799.pbs-m1.metacentrum.cz",
@@ -1946,7 +1946,7 @@
    "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
    "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06/07: ran under its requested limit (memory-limit.txt), AMD EPYC 9474F; consistency gate 3,000/3,000 query-passes equal to the build's answers. Values held for the independent check."
   },
   {
    "job": "26347800.pbs-m1.metacentrum.cz",
@@ -1959,7 +1959,567 @@
    "note": "cl_elmu1 pins the A10.2 evaluations' CPU model (AMD EPYC 9474F), so the latencies are comparable with A10.2's",
    "deviation": "A10.2 exception to the 96 GB rule (the cap is the variable), as A14.2 states",
    "authorised": "2026-12-06 (author: 'go on'; A14 frozen)",
-   "status": "submitted"
+   "status": "COMPLETE 2026-12-06/07: ran under its requested limit (memory-limit.txt), AMD EPYC 9474F; consistency gate 3,000/3,000 query-passes equal to the build's answers. Values held for the independent check."
+  },
+  {
+   "job": "26364108.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=0:125",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364109.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=125:250",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364110.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=250:375",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364111.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=375:500",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364112.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=500:625",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364113.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=625:750",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364114.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=750:875",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364115.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=1, QUERIES=875:1000",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364116.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=0:125",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364117.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=125:250",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364118.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=250:375",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364119.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=375:500",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364120.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=500:625",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364121.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=625:750",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364122.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=750:875",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364123.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=2, QUERIES=875:1000",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364124.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=4, QUERIES=0:250",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364125.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=4, QUERIES=250:500",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364126.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=4, QUERIES=500:750",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364127.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run CLI, S=4, QUERIES=750:1000",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364128.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=1, QUERIES=0:125",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364129.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=1, QUERIES=125:250",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364130.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=1, QUERIES=250:375",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364131.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=1, QUERIES=375:500",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364132.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=1, QUERIES=500:625",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364133.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=1, QUERIES=625:750",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364134.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=1, QUERIES=750:875",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364135.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=1, QUERIES=875:1000",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364136.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=0:125",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364137.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=125:250",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364138.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=250:375",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364139.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=375:500",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364140.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=500:625",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364141.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=625:750",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364142.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=750:875",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364143.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=2, QUERIES=875:1000",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "2:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364144.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=4, QUERIES=0:250",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364145.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=4, QUERIES=250:500",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364146.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=4, QUERIES=500:750",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
+  },
+  {
+   "job": "26364147.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 main run C-CLI, S=4, QUERIES=750:1000",
+   "commit": "b74780a54",
+   "staging": "a10-20261202/in-b74780a54f19",
+   "script": "pbs-b74780a54f19/a10_3_run.pbs",
+   "select": "4:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
+   "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
+   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
+   "status": "submitted 2026-12-07"
   }
  ],
  "gate_dry_run": {
@@ -1984,5 +2544,17 @@
   "authorised": "2026-12-06 ('submit')",
   "status": "COMPLETE 2026-12-06 10:22 UTC (exit 0, 5 min 39 s, max RSS 0.47 GB): admission 19/19 runs pass (SHA256SUMS and a10_3_run_gates.py on the published plan); python tests ok; 18 comparisons, 12 run (each 20/20 batches attained, 0 resamples not reached, no null field), 6 S=8 rows 'not run'. A10_3.json sha256 5bb7f74d...ab63. Held for the independent cross-check.",
   "agreement": "AGREE (A9.6d / A10.4), 2026-12-06: PostgreSQL-side job 26326767, 19/19 admitted by its own gate, 18 rows, 552 numeric checks, max relative 3.15e-14, no decision mismatch; own hashes committed before opening ours; a first comparison flagged 24 differences in two optional unshared fields (schema-only correction disclosed). Released as RESULTS_A10_DISTRIBUTED.md."
+ },
+ "a14_4_analysis": {
+  "job": "26364106.pbs-m1.metacentrum.cz",
+  "what": "A14.4 Family F-CLI (22): admission re-check of the 34 parts of a10/a14_4_inputs.json, then a14_4_analyze.py",
+  "commit": "97218572c",
+  "staging": "a10-20261202/in-97218572c57d",
+  "script": "pbs-97218572c57d/a14_4_analyze.pbs",
+  "select": "1:ncpus=4:mem=96gb:scratch_ssd=20gb:cpu_vendor=amd",
+  "walltime": "24:00:00",
+  "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen)",
+  "status": "submitted 2026-12-07",
+  "agreement": "two-analyzer rule before reporting"
  }
 }

@@ -1385,6 +1385,14 @@ PostgreSQL repository is the record.*
   evidence for each claim, and what is not supported (distributed lifecycle, quantization and other vector types,
   sustained concurrency, a typed public API).
 
+### A14 progress (7 December)
+- **A14.3 gates passed:** for CLI and for C-CLI, a 2-node Qdrant cluster equals the in-process 2-shard reference on
+  24,192 of 24,192 rows (work and recall). The first gate jobs had failed before measuring anything (the gate mode never
+  created its reference scratch directory); fixed and rerun. 40 main runs submitted, sized from measured times.
+- **A14.2:** all six capped evaluations ran under their exact limits on the A10.2 CPU model, each consistent on
+  3,000/3,000 query-passes; values held for the independent check.
+- **A14.4:** all 34 filtered runs passed their gates; the Family F-CLI analysis is running.
+
 ### A12 secondaries (computed 4 December, released 5 December)
 - Frozen 4 Dec. Concurrent service runs are recorded as not run (the author's option ii, a deviation from §4). Peak
   RSS per primary job was never recorded and is reported as such.
