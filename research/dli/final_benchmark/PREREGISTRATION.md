@@ -1594,7 +1594,7 @@ three different things; fixed-budget recall depends on soft budgets).
     102.1M rows. Its descriptive overlap with our batch-20 gold (first 100M rows) is therefore expected below 1 even
     with correct indexing; it remains descriptive only.
 
-#### A13.10 Dated amendment, 2026-12-07 (DRAFT on the author's decisions; to be frozen by the author before any pilot window)
+#### A13.10 Dated amendment, 2026-12-07 (FROZEN by the author 2026-12-07, before any A13 row or pilot window)
 - **CLI and C-CLI join A13** (author, 2026-12-07; this replaces A13.3's "not run" for them).
   - **Configuration:** as in A8 and A14 (CLI: MLP routing; C-CLI: centroid routing), with one maintenance step per
     batch, insert-only on W1-100M.
@@ -1605,8 +1605,7 @@ three different things; fixed-budget recall depends on soft budgets).
   - **Exploratory:** R(C-CLI, CLI). CLI latency is descriptive.
 - **IVF/5 windows of up to 60 h** (author, 2026-12-07). This is an exception to the ≤ 24 h job rule for IVF/5 only:
   each IVF/5 window contains whole rebuilds, so a rebuild is never split across jobs. All other arms keep ≤ 24 h.
-- **S-LMI:** still not run, unless the author adds it before the freeze. If added, it would be rebuilt every 5 batches
-  with 10,000 buckets, like IVF/5, with the same 60 h windows.
+- **S-LMI:** not run (author, 2026-12-07: "no lmi"); stated as a limit, as A13.3.
 
 ### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
