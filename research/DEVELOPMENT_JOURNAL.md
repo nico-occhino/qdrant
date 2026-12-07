@@ -1393,6 +1393,23 @@ PostgreSQL repository is the record.*
   3,000/3,000 query-passes; values held for the independent check.
 - **A14.4:** all 34 filtered runs passed their gates; the Family F-CLI analysis is running.
 
+### A16 snapshots and shard transfer (7 December)
+- **Protocol first for the cluster runs** (A16). In-process tests written first found two real defects:
+  - a DLI shard restored from a snapshot lost its trained hierarchy: the descriptor was neither in shard snapshots nor
+    moved on restore, so the shard fell back to exact search and would have retrained;
+  - a snapshot taken under writes left Qdrant's temporary proxy segment in DLI and CLI shards.
+- **Fixed** (`b27b02a1c`): the snapshot archives the descriptor when no publication happened during the copy, and
+  restore moves it and clears a stale one; DLI and CLI snapshots hold back segment updates while copying (writes queue
+  in the WAL).
+- **Result:** two nodes, `move_shard` with `snapshot` and `stream_records`, quiet and under writes: 8/8 pass. Snapshot
+  transfers are identical to the source (every answer, score, work count); stream-records targets rebuild their own
+  index. `RESULTS_A16_SNAPSHOTS_TRANSFER.md`.
+- **A14.3 queue (same day):** the queued S = 2 and S = 4 runs could not start: they needed 2–4 turin nodes with 96 GB
+  free at once, while the runs peak below 10 GB. On the author's decision they were lowered to 48 GB per node while
+  queued (A10.3b deviation, recorded in the manifest); CPU model, CPUs per node and placement unchanged.
+- **Lesson:** "tested at the segment level" (the CLI's state files were in its snapshot file list) is not "tested at
+  the shard level": shard-level metadata outside the segments needs its own path through snapshot and restore.
+
 ### A12 secondaries (computed 4 December, released 5 December)
 - Frozen 4 Dec. Concurrent service runs are recorded as not run (the author's option ii, a deviation from §4). Peak
   RSS per primary job was never recorded and is reported as such.

@@ -124,7 +124,7 @@ kill), filesystem faults, or every interleaving inside a publication; and it run
 
 ## 7. A16 snapshots and shard transfer (Qdrant), 2026-12-07
 **Result: two defects found and fixed in-process; then every cluster run passes every criterion (8/8).** Protocol:
-`dli/final_benchmark/PREREGISTRATION.md` A16 (written before any cluster run). Records: `dli/final_benchmark/a16/`.
+`dli/final_benchmark/PREREGISTRATION.md` A16 (written before any cluster run). Records: `dli/final_benchmark/a16/`; results document `dli/final_benchmark/RESULTS_A16_SNAPSHOTS_TRANSFER.md`.
 - **Defects (in-process tests, before the fixes).** (1) A DLI shard restored from a snapshot answered by exact search
   and would have retrained every level: the hierarchy descriptor (`dli_hierarchy.json`) was neither archived in shard
   snapshots nor moved on restore, and a stale one was left in a replaced shard. (2) A snapshot taken while writes

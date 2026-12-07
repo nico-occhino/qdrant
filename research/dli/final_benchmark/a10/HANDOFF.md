@@ -15,7 +15,7 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **A16 (snapshots and shard transfer), 2026-12-07:** two defects found in-process and fixed (`b27b02a1c`: DLI
   descriptor in shard snapshots and restores; snapshots of DLI/CLI collections hold back segment updates so no stray
   temporary segment); two-node cluster runs 8/8 pass (`a16/summary.json`, `INTEGRATION_STATUS.md` §7). Local build
-  only (debug server, `~/work/qdrant-cli-target`); not pushed until the author says so.
+  only (debug server); documented in `RESULTS_A16_SNAPSHOTS_TRANSFER.md`, pushed 7 Dec.
 - **A13 (scale):** A13.8 frozen 2026-12-06: 100M if readable with md5 verified by 2026-12-13 23:59 CET, else the 10M
   LAION corpus already on MetaCentrum. 100M data: group project storage `fi-lmi-data`, no group access yet (the author
   asked Procházka). On 14 Dec: record the branch, then the plan-and-gold job.
