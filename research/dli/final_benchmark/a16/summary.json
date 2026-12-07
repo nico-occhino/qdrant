@@ -1,0 +1,112 @@
+{
+ "protocol": "PREREGISTRATION.md A16",
+ "commit": "b27b02a1c",
+ "server_binary": "debug build, features cli-research, sha256 prefix cefd7ba0e6f17d5d",
+ "date": "2026-12-07",
+ "runs": {
+  "cli-snapshot-quiet": {
+   "pass": true,
+   "criteria": {
+    "1_transfer": true,
+    "2_durability": true,
+    "5_fidelity": true,
+    "3_correctness": true,
+    "4_learned_on_target": true
+   },
+   "transfer_seconds": 0.71,
+   "written_during_transfer": 0,
+   "live": 2700
+  },
+  "cli-snapshot-writes": {
+   "pass": true,
+   "criteria": {
+    "1_transfer": true,
+    "2_durability": true,
+    "3_correctness": true,
+    "4_learned_on_target": true
+   },
+   "transfer_seconds": 0.9,
+   "written_during_transfer": 1470,
+   "live": 4170
+  },
+  "cli-stream_records-quiet": {
+   "pass": true,
+   "criteria": {
+    "1_transfer": true,
+    "2_durability": true,
+    "3_correctness": true,
+    "4_learned_on_target": true
+   },
+   "transfer_seconds": 0.5,
+   "written_during_transfer": 0,
+   "live": 2700
+  },
+  "cli-stream_records-writes": {
+   "pass": true,
+   "criteria": {
+    "1_transfer": true,
+    "2_durability": true,
+    "3_correctness": true,
+    "4_learned_on_target": true
+   },
+   "transfer_seconds": 0.49,
+   "written_during_transfer": 1200,
+   "live": 3900
+  },
+  "dli-snapshot-quiet": {
+   "pass": true,
+   "criteria": {
+    "1_transfer": true,
+    "2_durability": true,
+    "5_fidelity": true,
+    "3_correctness": true,
+    "4_learned_on_target": true
+   },
+   "transfer_seconds": 1.94,
+   "written_during_transfer": 0,
+   "live": 2700
+  },
+  "dli-snapshot-writes": {
+   "pass": true,
+   "criteria": {
+    "1_transfer": true,
+    "2_durability": true,
+    "3_correctness": true,
+    "4_learned_on_target": true
+   },
+   "transfer_seconds": 3.92,
+   "written_during_transfer": 3360,
+   "live": 6060
+  },
+  "dli-stream_records-quiet": {
+   "pass": true,
+   "criteria": {
+    "1_transfer": true,
+    "2_durability": true,
+    "3_correctness": true,
+    "4_learned_on_target": true
+   },
+   "transfer_seconds": 0.5,
+   "written_during_transfer": 0,
+   "live": 2700
+  },
+  "dli-stream_records-writes": {
+   "pass": true,
+   "criteria": {
+    "1_transfer": true,
+    "2_durability": true,
+    "3_correctness": true,
+    "4_learned_on_target": true
+   },
+   "transfer_seconds": 0.51,
+   "written_during_transfer": 1310,
+   "live": 4010
+  }
+ },
+ "passed": 8,
+ "total": 8,
+ "observations": [
+  "Qdrant logged 'Failed to update shard transfer ... No target shard 0 found for update' once in cli-snapshot-writes and once in dli-stream_records-writes, at the target's promotion; both writes were acknowledged and every acknowledged write is present (criterion 2).",
+  "stream_records moves points, not the learned state: a CLI target scores 0 vectors (exact search by the shell) until its first maintenance step; a DLI target rebuilds its hierarchy from the streamed points, so its answers differ from the source's."
+ ]
+}

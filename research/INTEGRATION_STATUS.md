@@ -1,6 +1,6 @@
 # Integration status: learned indexes in Qdrant and PostgreSQL (Tasks 4.1 and 4.2)
 
-**As of 2026-12-06.** This document replaces `research/dli/FINAL_IMPLEMENTATION_STATUS.md` (a November record of the
+**As of 2026-12-07.** This document replaces `research/dli/FINAL_IMPLEMENTATION_STATUS.md` (a November record of the
 DLI continuations, kept as history). It states what each integration does, the evidence behind each claim, and what
 is not supported. Performance is not covered here; it is in the results documents (`dli/final_benchmark/RESULTS_*`).
 The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-20261128`, `native/*/README.md`,
@@ -25,7 +25,8 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
 | Request budget and work counter | `hnsw_ef` mapping | `SearchParams.dli_budget`; `usage.hardware.dli_scored` | the same |
 | Filtered search | adaptive (exact or routed) | filtered DLI route (A10.1) | filtered CLI route (A14.4, 6 Dec) |
 | Persistence and clean reopen | yes, without retraining; corrupt state rejected | yes; stale or corrupt state falls back and is reconstructed | yes; state persisted at every flush; torn state rejected on open |
-| Snapshot / restore | tested (E2) | not tested | not tested |
+| Snapshot / restore | tested (E2) | yes (A16: collection and shard snapshots, also during writes; fixed 7 Dec) | yes (A16, the same tests) |
+| Shard transfer between nodes (`move_shard`) | not tested | yes (A16: `snapshot` and `stream_records`, quiet and under writes, 4/4) | yes (A16, 4/4) |
 | Multi-node cluster (one shard per node) | not tested | yes (A10.3: 19 runs, S = 1, 2, 4) | yes: 2-node gate equals the in-process reference on 24,192/24,192 rows for CLI and C-CLI (A14.3); main runs S = 1, 2, 4 running |
 | Abrupt kill (SIGKILL) and restart | not tested | yes (A15: 8/8 trials, incl. kills during publication) | yes (A15: CLI and C-CLI, 32/32 each, incl. kills during a step) |
 
@@ -42,6 +43,9 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
   reopen, automatic cadence, generic optimizers refused); a local server holding 2 shards equals the in-process
   2-shard harness on 384 of 384 rows, and on MetaCentrum the 2-node gate equals the in-process reference on 24,192 of
   24,192 rows for both CLI and C-CLI (A14.3, jobs 26347786/89).
+- Snapshots and shard transfer: `lib/collection/src/tests/lmi_lifecycle/snapshot_restore.rs` (collection snapshot and
+  shard-snapshot restore equal the source on every answer, score and work count; snapshots during writes keep the
+  learned topology) and the A16 two-node runs (section 7).
 - Concurrency: one study (Tier A, the geometric DLI): 0 visibility violations with 1, 4 and 8 readers under a writer.
 
 ## 3. PostgreSQL (Task 4.1), from the PostgreSQL repository
@@ -63,7 +67,8 @@ filtered queries can underfill (costing stays conservative).
 ## 4. Not supported (limits of both integrations)
 - **Qdrant scope:** one dense Float16 cosine vector per collection; no quantization, named multi-vectors or sparse
   vectors; a CLI collection keeps one segment with the generic optimizer disabled; replication factor 1.
-- **Distributed lifecycle:** shard transfer, replication, resharding and cluster snapshots of DLI and CLI collections
+- **Distributed lifecycle:** shard transfer is tested (A16, two nodes on one machine); replication, resharding, partial
+  snapshot recovery and cluster snapshots of DLI and CLI collections
   are not exercised (shards stay on their node).
 - **Concurrency:** sustained concurrent service was not run (A12.1e deviation); the CLI maintenance step holds the
   segment write lock (the stall is measured, not reduced); PostgreSQL's writer p99 reached 4.3 s under maintenance.
@@ -76,7 +81,9 @@ filtered queries can underfill (costing stays conservative).
 - Recovery from an abrupt process kill at the tested points (A15, Qdrant: no lost acknowledged write, correct answers
   after restart, maintenance resumes), and the recovery tests the PostgreSQL repository lists. Not power loss, not
   filesystem faults, not every interleaving.
-- Not: production readiness, concurrent-service behaviour, or distributed lifecycle operations.
+- Snapshot, restore and shard transfer of DLI and CLI collections keep the learned index and every acknowledged write
+  (A16); a snapshot of a DLI or CLI collection holds back segment updates while it copies (writes queue in the WAL).
+- Not: production readiness, concurrent-service behaviour, replication or resharding.
 
 ## 6. A15 crash injection (Qdrant), 2026-12-06
 **Result: every arm passes every trial under the protocol's criteria.** Protocol: `dli/final_benchmark/PREREGISTRATION.md`
@@ -114,3 +121,38 @@ acknowledged before the kill was present and nothing else (2), the learned searc
 points (after acknowledged writes, during DLI publication, during a CLI maintenance step) with no lost acknowledged write
 and correct answers. It does not test power loss or a kill of the operating system (the page cache survives a process
 kill), filesystem faults, or every interleaving inside a publication; and it runs on synthetic plans of 12K–60K points.
+
+## 7. A16 snapshots and shard transfer (Qdrant), 2026-12-07
+**Result: two defects found and fixed in-process; then every cluster run passes every criterion (8/8).** Protocol:
+`dli/final_benchmark/PREREGISTRATION.md` A16 (written before any cluster run). Records: `dli/final_benchmark/a16/`.
+- **Defects (in-process tests, before the fixes).** (1) A DLI shard restored from a snapshot answered by exact search
+  and would have retrained every level: the hierarchy descriptor (`dli_hierarchy.json`) was neither archived in shard
+  snapshots nor moved on restore, and a stale one was left in a replaced shard. (2) A snapshot taken while writes
+  arrived left its temporary segment in the shard (DLI 3 → 5 segments, CLI 1 → 2), outside the DLI hierarchy and
+  against the CLI's one-segment design. The CLI's own state was already in its segment's file list, so a quiet CLI
+  snapshot restored correctly before any fix.
+- **Fixes (commit `b27b02a1c`).** The shard snapshot archives the descriptor from the active hierarchy, only if no
+  publication happened during the copy (otherwise none, and the restored shard fails closed as before); the restored
+  shard validates it as on any load. `LocalShard::move_data` moves it and `clear` removes a stale one. For DLI and CLI
+  collections the snapshot holds back segment updates during the copy (writes are logged in the WAL and applied
+  after), so the temporary segment stays empty and is dropped. Cost: writes stall for the length of the copy.
+- **Cluster runs** (two research-server nodes on one machine; 2,700 live points, 32-d; one shard moved):
+
+| Arm | Method | Writes during transfer | Transfer | Every acknowledged write present | G1 = 10 at the exhaustive budget | Learned routing on the target | Identical to the source |
+|---|---|---|---|---|---|---|---|
+| DLI | snapshot | no | 1.9 s | yes | yes | yes | yes (every answer, score, work count) |
+| DLI | snapshot | 3,360 points | 3.9 s | yes | yes | yes | — |
+| DLI | stream_records | no | 0.5 s | yes | yes | yes (hierarchy rebuilt) | not required |
+| DLI | stream_records | 1,310 points | 0.5 s | yes | yes | yes | — |
+| CLI | snapshot | no | 0.7 s | yes | yes | yes | yes |
+| CLI | snapshot | 1,470 points | 0.9 s | yes | yes | yes | — |
+| CLI | stream_records | no | 0.5 s | yes | yes | after the first step | not required |
+| CLI | stream_records | 1,200 points | 0.5 s | yes | yes | after the first step | — |
+
+**What it shows and what it does not.** With the `snapshot` method a DLI or CLI shard moves with its trained state
+and answers exactly as before; with `stream_records` only the points move and the target builds its own learned index
+(a CLI target answers by exact search until its first maintenance step). Qdrant logged one transient forwarding warning
+at the target's promotion in two runs under writes, with no lost write. Not tested: replication factor > 1, resharding,
+partial snapshot recovery, nodes on separate machines, large collections, and the length of the write stall a snapshot
+of a large DLI or CLI collection causes.
+

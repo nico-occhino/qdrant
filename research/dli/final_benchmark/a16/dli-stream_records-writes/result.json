@@ -1,0 +1,53 @@
+{
+ "arm": "dli",
+ "method": "stream_records",
+ "writes_during_transfer": true,
+ "criteria": {
+  "1_transfer": true,
+  "2_durability": true,
+  "3_correctness": true,
+  "4_learned_on_target": true
+ },
+ "transfer_seconds": 0.51,
+ "written_during_transfer": 1310,
+ "live": [
+  4010,
+  "c78d0fa7b555d6a193f74b866bc6bea493e6a0d6c30382bd693644be509c843f"
+ ],
+ "fidelity_equal": false,
+ "small_budget_work_after_transfer": [
+  3098,
+  3098,
+  3098,
+  3137,
+  3098,
+  3103,
+  3098,
+  3098,
+  3098,
+  3098,
+  3098,
+  3137
+ ],
+ "g1_failures": {
+  "after_transfer": [],
+  "after_more_maintenance": []
+ },
+ "target_live": 4310,
+ "small_budget_work_after_maintenance": [
+  3098,
+  3098,
+  3098,
+  3137,
+  3098,
+  3103,
+  3098,
+  3098,
+  3098,
+  3098,
+  3098,
+  3137
+ ],
+ "target_telemetry_errors": [],
+ "pass": true
+}

@@ -1,0 +1,53 @@
+{
+ "arm": "cli",
+ "method": "snapshot",
+ "writes_during_transfer": true,
+ "criteria": {
+  "1_transfer": true,
+  "2_durability": true,
+  "3_correctness": true,
+  "4_learned_on_target": true
+ },
+ "transfer_seconds": 0.9,
+ "written_during_transfer": 1470,
+ "live": [
+  4170,
+  "48341c9ac366b9cdfea67010a5b3c69de6220ed496b97880ab569751455c247f"
+ ],
+ "fidelity_equal": false,
+ "small_budget_work_after_transfer": [
+  79,
+  79,
+  82,
+  64,
+  83,
+  84,
+  153,
+  214,
+  74,
+  80,
+  107,
+  81
+ ],
+ "g1_failures": {
+  "after_transfer": [],
+  "after_more_maintenance": []
+ },
+ "target_live": 4470,
+ "small_budget_work_after_maintenance": [
+  70,
+  91,
+  115,
+  64,
+  183,
+  119,
+  109,
+  144,
+  117,
+  92,
+  115,
+  136
+ ],
+ "target_telemetry_errors": [],
+ "pass": true
+}
