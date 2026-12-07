@@ -4,6 +4,8 @@
 #PBS -j oe
 #
 # A13 (PREREGISTRATION.md §A13, A13.6a; frozen 2026-12-04): 100M scale. Three modes:
+#   (2026-12-07: the group's SISAP 2024 file holds 102,144,212 rows; A13.2 uses the first 100M, so `plan` gets
+#   --rows 100000000. Without it the 10% + 20-batch split of 102,144,212 rows fails its exactness check.)
 #
 #   parity   E-1 gate on the 1M W1 primary plan (no 100M data needed): the arm's work pass on DLI_EVAL_THREADS = NCPUS
 #            threads, every evaluated batch re-evaluated on one thread on the same snapshot (DLI_EVAL_PARITY=1); the
@@ -73,7 +75,7 @@ if [[ "$MODE" = prepare ]]; then
   "$PY" -I "$HERE/a13/a13_plan.py" convert --h5 "$H5" --out "$W/corpus.f16" | tee "$OUT/convert.json"
   phase=plan
   /usr/bin/time -v "$PY" -I "$HERE/a13/a13_plan.py" plan --corpus "$W/corpus.f16" --queries-h5 "$QH5" \
-      --out "$W/plan" > "$OUT/plan.log" 2>&1
+      --rows 100000000 --out "$W/plan" > "$OUT/plan.log" 2>&1
   [[ -n "${GH5:-}" ]] && "$PY" -I "$HERE/a13/a13_plan.py" check-official --plan "$W/plan" --gold-h5 "$GH5" \
       | tee "$OUT/official-gold-overlap.json"
   phase=publish

@@ -1578,6 +1578,36 @@ three different things; fixed-budget recall depends on soft budgets).
   thesis states that 100M was not run and why.
 - **Stop rule** unchanged (A13.7).
 
+#### A13.9 Dated note, 2026-12-07 (before any A13 row): the 100M branch, recorded
+- **Condition met.** On 2026-12-07 the supervisor gave this account access to the CODA group's datasets
+  (`/auto/projects-du-praha/coda/datasets`). Job 26376629 read `sisap24/laion2B-en-clip768v2-n=100M.h5` in place on
+  MetaCentrum: md5 `9d8ee3347b1edf136b3ef38162ac05c3` (the frozen value), sha256 equal to the group's record,
+  156,893,510,429 bytes. **A13 runs at 100M as frozen (A13.1–A13.7).**
+- **Recorded early.** The branch is recorded on 2026-12-07 instead of 2026-12-14 (author: "go on with step 1 and 2").
+  The condition cannot change between the two dates and no A13 row exists, so only the recording date moves.
+- **Facts about the data, recorded before any plan exists.**
+  - The file holds **102,144,212 rows**. A13.2 uses the first 100,000,000 rows in corpus order; the plan is built with
+    that explicit row count.
+  - The queries are `public-queries-2024-laion2B-en-clip768v2-n=10k.h5` (md5 `f8f3e61b…`), as A13.1 states. The
+    group also holds the private queries and their gold; they are not used (A13.1 is unchanged).
+  - The official 100M gold (`gold-standard-dbsize=100M--public-…`, top-1000, md5 `f88c534e…`) was computed over all
+    102.1M rows. Its descriptive overlap with our batch-20 gold (first 100M rows) is therefore expected below 1 even
+    with correct indexing; it remains descriptive only.
+
+#### A13.10 Dated amendment, 2026-12-07 (DRAFT on the author's decisions; to be frozen by the author before any pilot window)
+- **CLI and C-CLI join A13** (author, 2026-12-07; this replaces A13.3's "not run" for them).
+  - **Configuration:** as in A8 and A14 (CLI: MLP routing; C-CLI: centroid routing), with one maintenance step per
+    batch, insert-only on W1-100M.
+  - **Gates before any 100M CLI job:** the E-1 parity gate (A13.6a) on the 1M W1 plan for both, and the E-2 resume
+    check (state persisted at a batch boundary and reopened, with the live-set digest) run locally first.
+  - **Family CLI-100M** (size 4, the A8 primary at 100M): R(CLI, Y), work at W@0.90, for Y ∈ {E1, DLI-best, IVF/5,
+    HNSW}; verdicts as Family B.
+  - **Exploratory:** R(C-CLI, CLI). CLI latency is descriptive.
+- **IVF/5 windows of up to 60 h** (author, 2026-12-07). This is an exception to the ≤ 24 h job rule for IVF/5 only:
+  each IVF/5 window contains whole rebuilds, so a rebuild is never split across jobs. All other arms keep ≤ 24 h.
+- **S-LMI:** still not run, unless the author adds it before the freeze. If added, it would be rebuilt every 5 batches
+  with 10,000 buckets, like IVF/5, with the same 60 h windows.
+
 ### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
   order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed
