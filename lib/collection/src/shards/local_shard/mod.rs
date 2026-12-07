@@ -211,6 +211,15 @@ impl LocalShard {
             move_file(applied_seq_path_from, applied_seq_path_to).await?;
         }
 
+        // The DLI hierarchy descriptor travels with the segments it names (shard snapshots archive it).
+        #[cfg(feature = "dli-research")]
+        {
+            let descriptor = crate::collection_manager::dli_maintenance::DLI_DESCRIPTOR;
+            if from.join(descriptor).exists() {
+                move_file(from.join(descriptor), to.join(descriptor)).await?;
+            }
+        }
+
         Ok(())
     }
 
@@ -256,6 +265,15 @@ impl LocalShard {
 
         if applied_seq_path.exists() {
             tokio_fs::remove_file(applied_seq_path).await?;
+        }
+
+        // A DLI descriptor names the segments just removed: never leave it for the next data.
+        #[cfg(feature = "dli-research")]
+        {
+            let descriptor = shard_path.join(crate::collection_manager::dli_maintenance::DLI_DESCRIPTOR);
+            if descriptor.exists() {
+                tokio_fs::remove_file(descriptor).await?;
+            }
         }
 
         Ok(())

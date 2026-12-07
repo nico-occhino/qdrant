@@ -1660,6 +1660,37 @@ three different things; fixed-budget recall depends on soft budgets).
   A failure is a finding, not a reason to change the criteria; any fix is a dated engineering change, and the failing
   trials are rerun only after it, with both runs reported.
 
+### A16 Dated addition, 2026-12-07 (author: "yes go with item 1 and 2"; written before any cluster run): snapshot/restore and shard transfer
+- **Why.** `research/INTEGRATION_STATUS.md` listed snapshot/restore (DLI, CLI) and shard transfer as not tested. Like
+  A15, an engineering test of Task 4.2's claim, with no performance estimand.
+- **Already done before this section (development, not data).** In-process tests
+  (`lib/collection/src/tests/lmi_lifecycle/snapshot_restore.rs`) found two defects and drove two fixes, both dated
+  engineering changes: (1) the DLI hierarchy descriptor was not in shard snapshots and not moved on a shard restore, so
+  a restored DLI shard answered by exact search and retrained from scratch; (2) a snapshot taken while writes arrived
+  left the snapshot's temporary segment in a DLI or CLI shard. Fixes: the snapshot archives the descriptor (only when
+  no publication happened during the copy; restore validates it as on any load), restore moves it and clears a stale
+  one; for DLI and CLI collections the copy holds back segment updates (writes are still logged in the WAL) so the
+  temporary segment stays empty. After the fixes the four tests pass (3 of 3 repetitions).
+- **System under test.** Two research-server nodes (`qdrant`, features `cli-research`, the commit of the runs) on one
+  machine, cluster mode, local disk. Collections as `snapshot_restore.rs` (`write_rest_configs`): DLI (buffer 300,
+  arity 2) and CLI (centroid routing), 32-d Float16 cosine, one shard, replication factor 1. Data: 3,000 synthetic
+  clustered points (seed 7) in 10 batches with maintenance after each (DLI settles; CLI one step at the end of the load),
+  then 300 deletes and maintenance; 12 queries (seed 99); budgets 64, 400, 1,000,000 (exhaustive); limit 10.
+- **Runs.** The shard is moved from its node to the other (`move_shard`), for each arm × method {`snapshot`,
+  `stream_records`} × {quiet, writes during the transfer (batches of 10 points until the transfer ends)}: 8 runs.
+- **Pass criteria, per run (all must hold):**
+  1. **Transfer:** completes within 10 minutes; afterwards the shard is Active on the target only, no transfer pending.
+  2. **Durability:** the live set (count and sha256 of sorted ids) equals the set implied by all acknowledged writes.
+  3. **Correctness:** at the exhaustive budget, G1 recall against Qdrant's exact search = 10 for every query
+     (ε = 32 · 2⁻²⁴), right after the transfer and after a further 300 points and maintenance on the target.
+  4. **Learned index on the target:** after the first maintenance on the target, a 64-budget search scores fewer
+     vectors than the live count (`usage.hardware.dli_scored`), and telemetry reports no maintenance error.
+  5. **Fidelity (snapshot method, quiet runs only):** right after the transfer, every answer (ids and scores) and every
+     work count at every budget equals the source's before the transfer. `stream_records` rebuilds the index on the
+     target, so 5 does not apply to it; its answers are reported.
+- **Reporting** as A15: every run reported; a failure is a finding; any fix is dated and the failing runs are rerun after
+  it, both reported.
+
 #### Date correction (recorded 2026-12-06)
 A13.8 and A14 were first written with the date 2026-12-07; both were drafted and frozen on 2026-12-06 (the clock of
 the MetaCentrum frontend and every job record of that day). The dates were corrected the same day; no content changed.

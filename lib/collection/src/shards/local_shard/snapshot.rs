@@ -66,8 +66,18 @@ impl LocalShard {
         let shard_path = self.path.clone();
 
         let segments_path = Self::segments_path(&self.path);
-        let (segment_config, deferred_internal_id) = {
+        let (segment_config, deferred_internal_id, learned_index) = {
             let collection_config = self.collection_config.read().await;
+            #[allow(unused_mut)]
+            let mut learned_index = false;
+            #[cfg(feature = "dli-research")]
+            {
+                learned_index |= collection_config.dli_experimental.is_some();
+            }
+            #[cfg(feature = "cli-research")]
+            {
+                learned_index |= collection_config.cli_experimental.is_some();
+            }
             (
                 collection_config.to_base_segment_config(),
                 collection_config.params.get_deferred_point_id(
@@ -76,8 +86,18 @@ impl LocalShard {
                         .optimizer_config
                         .get_deferred_points_threshold_bytes(),
                 ),
+                learned_index,
             )
         };
+        // Integration item 1 (learned-index collections). A DLI or CLI collection owns its segment topology: the
+        // DLI hierarchy names every member, a CLI collection keeps one segment. Proxying lets writes that arrive
+        // during the copy land in a temporary segment, which then stays in the shard. For these collections the
+        // copy holds the update lock's read side, so writes are queued (and still logged in the WAL) until the
+        // segments are copied, and the temporary segment stays empty and is dropped. The cost is a write stall for
+        // the length of the copy.
+        let learned_update_lock = learned_index.then(|| self.update_operation_lock.clone());
+        #[cfg(feature = "dli-research")]
+        let dli_maintenance = self.update_tracker.dli_maintenance.read().clone();
 
         let applied_seq_handler = self.applied_seq_handler.clone();
         let applied_seq_path = applied_seq_handler.path().to_path_buf();
@@ -144,6 +164,11 @@ impl LocalShard {
                 // proxying: proxies preserve the wrapped segments' UUIDs, which are exactly the
                 // segment directories written into the snapshot, so the manifest matches the
                 // snapshot contents.
+                // Learned-index collections: no segment updates until the segments are copied (see above).
+                let learned_update_guard = learned_update_lock.as_ref().map(|lock| lock.blocking_read());
+                #[cfg(feature = "dli-research")]
+                let dli_descriptor = dli_maintenance.as_ref().and_then(|m| m.descriptor_for_snapshot());
+
                 if let Some(segment_manifest) = segments.read().segment_manifest_for_snapshot() {
                     let segment_manifest_json =
                         serde_json::to_vec(&segment_manifest).map_err(|err| {
@@ -174,6 +199,31 @@ impl LocalShard {
                     manifest.as_ref(),
                     Some(&applied_seq_handler),
                 )?;
+
+                // DLI: archive the hierarchy descriptor next to `segments/` (where the shard keeps it), only when no
+                // publication changed the hierarchy while the segments were copied. Without it the restored shard
+                // answers by exact search and rebuilds the hierarchy at its next update (fail closed).
+                #[cfg(feature = "dli-research")]
+                if let Some(maintenance) = &dli_maintenance {
+                    let after = maintenance.descriptor_for_snapshot().map(|(generation, _)| generation);
+                    match dli_descriptor {
+                        Some((generation, bytes)) if after == Some(generation) => {
+                            tar.blocking_append_data(
+                                &bytes,
+                                Path::new(crate::collection_manager::dli_maintenance::DLI_DESCRIPTOR),
+                            )
+                            .map_err(|err| {
+                                CollectionError::service_error(format!(
+                                    "failed to archive DLI descriptor: {err}"
+                                ))
+                            })?;
+                        }
+                        _ => log::warn!(
+                            "DLI hierarchy changed or inactive during snapshot; snapshot carries no DLI descriptor"
+                        ),
+                    }
+                }
+                drop(learned_update_guard);
 
                 // Staging delay: widen the window between snapshotting the segments and archiving
                 // the clocks for WAL-less snapshots. The WAL lock is not held yet, so concurrent

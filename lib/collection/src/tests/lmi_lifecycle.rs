@@ -527,3 +527,6 @@ mod dli_concurrent_workload;
 
 #[cfg(all(feature = "cli-research", feature = "testing"))]
 mod cli_collection;
+
+#[cfg(all(feature = "cli-research", feature = "dli-research", feature = "testing"))]
+mod snapshot_restore;

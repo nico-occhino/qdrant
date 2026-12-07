@@ -20,7 +20,7 @@ use std::sync::{
 };
 use uuid::Uuid;
 
-const DLI_DESCRIPTOR: &str = "dli_hierarchy.json";
+pub const DLI_DESCRIPTOR: &str = "dli_hierarchy.json";
 
 /// Derived metadata only. The native active holder, not this file, owns data.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -538,26 +538,44 @@ impl DliMaintenance {
         Ok(())
     }
 
-    fn save_descriptor(
-        &self,
-        members: &HashMap<Uuid, usize>,
-        generation: usize,
-    ) -> Result<(), String> {
+    fn descriptor(&self, members: &HashMap<Uuid, usize>, generation: usize) -> DliHierarchyDescriptor {
         let mut sorted: Vec<_> = members
             .iter()
             .map(|(uuid, level)| (*uuid, *level))
             .collect();
         sorted.sort_unstable_by_key(|(uuid, _)| *uuid);
-        let descriptor = DliHierarchyDescriptor {
+        DliHierarchyDescriptor {
             schema: 1,
             generation,
             buffer_capacity: self.hierarchy.buffer_capacity,
             arity: self.hierarchy.arity,
             policy: self.hierarchy.policy,
             members: sorted,
-        };
-        common::fs::atomic_save_json(&self.path.join(DLI_DESCRIPTOR), &descriptor)
+        }
+    }
+
+    fn save_descriptor(
+        &self,
+        members: &HashMap<Uuid, usize>,
+        generation: usize,
+    ) -> Result<(), String> {
+        common::fs::atomic_save_json(&self.path.join(DLI_DESCRIPTOR), &self.descriptor(members, generation))
             .map_err(|e| e.to_string())
+    }
+
+    /// Integration item 1 (snapshots): the active hierarchy as descriptor bytes, with its generation, or `None`
+    /// when no validated generation is active (generation 0 = native fallback awaiting a full rebuild, which a
+    /// snapshot must never bless). The shard snapshot compares the generation before and after copying the
+    /// segments and archives the bytes only when it did not change; the restored shard validates them against
+    /// the restored segments as on any load, so a mismatch still fails closed.
+    pub fn descriptor_for_snapshot(&self) -> Option<(usize, Vec<u8>)> {
+        let members = self.members.read();
+        let generation = self.generation.load(Ordering::Acquire);
+        if generation == 0 || members.is_empty() {
+            return None;
+        }
+        let bytes = serde_json::to_vec(&self.descriptor(&members, generation)).ok()?;
+        Some((generation, bytes))
     }
     pub fn new(
         hierarchy: HierarchyConfig,
