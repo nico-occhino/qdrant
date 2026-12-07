@@ -1,5 +1,18 @@
 # A14 independent cross-check request (A9.6d / A12.4 / A10.4 rule)
 
+**Outcome, 2026-12-07 (PostgreSQL repository `docs/research/a14_independent/README.md`, read on this side):**
+
+| Part | Verdict | Values | Max relative difference |
+|---|---|---:|---:|
+| A14.1 | **AGREE** (independent `ce4569da…d6c6`, job 26366190) | 366 | 4.0e-15 |
+| A14.2 | **AGREE** under the author's percentile decision (PREREGISTRATION.md A14.5; independent `2befd4d2…8bfe`, job 26365876) | 120 | 1.2e-16 |
+| A14.4 | **AGREE**, identical decisions (independent `241d2f40…c969`, job 26365349) | 1,078 + 88 upper-bound lists | 3.1e-13 |
+| A14.3 | pending (analyzer ready; awaits the 40 main runs) | — | — |
+
+The independent side made four attempts, all disclosed there: two input-layout fixes in its analyzer and one rerun
+under the percentile decision. Input note: job 26347798's two peak-RSS records differ by 0.08%; both sides used
+`memory_passes.json`.
+
 **From the Qdrant side, 2026-12-07.** A14 (`PREREGISTRATION.md` A14, frozen 2026-12-06) is reported only after an
 independent analyzer agrees: **1e-9 relative on every value and identical decisions**, computed with the analyzer's own
 code from the kept rows on MetaCentrum. Commit your own output hashes before opening the Qdrant outputs listed below.

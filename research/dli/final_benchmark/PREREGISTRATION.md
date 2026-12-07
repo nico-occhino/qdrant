@@ -1663,6 +1663,18 @@ three different things; fixed-budget recall depends on soft budgets).
   selectivity) cells of A10.1, on work; §5.2 rule with A2. No latency family (latency on the in-process harness, as
   A10.1).
 
+#### A14.5 Dated note, 2026-12-07 (author decision, after both analyzers computed A14.2): the latency percentile
+- **What happened.** In the independent check of A14.2, the two analyzers differed on 36 latency values (p50 and p95,
+  3 passes × 6 jobs; at most 7.3%, otherwise ≤ 0.4%). Every other A14.2 value agreed exactly. The only cause was the
+  percentile estimator. The Qdrant side uses the order statistic s[⌊p·n⌋] of the n sorted latencies (p50 = s[500],
+  p95 = s[950] for 1,000 queries); the PostgreSQL side used linear interpolation between order statistics. Neither
+  A10.2 nor A14.2 defines the estimator ("p50, p95"), so the difference could not be settled from a frozen clause.
+- **Decision (author, 2026-12-07).** A10.2 and A14.2 latency percentiles are the order statistic s[⌊p·n⌋]. This is the
+  convention every released A10.2 value already uses, so no released number changes. The independent analyzer was
+  changed accordingly and rerun (its attempt 3), and then agreed on all 120 values.
+- **Why it is recorded here.** The convention was fixed after both sides had computed A14.2. It does not move any
+  threshold or decision rule: the percentiles in A10.2 and A14.2 are descriptive.
+
 ### A15 Dated addition, 2026-12-06 (author: "yes, do both"; written before any trial): crash injection
 - **Why.** The integration was shown to survive clean close/reopen and to reject a torn CLI state, but never an abrupt
   process kill. This is an engineering test of Task 4.2's claim; it has no performance estimand.
