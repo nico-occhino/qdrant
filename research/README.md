@@ -51,5 +51,29 @@ The September–October phases (native integration, Phases F–G, the SISAP23 10
   `dli/final_benchmark/a10/PBS_MANIFEST.json`, `dli/final_benchmark/a13/PBS_MANIFEST.json`.
 - **Small derived data** (the numbers behind released documents): `dli/final_benchmark/derived/` and each study's
   `derived/`. Large outputs stay on MetaCentrum.
-- **Older worktrees** in `~/work` (`qdrant-cli`, `qdrant-uniform`) hold older commits of this same folder; this branch
-  (`research/final-benchmark-20261126`) is the current one.
+- **Other folders in `~/work`:** see §6.
+
+## 6. The `~/work` folder (WSL audit, 2026-12-07)
+Every folder, what it is, and whether it holds work not on the current branches. Nothing here was deleted or moved.
+
+| Folder | Branch | Markdown | Role | Unique work? |
+|---|---|---:|---|---|
+| `qdrant` | `research/final-benchmark-20261126` | 133 in `research/` | **current Qdrant repository** (this folder) | — |
+| `postgresql-cli-20261128` | `research/cli-postgresql-20261128` | 150 | **current PostgreSQL repository** (the PostgreSQL session works here) | — |
+| `qdrant-cli` | `research/cli-20261128` | 138 | worktree of the CLI branch | no: merged into `qdrant` |
+| `qdrant-uniform` | `research/uniform-questions-20261127` | 137 | worktree of the "uniform questions" branch | **yes: 31 commits** (to 28 Nov) not on the current branch |
+| `postgresql-learned-indexes` | `feature/native-dli` | 69 | original PostgreSQL checkout (native DLI) | **yes: 5 commits** (to 30 Nov) |
+| `postgresql-dli-planner` | `engineering/dli-best-20261127` | 51 | PostgreSQL engineering worktree (DLI-best, planner) | **yes: 27 commits** (to 28 Nov) |
+| `postgresql-dli-maintenance-report` | `engineering/dli-planner-20261124` | 48 | PostgreSQL engineering worktree (maintenance report) | **yes: 21 commits** (to 27 Nov; the drained-buffer fix lives on these engineering branches) |
+| `muni-integration-repo` | `thesis/lmi-integration` | 2 | the September static-LMI integration (v1.19 patch series) | historical |
+| `pg-dli-env` | — | 5 | local PostgreSQL runtime and Python environment (not a repository) | environment |
+| `qdrant-cli-target` | — | 6 | Cargo build directory (not a repository) | build output |
+| `research-skill-config` | `main` | 6 | the agents' skill configuration | configuration |
+| `repository-backups` | — | 0 | backups | — |
+| `drunken-crocodile-secret-santa` | `master` | 2 | unrelated to the thesis | — |
+
+- **The four worktrees with unique commits** stay as they are. Their branches are on GitHub; merging or retiring them
+  is the author's decision.
+- **PostgreSQL documentation:** a reorganization plan in the same form as this folder's (112 moves into 13 folders;
+  11 documents pinned because code and records cite them by path) is prepared for the PostgreSQL session in
+  `~/worktrees/docs-reorg-postgresql/` (`INSTRUCTIONS.md`, `moves.json`, `reorg.py`).
