@@ -1,6 +1,6 @@
 # A13: the CLI arms do not fit the job windows (draft note for the author, 2026-12-08)
 
-**Status: DRAFT, not a protocol change.** Written before any A13 CLI or C-CLI row exists (their pilots never started).
+**Status: decided 2026-12-09 — A13.11 (b_max 10,240 for CLI and C-CLI, b = 10,000 for E1 and DLI-best).** Kept as the measured evidence. Original status line: DRAFT, not a protocol change. Written before any A13 CLI or C-CLI row exists (their pilots never started).
 Nothing in PREREGISTRATION.md changes until the author decides; the decision is then recorded there as a dated note.
 
 ## What was found

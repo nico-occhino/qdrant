@@ -201,6 +201,44 @@ impl MlpRouter {
         Ok(values)
     }
 
+    /// `forward`, with the rows of every linear layer of at least `min_rows` outputs computed in parallel on `pool`
+    /// (CLI write path, 2026-12-08). Each output is the same expression as in `forward_validated` (bias plus the same
+    /// SIMD dot product of the same row and input), so the result is bit-identical to `forward`; only the order in
+    /// which rows are computed changes. Errors as `forward` (wrong input, a non-finite activation).
+    pub fn forward_parallel(&self, query: &[f32], min_rows: usize, pool: &rayon::ThreadPool) -> OperationResult<Vec<f32>> {
+        use rayon::prelude::*;
+        let (input_dim, _) = self.shapes()?;
+        if query.len() != input_dim || query.iter().any(|v| !v.is_finite()) {
+            return Err(OperationError::service_error(
+                "LMI router input has wrong dimension or non-finite values",
+            ));
+        }
+        let mut values = query.to_vec();
+        for layer in &self.layers {
+            match layer {
+                RouterLayer::Linear(linear) => {
+                    let input = &values;
+                    let row = |(row, &bias): (&[f32], &f32)| bias + DotProductMetric::similarity(row, input);
+                    let output: Vec<f32> = if linear.out_features >= min_rows {
+                        pool.install(|| {
+                            linear.weights.par_chunks_exact(linear.in_features).zip(&linear.bias).map(row).collect()
+                        })
+                    } else {
+                        linear.weights.chunks_exact(linear.in_features).zip(&linear.bias).map(row).collect()
+                    };
+                    if output.iter().any(|v| !v.is_finite()) {
+                        return Err(OperationError::service_error(
+                            "LMI router produced non-finite activations/logits",
+                        ));
+                    }
+                    values = output;
+                }
+                RouterLayer::ReLU => values.iter_mut().for_each(|v| *v = v.max(0.0)),
+            }
+        }
+        Ok(values)
+    }
+
     pub fn top_buckets(&self, query: &[f32], nprobe: usize) -> OperationResult<Vec<usize>> {
         self.top_buckets_with_stop(query, nprobe, &AtomicBool::new(false))
     }

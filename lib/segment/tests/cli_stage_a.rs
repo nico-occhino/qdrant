@@ -275,3 +275,50 @@ fn cli_stage_a_plan() {
         println!("CLI_BATCH {record}");
     }
 }
+
+/// 2026-12-08 (insert speed): inserts and maintenance with buckets scored in parallel leave a state byte-identical to
+/// the sequential path, for MLP and centroid routing, through builds, inserts, deletes and maintenance.
+#[test]
+fn cli_parallel_routing_is_bit_identical() {
+    let _scope = ambient::test_guard();
+    let dim = 16;
+    let n = 5_000usize;
+    let mut x: u64 = 0x1234_5678_9ABC_DEF1;
+    let mut vectors = vec![0f32; (n + 1) * dim];
+    for id in 1..=n {
+        let drift = id as f32 / n as f32;
+        for j in 0..dim {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            let noise = (x % 2001) as f32 / 1000.0 - 1.0;
+            vectors[id * dim + j] = noise + if j == 0 { 2.0 * (1.0 - drift) } else if j == 1 { 2.0 * drift } else { 0.0 };
+        }
+        normalize(&mut vectors[id * dim..(id + 1) * dim]);
+    }
+    for routing in [RoutingKind::Mlp, RoutingKind::Centroid] {
+        let run = |par_min: usize| {
+            segment::index::lmi_index::cli_core::set_parallel_routing_min(par_min);
+            let mut params = CliParams::thesis(100, routing, DriftSignal::Entropy);
+            params.build_epochs = 3;
+            params.finetune_epochs = 2;
+            params.threads = 4;
+            let init: Vec<u32> = (1..=1_000).collect();
+            let (mut core, _) = CliCore::build(params, dim, SliceVectors { data: &vectors, dim }, n + 1, &init).unwrap();
+            for batch in 0..4u32 {
+                let ids: Vec<u32> = (1_001 + batch * 1_000..=2_000 + batch * 1_000).collect();
+                core.insert(&ids);
+                if batch == 1 {
+                    let gone: Vec<u32> = (1..=2_000).filter(|id| id % 5 == 0).collect();
+                    core.delete(&gone);
+                }
+                core.maintain().unwrap();
+            }
+            core.snapshot().to_bytes().unwrap()
+        };
+        let parallel = run(1);
+        let sequential = run(usize::MAX);
+        segment::index::lmi_index::cli_core::set_parallel_routing_min(16_384);
+        assert_eq!(parallel, sequential, "{routing:?}: parallel routing changed the CLI state");
+    }
+}

@@ -129,6 +129,11 @@ else
   phase=configure
   DLI_BUDGETS=${DLI_BUDGETS:-1000,2000,3500,5000,7000,10000,14000,20000,28000,40000,50000,56000,80000,113000,160000,226000,320000,2000000}
   HNSW_EFS=${HNSW_EFS:-30,45,64,90,128,181,256,362,512,724,1024,1448,2048}
+  # A13.11 (author, 2026-12-09): the 100M bucket sizes of the prior theses. E1/DLI-best b = 10,000 (Sommerová's 100M
+  # recommendation, Plhák's 100M setting); CLI/C-CLI b_max = 10,240 (Jakubík's 10M and 100M setting). `-v` overrides
+  # them only for the 1M code-equality gate (E_BUFFER=5000, BMAX=500: the A8/A11 settings).
+  E_BUFFER=${E_BUFFER:-10000}
+  BMAX=${BMAX:-10240}
   nprobes() { local b=$1 p=1 out=""; while (( p < b )); do out+="$p,"; p=$((p*2)); done; echo "${out}$b"; }
   if [[ "$MODE" = parity ]]; then
     PLANDIR="$FB/plans/W1-20261201"; CORPUS_SRC="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
@@ -151,7 +156,7 @@ import json,sys,hashlib,pathlib
 d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
 bad=[f for f,h in m['files'].items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
 assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan" | tee "$OUT/plan-check.txt"
-  ENVS=(DLI_ARM=E1 DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$CORPUS" DLI_P3_OUTPUT="$OUT/run" DLI_P3_SCRATCH="$W/run/scratch"
+  ENVS=(DLI_ARM=E1 DLI_E_BUFFER="$E_BUFFER" DLI_P3_PLAN="$W/plan" DLI_P3_CORPUS="$CORPUS" DLI_P3_OUTPUT="$OUT/run" DLI_P3_SCRATCH="$W/run/scratch"
         DLI_P3_SETS="$SETS" DLI_P3_EVAL="$EVAL" DLI_P3_STATIC_BATCHES= DLI_BENCH_HEAD="$EXPECTED_COMMIT"
         DLI_BENCH_PUBLICATION_TIMEOUT_S=14400 QDRANT_DLI_BUILD_CPUS="$NCPUS" QDRANT_LMI_SAMPLE_BUDGET_BYTES=2000000000
         DLI_EVAL_THREADS="$NCPUS" "${EXTRA[@]}")
@@ -162,7 +167,7 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
                      DLI_FRONTIER_POLICIES=proportional_native DLI_P3_TIMED_POLICIES=proportional_native) ;;
     IVF5)     ENVS+=(DLI_P3_SYSTEM=static DLI_P3_STATIC_BUCKETS=10000 DLI_P3_STATIC_SEGMENTS=1 DLI_P3_STATIC_INDEXING_KB=20000
                      DLI_P3_STATIC_NPROBES="$(nprobes 10000)" LMI_RESEARCH_ROUTER=centroid DLI_P3_STATIC_REBUILD_EVERY=5) ;;
-    CLI|C-CLI) ENVS+=(CLI_ROUTING=$([[ $ARM == CLI ]] && echo mlp || echo centroid) CLI_SIGNAL=entropy CLI_BMAX=500
+    CLI|C-CLI) ENVS+=(CLI_ROUTING=$([[ $ARM == CLI ]] && echo mlp || echo centroid) CLI_SIGNAL=entropy CLI_BMAX="$BMAX"
                      DLI_FRONTIER_BUDGETS=$DLI_BUDGETS) ;;
     HNSW)     ENVS+=(DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
                      DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS) ;;

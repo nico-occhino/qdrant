@@ -192,6 +192,59 @@ fn dot(a: &[f32], b: &[f32]) -> f32 {
     a.iter().zip(b).map(|(x, y)| x * y).sum()
 }
 
+/// `dot(x, c)` for every centroid of `cs`, written to `out` (2026-12-08, insert speed). Eight centroids are summed
+/// side by side, so the eight dependency chains overlap instead of each waiting on its own additions. Every sum
+/// starts where `Iterator::sum` starts and adds the same rounded products in the same order (Rust never fuses a
+/// multiply and an add), so each value is bit-identical to `dot`; the test `dots_match_dot_bitwise` checks it.
+fn dots_into(x: &[f32], cs: &[Vec<f32>], out: &mut [f32]) {
+    debug_assert_eq!(cs.len(), out.len());
+    let init: f32 = std::iter::empty::<f32>().sum();
+    let d = x.len();
+    for (block, o) in cs.chunks(8).zip(out.chunks_mut(8)) {
+        if block.len() == 8 && block.iter().all(|c| c.len() == d) {
+            let r: [&[f32]; 8] = std::array::from_fn(|k| &block[k][..d]);
+            let mut acc = [init; 8];
+            for j in 0..d {
+                let xj = x[j];
+                for k in 0..8 {
+                    acc[k] = acc[k] + xj * r[k][j];
+                }
+            }
+            o.copy_from_slice(&acc);
+        } else {
+            for (c, v) in block.iter().zip(o.iter_mut()) {
+                *v = dot(x, c);
+            }
+        }
+    }
+}
+
+/// Bucket count from which the CLI write path scores buckets in parallel (`set_parallel_routing_min` lowers it in
+/// tests and parity checks). Below it the per-insert work is too small to pay for the thread hand-off.
+/// The default is set from `insert_routing_timing` (2026-12-08, 16 threads): centroid scoring in parallel is slower
+/// than the sequential kernel at 3,409 buckets and 2.3x faster at 34,000; parallel MLP scoring is slower up to 34,000
+/// outputs and 10x faster at 340,000. So centroids switch at 16,384 buckets and the MLP at 4x that.
+static PAR_ROUTING_MIN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(16_384);
+/// The MLP's threshold is this multiple of `PAR_ROUTING_MIN`.
+const MLP_PAR_FACTOR: usize = 4;
+
+/// Overrides the bucket count from which inserts score buckets in parallel (results never depend on it).
+pub fn set_parallel_routing_min(buckets: usize) {
+    PAR_ROUTING_MIN.store(buckets.max(1), std::sync::atomic::Ordering::Relaxed);
+}
+
+/// The CLI write path's thread pool, sized once from the first core's `params.threads` (CLI_THREADS in the harness).
+fn routing_pool(threads: usize) -> &'static rayon::ThreadPool {
+    static POOL: std::sync::OnceLock<rayon::ThreadPool> = std::sync::OnceLock::new();
+    POOL.get_or_init(|| {
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(threads.max(1))
+            .thread_name(|i| format!("cli-route-{i}"))
+            .build()
+            .expect("CLI routing thread pool")
+    })
+}
+
 fn argmax(logits: &[f32]) -> usize {
     let mut best = 0;
     for (i, &z) in logits.iter().enumerate() {
@@ -206,7 +259,34 @@ impl<V: CliVectors> CliCore<V> {
     fn logits(&self, x: &[f32]) -> Vec<f32> {
         match &self.routing {
             Routing::Mlp(r) => r.forward(x).expect("router forward"),
-            Routing::Centroid(c) => c.iter().map(|c| dot(x, c)).collect(),
+            Routing::Centroid(c) => {
+                let mut out = vec![0.0; c.len()];
+                dots_into(x, c, &mut out);
+                out
+            }
+        }
+    }
+
+    /// `logits` for the write path (inserts and maintenance re-placement): bit-identical values, with the buckets
+    /// scored in parallel once there are at least `PAR_ROUTING_MIN` of them and `params.threads > 1`. Searches keep
+    /// `logits`, since the evaluation already runs queries in parallel.
+    fn logits_write(&self, x: &[f32]) -> Vec<f32> {
+        use rayon::prelude::*;
+        let base = PAR_ROUTING_MIN.load(std::sync::atomic::Ordering::Relaxed);
+        let min = if matches!(self.routing, Routing::Mlp(_)) { base.saturating_mul(MLP_PAR_FACTOR) } else { base };
+        if self.params.threads <= 1 || self.n_buckets() < min {
+            return self.logits(x);
+        }
+        let pool = routing_pool(self.params.threads);
+        match &self.routing {
+            Routing::Mlp(r) => r.forward_parallel(x, min, pool).expect("router forward"),
+            Routing::Centroid(c) => {
+                let mut out = vec![0.0; c.len()];
+                pool.install(|| {
+                    out.par_chunks_mut(256).zip(c.par_chunks(256)).for_each(|(o, cs)| dots_into(x, cs, o));
+                });
+                out
+            }
         }
     }
 
@@ -330,23 +410,30 @@ impl<V: CliVectors> CliCore<V> {
     }
 
     fn place(&mut self, id: u32) {
+        let z = self.logits_write(&*self.vectors.row(id));
+        self.place_with(id, &z);
+    }
+
+    /// Places `id` by the argmax of logits already computed for its vector under the current router.
+    fn place_with(&mut self, id: u32, z: &[f32]) {
         self.ensure(id);
-        let bucket = argmax(&self.logits(&*self.vectors.row(id)));
+        let bucket = argmax(z);
         self.assign[id as usize] = bucket as u32;
         self.live[id as usize] = true;
         self.buckets[bucket].push(id);
     }
 
-    /// Spec §3: insert by argmax; records the entropy under the current (pre-maintenance) router.
+    /// Spec §3: insert by argmax; records the entropy under the current (pre-maintenance) router. The logits are
+    /// computed once and used for both (2026-12-08; before, the MLP ran twice per insert with the same result).
     pub fn insert(&mut self, ids: &[u32]) {
         for &id in ids {
             self.ensure(id);
             assert!(!self.live[id as usize], "id {id} inserted twice");
+            let z = self.logits_write(&*self.vectors.row(id));
             if self.params.routing == RoutingKind::Mlp {
-                let z = self.logits(&*self.vectors.row(id));
                 self.batch_entropy.push(entropy_bits(&z));
             }
-            self.place(id);
+            self.place_with(id, &z);
         }
     }
 
@@ -831,5 +918,114 @@ impl<V: CliVectors> CliCore<V> {
 
     pub fn buckets(&self) -> usize {
         self.n_buckets()
+    }
+}
+
+#[cfg(test)]
+mod insert_speed_tests {
+    //! 2026-12-08: the faster write path must give bit-identical routing scores.
+    use super::*;
+    use crate::index::lmi_index::{LinearLayer, RouterLayer};
+
+    fn rng(seed: u64) -> impl FnMut() -> f32 {
+        let mut x = seed | 1;
+        move || {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            (x % 20_001) as f32 / 10_000.0 - 1.0
+        }
+    }
+
+    #[test]
+    fn dots_match_dot_bitwise() {
+        let mut r = rng(0x5EED);
+        for d in [1usize, 7, 8, 768] {
+            let x: Vec<f32> = (0..d).map(|_| r()).collect();
+            for n in [0usize, 1, 7, 8, 9, 16, 23, 257] {
+                let cs: Vec<Vec<f32>> = (0..n).map(|_| (0..d).map(|_| r()).collect()).collect();
+                let mut out = vec![0.0; n];
+                dots_into(&x, &cs, &mut out);
+                for (c, v) in cs.iter().zip(&out) {
+                    assert_eq!(v.to_bits(), dot(&x, c).to_bits(), "d {d} n {n}");
+                }
+            }
+        }
+        // Signed zero: an all-zero product sum keeps `Iterator::sum`'s sign.
+        let (x, cs) = (vec![0.0f32; 8], vec![vec![-0.0f32; 8]; 8]);
+        let mut out = vec![1.0; 8];
+        dots_into(&x, &cs, &mut out);
+        assert!(out.iter().all(|v| v.to_bits() == dot(&x, &cs[0]).to_bits()));
+    }
+
+    #[test]
+    fn forward_parallel_matches_forward_bitwise() {
+        let mut r = rng(0xF00D);
+        let (d, h, b) = (768, 128, 5_000);
+        let lin = |i: usize, o: usize, r: &mut dyn FnMut() -> f32| LinearLayer {
+            in_features: i,
+            out_features: o,
+            weights: (0..i * o).map(|_| r() * 0.05).collect(),
+            bias: (0..o).map(|_| r() * 0.1).collect(),
+        };
+        let router = MlpRouter {
+            layers: vec![RouterLayer::Linear(lin(d, h, &mut r)), RouterLayer::ReLU, RouterLayer::Linear(lin(h, b, &mut r))],
+        };
+        let pool = rayon::ThreadPoolBuilder::new().num_threads(4).build().unwrap();
+        for _ in 0..5 {
+            let x: Vec<f32> = (0..d).map(|_| r()).collect();
+            let want = router.forward(&x).unwrap();
+            for min in [1, 100, 4_096, usize::MAX] {
+                let got = router.forward_parallel(&x, min, &pool).unwrap();
+                assert_eq!(got.len(), want.len());
+                assert!(got.iter().zip(&want).all(|(a, b)| a.to_bits() == b.to_bits()), "min_rows {min}");
+            }
+        }
+        assert!(router.forward_parallel(&[0.0; 3], 1, &pool).is_err(), "wrong dimension rejected");
+    }
+
+    /// Timing only (run with --ignored --nocapture): per-insert routing cost, old path against the new one.
+    #[test]
+    #[ignore]
+    fn insert_routing_timing() {
+        use std::time::Instant;
+        let mut r = rng(0xBEEF);
+        let d = 768;
+        let pool = rayon::ThreadPoolBuilder::new().num_threads(16).build().unwrap();
+        let reps = 200;
+        let xs: Vec<Vec<f32>> = (0..reps).map(|_| (0..d).map(|_| r()).collect()).collect();
+        for b in [3_409usize, 34_000, 340_000] {
+            let cs: Vec<Vec<f32>> = (0..b).map(|_| (0..d).map(|_| r()).collect()).collect();
+            let t = Instant::now();
+            let mut sink = 0.0f32;
+            for x in &xs { let z: Vec<f32> = cs.iter().map(|c| dot(x, c)).collect(); sink += z[0]; }
+            let old = t.elapsed().as_secs_f64() / reps as f64;
+            let t = Instant::now();
+            for x in &xs { let mut o = vec![0.0; b]; dots_into(x, &cs, &mut o); sink += o[0]; }
+            let kern = t.elapsed().as_secs_f64() / reps as f64;
+            let t = Instant::now();
+            for x in &xs {
+                let mut o = vec![0.0; b];
+                pool.install(|| { use rayon::prelude::*; o.par_chunks_mut(256).zip(cs.par_chunks(256)).for_each(|(o, c)| dots_into(x, c, o)); });
+                sink += o[0];
+            }
+            let par = t.elapsed().as_secs_f64() / reps as f64;
+            println!("centroid B={b}: old {:.3} ms, kernel {:.3} ms ({:.1}x), kernel+16 threads {:.3} ms ({:.1}x) [{sink}]",
+                old * 1e3, kern * 1e3, old / kern, par * 1e3, old / par);
+        }
+        for b in [3_436usize, 34_000, 340_000] {
+            let lin = |i: usize, o: usize, r: &mut dyn FnMut() -> f32| LinearLayer {
+                in_features: i, out_features: o,
+                weights: (0..i * o).map(|_| r() * 0.05).collect(), bias: (0..o).map(|_| r() * 0.1).collect(),
+            };
+            let router = MlpRouter { layers: vec![RouterLayer::Linear(lin(d, 128, &mut r)), RouterLayer::ReLU, RouterLayer::Linear(lin(128, b, &mut r))] };
+            let t = Instant::now();
+            for x in &xs { let a = router.forward(x).unwrap(); let c = router.forward(x).unwrap(); assert_eq!(a.len(), c.len()); }
+            let old = t.elapsed().as_secs_f64() / reps as f64;
+            let t = Instant::now();
+            for x in &xs { let _ = router.forward_parallel(x, 2048, &pool).unwrap(); }
+            let new = t.elapsed().as_secs_f64() / reps as f64;
+            println!("MLP B={b}: old (two forwards) {:.3} ms, once + 16 threads {:.3} ms ({:.1}x)", old * 1e3, new * 1e3, old / new);
+        }
     }
 }

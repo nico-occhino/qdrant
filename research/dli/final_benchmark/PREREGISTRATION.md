@@ -1607,6 +1607,38 @@ three different things; fixed-budget recall depends on soft budgets).
   each IVF/5 window contains whole rebuilds, so a rebuild is never split across jobs. All other arms keep ≤ 24 h.
 - **S-LMI:** not run (author, 2026-12-07: "no lmi"); stated as a limit, as A13.3.
 
+#### A13.11 Dated amendment, 2026-12-09 (author's decision, before any A13 test row): the 100M bucket sizes
+- **Decision** (author, 2026-12-08/09: "we should follow bucket size 10k even for dli"; "delete and rerun"):
+  - **E1 and DLI-best:** b = **10,000** (buffer and bucket size; level i holds b·10ⁱ points in 10ⁱ buckets), arity 10
+    unchanged. A13 had inherited b = 5,000 from the 1M studies.
+  - **CLI and C-CLI:** b_max = **10,240**. A13.10 had inherited b_max = 500 from A8/A14.
+  - **IVF/5** (10,000 lists = √n) and **HNSW** (m = 16, ef_construct = 100) are unchanged: they already match the prior
+    theses' 100M settings.
+- **Why: the prior FI MU theses changed exactly these sizes at 100M.**
+  - Sommerová (Table A.5, LAION 100M): with a = 10, b = 5K cost 14,035 s per batch against 1,316 s at b = 10K (recall
+    84.1 against 80.4); she recommends b = 10K above 10M. Plhák ran his 100M experiment at arity 10, bucket size 10K.
+  - Jakubík (Tables 3.1 and 4.1): bucket capacity 1,024 at 300K, 10,240 at 10M and at 100M.
+  - Procházka (LMI at 100M, SISAP 2024): 10,000 buckets (about √n), i.e. about 10,000 points per bucket.
+  - Measured here (`a13/A13_CLI_FEASIBILITY_NOTE.md`): a CLI insert scores every bucket, so at b_max = 500 its cost
+    grows with the bucket count (C-CLI 1.0 → 5.6 ms per insert from 517 to 3,409 buckets, EPYC 9554); the projected
+    write time at 100M was about 7,500 h (C-CLI) and 580 h (CLI). At b = 5,000 E1 and DLI-best would also need one
+    100,000-bucket level above 50M points.
+- **What this changes.** The arms at 100M run at the prior theses' 100M sizes; the 1M values shown beside them (A13.5)
+  come from the 1M sizes. As before, no test is made across scales; the comparison is of directions, and the size
+  difference is stated with it. Families, estimator, gates, grids procedure and stop rule are unchanged.
+- **Jobs.** The E1 and DLI-best pilots at b = 5,000 (26394576, 26394578) were deleted after 3 h 20 min with no batch
+  logged; they are rerun at b = 10,000. The CLI pilot at b_max = 500 (26394580, started despite a hold) runs only to
+  batch 1, as a measurement of insert cost, and is not pilot evidence. The HNSW pilot (26394579, complete) and the
+  IVF/5 pilot (26394582) stand. CLI and C-CLI pilots are rerun at b_max = 10,240.
+- **Gates for the new settings and code**, before any pilot of the affected arm:
+  - the A13.6a parity gate on the 1M W1 plan, rerun for E1 and DLI-best at b = 10,000 and for CLI and C-CLI at
+    b_max = 10,240;
+  - **CLI write path** (engineering, 2026-12-08: routing scores computed once per insert, an exact multi-centroid
+    kernel, buckets scored in parallel). Every routing score is bit-identical by construction (unit tests on the kernel
+    and the MLP; an end-to-end test leaves byte-identical CLI state). On MetaCentrum, the new binary at b_max = 500 on
+    the 1M W1 plan must reproduce every row (work and recall) of the earlier CLI and C-CLI parity runs
+    (26377826/28), which used the old code.
+
 ### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
   order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed

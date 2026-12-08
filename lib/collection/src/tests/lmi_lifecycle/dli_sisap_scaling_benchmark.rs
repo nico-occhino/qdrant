@@ -87,9 +87,11 @@ fn arm_config() -> (
             RoutingPolicy::SlotWeighted,
         ),
         // Sommerová `bs_10_5k.yml` + her code defaults (hidden 128, Faiss 25 iterations,
-        // 100K preferred sample with the 40·k floor).
+        // 100K preferred sample with the 40·k floor). `DLI_E_BUFFER` sets b (buffer and bucket size; level i holds
+        // b·aⁱ points in aⁱ buckets): unset = 5,000, every study before A13.11; A13.11 (2026-12-09) uses 10,000 at
+        // 100M, the setting Sommerová recommends for 100M and Plhák used there.
         arm @ (Arm::E1 | Arm::E1R) => (
-            5_000,
+            std::env::var("DLI_E_BUFFER").map_or(5_000, |v| v.parse().expect("DLI_E_BUFFER must be a positive integer")),
             10,
             emma_model_config(),
             LevelModelPolicy {
