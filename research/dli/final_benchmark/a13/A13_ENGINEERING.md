@@ -12,6 +12,7 @@ Started 2026-12-04 at the author's request, before the 100M data are available.
 | E-1 parity gate (A13.6a) | `DLI_EVAL_PARITY=1`: the same snapshot re-evaluated on one thread, rows must match | done, local check passes (DLI-best, HNSW, IVF) |
 | E-2 ingest across jobs | `DLI_P3_COLLECTION_ROOT` (load if present), `DLI_P3_BATCH_WINDOW=lo:hi`, reopen gate on the live-set digest | done, local check passes |
 | Jobs | `pbs/a13.pbs`: `parity` (1M W1, now), `prepare` (data), `window` (state on shared storage, atomic swap) | written |
+| Analysis (written 2026-12-08, before any A13 row) | `a13_analyze.py`: `pilot` (A13.4 bracketing per arm at batches 0 and 5, validation panel), `gates` (per window part: ledger, reopen, completeness, monotone work with A3.3, known answer, timed = work), `families` (A-100M, B-100M, CLI-100M, exploratory C-CLI/CLI; `analyze_final` estimator unchanged) | tested on synthetic parts (`test_a13_analyze.py`, 5/5) |
 
 ## Local tests
 
