@@ -66,3 +66,28 @@ if __name__ == "__main__":
     test_pass_and_failures()
     test_query_range()
     print("ok 2")
+
+
+def test_batch_ranges():
+    """2026-12-08: a part cut short (batches 0..k-1 logged and evaluated) and a resumed part (batches 0..k-1 replayed and
+    logged without rows, k..end evaluated) each pass on their own range; rows outside the range fail."""
+    import shutil
+    with tempfile.TemporaryDirectory() as root:
+        p3 = plan(3)
+        run = write(root, "DLI-best")                     # batches 0 and 1 evaluated, log of 2 batches
+        assert not G.gates(run, p3, "DLI-best")["pass"]   # the whole 3-batch plan: batch 2 missing
+        cut = G.gates(run, p3, "DLI-best", batches=(0, 2))
+        assert cut["pass"] and cut["evaluated_batches"] == [0, 2]
+        # resumed part: replays 0..1 (logged), evaluates batch 2
+        res = Path(root) / "resumed"
+        shutil.copytree(run, res)
+        shutil.rmtree(res / "batch_00")
+        shutil.rmtree(res / "batch_01")
+        shutil.copytree(run / "batch_01", res / "batch_02")
+        log = [json.loads(l) for l in open(run / "batches.jsonl")]
+        log.append({"batch": 2, "live": 100, "live_sha256": "h2", "fallbacks": {}})
+        (res / "batches.jsonl").write_text("\n".join(json.dumps(x) for x in log) + "\n")
+        assert G.gates(res, p3, "DLI-best", batches=(2, 3))["pass"]
+        shutil.copytree(run / "batch_00", res / "batch_00")  # a row in a replayed batch is an error
+        bad = G.gates(res, p3, "DLI-best", batches=(2, 3))
+        assert not bad["pass"] and [0, "rows outside the evaluated range"] in bad["missing"]

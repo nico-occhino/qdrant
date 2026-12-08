@@ -30,16 +30,23 @@ def read(path):
     return [json.loads(line) for line in open(path)] if Path(path).exists() else []
 
 
-def gates(run, plan, arm, set_name="test", queries=None):
+def gates(run, plan, arm, set_name="test", queries=None, batches=None):
+    """`batches` = (lo, hi): the evaluated batch range of a part (default all). The ledger always covers every logged
+    batch from 0: a resumed part replays batches 0..lo-1 (logged, not evaluated); a part cut short logs 0..hi-1."""
     run = Path(run)
     log = read(run / "batches.jsonl")
-    g = {"batches_logged": len(log)}
-    g["ledger"] = len(log) == len(plan["batches"]) and all(
+    blo, bhi = batches or (0, len(plan["batches"]))
+    g = {"batches_logged": len(log), "evaluated_batches": [blo, bhi]}
+    g["ledger"] = len(log) == bhi and all(
         x["live"] == m["live_count"] and x["live_sha256"] == m["live_sha256"] for x, m in zip(log, plan["batches"]))
     lo, hi = queries or (0, 10 ** 9)
     missing, known, known_fail, zero_work = [], [], [], 0
     for meta in plan["batches"]:
         b = meta["index"]
+        if not blo <= b < bhi:
+            if (run / f"batch_{b:02d}" / "rows.jsonl").exists():
+                missing.append([b, "rows outside the evaluated range"])
+            continue
         want = set(range(lo, min(hi, meta["sets"][set_name]["n"])))
         rows = [r for r in read(run / f"batch_{b:02d}" / "rows.jsonl") if r["set"] == set_name]
         timed = [r for r in read(run / f"batch_{b:02d}" / "timed_rows.jsonl") if r["set"] == set_name]
@@ -84,10 +91,12 @@ def main():
     p.add_argument("--arm", choices=sorted(POLICY), required=True)
     p.add_argument("--set", default="test")
     p.add_argument("--queries")
+    p.add_argument("--batches", help="lo:hi, the evaluated batch range of a part (default all)")
     p.add_argument("--out", required=True)
     a = p.parse_args()
     q = tuple(int(x) for x in a.queries.split(":")) if a.queries else None
-    g = gates(a.run, json.loads(Path(a.plan).read_text()), a.arm, a.set, q)
+    bt = tuple(int(x) for x in a.batches.split(":")) if a.batches else None
+    g = gates(a.run, json.loads(Path(a.plan).read_text()), a.arm, a.set, q, bt)
     Path(a.out).write_text(json.dumps(g, indent=1))
     print(json.dumps(g))
     raise SystemExit(0 if g["pass"] else 1)

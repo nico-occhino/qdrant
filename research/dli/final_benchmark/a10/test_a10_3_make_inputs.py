@@ -11,13 +11,19 @@ import a10_3_make_inputs as M  # noqa: E402
 SUFFIX = ".pbs-m1.example"
 
 
-def job(a10, arm, s, num, queries=None, passed=True, end="complete", models=None):
+def job(a10, arm, s, num, queries=None, passed=True, end="complete", models=None, resumed_from=None):
     q = f"-q{queries[0]}-{queries[1]}" if queries else ""
-    d = Path(a10) / "a10_3" / f"a10-3-{arm}-S{s}{q}-{num}{SUFFIX}"
+    b = f"-b{resumed_from}-21" if resumed_from is not None else ""
+    d = Path(a10) / "a10_3" / f"a10-3-{arm}-S{s}{q}{b}-{num}{SUFFIX}"
     (d / "run").mkdir(parents=True)
     (d / "gates.json").write_text(json.dumps({"pass": passed}))
     if end == "complete":
         (d / "COMPLETE.json").write_text("{}")
+    elif end in ("persist hang", "partial batches"):
+        rec = {"kind": end}
+        if end == "partial batches":
+            rec["batches"] = "0:17"
+        (d / "RECOVERY.json").write_text(json.dumps(rec))
     else:
         (d / "FAILED.json").write_text(json.dumps({"phase": end, "exit": 1}))
     models = models or ["AMD EPYC 9554 64-Core Processor"] * s
@@ -89,3 +95,21 @@ if __name__ == "__main__":
     test_rejections()
     test_cli_design()
     print("ok 3")
+
+
+def test_recovered_runs_and_batch_parts():
+    """2026-12-08: a persist hang is admitted as recovered; a part cut short after batch 16 plus its resumed part
+    -b17-21 cover the query range; a gap or overlap in the batch ranges is rejected."""
+    with tempfile.TemporaryDirectory() as root:
+        a10 = f"{root}/a10"
+        hang = str(job(a10, "CLI", 2, 500, (0, 500), end="persist hang"))
+        cut = str(job(a10, "CLI", 2, 501, (500, 1000), end="partial batches"))
+        resumed = str(job(a10, "CLI", 2, 502, (500, 1000), resumed_from=17))
+        out = M.make(a10, [hang, cut, resumed], root, partial=True, design=M.DESIGN_CLI)
+        by_job = {r["job"].split(".")[0]: r for r in out["runs"]}
+        assert by_job["500"]["completion"].startswith("persist hang") and "batches" not in by_job["500"]
+        assert by_job["501"]["batches"] == "0:17" and by_job["501"]["completion"].startswith("partial batches")
+        assert by_job["502"]["batches"] == "17:21" and by_job["502"]["queries"] == "500:1000"
+        expect_error(lambda: M.make(a10, [hang, cut], root, partial=True, design=M.DESIGN_CLI), "end at 17")
+        early = str(job(a10, "CLI", 2, 503, (500, 1000), resumed_from=16))
+        expect_error(lambda: M.make(a10, [hang, cut, early], root, partial=True, design=M.DESIGN_CLI), "do not partition")
