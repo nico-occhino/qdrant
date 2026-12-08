@@ -1675,6 +1675,29 @@ three different things; fixed-budget recall depends on soft budgets).
 - **Why it is recorded here.** The convention was fixed after both sides had computed A14.2. It does not move any
   threshold or decision rule: the percentiles in A10.2 and A14.2 are descriptive.
 
+#### A14.6 Dated note, 2026-12-08 (execution only; before the A14.3 analysis): recovered runs and a resumed part
+- **What happened.**
+  - Six A14.3 S = 2 runs (26364120, 26364122, 26364123, 26364136, 26364137, 26364139) measured all 21 batches and
+    passed their in-job gates, then hung for 7-12 h in the persist phase. They were stuck in `pbsdsh` while stopping
+    the servers, after both servers had stopped, until killed.
+  - All six were running across the MetaCentrum DNS outage of 2026-12-07 20:19 UTC. Every S = 2 run that finished
+    before it or started after it completed. The inferred cause is PBS's sister-node channel.
+  - A seventh, 26364119, was killed at walltime during batch 17.
+- **Admission (author: "retrieve their results and document").**
+  - A run whose gates passed and whose data is complete is admitted although it never wrote `SHA256SUMS`: the
+    checksums are taken after the job by `a14_3_recover.py`, and `RECOVERY.json` records that.
+  - 26364119 is admitted for batches 0-16 (gates re-run on that range pass). Its half-written batch 17 (work rows,
+    never logged) is excluded.
+  - Batches 17-20 come from the resumed part 26394660. It replays batches 0-16 (writes, maintenance, live-set checks)
+    without evaluating them, then evaluates 17-20. It runs on a side commit with the same server binary as every other
+    A14.3 part (same source key).
+  - The analysis merges the parts per batch, as it already merges query-range parts. The resume was checked locally:
+    a run resumed at batch 2 gives the same rows as an uninterrupted run.
+- **What does not change:** the arms, panel, grids, gates, families, estimator and decision rules. The same disclosure
+  as for query-range parts applies: rows of different parts come from separate runs of the same stream.
+- **Engineering change for later runs:** the persist phase bounds each server stop to 180 s and records any host that
+  does not answer (`a10_3_run.pbs`, commit `ff1e6e516`).
+
 ### A15 Dated addition, 2026-12-06 (author: "yes, do both"; written before any trial): crash injection
 - **Why.** The integration was shown to survive clean close/reopen and to reject a torn CLI state, but never an abrupt
   process kill. This is an engineering test of Task 4.2's claim; it has no performance estimand.

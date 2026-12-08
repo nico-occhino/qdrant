@@ -2142,7 +2142,20 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07"
+   "status": "2026-12-08: killed at walltime 20:01 h during batch 17 (late batches ~1,500 s each, about twice the pace of the S=2 parts finished before the DNS outage). Batches 0-16 measured; batch 17 half-written (work rows only, never logged). RECOVERED post hoc: gates on batches 0:17 PASS (known answer 1.0; incomplete_batch_excluded 17; the first attempt, before that rule, kept as gates-attempt1.json), SHA256SUMS + RECOVERY.json (kind 'partial batches', batches 0:17). Batches 17-20 from the resumed part 26394660. Admitted under A14.6."
+  },
+  {
+   "job": "26394660.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 resumed part: CLI S=2 QUERIES=375:500, EVAL_FROM=17 (replays batches 0-16 without evaluating, evaluates 17-20)",
+   "resumes": "26364119",
+   "commit": "2cb5ef49a (side branch research/a14-3-resume-b74780a54: b74780a54 + the resume scripts; identical lib/src, source key 33abc73e2175425c9a6962e9, so the cached server binary of every other A14.3 part is reused)",
+   "staging": "a10-20261202/in-2cb5ef49ae07",
+   "script": "pbs-2cb5ef49ae07/a10_3_run.pbs (sha256 5f867ba0...)",
+   "select": "2:ncpus=8:mem=48gb:scratch_ssd=100gb:cpu_vendor=amd:cl_turin=True",
+   "place": "scatter",
+   "walltime": "20:00:00",
+   "authorised": "2026-12-08 (author: 'can you retrieve the job data until batch 16 and then restart it from 17?')",
+   "status": "submitted 2026-12-08 12:27 UTC"
   },
   {
    "job": "26364120.pbs-m1.metacentrum.cz",
@@ -2156,7 +2169,7 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07"
+   "status": "2026-12-08: all 21 batches measured, in-job gates PASSED; then hung in the persist phase (pbsdsh server stop, after both servers had stopped) for 7-12 h; killed at walltime 20:01 h. Running across the 2026-12-07 20:19 UTC DNS outage (inferred cause: PBS sister-node channel; every S=2 run that finished before or started after the outage completed). RECOVERED post hoc (author: 'retrieve their results and document'): SHA256SUMS + RECOVERY.json written 2026-12-08 by a14_3_recover.py (recovery-16bbefe4a767), existing files unchanged; admitted under PREREGISTRATION.md A14.6."
   },
   {
    "job": "26364121.pbs-m1.metacentrum.cz",
@@ -2199,7 +2212,7 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07"
+   "status": "2026-12-08: all 21 batches measured, in-job gates PASSED; then hung in the persist phase (pbsdsh server stop, after both servers had stopped) for 7-12 h; stopped by qdel 12:1x UTC (author decision context: idle, holding nodes). Running across the 2026-12-07 20:19 UTC DNS outage (inferred cause: PBS sister-node channel; every S=2 run that finished before or started after the outage completed). RECOVERED post hoc (author: 'retrieve their results and document'): SHA256SUMS + RECOVERY.json written 2026-12-08 by a14_3_recover.py (recovery-16bbefe4a767), existing files unchanged; admitted under PREREGISTRATION.md A14.6."
   },
   {
    "job": "26364123.pbs-m1.metacentrum.cz",
@@ -2213,7 +2226,7 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07",
+   "status": "2026-12-08: all 21 batches measured, in-job gates PASSED; then hung in the persist phase (pbsdsh server stop, after both servers had stopped) for 7-12 h; stopped by qdel. Running across the 2026-12-07 20:19 UTC DNS outage (inferred cause: PBS sister-node channel; every S=2 run that finished before or started after the outage completed). RECOVERED post hoc (author: 'retrieve their results and document'): SHA256SUMS + RECOVERY.json written 2026-12-08 by a14_3_recover.py (recovery-16bbefe4a767), existing files unchanged; admitted under PREREGISTRATION.md A14.6.",
    "resource_change": "2026-12-07 ~17:00 UTC, while queued (qalter, same job id): mem 96gb -> 48gb per node. Deviation from A10.3b (96 GB per node), author's decision ('48 GB per node'). Reason: the queued S=2/S=4 runs need 2-4 turin nodes with 96 GB free at once; only 2 turin nodes had that free. Measured peak of A14.3 jobs: gates ~10 GB (run + in-process reference), main runs 4.9-7.9 GB. CPU model (EPYC 7543, cl_turin), 8 CPUs per node, scratch, place=scatter and walltime unchanged; the memory request is not a limit the runs approach, so the measurements are unaffected. Running jobs keep 96 GB."
   },
   {
@@ -2400,7 +2413,7 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07",
+   "status": "2026-12-08: all 21 batches measured, in-job gates PASSED; then hung in the persist phase (pbsdsh server stop, after both servers had stopped) for 7-12 h; stopped by qdel. Running across the 2026-12-07 20:19 UTC DNS outage (inferred cause: PBS sister-node channel; every S=2 run that finished before or started after the outage completed). RECOVERED post hoc (author: 'retrieve their results and document'): SHA256SUMS + RECOVERY.json written 2026-12-08 by a14_3_recover.py (recovery-16bbefe4a767), existing files unchanged; admitted under PREREGISTRATION.md A14.6.",
    "resource_change": "2026-12-07 ~17:00 UTC, while queued (qalter, same job id): mem 96gb -> 48gb per node. Deviation from A10.3b (96 GB per node), author's decision ('48 GB per node'). Reason: the queued S=2/S=4 runs need 2-4 turin nodes with 96 GB free at once; only 2 turin nodes had that free. Measured peak of A14.3 jobs: gates ~10 GB (run + in-process reference), main runs 4.9-7.9 GB. CPU model (EPYC 7543, cl_turin), 8 CPUs per node, scratch, place=scatter and walltime unchanged; the memory request is not a limit the runs approach, so the measurements are unaffected. Running jobs keep 96 GB."
   },
   {
@@ -2415,7 +2428,7 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07",
+   "status": "2026-12-08: all 21 batches measured, in-job gates PASSED; then hung in the persist phase (pbsdsh server stop, after both servers had stopped) for 7-12 h; stopped by qdel. Running across the 2026-12-07 20:19 UTC DNS outage (inferred cause: PBS sister-node channel; every S=2 run that finished before or started after the outage completed). RECOVERED post hoc (author: 'retrieve their results and document'): SHA256SUMS + RECOVERY.json written 2026-12-08 by a14_3_recover.py (recovery-16bbefe4a767), existing files unchanged; admitted under PREREGISTRATION.md A14.6.",
    "resource_change": "2026-12-07 ~17:00 UTC, while queued (qalter, same job id): mem 96gb -> 48gb per node. Deviation from A10.3b (96 GB per node), author's decision ('48 GB per node'). Reason: the queued S=2/S=4 runs need 2-4 turin nodes with 96 GB free at once; only 2 turin nodes had that free. Measured peak of A14.3 jobs: gates ~10 GB (run + in-process reference), main runs 4.9-7.9 GB. CPU model (EPYC 7543, cl_turin), 8 CPUs per node, scratch, place=scatter and walltime unchanged; the memory request is not a limit the runs approach, so the measurements are unaffected. Running jobs keep 96 GB."
   },
   {
@@ -2460,7 +2473,7 @@
    "sizing": "from measured times: server path ~1.35x in-process (A10.3 vs A11 DLI-best); CLI in-process 6.3-6.8 h per 100 queries (A11); S=2 0.73x, S=4 0.57x of S=1 (A10.3); projected ~12-13 h per part",
    "deviation": "none (A14.3, A10.3a/b resources; persist fix in the script)",
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
-   "status": "submitted 2026-12-07",
+   "status": "2026-12-08: all 21 batches measured, in-job gates PASSED; then hung in the persist phase (pbsdsh server stop, after both servers had stopped) for 7-12 h; stopped by qdel. Running across the 2026-12-07 20:19 UTC DNS outage (inferred cause: PBS sister-node channel; every S=2 run that finished before or started after the outage completed). RECOVERED post hoc (author: 'retrieve their results and document'): SHA256SUMS + RECOVERY.json written 2026-12-08 by a14_3_recover.py (recovery-16bbefe4a767), existing files unchanged; admitted under PREREGISTRATION.md A14.6.",
    "resource_change": "2026-12-07 ~17:00 UTC, while queued (qalter, same job id): mem 96gb -> 48gb per node. Deviation from A10.3b (96 GB per node), author's decision ('48 GB per node'). Reason: the queued S=2/S=4 runs need 2-4 turin nodes with 96 GB free at once; only 2 turin nodes had that free. Measured peak of A14.3 jobs: gates ~10 GB (run + in-process reference), main runs 4.9-7.9 GB. CPU model (EPYC 7543, cl_turin), 8 CPUs per node, scratch, place=scatter and walltime unchanged; the memory request is not a limit the runs approach, so the measurements are unaffected. Running jobs keep 96 GB."
   },
   {

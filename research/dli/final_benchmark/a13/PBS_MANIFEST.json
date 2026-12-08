@@ -109,6 +109,79 @@
    "walltime": "12:00:00",
    "authorised": "2026-12-07 (author: 'go on with step 1 and 2'; A13.10 frozen: the gate precedes any 100M CLI job)",
    "status": "submitted 2026-12-07 20:18 UTC"
+  },
+  {
+   "job": "26394576.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, DLI-best: W1-100M batches 0-5, validation panel only at batches 0 and 5 (MODE=pilot)",
+   "commit": "0d0b3a475",
+   "staging": "a13-20261204/in-0d0b3a47529b",
+   "script": "pbs-0d0b3a47529b/a13.pbs (sha256 6aadd961...)",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
+   "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
+   "status": "submitted 2026-12-08 12:16 UTC"
+  },
+  {
+   "job": "26394578.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, E1: W1-100M batches 0-5, validation panel only at batches 0 and 5 (MODE=pilot)",
+   "commit": "0d0b3a475",
+   "staging": "a13-20261204/in-0d0b3a47529b",
+   "script": "pbs-0d0b3a47529b/a13.pbs (sha256 6aadd961...)",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
+   "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
+   "status": "submitted 2026-12-08 12:16 UTC"
+  },
+  {
+   "job": "26394579.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, HNSW: W1-100M batches 0-5, validation panel only at batches 0 and 5 (MODE=pilot)",
+   "commit": "0d0b3a475",
+   "staging": "a13-20261204/in-0d0b3a47529b",
+   "script": "pbs-0d0b3a47529b/a13.pbs (sha256 6aadd961...)",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
+   "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
+   "status": "submitted 2026-12-08 12:16 UTC"
+  },
+  {
+   "job": "26394580.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, CLI: W1-100M batches 0-5, validation panel only at batches 0 and 5 (MODE=pilot)",
+   "commit": "0d0b3a475",
+   "staging": "a13-20261204/in-0d0b3a47529b",
+   "script": "pbs-0d0b3a47529b/a13.pbs (sha256 6aadd961...)",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
+   "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
+   "status": "submitted 2026-12-08 12:16 UTC"
+  },
+  {
+   "job": "26394581.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, C-CLI: W1-100M batches 0-5, validation panel only at batches 0 and 5 (MODE=pilot)",
+   "commit": "0d0b3a475",
+   "staging": "a13-20261204/in-0d0b3a47529b",
+   "script": "pbs-0d0b3a47529b/a13.pbs (sha256 6aadd961...)",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
+   "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
+   "status": "submitted 2026-12-08 12:16 UTC"
+  },
+  {
+   "job": "26394582.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, IVF5: W1-100M batches 0-5, validation panel only at batches 0 and 5 (MODE=pilot)",
+   "commit": "0d0b3a475",
+   "staging": "a13-20261204/in-0d0b3a47529b",
+   "script": "pbs-0d0b3a47529b/a13.pbs (sha256 6aadd961...)",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "60:00:00",
+   "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
+   "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
+   "status": "submitted 2026-12-08 12:16 UTC"
   }
- ]
+ ],
+ "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
 }
