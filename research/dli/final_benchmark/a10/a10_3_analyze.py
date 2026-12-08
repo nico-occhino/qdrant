@@ -33,6 +33,15 @@ S_GRID = [2, 4, 8]
 WORKLOAD = "W1"
 
 
+def part_of(e, root):
+    """A run directory, or (directory, (lo, hi)) for an input entry with a batch range (a10_3_make_inputs.py)."""
+    path = e["path"].replace("$ROOT", root)
+    if "batches" not in e:
+        return path
+    lo, hi = (int(x) for x in e["batches"].split(":"))
+    return path, (lo, hi)
+
+
 class Arm:
     def __init__(self, name, dirs):
         self.name = name
@@ -75,7 +84,7 @@ def analyze(inputs, root, resamples=A.RESAMPLES, log=print):
     for e in inputs["runs"]:
         assert e["admission"] == "A10.3 gates passed", e
         parts[(e["arm"], int(e["S"]))].append(e)
-    arms = {k: Arm(k[0], [e["path"].replace("$ROOT", root) for e in es]) for k, es in sorted(parts.items())}
+    arms = {k: Arm(k[0], [part_of(e, root) for e in es]) for k, es in sorted(parts.items())}
     info = {f"{a}/S={s}": {"parts": [{"queries": e.get("queries", "all"), "cpu": e.get("cpu")} for e in es]}
             for (a, s), es in sorted(parts.items())}
     comps = []

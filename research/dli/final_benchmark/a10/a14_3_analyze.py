@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import analyze_final as A  # noqa: E402
-from a10_3_analyze import Arm  # noqa: E402
+from a10_3_analyze import Arm, part_of  # noqa: E402
 
 FAMILY = "D-CLI"
 FAMILY_SIZE = 16
@@ -73,7 +73,7 @@ def analyze(inputs, a10_3_inputs, root, resamples=A.RESAMPLES, log=print):
         if e["arm"] == "HNSW":
             assert e["admission"] == "A10.3 gates passed", e
             parts[("HNSW", int(e["S"]))].append(e)
-    arms = {k: Arm(k[0], [e["path"].replace("$ROOT", root) for e in es]) for k, es in sorted(parts.items())}
+    arms = {k: Arm(k[0], [part_of(e, root) for e in es]) for k, es in sorted(parts.items())}
     cpus = {k: sorted({e.get("cpu") for e in es}) for k, es in parts.items()}
     comps = []
     for xk, yk, metric in schedule():

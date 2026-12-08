@@ -73,3 +73,28 @@ if __name__ == "__main__":
     test_split_equals_whole()
     test_overlap_and_gap_rejected()
     print("ok 2")
+
+
+def test_load_batch_range_parts():
+    """2026-12-08: a run cut short (batches 0..1, plus a half-written batch 2) and its resumed part (batch 2) merge per
+    batch; the half-written batch of the first part is not read."""
+    import json as _json
+    import tempfile as _tf
+    from pathlib import Path as _P
+    import a11_analyze as L
+    pol = L.POLICY["DLI-best"]
+    with _tf.TemporaryDirectory() as root:
+        def write(name, batches, n_queries, mark):
+            for t in batches:
+                d = _P(root) / name / f"batch_{t:02d}"
+                d.mkdir(parents=True)
+                with open(d / "rows.jsonl", "w") as f:
+                    for q in range(n_queries):
+                        f.write(_json.dumps({"set": L.PANEL, "policy": pol, "query": q, "budget": 10,
+                                             "recall30_g1": 30, "scored_total": mark, "elapsed_ns": 1}) + "\n")
+        write("cut", [0, 1, 2], 2, 111)          # batch 2 half-written (would conflict)
+        write("resumed", [2], 2, 222)
+        parts = [(str(_P(root) / "cut"), (0, 2)), (str(_P(root) / "resumed"), (2, 21))]
+        out = L.load(parts, "rows.jsonl", pol)
+        assert sorted(out) == [0, 1, 2]
+        assert out[1]["work"][0, 0] == 111 and out[2]["work"][0, 0] == 222

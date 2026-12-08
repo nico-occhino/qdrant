@@ -45,7 +45,12 @@ def gates(run, plan, arm, set_name="test", queries=None, batches=None):
         b = meta["index"]
         if not blo <= b < bhi:
             if (run / f"batch_{b:02d}" / "rows.jsonl").exists():
-                missing.append([b, "rows outside the evaluated range"])
+                if b == bhi and len(log) == bhi:
+                    # The batch the run was killed in: rows partly written, never logged; not admitted (the
+                    # analysis reads only the part's batch range) and recorded.
+                    g["incomplete_batch_excluded"] = b
+                else:
+                    missing.append([b, "rows outside the evaluated range"])
             continue
         want = set(range(lo, min(hi, meta["sets"][set_name]["n"])))
         rows = [r for r in read(run / f"batch_{b:02d}" / "rows.jsonl") if r["set"] == set_name]

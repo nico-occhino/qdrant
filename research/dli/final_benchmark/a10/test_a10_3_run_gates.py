@@ -91,3 +91,13 @@ def test_batch_ranges():
         shutil.copytree(run / "batch_00", res / "batch_00")  # a row in a replayed batch is an error
         bad = G.gates(res, p3, "DLI-best", batches=(2, 3))
         assert not bad["pass"] and [0, "rows outside the evaluated range"] in bad["missing"]
+
+
+def test_incomplete_last_batch():
+    """A run killed during batch k has rows for batch k but logs only 0..k-1: gating 0..k passes and records k."""
+    with tempfile.TemporaryDirectory() as root:
+        run = write(root, "DLI-best")                     # batches 0, 1 evaluated and logged
+        log = [json.loads(l) for l in open(run / "batches.jsonl")][:1]
+        (run / "batches.jsonl").write_text(json.dumps(log[0]) + "\n")   # killed during batch 1: not logged
+        g = G.gates(run, plan(2), "DLI-best", batches=(0, 1))
+        assert g["pass"] and g["incomplete_batch_excluded"] == 1

@@ -32,12 +32,17 @@ PANEL = "test"
 
 
 def load(run_dirs, name, policy, need_recall=True):
-    """{batch: arrays} merged over the parts of one (workload, arm); recall = recall30_g1 / 30."""
+    """{batch: arrays} merged over the parts of one (workload, arm); recall = recall30_g1 / 30. A part is a run directory,
+    or (directory, (lo, hi)) for a part that covers batches lo <= t < hi only (2026-12-08: a run cut short and its
+    resumed part); batches outside the range are not read."""
     cells = defaultdict(lambda: defaultdict(dict))
     owner = {}
     for part, run in enumerate(run_dirs):
+        run, (blo, bhi) = (run, (0, 10 ** 9)) if isinstance(run, (str, Path)) else run
         for f in sorted(Path(run).glob(f"batch_*/{name}")):
             t = int(f.parent.name.split("_")[1])
+            if not blo <= t < bhi:
+                continue
             for line in open(f):
                 r = json.loads(line)
                 if r["policy"] != policy or r["set"] != PANEL:
