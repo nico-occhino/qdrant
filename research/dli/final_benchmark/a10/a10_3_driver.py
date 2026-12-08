@@ -221,6 +221,9 @@ def main(argv=None):
     p.add_argument("--arm", choices=("dli", "hnsw", "cli"), default="dli")
     p.add_argument("--queries", default=None, help="lo:hi, the query range evaluated (default all)")
     p.add_argument("--timed", action="store_true")
+    p.add_argument("--eval-from", type=int, default=0,
+                   help="evaluate batches >= N only; earlier batches are replayed (writes, maintenance, live-set check) "
+                        "and logged with evaluated=false (resuming a run cut short at batch N, 2026-12-08)")
     a = p.parse_args(argv)
     dli = a.arm == "dli"
     cli = a.arm == "cli"
@@ -271,6 +274,13 @@ def main(argv=None):
             settle_s = 0.0 if dli else c.settle_optimizers()
         live = live_digest(c.live_ids())
         assert live == (meta["live_count"], meta["live_sha256"]), f"batch {b} live set {live}"
+        if b < a.eval_from:   # replay only: the batch's state is reached and checked, nothing is evaluated
+            log.write(json.dumps({"batch": b, "live": live[0], "live_sha256": live[1], "writes_seconds": writes_s,
+                                  "settle_seconds": settle_s, "evaluated": False, "cli_steps": steps,
+                                  "cli": c.cli() if cli else []}) + "\n")
+            log.flush()
+            print(json.dumps({"batch": b, "writes_s": round(writes_s, 1), "evaluated": False}), flush=True)
+            continue
         fallbacks_before = c.fallbacks() if dli else {}
         out = a.out / f"batch_{b:02d}"
         out.mkdir()
