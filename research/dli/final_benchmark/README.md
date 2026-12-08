@@ -9,7 +9,7 @@ before or after data.
 |---|---|
 | `PREREGISTRATION.md` | Protocol §1–§13, amendments A1–A16, notes A13.6a–A13.10, A14.5, correction C1 |
 | [protocol/](protocol/) | The freeze record and the drafts that became A9 and A10 (kept as written) |
-| [results/](results/) | Every released results document, the comparison with the prior theses, the C1 census |
+| [results/](results/) | Every released results document, the comparison with the prior theses, the C1 census; and two skeletons marked DRAFT (A14.3, A13), which hold no values |
 | [crosschecks/](crosschecks/) | Requests to the independent analyzer and their outcomes |
 | `a9/`, `a10/`, `a13/` | Scripts, job scripts (`pbs/`), input lists, manifests and engineering notes of A9, A10–A12/A14/A16, A13 |
 | `a15/`, `a16/` | Per-trial and per-run records of the crash-injection and snapshot/transfer tests |
@@ -37,8 +37,13 @@ before or after data.
 | C1, the exact 0.90 rule | [results/C1_CENSUS_CHECK.md](results/C1_CENSUS_CHECK.md) | C1 | two analyzers |
 | Against the prior theses | [results/COMPARISON_WITH_PRIOR_THESES.md](results/COMPARISON_WITH_PRIOR_THESES.md) | — | draft; numbers re-checked 7 Dec |
 
-**Running:** A14.3 (distributed CLI; runs on the cluster) and A13 (100M; prepare and parity jobs). Their results
-documents will be added to `results/` after agreement.
+**Running (8 Dec):**
+- **A14.3** (distributed CLI): every run measured and admissible except the resumed part 26394660 (queued); recovered
+  runs under A14.6. Skeleton: [results/RESULTS_A14_3_DISTRIBUTED_CLI.md](results/RESULTS_A14_3_DISTRIBUTED_CLI.md).
+- **A13** (100M): prepare and parity complete, six pilots queued; analyzer `a13/a13_analyze.py` written before any row.
+  Skeleton: [results/RESULTS_A13_SCALE_100M.md](results/RESULTS_A13_SCALE_100M.md).
+
+Both skeletons are filled only after two-analyzer agreement.
 
 ## Engineering notes (beside their code)
 - [a9/A9_ENGINEERING.md](a9/A9_ENGINEERING.md): the cross-dataset study's pipeline.

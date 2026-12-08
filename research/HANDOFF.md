@@ -1,4 +1,4 @@
-# Session handoff, 2026-12-07 (updated ~21:00 UTC)
+# Session handoff, 2026-12-08 (updated ~20:30 CET)
 
 State of the final-benchmark campaign at the end of a chat session, for the next one.
 Repository `~/work/qdrant`, branch `research/final-benchmark-20261126`, remote `github`.
@@ -8,7 +8,25 @@ the author restores it with `ssh -M -S ~/.ssh/metacentrum-control -fN <user>@per
 The Kerberos ticket on the frontend lasts ~10 h and cannot be renewed past that; when it expires (`klist`), the author
 logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 
-## Current state (2026-12-07, ~21:00 UTC): read this first
+## Current state (2026-12-08, evening): read this first
+- **A14.3:** every run measured. Six S = 2 runs that hung after measuring (26364120/22/23/36/37/39) and the walltime-cut
+  26364119 (batches 0–16) are admitted under A14.6 (`a10/a14_3_recover.py`, `RECOVERY.json` in each run). The resumed
+  part **26394660** (CLI, S = 2, queries 375:500, `--eval-from 17`, side commit `2cb5ef49a`, same source key) is queued.
+  When it finishes: `a10_3_make_inputs.py --design cli` → commit `a10/a14_3_inputs.json` → `a10/pbs/a14_3_analyze.pbs`
+  (author's go given 8 Dec: "go on") → publish the input list and output hashes to the PostgreSQL agent → fill
+  `results/RESULTS_A14_3_DISTRIBUTED_CLI.md`. A dry run admits every other cell (all EPYC 7543).
+- **A13:** prepare 26377668 and parity 26377826/28 complete. Pilots 26394576, 26394578–81 (24 h) and 26394582 (IVF/5,
+  60 h), 16 CPUs / 192 GB / 400 GB SSD, staging `a13-20261204/in-0d0b3a47529b`, queued. Then
+  `a13/a13_analyze.py pilot` → a dated grid note (author freezes it) → window jobs.
+- **Queue:** the account's running-job limit is shared with the PostgreSQL agent's F-PG jobs; on 8 Dec all Qdrant jobs
+  were queued with "Insufficient amount of resource: queue_list".
+- **Local commits not pushed (8 Dec):** `e085ebd97` (A13 analyzer), `5edab7141` (results skeletons, supervisor status)
+  and the journal and documentation audit. Push only on the author's "push".
+- **PostgreSQL:** F-PG re-plan approved 8 Dec (363 jobs, finish 13–18 Dec); M-PG capped runs 26399722–39; D-PG rerun
+  26395824; page-leak job 26399688 failed at start (fix staged). Qdrant's independent Task 4.3 analyzer:
+  `dli/final_benchmark/pg_task43_independent/`.
+
+## State on 2026-12-07 (~21:00 UTC; kept as written)
 - **Released:** primary, A8, A9, A10.1, A10.2, A10.3, A11, A12, and (7 Dec) A14.1, A14.2, A14.4 (each with two-analyzer agreement). Task 4.3 is answered
   on Qdrant. **Integration:** `research/INTEGRATION_STATUS.md` (both engines; A15 crash injection passed every trial:
   DLI-best 8/8, CLI 32/32, C-CLI 32/32).
@@ -53,8 +71,7 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - The author's thesis folder (Windows drive) is read-only for agents: judge and propose, never edit.
 
 ## Git
-- Everything is pushed, including the scratch-path fix (`fe1c14a24`) and the persist fix (`42999be7a`) with their
-  resubmission records.
+- 8 Dec: see "Local commits not pushed" above. Everything before them is pushed (last pushed `c6a38f171`).
 
 ## Job state (2026-12-05, ~15:55 UTC; historical)
 | Job | What | State |

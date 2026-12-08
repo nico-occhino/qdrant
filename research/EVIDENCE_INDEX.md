@@ -71,11 +71,11 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 
 ## 6. Not yet claimable (running or held)
 
-| Study | State (7 Dec) | Where it will be |
+| Study | State (8 Dec) | Where it will be |
 |---|---|---|
-| A14.3 (distributed CLI) | 40 main runs on the cluster | after analysis and agreement |
-| A13 (100M scale; DLI-best, E1, HNSW, IVF/5, CLI, C-CLI) | data verified, prepare and parity jobs queued | stop rule: not complete by about 10 Jan → reported as not completed |
-| PostgreSQL F-PG, M-PG, D-PG | F-PG frozen; D-PG main and M-PG builds running | PostgreSQL repository |
+| A14.3 (distributed CLI) | all runs measured; recovered runs admitted under A14.6; the resumed part 26394660 queued | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton) after analysis and agreement |
+| A13 (100M scale; DLI-best, E1, HNSW, IVF/5, CLI, C-CLI) | plan, gold and parity gates done; six pilots queued; analyzer written | `FB/results/RESULTS_A13_SCALE_100M.md` (skeleton); stop rule: not complete by about 10 Jan → reported as not completed |
+| PostgreSQL F-PG, M-PG, D-PG | F-PG re-planned (finish 13–18 Dec); M-PG capped runs submitted; D-PG one rerun, gate 20 Dec | PostgreSQL repository |
 
 ## 7. Stated limits (claims the thesis must not make)
 - One corpus family carries the primary (SISAP23 LAION CLIP-768); A9 covers seven more datasets with mixed results.

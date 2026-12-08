@@ -8,11 +8,19 @@ campaign, a dynamic index, controlled ablations). Some of it was dead ends, and 
 Each part below introduces the theory it needs when that theory first appears, then gives the engineering,
 mathematical and statistical content, then the outcome and its lessons.
 
-It is written from an audit of every surviving document (§16 lists them). Numbers come from those documents.
+It is written from an audit of every surviving document (§16 lists them), and was audited again on 8 December
+2026 (§16): figures checked against their source documents, sections put back in date order, a full part on the
+PostgreSQL integration (Part XXI). Numbers come from those documents.
 Where a document is the only source of a claim, it is named. Two narrower journals remain the detailed records for
 their tracks:
 - `Progress_Ladder/STATIC_LMI_RESEARCH_REPORT.md` (Windows side), for static LMI up to 12 November;
-- `research/dli/history/DEVELOPMENT_JOURNAL.md`, for the dynamic index, continuation by continuation.
+- `research/dli/history/DEVELOPMENT_JOURNAL.md`, for the dynamic index, continuation by continuation;
+- the PostgreSQL repository's `docs/research/STATUS.md`, for the PostgreSQL track.
+
+**How to read it.** §0 gives the answer and the timeline; §1 the background theory. Parts I–XXIV are the history in
+date order (Part XXI, the PostgreSQL integration, spans November–December). §14–§15 collect the lessons and the
+negative results; §17 says where every piece of evidence is. The results themselves are released in
+`research/dli/final_benchmark/results/`; this journal explains how they came about.
 
 **Evidence labels.**
 - **Accepted:** passed an explicit final validator on immutable artifacts.
@@ -26,33 +34,42 @@ their tracks:
 
 0. [The project in one page](#0-the-project-in-one-page)
 1. [Background: nearest-neighbour search, IVF, HNSW and the Learned Metric Index](#1-background)
-2. [Part I: exploration and alignment (2–24 September)](#part-i-exploration-and-alignment-224-september)
-3. [Part II: making LMI a real Qdrant index (23 September – 7 October)](#part-ii-making-lmi-a-real-qdrant-index-23-september--7-october)
-4. [Part III: does the learned router work? Phases F–F.4 at 100K](#part-iii-does-the-learned-router-work-phases-ff4-at-100k)
-5. [Part IV: scaling engineering, Phase S (1–6 October)](#part-iv-scaling-engineering-phase-s-16-october)
-6. [Part V: Phase G, the 10M failure analysis (5–11 October)](#part-v-phase-g-the-10m-failure-analysis-511-october)
-7. [Part VI: the SISAP23 matched campaign on MetaCentrum (13 October – 3 November)](#part-vi-the-sisap23-matched-campaign-on-metacentrum-13-october--3-november)
-8. [Part VII: forward-port to Qdrant v1.20 (10–12 November)](#part-vii-forward-port-to-qdrant-v120-1012-november)
-9. [Part VIII: the Dynamic Learned Index (12–18 November)](#part-viii-the-dynamic-learned-index-1218-november)
-10. [Part IX: static LMI versus IVF, the controlled ablation (18–19 November)](#part-ix-static-lmi-versus-ivf-the-controlled-ablation-1819-november)
-11. [Part X: filtered search (19 November)](#part-x-filtered-search-19-november)
-12. [Part XI: nearest-neighbour-supervised routing (19–20 November)](#part-xi-nearest-neighbour-supervised-routing-1920-november)
-13. [Part XII: repository consolidation and upstream sync (20 November)](#part-xii-repository-consolidation-and-upstream-sync-20-november)
-13b. [Part XIII: the Emma path, Sommerová-faithful DLI (20–22 November)](#part-xiii-the-emma-path-sommerová-faithful-dli-in-native-qdrant-2022-november)
-13c. [Part XIV: Phase 3 results (23–25 November)](#part-xiv-phase-3-results-the-dli-under-deletes-drift-and-consolidation-2325-november)
-13d. [Part XV: from Phase 3 to DLI-best (23–26 November)](#part-xv-from-phase-3-to-dli-best-2326-november)
-13e. [Part XVI: the final benchmark (26 November – 1 December)](#part-xvi-the-final-benchmark-26-november--1-december)
-13f. [Part XVII: the CLI arms (A8)](#part-xvii-the-cli-arms-a8-30-november--1-december)
-13g. [Part XVIII: the cross-dataset study (A9)](#part-xviii-the-cross-dataset-study-a9-29-november--2-december)
-13h. [Part XIX: comparison with the prior FI MU theses](#part-xix-comparison-with-the-prior-fi-mu-theses-29-november--1-december)
-13i. [Part XX: Task 4.3, filtering, memory and distribution (A10)](#part-xx-task-43-filtering-memory-and-distribution-a10-23-december)
-13j. [Part XXI: the PostgreSQL track since 22 November](#part-xxi-the-postgresql-track-since-22-november-codex)
-13k. [Part XXII: A10.1 results, and the A11 and A10.3 jobs](#part-xxii-a101-results-and-the-a11-and-a103-jobs-34-december)
-13l. [Part XXIII: A11 results, A10.3, A12, A13, C1 and A14](#part-xxiii-a11-results-a103-a12-a13-c1-and-a14-46-december)
-14. [Cross-cutting lessons](#14-cross-cutting-lessons)
-15. [Register of negative results and dead ends](#15-register-of-negative-results-and-dead-ends)
-16. [Documentation audit: sources, gaps and inconsistencies](#16-documentation-audit)
-17. [Where the evidence lives](#17-where-the-evidence-lives)
+
+**Static LMI (September – November)**
+- [Part I: exploration and alignment (2–24 September)](#part-i-exploration-and-alignment-224-september)
+- [Part II: making LMI a real Qdrant index (23 September – 7 October)](#part-ii-making-lmi-a-real-qdrant-index-23-september--7-october)
+- [Part III: does the learned router work? Phases F–F.4 at 100K](#part-iii-does-the-learned-router-work-phases-ff4-at-100k)
+- [Part IV: scaling engineering, Phase S (1–6 October)](#part-iv-scaling-engineering-phase-s-16-october)
+- [Part V: Phase G, the 10M failure analysis (5–11 October)](#part-v-phase-g-the-10m-failure-analysis-511-october)
+- [Part VI: the SISAP23 matched campaign on MetaCentrum (13 October – 3 November)](#part-vi-the-sisap23-matched-campaign-on-metacentrum-13-october--3-november)
+- [Part VII: forward-port to Qdrant v1.20 (10–12 November)](#part-vii-forward-port-to-qdrant-v120-1012-november)
+
+**The dynamic index (November)**
+- [Part VIII: the Dynamic Learned Index (12–18 November)](#part-viii-the-dynamic-learned-index-1218-november)
+- [Part IX: static LMI versus IVF, the controlled ablation (18–19 November)](#part-ix-static-lmi-versus-ivf-the-controlled-ablation-1819-november)
+- [Part X: filtered search (19 November)](#part-x-filtered-search-19-november)
+- [Part XI: nearest-neighbour-supervised routing (19–20 November)](#part-xi-nearest-neighbour-supervised-routing-1920-november)
+- [Part XII: repository consolidation and upstream sync (20 November)](#part-xii-repository-consolidation-and-upstream-sync-20-november)
+- [Part XIII: the Emma path, Sommerová-faithful DLI (20–22 November)](#part-xiii-the-emma-path-sommerová-faithful-dli-in-native-qdrant-2022-november)
+- [Part XIV: Phase 3 results (23–25 November)](#part-xiv-phase-3-results-the-dli-under-deletes-drift-and-consolidation-2325-november)
+- [Part XV: from Phase 3 to DLI-best (23–26 November)](#part-xv-from-phase-3-to-dli-best-2326-november)
+
+**The final benchmark (26 November – January)**
+- [Part XVI: the final benchmark (26 November – 1 December)](#part-xvi-the-final-benchmark-26-november--1-december)
+- [Part XVII: the CLI arms (A8)](#part-xvii-the-cli-arms-a8-30-november--1-december)
+- [Part XVIII: the cross-dataset study (A9)](#part-xviii-the-cross-dataset-study-a9-29-november--2-december)
+- [Part XIX: comparison with the prior FI MU theses](#part-xix-comparison-with-the-prior-fi-mu-theses-29-november--1-december)
+- [Part XX: Task 4.3, filtering, memory and distribution (A10)](#part-xx-task-43-filtering-memory-and-distribution-a10-23-december)
+- [Part XXI: the PostgreSQL integration (2 November – 8 December)](#part-xxi-the-postgresql-integration-2-november--8-december)
+- [Part XXII: A10.1 results, and the A11 and A10.3 jobs (3–4 December)](#part-xxii-a101-results-and-the-a11-and-a103-jobs-34-december)
+- [Part XXIII: A11 results, A10.3, A12, A13, C1 and A14 (4–6 December)](#part-xxiii-a11-results-a103-a12-a13-c1-and-a14-46-december)
+- [Part XXIV: A14 runs, A13 at 100M, A16, recovery and the audit (7–8 December)](#part-xxiv-a14-runs-a13-at-100m-a16-recovery-and-the-audit-78-december)
+
+**Synthesis**
+- [14. Cross-cutting lessons](#14-cross-cutting-lessons)
+- [15. Register of negative results and dead ends](#15-register-of-negative-results-and-dead-ends)
+- [16. Documentation audit: sources, gaps, inconsistencies and the 8 December audit](#16-documentation-audit)
+- [17. Where the evidence lives](#17-where-the-evidence-lives)
 
 ---
 
@@ -106,6 +123,15 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
     latency percentile convention, A14.5); A14.3 main runs on the cluster. Under filters C-CLI keeps its edge to
     s = 0.03; under a memory cap the MLP-routed CLI does not fit B + F even at f = 1.0; on the production path C-CLI is
     the cheapest learned arm per query and the slowest to maintain.
+- **Status, 8 Dec** (added):
+  - **A14.3:** every run is measured and admissible except one resumed part (26394660, queued). Six runs that hung
+    after measuring and one cut by its walltime were recovered under A14.6, written before the analysis; two runs
+    killed by a DNS outage were rerun.
+  - **A13:** plan and gold at 100M built, parity gates passed for all six arms, six pilots queued; the analysis code
+    exists before any row.
+  - **PostgreSQL:** the cross-engine replication (R3) agrees with Qdrant on the algorithmic questions (multi-level
+    penalty 2.35 against 2.40; retraining under drift +10.3 against +11.4 pp); its Task 4.3 runs are in progress
+    (F-PG re-planned to finish 13–18 Dec; M-PG capped runs submitted; D-PG gate 20 Dec). Part XXI tells the whole track.
 
 **Timeline.**
 
@@ -135,6 +161,9 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 6 Dec | A13.8, A14 | 10M fallback frozen; CLI and C-CLI added to A12, memory, distributed and filtering (new filtered CLI route, server step endpoint) | A14.1 computed; A14.2–A14.4 jobs running |
 | 6–7 Dec | A15, A16 | Crash injection; snapshots, restore and shard transfer (two defects fixed) | Every trial and run passes |
 | 7 Dec | A13 | 100M data available and verified; branch recorded; CLI arms and 60 h IVF jobs added (A13.10); prepare and parity jobs submitted | 100M study under way |
+| 7–8 Dec | A14.3 | DNS outage, six runs hung after measuring, one walltime cut; recovered under A14.6; one resumed part | Analysis waits for the resumed part |
+| 8 Dec | A13 | Prepare and parity complete; six pilots queued; analyzer written before data | Pilots queued |
+| 2 Nov – 8 Dec | PostgreSQL | Native `lmi`, `dli` (temporal) and CLI access methods; R3 replication of Phase 3; second analyzer for Qdrant; Task 4.3 (F-PG, M-PG, D-PG) | Algorithmic findings reproduce; Task 4.3 running (Part XXI) |
 
 ---
 
@@ -191,7 +220,8 @@ navigates *towards* the neighbours instead of scanning whole regions.
 
 - **Pros:** very low latency at high recall; Qdrant's default index and heavily optimised.
 - **Cons:** large index (graph edges: 516–702 MB at 10M, against LMI's 49 MB); expensive build; filtered search needs
-  special handling; incremental updates are cheap but deletions degrade the graph.
+  special handling; incremental updates are cheap. Deletions are often said to degrade the graph; in Qdrant the
+  cost seen under deletes turned out to be its unindexed tail of recent points, not the graph (Part XVI).
 
 ### 1.4 The Learned Metric Index (LMI)
 
@@ -864,8 +894,8 @@ The collection DLI suite went from 46 to 51 tests.
 - Unseen query rows (8000–8999) for the Part B hypotheses that the diagnosis suggested.
 
 **Other tracks in this period.**
-- **PostgreSQL** (separate repository `nico-occhino/postgresql-learned-indexes`, branch `feature/native-dli`; working
-  clone `~/work/postgresql-learned-indexes`):
+- **PostgreSQL** (separate repository `nico-occhino/postgresql-learned-indexes`, branch `feature/native-dli`; the
+  whole track is told in Part XXI):
   - **What exists.** A native `lmi` access method and a temporal `dli` access method (relation format v6,
     extension 0.7), with posting recycling under Generic WAL.
   - **Results so far.**
@@ -885,7 +915,8 @@ The collection DLI suite went from 46 to 51 tests.
     multi-level penalty is algorithmic or Qdrant-specific. Its commits were not yet pushed when this was written.
 - **Thesis:** the LaTeX repository has Chapter 1 drafted and Chapters 2–9 as skeletons. The submission target is
   10 March 2027.
-- **Interview study guide** on testing, using this project's tests as examples (`~/worktrees/TESTING_INTERVIEW_GUIDE.md`).
+- **Interview study guide** on testing, using this project's tests as examples (`TESTING_INTERVIEW_GUIDE.md`, outside
+  the repositories).
 - **First-principles explainer and audit** of both repositories (22 November, read-only):
   `<workspace>/Learning stuff/Progress_Ladder/PROJECT_EXPLAINER.md`. It ranks 14 audit findings and
   lists code–documentation disagreements.
@@ -1050,7 +1081,7 @@ Validation panels only; not accepted.
 
 | Workload | Seed 20261201 | Seed 20261205 | Decision |
 |---|---|---|---|
-| W1 | 0.774 [0.766, 0.783] | 0.775 | supported (a re-run, see below) |
+| W1 | 0.774 [0.766, 0.783] | 0.775 | supported (the second seed is a re-run of the same plan, not a replication; below) |
 | W2 | 0.650 [0.643, 0.658] | 0.648 | supported, replicated |
 | W3 mq | 0.933 | 0.835 | split |
 | W3 ids | 0.890 | 0.733 | supported, replicated |
@@ -1216,11 +1247,185 @@ HNSW m = 16 27× on W1. Latency is worse in every comparison but one unreplicate
 
 ---
 
-## Part XXI: the PostgreSQL track since 22 November (Codex)
+## Part XXI: the PostgreSQL integration (2 November – 8 December)
 
-*Reported by the PostgreSQL agent; sources in `postgresql-cli-20261128` (`docs/research/`). Summarised here; the
-PostgreSQL repository is the record.*
+*Rewritten 8 December 2026 from the PostgreSQL repository (`nico-occhino/postgresql-learned-indexes`, research branch
+`research/cli-postgresql-20261128`, about 500 commits since 2 November): `docs/research/README.md` (the document
+index), `STATUS.md` (the dated status ledger), `EVIDENCE_INDEX.md`, `CROSS_ENGINE_SYNTHESIS.md`,
+`architecture/ARCHITECTURE_MAP.md`, `native/dli/README.md`, `cli/CLI_PG_IMPLEMENTATION.md` and
+`task43/TASK43_FEASIBILITY_MANIFEST.md`. That repository is the record; this part explains it. Paths below are
+relative to its `docs/research/` unless they start with `native/`. The work was done by a second coding agent (the
+"PostgreSQL agent", called Codex in earlier parts), under the same rules as the Qdrant side.*
 
+### XXI.1 Why a second engine
+The thesis assignment has three integration tasks: 4.1 integrate learned indexes into PostgreSQL, 4.2 into Qdrant,
+and 4.3 compare them under filters, memory limits and distribution. A second engine matters scientifically too. A
+result seen in one engine may be a property of that engine (its delete model, its storage, its planner) rather than of
+the algorithm. Where the two engines agree on the same plans, the algorithm is the likely cause; where they differ, the
+difference points at an engine mechanism.
+
+### XXI.2 Theory: what an index is inside PostgreSQL
+PostgreSQL separates the **table** (the *heap*, where row versions live) from each **index**, which is its own
+relation of pages. An index type is an **access method (AM)**: a set of callbacks the server calls.
+- **Build** (`ambuild`) reads the heap and writes the index pages; **insert** (`aminsert`) adds one entry per new row
+  version.
+- **Scan** callbacks return **heap TIDs** (block number, line pointer) in the requested order. The executor then
+  fetches each row and checks it against the query's **MVCC snapshot**: the index may return a dead or uncommitted row;
+  the heap decides visibility.
+- **VACUUM** removes dead row versions from the heap and asks every index to drop their TIDs
+  (`ambulkdelete`, `amvacuumcleanup`). Until then, dead entries stay in the index and cost scan work.
+- **Durability:** every page change is written to the **WAL** first. Custom AMs usually use *Generic WAL*, which logs
+  page images or deltas, so crash recovery replays them without AM-specific code.
+- **The planner** decides whether to use an index at all, from the AM's cost estimate (`amcostestimate`).
+
+The contrast with Qdrant (Part II, Part VIII) shapes everything below:
+
+| Concern | Qdrant | PostgreSQL |
+|---|---|---|
+| Who owns the data | the segment (vectors, IDs); the index holds segment-local offsets | the heap; the index holds heap TIDs |
+| Deletes | soft: an ID-tracker bit, postings stay until a rebuild or vacuum of the level | MVCC: dead row versions, removed by VACUUM through `ambulkdelete` |
+| Durability | Qdrant's WAL plus segment flush | PostgreSQL's WAL (Generic WAL records for the learned AMs) |
+| Publishing a rebuilt index | the optimizer swaps segments | a transaction: build privately, then swap (REINDEX or a selector page), commit or roll back |
+| Choosing the index | the collection's configured index answers every search | the cost-based planner chooses per query |
+| Filters | applied inside the search (filtered route) | applied after the index returns candidates (post-filter), unless the AM filters itself |
+| HNSW | a plain segment of recent points stays unindexed below `indexing_threshold` | pgvector's HNSW inserts each row into the graph directly |
+
+### XXI.3 Static LMI as an access method (2–21 November)
+- **2 November:** benchmark foundations with stock pgvector (exact, IVFFlat, HNSW) on the same data.
+- **19 November, the native `lmi` AM.** It is built as an *overlay* on a pinned pgvector 0.8.7 source tree
+  (`native/lmi/fork/apply_overlay.py`): it reuses pgvector's IVFFlat page format and callbacks, and replaces the choice
+  of lists with the learned router.
+  - The trained router is stored **inside the index relation** (model pages written with Generic WAL), pinned by a
+    SHA-256 and validated on load; corrupt model pages are rejected.
+  - Tests cover halfvec storage, ranking stored vectors by SQL cosine (format 4), recovery of unpublished generations,
+    heap TID reuse, and the accepted Qdrant router loaded on real CLIP vectors (SISAP23 300K, then 10M on SSD scratch).
+- **Results (static, frozen).** The full 10.12M static run is complete with exact SQL ground truth and independent
+  Float64 rescoring (`static/STATIC_EXPERIMENT_GAP_DECISION.md`). The PostgreSQL router computes **exactly** the
+  accepted Qdrant router's function (max |Δ| = 0 on 128 probes), but the Qdrant query archive it was first paired with
+  came from a different training, so the early static cross-engine table is not a paired comparison
+  (`static/STATIC_CROSS_ENGINE_COMPARABILITY.md`). At equal recall HNSW was about 16× faster (11.8 ms against 188 ms
+  median).
+
+### XXI.4 The DLI as an access method (November)
+- **DLI v0.1** (`native/dli/README.md`): a separate `dli` AM with **one frozen learned base level plus one persistent
+  insertion buffer**, the buffer being a reserved last list. `SET dli.probes = P` scans P learned buckets and the whole
+  buffer. Draining the buffer is a REINDEX inside a transaction that also pins the new model, so a failed validation
+  rolls back. A deterministic suite covers update, delete, VACUUM, WAL replay, an interrupted insert, a
+  repeatable-read scan during concurrent writes, two writers, crash during an unpublished REINDEX, model corruption and
+  875 recycled heap TIDs.
+- **The temporal format** (relation format v6, extension 0.7): the multi-level hierarchy of Sommerová's DLI inside one
+  index relation, with a level directory, posting chains, a transactional selector that publishes a new generation,
+  and recovery tests for committed and interrupted publications. Retired posting pages are recycled under Generic WAL
+  (`architecture/DLI_POSTING_RECLAMATION.md`).
+- **Runs at 10M.** A single-level DLI at 10.12M (job 25794264). A native temporal E1 ingestion at 10M (job 25840511)
+  produced the **same Bentley–Saxe topology as Qdrant** (220K / 4.4M / 5.5M points in 100 / 1,000 / 10,000 buckets)
+  and wrote 230 GB of WAL.
+- **The 22 November engineering audit** (`architecture/AUDIT_2026-11-22.md`):
+  - CI never ran the native suite (fixed).
+  - **Page leak:** drained mutable-buffer pages are never reused: about 15.6 GiB, 40% of the 10M index (later counted
+    as 2,039,405 unreachable pages). It wastes space; it does not corrupt answers. The fix exists only on the unmerged
+    engineering branches (`engineering/dli-best-20261127`, `engineering/dli-planner-20261124`), so every Task 4.3 run
+    uses the leaking build. A re-measurement job (26399688) failed at start on 8 Dec (an unbound shell variable); its
+    fix is staged.
+  - **Planner:** the DLI inherits IVFFlat's cost estimate, so the default planner never chooses it. Every experiment
+    forces the named index plan and audits that it was used. A temporal cost estimator exists only on the planner branch.
+
+### XXI.5 Cross-engine replication of the Phase 3 questions (R3, 23 November – 6 December)
+The same plans, seeds and query panels as Qdrant's Phase 3 (Part XIV), run on PostgreSQL. Live-ID ledgers and query
+payloads were matched before any pairing (`CROSS_ENGINE_SYNTHESIS.md`).
+
+| Question | PostgreSQL | Qdrant | Reading |
+|---|---|---|---|
+| Q1 multi-level penalty at 10.12M (E1 / static work) | 2.35 [1.88, 3.19] | 2.40 [2.03, 2.79] | the penalty is algorithmic: it reproduces |
+| Q2 retraining under drift (Shift MQ, at 50K) | +10.31 pp [10.05, 10.57] | +11.44 pp | both support retraining |
+| Shift IDS / OOD (descriptive) | +7.36 / +7.15 pp | +7.28 / +8.54 pp | same direction |
+| Q3 Insert-only | all 21 snapshots within ±2 pp of Qdrant; W@0.90 28,582 | 29,102 | equivalent |
+| Q3 Constant-R, E1 (descriptive) | mean R@30 0.978854 | 0.979619 | −0.08 pp, CI excludes 0; not an equivalence verdict |
+| Q4 snapshot parity, batch 11 | gap 22.50 → 0.21 pp under matched topology | — | differences come from publication timing |
+| Q5 imbalance trigger | 39.4% of the retraining gain | 21.3% | the 50% criterion unmet in both |
+| Q8 DLI-best / E1 (validation pilots) | 0.71–0.90 | 0.61–0.91 | same direction |
+
+- **What the agreement means.** The multi-level penalty, the value of retraining under drift and DLI-best's gain over
+  E1 are properties of the algorithm, not of Qdrant.
+- **Where the engines differ, and why.** Qdrant's soft deletes and PostgreSQL's MVCC plus VACUUM give different
+  physical posting histories, so Constant-R is descriptive only. pgvector's HNSW has no unindexed tail, so PostgreSQL
+  has no measurement of the Qdrant "HNSW under deletes" effect (Part XVI); none is claimed.
+- **Two engineering findings on the way:** a DLI-best Constant-R pilot stopped at the exhaustive-work gate (26074468)
+  and a posting-identity (TID) audit preceded the post-fix pilot; the Constant-R runner gained one audited cleanup retry
+  (approved 2 Dec).
+
+### XXI.6 The CLI in PostgreSQL (from 28 November)
+- **Design first:** the native CLI design was approved by the author on 28 November before any code
+  (`cli/CLI_PG_DESIGN.md`, recorded in Qdrant's `research/dli/cli/CLI_SPEC_QDRANT_RESPONSE.md`).
+- **Mutable posting chains** (`native/cli/fork/cli_postings.c`): each bucket is a chain of pages holding heap TIDs only.
+  An append locks the chain's anchor, then the head, and writes one Generic WAL record; readers copy the TIDs under the
+  lock and score them after releasing it. Old pages can be tombstoned but never grow, so a reader never sees a page
+  change under it.
+- **Results** (`cli/CLI_PG_REPLICATION_RESULTS.md`, preregistered): on the seed-20261201 plans C-CLI needs 0.39–0.61×
+  CLI's work, and the imbalance trigger (CLI-I) lowers work on W3 ids and mq (0.728, 0.862). Across engines, CLI-I
+  lowers work in Shift MQ and IDS in both; Constant-R differs (descriptive).
+- **A stated limit:** C-CLI can publish different centroids when FAISS's CPU kernel dispatch changes between hosts
+  (`cli/CLI_PG_CCLI_REPLAY_DIAGNOSIS.md`).
+
+### XXI.7 The second analyzer for Qdrant's results
+From A9 on, no Qdrant result was released before the PostgreSQL agent's independently written analyzer agreed (1e-9
+relative on every value, identical decisions; A9.6d). Its record (`independent_checks/`, `a14_independent/`,
+`a13_independent/`):
+- **A9:** first disagreed on 76 rows, all from departures on its side; after alignment, all 750 values and 150
+  decisions agree (not blind, stated).
+- **A10.1, A10.2, A10.3, A11, A12:** agree. In A11 its first attempt took HNSW's exact-search audit row as a knob; it
+  was corrected from a frozen clause, never from Qdrant's output (Part XXIII, Process).
+- **A12 found the boundary that became C1:** a mean recall of exactly 0.90 was read as below it in floating point. Its
+  census (5,779 groups) found exactly one such cell.
+- **A14.1, A14.2, A14.4:** agree (A14.2 after the author fixed the latency percentile, A14.5). A14.3 waits for
+  Qdrant's input list. The A13 analyzer was written from the protocol alone and its hash committed before any A13 row
+  (`6ce7638`).
+- **In the other direction,** Qdrant wrote the independent analyzer for PostgreSQL's Task 4.3
+  (`research/dli/final_benchmark/pg_task43_independent/`, 7 tests), under the same rule.
+
+### XXI.8 Task 4.3 in PostgreSQL: F-PG, M-PG, D-PG (5–8 December)
+The protocol (`task43/PREREGISTRATION_TASK43_DRAFT.md`, frozen by the author on 7 Dec) mirrors Qdrant's A10 on the
+shared 1M plans, with one engine-specific choice: PostgreSQL post-filters, so every arm gets a common candidate cap L
+and an exact rerank; total work is confirmatory and index-only work descriptive. Latency is compared within PostgreSQL
+only, never across engines.
+- **Runtime.** A server built in WSL failed on the cluster in 2 s (GLIBC 2.43 missing, job 26327337). It was rebuilt
+  inside the R3 container (26336124 interactive, 26336463 sealed) and passed a smoke job (26336500). **Lesson:** build
+  binaries where they run.
+- **A coverage gate stopped the first timing job** (26336570): pgvector HNSW in `strict_order` missed three exact
+  neighbours on a correlated 1% filter. A diagnostic measured coverage failures of 20.1% (strict) against 2.3%
+  (`relaxed_order`); the author chose relaxed order by a dated amendment before the rehearsal (40 jobs, 26347802–42).
+- **F-PG (filtering).** Frozen on a window plan of 250 jobs (about 3,070 node-hours). Wave 1 (78 jobs,
+  26378907–84) found two problems:
+  - **walltime:** 22 windows were projected to reach their 24 h limit; they are recovered at the batch where they stop
+    and resumed, never extended;
+  - **a delete-cleanup gate:** 9 W2 windows stopped at the gate that checks deleted postings are gone. One extra
+    VACUUM in the runner fixes it; the finished batches of each stopped window are admitted and the rest resumed on
+    the fixed runner (the ninth, 26378980, was admitted to batch 8 and resumed as 26406184/85).
+  - The remainder was re-planned from measured times: 363 jobs, about 4,230 node-hours, expected to finish 13–18 Dec
+    (approved by the author on 8 Dec). The 64 continuation jobs (26399958–26400022) are queued.
+- **M-PG (memory).** The process base B was redefined by the author as peak anonymous plus peak shared memory,
+  first measured on 100K snapshots, then **finalised at 1M on 8 Dec: 423,067,648 bytes** (Qdrant's B is defined
+  differently, so the two memory studies are not a cross-engine comparison). The six 1M builds (26375533–38) give each
+  arm's snapshot and footprint F; the 18 capped evaluations (26399722–39) were submitted on 8 Dec.
+- **D-PG (distribution).** The 2-node gate passed (26348226). Of 25 main parts (26377786–810), 24 passed; 26377809
+  exited after 18 s on node zenon12 with empty logs and was rerun as 26395824 with the zenon cluster excluded (cause not
+  determined). The D-PG gate date is 20 Dec.
+- **A13 (100M):** not run on PostgreSQL (author, 8 Dec). PostgreSQL's scale evidence is its 10.12M studies; its role in
+  A13 is the independent analysis.
+
+### XXI.9 What the PostgreSQL track teaches
+1. **Visibility belongs to the engine.** Returning heap TIDs and letting MVCC decide made the learned AMs correct under
+   concurrent writes and aborted transactions without any visibility code of their own, the same lesson as Qdrant's
+   segment-local offsets (Part I).
+2. **"Integrated" includes the planner.** An index the planner never chooses is not used in production. Forcing the
+   plan is valid for measurement, and the missing cost estimator is a stated limit.
+3. **Space reclamation is part of correctness for a write-heavy index.** The page leak changes no answer, but at 10M
+   it wastes 40% of the index.
+4. **Delete models change physical histories.** The same logical workload produced different posting histories in the
+   two engines; only questions that do not depend on them are compared confirmatorily.
+5. **Cross-engine agreement is the strongest evidence the thesis has** that a finding is algorithmic.
+
+### XXI.10 As reported at the time (3 and 6 December; kept as written)
 - **Independent analyzer for A9** (A9.6d–e): agreement with the Qdrant analyzer on every value and decision after
   alignment.
 - **R3 Shift, IDS and OOD panels** (`R3_SHIFT_IDS_OOD_RESULTS.md`, descriptive under the frozen protocol): E1R over
@@ -1230,8 +1435,7 @@ PostgreSQL repository is the record.*
   author on 2 Dec; a pre-data correctness gate must pass before the three primary windows.
 - **Task 4.3 draft** for PostgreSQL, aligned with the shared A10 plans (A10.7a applied).
 
-
-**Update, 6 December** (from Codex's reports and its `STATUS.md`):
+**Update, 6 December** (from the PostgreSQL agent's reports and its `STATUS.md`):
 - **R3 completed:** the eight Shift IDS/OOD validator replays match their archived reports; Constant-R ran its three
   windows (accepted 3 Dec) and is descriptive: mean R@30 0.9789 against Qdrant 0.9796 (−0.08 pp, CI excluding 0; a
   small difference, not an equivalence verdict) and 35,341 against 35,334 vectors scored.
@@ -1251,7 +1455,7 @@ PostgreSQL repository is the record.*
 
 ## Part XXII: A10.1 results, and the A11 and A10.3 jobs (3–4 December)
 
-*Sources: `RESULTS_A10_FILTERING.md`, `derived/primary_A10_F.json`, `a10/PBS_MANIFEST.json`, `a10/HANDOFF.md`.*
+*Sources: `RESULTS_A10_FILTERING.md`, `derived/primary_A10_F.json`, `a10/PBS_MANIFEST.json`, `a10/HANDOFF.md` (now `research/HANDOFF.md`).*
 
 ### A10.1 analysis and agreement
 - **Admission inside the analysis job** (26260691): all 14 run jobs re-gated with the frozen A10.8 rule and the
@@ -1294,7 +1498,7 @@ PostgreSQL repository is the record.*
 
 ## Part XXIII: A11 results, A10.3, A12, A13, C1 and A14 (4–6 December)
 
-*Sources: `RESULTS_A11_LATENCY.md`, `RESULTS_A10_MEMORY.md`, `RESULTS_A12_SECONDARIES.md`, `C1_CENSUS_CHECK.md`, `PREREGISTRATION.md` §A10.3a, §A12,
+*In date order (rearranged in the 8 December audit; the 7 December entries moved to Part XXIV). Sources: `RESULTS_A11_LATENCY.md`, `RESULTS_A10_MEMORY.md`, `RESULTS_A12_SECONDARIES.md`, `C1_CENSUS_CHECK.md`, `PREREGISTRATION.md` §A10.3a, §A12,
 §A13, A13.6a, C1; `a10/PBS_MANIFEST.json`, `a13/PBS_MANIFEST.json`; PostgreSQL repo `docs/research/`.*
 
 ### A10.2 memory budget (complete 4 December)
@@ -1356,86 +1560,6 @@ PostgreSQL repository is the record.*
 - **Lesson:** whole-node requests had hidden a host-layout assumption; any relaxation of placement needs the
   start script checked against heterogeneous nodes.
 
-### A10.3 distributed scale (released 6 December)
-- All 19 runs complete with gates passed, every node an AMD EPYC 7543; analysis 26326666, agreed by Codex (26326767,
-  552 checks, max 3.15e-14). `RESULTS_A10_DISTRIBUTED.md`.
-- DLI-best's work at W@0.90 grows 2.2× (S = 2) and 2.6× (S = 4); its latency follows the work per shard: 9% slower at
-  S = 2, 35% faster at S = 4 (the only "better" cell). HNSW stays 5.9–10× faster; its work grows with S because every
-  shard keeps an unindexed plain tail that each query scans (upper bound, not decidable).
-- The server path reproduces the in-process benchmark (DLI-best S = 1 work 16,830 against the primary's 16,829).
-- With A10.1 (filtering) and A10.2 (memory), Task 4.3 is answered on Qdrant.
-
-### A13.8 and A14: two amendments (6 December)
-- **A13.8 (frozen 6 Dec):** the 100M sources are gone (official URL and S3 bucket 404; the organiser's server silent)
-  and the group's copy sits in the `fi-lmi-data` project storage, which this account cannot read; no VIBE collection
-  reaches 100M (the largest is about 20M vectors). Rule fixed before any A13 data: 100M if readable with md5 verified by
-  13 Dec, else 10M on the LAION corpus already used (the primary's 1M is its first million rows).
-- **A14 (frozen 6 Dec, author's request):** the CLI arms entered after the A10 arms were fixed, so CLI and C-CLI were
-  added to A12 and to all three Task 4.3 questions, each in the original study's design and with its own family.
-  - **Why CLI filtering needed new code:** Stage B/C implemented CLI's budgeted search for unfiltered queries only; a
-    filtered request fell through to exact search. A filtered CLI route was built on the DLI filtered-route contract
-    (filter-agnostic width from the budget, the static LMI break-even between the exact and routed plans, doubling
-    until min(k, live) hits, work summed over steps) and tested against brute force.
-  - **Why distributed CLI needed new code:** a CLI maintenance step could only be triggered from test code; a research
-    endpoint (`POST /collections/{c}/research/cli_step`) now steps every shard a peer holds, so the driver keeps the
-    harness's one-step-per-batch cadence. A local 2-shard server matched the in-process harness on 384/384 rows.
-  - **Memory:** the CLI harness keeps the end-of-W1 snapshot; reopened CLI answers equal the build's (also at a low
-    budget, where exact search would differ); both CLI process bases are below the frozen B.
-  - **A14.1** (A12 for CLI) is computed and held for the independent check; A14.2–A14.4 jobs are running.
-- **Lesson:** a protocol clause that "the arm falls back to exact" can hide a missing feature; the coverage table
-  (which arm answered which question) belongs in the thesis's limits.
-
-### A15 crash injection and the integration status (6 December)
-- **Protocol first** (A15, written before any trial): SIGKILL after acknowledged writes, during DLI publication, and
-  during a CLI maintenance step; restart on the same storage; criteria recovery, durability, correctness (G1 against
-  exact search), liveness.
-- **Result:** DLI-best 8/8 (kills during publication in every batch), CLI 32/32, C-CLI 32/32; restarts in 0.4–3.3 s.
-- **Two driver errors found on the way, both reported:** maintenance on a 12K plan was too fast to be caught (a 20 ms
-  watcher and a 60K plan fixed that), and a checker stricter than the protocol counted a G1 near-tie as a failure.
-- **`research/INTEGRATION_STATUS.md`** replaces the November DLI status: what each engine's integration does, the
-  evidence for each claim, and what is not supported (distributed lifecycle, quantization and other vector types,
-  sustained concurrency, a typed public API).
-
-### A14 progress (7 December)
-- **A14.3 gates passed:** for CLI and for C-CLI, a 2-node Qdrant cluster equals the in-process 2-shard reference on
-  24,192 of 24,192 rows (work and recall). The first gate jobs had failed before measuring anything (the gate mode never
-  created its reference scratch directory); fixed and rerun. 40 main runs submitted, sized from measured times.
-- **A14.2:** all six capped evaluations ran under their exact limits on the A10.2 CPU model, each consistent on
-  3,000/3,000 query-passes; values held for the independent check.
-- **A14.4:** all 34 filtered runs passed their gates; the Family F-CLI analysis is running.
-
-### A13 at 100M: data, branch and the CLI arms (7 December)
-- **Data:** the supervisor opened the CODA group's dataset folder to this account. The SISAP 2024 100M file is there
-  with its queries and official gold; a job verified the frozen md5 (and the group's sha256) in 15 minutes. The
-  file holds 102,144,212 rows; A13 uses the first 100M, and the plan job now says so explicitly (without it, the
-  10% + 20-batch split fails).
-- **A13.9:** the 100M branch is recorded a week before the frozen date (the condition cannot change; no A13 row exists).
-- **A13.10 (frozen):** CLI and C-CLI join A13 (Family CLI-100M); IVF/5 may run in jobs of up to 60 h so a rebuild is
-  never split; S-LMI is not run.
-- **Engineering:** the CLI harness gained resume across jobs and a parallel work pass with the parity gate; split and
-  uninterrupted runs are identical on every row, and 8 threads evaluate 5–9× faster. A `pilot` mode evaluates the
-  validation panel only, so the grids are fixed before any test row (A13.4).
-- **Jobs:** prepare 26377668; CLI and C-CLI parity gates 26377826/28. Six pilots follow the prepare job.
-- **Risk recorded before data:** the CLI harness inserts one point per update (reproducible offsets), about 45 h of
-  writes per CLI arm at 100M; MLP-routed CLI must cope with about 200,000 buckets at b_max = 500.
-
-### A16 snapshots and shard transfer (7 December)
-- **Protocol first for the cluster runs** (A16). In-process tests written first found two real defects:
-  - a DLI shard restored from a snapshot lost its trained hierarchy: the descriptor was neither in shard snapshots nor
-    moved on restore, so the shard fell back to exact search and would have retrained;
-  - a snapshot taken under writes left Qdrant's temporary proxy segment in DLI and CLI shards.
-- **Fixed** (`b27b02a1c`): the snapshot archives the descriptor when no publication happened during the copy, and
-  restore moves it and clears a stale one; DLI and CLI snapshots hold back segment updates while copying (writes queue
-  in the WAL).
-- **Result:** two nodes, `move_shard` with `snapshot` and `stream_records`, quiet and under writes: 8/8 pass. Snapshot
-  transfers are identical to the source (every answer, score, work count); stream-records targets rebuild their own
-  index. `RESULTS_A16_SNAPSHOTS_TRANSFER.md`.
-- **A14.3 queue (same day):** the queued S = 2 and S = 4 runs could not start: they needed 2–4 turin nodes with 96 GB
-  free at once, while the runs peak below 10 GB. On the author's decision they were lowered to 48 GB per node while
-  queued (A10.3b deviation, recorded in the manifest); CPU model, CPUs per node and placement unchanged.
-- **Lesson:** "tested at the segment level" (the CLI's state files were in its snapshot file list) is not "tested at
-  the shard level": shard-level metadata outside the segments needs its own path through snapshot and restore.
-
 ### A12 secondaries (computed 4 December, released 5 December)
 - Frozen 4 Dec. Concurrent service runs are recorded as not run (the author's option ii, a deviation from §4). Peak
   RSS per primary job was never recorded and is reported as such.
@@ -1478,11 +1602,150 @@ PostgreSQL repository is the record.*
   equal A8 on all 378,000 rows; W2 CLI on 118,071 (31.2%), cause not established (A8 ran on an older EPYC).
   Added to `RESULTS_A11_LATENCY.md` §2a.
 
+### A10.3 distributed scale (released 6 December)
+- All 19 runs complete with gates passed, every node an AMD EPYC 7543; analysis 26326666, agreed by Codex (26326767,
+  552 checks, max 3.15e-14). `RESULTS_A10_DISTRIBUTED.md`.
+- DLI-best's work at W@0.90 grows 2.2× (S = 2) and 2.6× (S = 4); its latency follows the work per shard: 9% slower at
+  S = 2, 35% faster at S = 4 (the only "better" cell). HNSW stays 5.9–10× faster; its work grows with S because every
+  shard keeps an unindexed plain tail that each query scans (upper bound, not decidable).
+- The server path reproduces the in-process benchmark (DLI-best S = 1 work 16,830 against the primary's 16,829).
+- With A10.1 (filtering) and A10.2 (memory), Task 4.3 is answered on Qdrant.
+
+### A13.8 and A14: two amendments (6 December)
+- **A13.8 (frozen 6 Dec):** the 100M sources are gone (official URL and S3 bucket 404; the organiser's server silent)
+  and the group's copy sits in the `fi-lmi-data` project storage, which this account cannot read; no VIBE collection
+  reaches 100M (the largest is about 20M vectors). Rule fixed before any A13 data: 100M if readable with md5 verified by
+  13 Dec, else 10M on the LAION corpus already used (the primary's 1M is its first million rows).
+- **A14 (frozen 6 Dec, author's request):** the CLI arms entered after the A10 arms were fixed, so CLI and C-CLI were
+  added to A12 and to all three Task 4.3 questions, each in the original study's design and with its own family.
+  - **Why CLI filtering needed new code:** Stage B/C implemented CLI's budgeted search for unfiltered queries only; a
+    filtered request fell through to exact search. A filtered CLI route was built on the DLI filtered-route contract
+    (filter-agnostic width from the budget, the static LMI break-even between the exact and routed plans, doubling
+    until min(k, live) hits, work summed over steps) and tested against brute force.
+  - **Why distributed CLI needed new code:** a CLI maintenance step could only be triggered from test code; a research
+    endpoint (`POST /collections/{c}/research/cli_step`) now steps every shard a peer holds, so the driver keeps the
+    harness's one-step-per-batch cadence. A local 2-shard server matched the in-process harness on 384/384 rows.
+  - **Memory:** the CLI harness keeps the end-of-W1 snapshot; reopened CLI answers equal the build's (also at a low
+    budget, where exact search would differ); both CLI process bases are below the frozen B.
+  - **A14.1** (A12 for CLI) is computed and held for the independent check; A14.2–A14.4 jobs are running.
+- **Lesson:** a protocol clause that "the arm falls back to exact" can hide a missing feature; the coverage table
+  (which arm answered which question) belongs in the thesis's limits.
+
+### A15 crash injection and the integration status (6 December)
+- **Protocol first** (A15, written before any trial): SIGKILL after acknowledged writes, during DLI publication, and
+  during a CLI maintenance step; restart on the same storage; criteria recovery, durability, correctness (G1 against
+  exact search), liveness.
+- **Result:** DLI-best 8/8 (kills during publication in every batch), CLI 32/32, C-CLI 32/32; restarts in 0.4–3.3 s.
+- **Two driver errors found on the way, both reported:** maintenance on a 12K plan was too fast to be caught (a 20 ms
+  watcher and a 60K plan fixed that), and a checker stricter than the protocol counted a G1 near-tie as a failure.
+- **`research/INTEGRATION_STATUS.md`** replaces the November DLI status: what each engine's integration does, the
+  evidence for each claim, and what is not supported (distributed lifecycle, quantization and other vector types,
+  sustained concurrency, a typed public API).
+
 ### Process
 - Codex's chat saturated and stalled on 4–5 Dec. The author restarted it with a context prompt. The C1 comparison was
   done on the Qdrant side, at the author's request, and is labelled as such.
 - An independent analyzer may be corrected after a disagreement only by a clause of the frozen protocol, written
   down before the rerun, never by the reference output. A11 is the first case where this was needed and documented.
+
+---
+
+## Part XXIV: A14 runs, A13 at 100M, A16, recovery and the audit (7–8 December)
+
+*Sources: `PREREGISTRATION.md` A13.9, A13.10, A14.6, A16; `a10/PBS_MANIFEST.json`, `a13/PBS_MANIFEST.json`, `a13/A13_ENGINEERING.md`, `results/RESULTS_A16_SNAPSHOTS_TRANSFER.md`.*
+
+### A14 progress (7 December)
+- **A14.3 gates passed:** for CLI and for C-CLI, a 2-node Qdrant cluster equals the in-process 2-shard reference on
+  24,192 of 24,192 rows (work and recall). The first gate jobs had failed before measuring anything (the gate mode never
+  created its reference scratch directory); fixed and rerun. 40 main runs submitted, sized from measured times.
+- **A14.2:** all six capped evaluations ran under their exact limits on the A10.2 CPU model, each consistent on
+  3,000/3,000 query-passes; values held for the independent check.
+- **A14.4:** all 34 filtered runs passed their gates; the Family F-CLI analysis is running.
+
+### A13 at 100M: data, branch and the CLI arms (7 December)
+- **Data:** the supervisor opened the CODA group's dataset folder to this account. The SISAP 2024 100M file is there
+  with its queries and official gold; a job verified the frozen md5 (and the group's sha256) in 15 minutes. The
+  file holds 102,144,212 rows; A13 uses the first 100M, and the plan job now says so explicitly (without it, the
+  10% + 20-batch split fails).
+- **A13.9:** the 100M branch is recorded a week before the frozen date (the condition cannot change; no A13 row exists).
+- **A13.10 (frozen):** CLI and C-CLI join A13 (Family CLI-100M); IVF/5 may run in jobs of up to 60 h so a rebuild is
+  never split; S-LMI is not run.
+- **Engineering:** the CLI harness gained resume across jobs and a parallel work pass with the parity gate; split and
+  uninterrupted runs are identical on every row, and 8 threads evaluate 5–9× faster. A `pilot` mode evaluates the
+  validation panel only, so the grids are fixed before any test row (A13.4).
+- **Jobs:** prepare 26377668; CLI and C-CLI parity gates 26377826/28. Six pilots follow the prepare job.
+- **Risk recorded before data:** the CLI harness inserts one point per update (reproducible offsets), about 45 h of
+  writes per CLI arm at 100M; MLP-routed CLI must cope with about 200,000 buckets at b_max = 500.
+
+### A16 snapshots and shard transfer (7 December)
+- **Protocol first for the cluster runs** (A16). In-process tests written first found two real defects:
+  - a DLI shard restored from a snapshot lost its trained hierarchy: the descriptor was neither in shard snapshots nor
+    moved on restore, so the shard fell back to exact search and would have retrained;
+  - a snapshot taken under writes left Qdrant's temporary proxy segment in DLI and CLI shards.
+- **Fixed** (`b27b02a1c`): the snapshot archives the descriptor when no publication happened during the copy, and
+  restore moves it and clears a stale one; DLI and CLI snapshots hold back segment updates while copying (writes queue
+  in the WAL).
+- **Result:** two nodes, `move_shard` with `snapshot` and `stream_records`, quiet and under writes: 8/8 pass. Snapshot
+  transfers are identical to the source (every answer, score, work count); stream-records targets rebuild their own
+  index. `RESULTS_A16_SNAPSHOTS_TRANSFER.md`.
+- **A14.3 queue (same day):** the queued S = 2 and S = 4 runs could not start: they needed 2–4 turin nodes with 96 GB
+  free at once, while the runs peak below 10 GB. On the author's decision they were lowered to 48 GB per node while
+  queued (A10.3b deviation, recorded in the manifest); CPU model, CPUs per node and placement unchanged.
+- **Lesson:** "tested at the segment level" (the CLI's state files were in its snapshot file list) is not "tested at
+  the shard level": shard-level metadata outside the segments needs its own path through snapshot and restore.
+
+### A14.3 on the cluster: an outage, hung runs and a resumed part (7–8 December)
+*Sources: `PREREGISTRATION.md` A14.6, `a10/PBS_MANIFEST.json`, `a10/a14_3_recover.py`, `a10/pbs/a10_3_run.pbs`.*
+- **What happened.** Of the 40 main runs (plus reruns), most completed. Three things went wrong:
+  - **A DNS outage** (MetaCentrum, 2026-12-07 20:19 UTC): two runs died in the same second with "Temporary failure in
+    name resolution" in the driver, one after 10 of 21 batches. The A10.3 driver could not resume then, so both were
+    rerun in full (26379178/79). A third run had died before its script started (node fault) and was rerun as 26366195.
+  - **Six S = 2 runs hung after measuring everything** (26364120, 22, 23, 36, 37, 39). They had logged all 21 batches
+    and passed their in-job gates, then sat for 7–12 h in the persist phase, stuck in `pbsdsh` while stopping servers
+    that had already stopped. All six had been running across the outage; every run that finished before it or started
+    after it completed. The inferred cause is PBS's channel to the sister node.
+  - **One run hit its walltime** in batch 17 (26364119, CLI, S = 2, queries 375:500).
+- **Recovery instead of rerunning (author: "retrieve their results and document"), A14.6 written before the analysis:**
+  - a run whose gates passed and whose data is complete is admitted although it never wrote its checksums: they are
+    taken after the job (`a14_3_recover.py`) and `RECOVERY.json` says so;
+  - 26364119 is admitted for batches 0–16. The first recovery attempt failed its gates on the half-written batch 17
+    (work rows written, batch never logged); the gate now excludes an incomplete last batch explicitly
+    (`incomplete_batch_excluded`), and the failed attempt is kept;
+  - batches 17–20 come from a **resumed part** (26394660): the driver gained `--eval-from`, so the part replays batches
+    0–16 (writes, maintenance and live-set checks, no evaluation) and evaluates 17–20. It runs on a side commit with the
+    same source key, so it uses the **same server binary** as every other A14.3 run. A local check showed a run resumed
+    at batch 2 gives the same rows as an uninterrupted one;
+  - the analysis merges parts per batch range, as it already merged query ranges.
+- **Engineering change:** every server stop in the persist phase is now bounded (`timeout 180`) and a host that does
+  not answer is recorded instead of hanging the job.
+- **State on 8 Dec:** a dry run of the input list admits every run except the CLI S = 2 cell, which waits for
+  26394660 (queued behind the account's running-job limit). Every admitted node is an AMD EPYC 7543, as A14.3 requires
+  for latency decisions against HNSW.
+
+### A13 at 100M: prepare, parity, pilots and the analyzer (7–8 December)
+- **Prepare (26377668) completed:** the flat Float16 corpus of the first 100M rows, the W1-100M plan
+  (`plan.json` sha256 `f4b8d08c…`) and the G1 gold at batches {0, 5, 10, 15, 20} from one streaming pass. Its batch-20
+  gold overlaps the official 100M gold at 0.974, as expected because the official gold covers all 102.1M rows
+  (descriptive only).
+- **CLI and C-CLI parity gates passed** (26377826/28, 18,000 rows each): with the earlier DLI-best, E1, HNSW and IVF5
+  gates, A13.6a holds for all six arms.
+- **Pilots submitted (8 Dec):** six jobs, one per arm (26394576, 26394578–81; IVF/5 26394582 with 60 h), at 16 CPUs,
+  192 GB and 400 GB of SSD scratch (author's choice within A13's E-3 exception). Queued on 8 Dec behind the account's
+  running-job limit.
+- **The analyzer was written before any A13 row** (`a13/a13_analyze.py`, 5 tests on synthetic window parts): the pilot
+  bracketing check that feeds the grid note, the per-window gates (ledger, reopen, completeness, monotone work, known
+  answer, timed = work) and the frozen families. The tests caught one real problem: a loader reused from A11 required a
+  latency field that A13's work rows may not carry. The PostgreSQL agent wrote its own A13 analyzer from the protocol
+  alone and committed its hash first.
+
+### Documentation (7–8 December)
+- **Reorganisation** (`b8814bfad`, 39 moves, nothing deleted): `research/README.md` is the index; results documents
+  are in `research/dli/final_benchmark/results/`, frozen protocols and drafts in `protocol/`, cross-check requests in
+  `crosschecks/`, design notes and history in `research/dli/design/` and `research/dli/history/`; the session handoff
+  is `research/HANDOFF.md`. The PostgreSQL repository was reorganised the same way (112 moves).
+- **Results skeletons before data:** `RESULTS_A14_3_DISTRIBUTED_CLI.md` and `RESULTS_A13_SCALE_100M.md` fix each
+  document's shape before any number exists; every value is filled only after agreement.
+- **The journal audit of 8 December** (§16).
 
 ---
 
@@ -1531,21 +1794,24 @@ PostgreSQL repository is the record.*
    batch as the unfiltered one, and zenon nodes run about 2× slower; one A10 job could not finish and was split.
 5. **Make research behaviour visible in the product's own channels** (added 3 Dec). A10.3 reports work through
    Qdrant's hardware-usage accumulator, which already crosses shards and nodes, instead of a side channel.
-3. **Fail closed.** No silent fills, no relaxed gates, no wait loops that cannot fail, no indefinite optimizer retries.
-4. **Evidence is read-only.** Diagnose on verified copies (byte-for-byte inventories), never on the original.
-5. **Provenance.** Hash inputs, scripts, binaries and outputs; record the source SHA the job *actually ran*.
-6. **Low CPU does not mean stalled.** Distinguish wall time from CPU time; inspect I/O and page faults.
-7. **Storage locality dominates at scale.** Cold NFS (§VI) and Cold DLI members (§VIII) dwarfed algorithmic differences.
-8. **Floating-point non-associativity is real:** different reduction orders flip near-ties, and Float16 storage
+6. **Fail closed.** No silent fills, no relaxed gates, no wait loops that cannot fail, no indefinite optimizer retries.
+7. **Evidence is read-only.** Diagnose on verified copies (byte-for-byte inventories), never on the original.
+8. **Provenance.** Hash inputs, scripts, binaries and outputs; record the source SHA the job *actually ran*.
+9. **Low CPU does not mean stalled.** Distinguish wall time from CPU time; inspect I/O and page faults.
+10. **Storage locality dominates at scale.** Cold NFS (§VI) and Cold DLI members (§VIII) dwarfed algorithmic differences.
+11. **Floating-point non-associativity is real:** different reduction orders flip near-ties, and Float16 storage
    creates exact ties.
-9. **Hidden resource caps.** A hard-coded 1-CPU permit made every DLI build single-threaded for weeks without
+12. **Hidden resource caps.** A hard-coded 1-CPU permit made every DLI build single-threaded for weeks without
    failing anything; it surfaced only when one build became large. Read the permits, not just the job request.
-10. **Validate a projection's maximum step, not only its total** (the 45-minute publication against a 30-minute wait).
-11. **A small-scale preflight can be degenerate at the primary operating point.** At 100K the buffer filled the primary
+13. **Validate a projection's maximum step, not only its total** (the 45-minute publication against a 30-minute wait).
+14. **A small-scale preflight can be degenerate at the primary operating point.** At 100K the buffer filled the primary
     budget, and the delete arms were identical indexes. Measure precision at the primary scale and budget, with a seed
     never used for primary data.
-12. **Port a design rule only together with its assumptions.** Sommerová's live-count rebuild assumes hard deletes.
+15. **Port a design rule only together with its assumptions.** Sommerová's live-count rebuild assumes hard deletes.
     Under Qdrant's soft deletes the relevant signal is the dead fraction.
+16. **Recover before rerunning, under a rule written first** (added 8 Dec). Seven A14.3 runs with complete data were admitted by a dated note (A14.6) written before the analysis, instead of being rerun: the rule, not the result, decides admission.
+17. **Bound every remote call in a cleanup path** (added 8 Dec). A `pbsdsh` stop with no timeout hung six finished jobs for up to 12 h after an outage; cleanup must not be able to hold a job forever.
+18. **A resumable driver is cheaper than a longer walltime** (added 8 Dec). With `--eval-from` (Qdrant) and window recovery (PostgreSQL F-PG), a cut job costs only its unfinished batches.
 
 ### Process
 1. **Coding agents** (Codex, then Claude Code) did most implementation and documentation. That needed explicit rules:
@@ -1596,6 +1862,10 @@ PostgreSQL repository is the record.*
 | 6 Dec | PostgreSQL runtime copied from WSL into a cluster job (26327337) | Failed in 2 s: GLIBC 2.43 missing on the nodes | Build binaries where they run (pinned container) |
 | 6 Dec | pgvector HNSW `strict_order` under a correlated 1% filter (26336570) | 3 exact neighbours missing; F-PG stopped at the coverage gate | The gate did its job; diagnostic and amendment before the rehearsal |
 | 6 Dec | Dating records by assumption (A13.8, A14, job records) | Written as 7 Dec, corrected the same day | Take dates from the frontend clock or job records |
+| 7 Dec | A14.3 runs across a MetaCentrum DNS outage | Two runs killed (rerun in full); six hung after measuring | Recovered under A14.6; bounded server stops |
+| 7–8 Dec | Recovering 26364119 with the existing gate | Gates failed on its half-written batch 17 | Incomplete last batch excluded explicitly; resumed part for 17–20 |
+| 7–8 Dec | F-PG wave 1 sized from early batches (PostgreSQL) | 22 windows cut at 24 h; 9 W2 windows stopped at the delete-cleanup gate | One extra VACUUM; partial windows admitted and resumed; re-plan from measured times |
+| 8 Dec | PostgreSQL page-leak re-measurement (26399688) | Failed at start: an unbound shell variable | Fix staged; check scripts with `set -u` locally first |
 
 ---
 
@@ -1639,13 +1909,36 @@ PostgreSQL repository is the record.*
 9. **Meeting decisions are not in the repository.** Supervisor guidance lives in `Records/` transcripts (Italian and
    English), and only the 24 September alignment was turned into a document.
 
+### The audit of 8 December 2026
+**What was checked.** Every part was re-read for correctness against its sources and for readability by someone who
+did not follow the project day by day. Figures in §0 and Parts XVI–XXIII were compared with the released results
+documents (`RESULTS_PRIMARY.md`, `RESULTS_A10_MEMORY.md`, `RESULTS_A11_LATENCY.md`, `RESULTS_A9_CROSS_DATASET.md`):
+all agree. Every file the journal names was checked: the missing ones are, as stated in the text, in the archive tags,
+on the `research/dli-emma-path-20261120` branch, on Windows or in the PostgreSQL repository.
+
+**What was changed.**
+1. **Order.** Part XXIII had 7 December entries in the middle of 4–5 December ones; it is back in date order, and the
+   7–8 December work is a new Part XXIV.
+2. **PostgreSQL.** The old Part XXI (two short status updates) became a full account of the PostgreSQL integration:
+   how an index works inside PostgreSQL, each access method, the cross-engine replication, the CLI, the second-analyzer
+   role and Task 4.3. The old text is kept at its end, as written.
+3. **Corrections:** §1.3 no longer says deletions degrade HNSW without the Qdrant finding; the W1 row of Part XVI says
+   what "re-run" means; §14's systems list was numbered 1–5 then 3–12, now 1–15, plus three lessons of 7–8 December (16–18).
+4. **Navigation:** a reading guide in the header, a grouped contents list, new timeline rows, `§0` status for 8 Dec,
+   the priority lists in date order (§17).
+5. **Privacy:** a username inside a cluster path and two local paths were replaced with neutral descriptions.
+
+**Still open.** The cluster job scripts and manifests (`*.pbs`, `PBS_MANIFEST.json`) contain the MetaCentrum
+storage path with the account name. They are hashed evidence of what ran, so they were not edited; the thesis should
+cite `$ROOT` instead.
+
 ---
 
 ## 17. Where the evidence lives
 
 | Era | Code | Documents | Raw evidence |
 |---|---|---|---|
-| v1.19 (Sep–Oct) | tags `archive/thesis/lmi-integration`, `archive/thesis/lmi-mainline` | `git show archive/thesis/lmi-integration:docs/lmi-phase-g.md` (and so on) | MetaCentrum `/storage/budejovice1/home/nico/lmi-metacentrum/`; Windows `Progress_Ladder/` |
+| v1.19 (Sep–Oct) | tags `archive/thesis/lmi-integration`, `archive/thesis/lmi-mainline` | `git show archive/thesis/lmi-integration:docs/lmi-phase-g.md` (and so on) | MetaCentrum campaign root (`$ROOT`, the storage folder named in the job scripts); Windows `Progress_Ladder/` |
 | SISAP23 campaign | tag `archive/rescue/sisap23-small-lifecycle-wip` | `tools/lmi/sisap23_matched/*.md` in that tag | MetaCentrum `results/sisap23-matched-final-20261028-01`; `research-admin/archive/rescue-20261120/` |
 | v1.20 port | `main` | `research/v120-validation/` | `research-admin/experiments/2026-11-11-*` |
 | DLI | `main` (`exp/2026-11-18-dli-h10m`) | `research/dli/` | `research-admin/experiments/2026-11-12-dli-architecture/` (bulk archived to external disk, see `BULK_ON_EXTERNAL.txt`) |
@@ -1656,6 +1949,9 @@ PostgreSQL repository is the record.*
 | Policy replay, tie-break, DLI-best pilot, static-vs-DLI | branch `research/final-benchmark-20261126` | `research/dli/{policy_replay,allocation_tiebreak,dli_best,static_qdrant_vs_dli}/` | MetaCentrum `$ROOT/dli-emma-path-20261120/results/`; Windows `Research-Results/2026-11-2[2-5]-*` |
 | Final benchmark, A8, A9 | branch `research/final-benchmark-20261126` (CLI: `research/cli-20261128`) | `research/dli/final_benchmark/` (`derived/` holds the small analysis JSONs) | MetaCentrum `$ROOT/final-benchmark-20261126/`, `$ROOT/a9-20261130/`; analysed on MetaCentrum, only derived JSON kept locally |
 | A10 (Task 4.3) | branch `research/final-benchmark-20261126` | `research/dli/final_benchmark/a10/` | MetaCentrum `$ROOT/a10-20261202/` (plans, smoke, results); not copied locally |
+| A11, A12, A14, A15, A16 | the same branch | `research/dli/final_benchmark/results/` (results), `a10/`, `a15/`, `a16/` (code and records), `research/INTEGRATION_STATUS.md` | MetaCentrum `$ROOT/a10-20261202/`; A15 and A16 local (debug server) |
+| A13 (100M) | the same branch | `research/dli/final_benchmark/a13/` | MetaCentrum `$ROOT/a13-20261204/` (corpus, plan, runs); the source data in the CODA group's folder |
+| PostgreSQL | `nico-occhino/postgresql-learned-indexes`, branch `research/cli-postgresql-20261128` (engineering branches unmerged) | its `docs/research/` (index `README.md`, `STATUS.md`, `EVIDENCE_INDEX.md`) | MetaCentrum `$ROOT/a10-20261202/` (Task 4.3) and the R3 archives named in its records |
 
 ### External-disk backup (20 November)
 
@@ -1680,17 +1976,39 @@ you can see what an archive holds without connecting the disk.
 - **Scripts:** `~/research-admin/archive/backup-to-external-20261120.sh`, `backup-retry-c25-20261120.sh`,
   `cleanup-bulk-20261120.py` (logs next to them).
 
+### Next priorities (8 December)
+Results freeze about 10 January 2027; submission 10 March 2027.
+- **A14.3:** when the resumed part 26394660 finishes, the input list, the analysis job, the PostgreSQL agent's
+  independent check, then `RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton written).
+- **A13:** the six pilots → the grid note (dated, before any test row) → the ingest and evaluation windows → analysis
+  and agreement. Stop rule: not completed by the freeze means reported as not completed.
+- **PostgreSQL:** F-PG remainder (finishing 13–18 Dec), M-PG capped evaluations, D-PG gate 20 Dec; then Qdrant's
+  independent Task 4.3 analyzer (`pg_task43_independent/`).
+- **Writing:** the stable chapters from the released results; the supervisor status (`research/SUPERVISOR_STATUS_2026-12-08.md`).
+
+### Earlier priority lists (kept as written, oldest first)
+
 **Next priorities** (agreed 19–20 November): Tier 3B synthesis into the thesis; thesis writing; DLI replication
 against Sommerová's reported results; CLI; and finally external API tests across Plain, HNSW, LMI, DLI and CLI with
 filtering, against one `main` build.
 
 
-**Next priorities (updated 6 December).** Results freeze about 10 January 2027; submission 10 March 2027.
-- A14: A14.2 capped evaluations, A14.3 gates then main runs, A14.4 runs (34, running); analyses and Codex's checks.
-- A13: the branch decision on 14 Dec (100M or 10M), then the plan-and-gold job.
-- PostgreSQL (Codex): F-PG coverage diagnostic and amendment, then the 100K rehearsal and the F-PG freeze; M-PG; D-PG
-  gate by 20 Dec.
-- Writing: the stable chapters from the released results.
+
+**Next priorities (updated 22 November, evening).** The thesis is submitted on 10 March 2027, and the author writes it;
+agents advise.
+- Phase 3 primary jobs (8 scenarios at 1M), then analysis and conditional 10M confirmation.
+- The PostgreSQL 10M temporal quality job, to compare engines.
+- CLI implementation.
+- An original contribution: candidates are "reuse until drift", hierarchy cost models, and vacuum-aware rebuilds.
+- Thesis chapters in order of evidence stability: 5, 2–3, 6, 8, 9.
+
+**Next priorities (updated 3 December).** Results freeze about 10 January 2027; submission 10 March 2027.
+- A10.1: the last E1 jobs, then the A10 analysis with the frozen estimator and A10.8 gates, and two-analyzer
+  agreement (Codex's independent analyzer).
+- A10.3: the multi-node PBS job and the 2-node feasibility gate by 14 December, else the local-shard fallback.
+- A10.2: the memory-budget engineering (process base B on the smoke plan, then the capped evaluation).
+- PostgreSQL (Codex): the Constant-R pre-data gate and primaries, the R3 validator rerun, the A10 mirror.
+
 
 **Next priorities (updated 5 December).** Results freeze about 10 January 2027; submission 10 March 2027.
 - A10.3: the 15 multi-node runs (6 running, 9 resubmitted after the scratch fix), then the gates, the analysis job
@@ -1701,17 +2019,11 @@ filtering, against one `main` build.
 - A13: the 100M data from the supervisors; nothing runs before it arrives.
 - PostgreSQL (Codex): Task 4.3 on the PostgreSQL side.
 
-**Next priorities (updated 3 December).** Results freeze about 10 January 2027; submission 10 March 2027.
-- A10.1: the last E1 jobs, then the A10 analysis with the frozen estimator and A10.8 gates, and two-analyzer
-  agreement (Codex's independent analyzer).
-- A10.3: the multi-node PBS job and the 2-node feasibility gate by 14 December, else the local-shard fallback.
-- A10.2: the memory-budget engineering (process base B on the smoke plan, then the capped evaluation).
-- PostgreSQL (Codex): the Constant-R pre-data gate and primaries, the R3 validator rerun, the A10 mirror.
 
-**Next priorities (updated 22 November, evening).** The thesis is submitted on 10 March 2027, and the author writes it;
-agents advise.
-- Phase 3 primary jobs (8 scenarios at 1M), then analysis and conditional 10M confirmation.
-- The PostgreSQL 10M temporal quality job, to compare engines.
-- CLI implementation.
-- An original contribution: candidates are "reuse until drift", hierarchy cost models, and vacuum-aware rebuilds.
-- Thesis chapters in order of evidence stability: 5, 2–3, 6, 8, 9.
+**Next priorities (updated 6 December).** Results freeze about 10 January 2027; submission 10 March 2027.
+- A14: A14.2 capped evaluations, A14.3 gates then main runs, A14.4 runs (34, running); analyses and Codex's checks.
+- A13: the branch decision on 14 Dec (100M or 10M), then the plan-and-gold job.
+- PostgreSQL (Codex): F-PG coverage diagnostic and amendment, then the 100K rehearsal and the F-PG freeze; M-PG; D-PG
+  gate by 20 Dec.
+- Writing: the stable chapters from the released results.
+

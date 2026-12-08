@@ -66,9 +66,10 @@ long-running writer contention, search during maintenance.
   not in the research build. The only 10M count is 2,039,405 unreachable pages, before the fix; a local census on the
   Task 4.3 build confirms the leak is present there (11,082 unreachable pages on a 60,000-row stream). A re-measurement
   is proposed and awaits the author.
-- **Task 4.3:** F-PG is frozen and its primary's first wave is queued; M-PG has 4 of 6 1M builds passed, its 18 capped
-  evaluations await authorisation; D-PG's 25 main parts are running. No Task 4.3 result exists before two-analyzer
-  agreement.
+- **Task 4.3 (updated 8 Dec):** F-PG's first wave ran (22 windows cut at 24 h and 9 W2 windows stopped at the
+  delete-cleanup gate, both recovered and resumed); the remainder is re-planned to finish 13–18 Dec. M-PG's base B is
+  final (423,067,648 bytes, measured at 1M) and its 18 capped evaluations were submitted. D-PG: 24 of 25 main parts
+  passed, one rerun (26395824). No Task 4.3 result exists before two-analyzer agreement.
 - Filtered queries can underfill (costing stays conservative).
 
 *Column corrected 2026-12-07 from the PostgreSQL session's audit (PostgreSQL repository `5c343af`): two rows had
