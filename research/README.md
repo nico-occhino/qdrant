@@ -19,6 +19,7 @@ cite several documents by path, so those stay where they are.
 | [EVIDENCE_INDEX.md](EVIDENCE_INDEX.md) | Each claim the thesis may make: document, protocol section, verification level |
 | [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) | What the Qdrant and PostgreSQL integrations do, the tests behind each claim, what is not supported (incl. A15 crash injection, A16 snapshots and shard transfer) |
 | [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md) | The project-wide account, September – December: summary, timeline, every phase, negative results, lessons |
+| [SUPERVISOR_STATUS_2026-12-08.md](SUPERVISOR_STATUS_2026-12-08.md) | One-page status for the supervisor meeting: released, running, PostgreSQL, questions, timeline |
 | [HANDOFF.md](HANDOFF.md) | Operational state for the next working session: jobs, staging, rules, what to do next |
 | [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md) | How to build and test locally (WSL) and on MetaCentrum |
 
