@@ -1,0 +1,57 @@
+# A13: the CLI arms do not fit the job windows (draft note for the author, 2026-12-08)
+
+**Status: DRAFT, not a protocol change.** Written before any A13 CLI or C-CLI row exists (their pilots never started).
+Nothing in PREREGISTRATION.md changes until the author decides; the decision is then recorded there as a dated note.
+
+## What was found
+Measured on A11's 1M W1 runs (job 26270267 CLI, 26270272 C-CLI, first query part), on the **same CPU model as the A13
+pilots** (AMD EPYC 9554), from each run's `batches.jsonl` (writes seconds per 45,000 inserted points):
+
+| Batch | Live | Buckets (C-CLI / CLI) | C-CLI ms per insert | CLI ms per insert |
+|---:|---:|---:|---:|---:|
+| 1 | 145,000 | 517 / 519 | 1.01 | 0.31 |
+| 5 | 325,000 | 1,118 / 1,097 | 1.87 | 0.40 |
+| 10 | 550,000 | 1,870 / 1,896 | 2.96 | 0.40 |
+| 15 | 775,000 | 2,664 / 2,688 | 4.35 | 0.59 |
+| 20 | 1,000,000 | 3,409 / 3,436 | 5.58 | 0.66 |
+
+- The cost of one insert grows **linearly with the number of buckets**: a least-squares line gives
+  C-CLI ≈ 0.11 ms + 1.59 µs per bucket, CLI ≈ 0.24 ms + 0.12 µs per bucket. Each insert is routed over every bucket
+  (centroid scores for C-CLI, the MLP's output layer for CLI), one point at a time (the harness inserts one point per
+  update for reproducible offsets).
+- At b_max = 500 the bucket count grows with the data (about one bucket per 290 live points at 1M), so the total
+  write time grows with the **square** of the corpus size.
+
+## Projection (writes only; maintenance and evaluation come on top)
+
+| Corpus | C-CLI | CLI |
+|---|---:|---:|
+| 10M | ~76 h | ~6 h |
+| A13 pilot, batches 0–5 (32.5M) | ~800 h | ~62 h |
+| A13, 100M | ~7,500 h | ~580 h |
+
+These are extrapolations of a fitted line (from 3,400 buckets to about 340,000), not measurements; the order of
+magnitude is the point. Maintenance also grew with size at 1M (C-CLI 30 → 219 s per batch).
+
+## Consequence
+Neither CLI arm can complete A13 by the results freeze (about 10 January 2027), in 24 h windows or otherwise. Even the
+pilot cannot reach batch 5 within one 24 h job. The pilots 26394580 (CLI) and 26394581 (C-CLI) were put on hold while
+queued (author, 2026-12-08); they never started.
+
+## Options for the author
+1. **Drop CLI and C-CLI from A13** (reverting A13.10's addition), stated as a limit with this measurement. Family
+   CLI-100M is reported "not run (infeasible: insert cost grows with the bucket count, measured)". A13's other families
+   are unchanged. *Recommended:* it costs nothing and the reason is itself a finding about the CLI design at scale.
+2. **CLI at 10M only** (C-CLI not run): about 6 h of writes plus maintenance, in one or two windows, on the A13.8
+   10M plan. It answers "does the CLI direction hold at 10×" for the MLP-routed arm only. Needs a dated amendment
+   with its own family and a 10M plan job.
+3. **Engineering first:** route inserts in batches (matrix–matrix, all threads) while applying them one by one, so
+   offsets stay reproducible. This might give 20–50×, which is still not enough for C-CLI at 100M, and it changes the
+   harness after A13.10 was frozen (needs a parity gate). Not recommended before the freeze.
+
+## Related check (not a problem now)
+- **DLI-best and E1** add a 100,000-bucket level once the live set passes 50M (level capacity b·aⁱ with b = 5,000,
+  a = 10). Its k-means trains on the 1M-point sample cap: about 25× the work of the 10,000-bucket level, which took
+  1,337 s at 10M (16 CPUs, older CPU). Expect several hours for that one build, inside one window; the window plan must
+  leave room for it. It will be sized from the pilots' measured build times.
+- **HNSW** pilot (26394579): batch 0 (10M) ingested in 801 s, batch 1 in 349 s; on course to finish in about 2–3 h.

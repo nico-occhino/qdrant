@@ -156,7 +156,8 @@
    "walltime": "24:00:00",
    "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
    "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
-   "status": "submitted 2026-12-08 12:16 UTC"
+   "status": "submitted 2026-12-08 12:16 UTC",
+   "hold": "2026-12-08 22:19 CET, qhold while queued (author: 'Hold both now'): projected write time alone far above 24 h (measured CLI insert cost grows with the bucket count; see a13/A13_CLI_FEASIBILITY_NOTE.md). Never started; no data."
   },
   {
    "job": "26394581.pbs-m1.metacentrum.cz",
@@ -168,7 +169,8 @@
    "walltime": "24:00:00",
    "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
    "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
-   "status": "submitted 2026-12-08 12:16 UTC"
+   "status": "submitted 2026-12-08 12:16 UTC",
+   "hold": "2026-12-08 22:19 CET, qhold while queued (author: 'Hold both now'): projected write time alone far above 24 h (measured CLI insert cost grows with the bucket count; see a13/A13_CLI_FEASIBILITY_NOTE.md). Never started; no data."
   },
   {
    "job": "26394582.pbs-m1.metacentrum.cz",
