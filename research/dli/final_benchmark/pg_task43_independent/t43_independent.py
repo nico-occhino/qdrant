@@ -411,9 +411,85 @@ def mpg_build(path, arm, B, fs=(1.0, 0.5, 0.25)):
             "budgets_mib": {str(f): math.ceil((B + f * F) / mib) for f in fs}}
 
 
+def order_stat(values, p):
+    """The PostgreSQL protocol's percentile: s[floor(p * n)] of the n sorted values (p50 = s[500], p95 = s[950])."""
+    v = sorted(values)
+    return v[int(math.floor(p * len(v)))]
+
+
+def mpg_eval(path, budget_bytes, uncapped=None, k=30):
+    """One capped evaluation (added 2026-12-09, written from the M-PG protocol and the cross-check request before any
+    PostgreSQL M-PG output was opened). Recomputed from `eval/rows.jsonl`: per pass the query count, mean G1 recall
+    (sum of hits / (n * k)), p50 and p95 client latency (order statistic, ms) and mean scored work; answer consistency
+    (every query's hits and scored work equal across the passes, equal to the build's hits, and equal to the uncapped
+    full-memory evaluation's rows when given). Cap: the recorded cgroup limit must equal the budget recomputed here
+    from B and F, memory+swap must equal it, the host must have verified it, and the peak charge must not exceed it.
+    Recorded as measured (not recomputable from rows): major faults, read bytes and the cgroup peak components."""
+    path = Path(path)
+    rows = [json.loads(l) for l in open(path / "eval" / "rows.jsonl")]
+    by_pass = defaultdict(dict)
+    for r in rows:
+        assert r["query"] not in by_pass[r["pass"]], (path, r["pass"], r["query"], "duplicate row")
+        by_pass[r["pass"]][r["query"]] = r
+    passes = sorted(by_pass)
+    queries = sorted(by_pass[passes[0]])
+    out = {"path": str(path), "passes": []}
+    for ps in passes:
+        rs = by_pass[ps]
+        assert sorted(rs) == queries, (path, ps, "query sets differ across passes")
+        lat = [rs[q]["client_ns"] / 1e6 for q in queries]
+        out["passes"].append({"pass": ps, "queries": len(queries),
+                              "mean_recall_g1": sum(rs[q]["recall30_g1"] for q in queries) / (len(queries) * k),
+                              "p50_client_ms": order_stat(lat, 0.50), "p95_client_ms": order_stat(lat, 0.95),
+                              "mean_scored": sum(rs[q]["scored"] for q in queries) / len(queries)})
+    ref = by_pass[passes[0]]
+    mism = {"across_passes": 0, "against_build": 0, "against_uncapped": 0}
+    for ps in passes:
+        for q in queries:
+            r = by_pass[ps][q]
+            mism["across_passes"] += (r["recall30_g1"], r["scored"]) != (ref[q]["recall30_g1"], ref[q]["scored"])
+            mism["against_build"] += r["recall30_g1"] != r["build_recall30_g1"]
+    if uncapped is not None:
+        un = {}
+        for l in open(Path(uncapped) / "eval" / "rows.jsonl"):
+            r = json.loads(l)
+            if r["pass"] == 1:
+                un[r["query"]] = r
+        assert sorted(un) == queries, (path, "uncapped query set differs")
+        mism["against_uncapped"] = sum((ref[q]["recall30_g1"], ref[q]["scored"]) != (un[q]["recall30_g1"], un[q]["scored"])
+                                       for q in queries)
+    out["mismatches"] = mism
+    out["consistent"] = not any(mism.values())
+    host = json.load(open(path / "cgroup-host.json"))
+    obs = host["observation"]
+    out["cap"] = {"budget_bytes": budget_bytes, "requested_bytes": host["requested_bytes"],
+                  "limit_bytes": obs["memory_limit_bytes"], "memsw_limit_bytes": obs["memory_plus_swap_limit_bytes"],
+                  "peak_charged_bytes": obs["peak_charged_bytes"], "limit_verified": bool(host["limit_verified"])}
+    c = out["cap"]
+    out["cap_enforced"] = (c["requested_bytes"] == c["limit_bytes"] == c["memsw_limit_bytes"] == budget_bytes
+                           and c["limit_verified"] and c["peak_charged_bytes"] <= budget_bytes)
+    recorded = json.load(open(path / "eval" / "passes.json"))
+    out["recorded"] = [{"pass": x["pass"], "server_major_faults": x["server_major_faults"],
+                        "server_read_bytes": x["server_read_bytes"], "cgroup_peak": x["cgroup_peak"]}
+                       for x in recorded["passes"]]
+    return out
+
+
 def analyze_mpg(inputs, root):
+    """INPUTS: {"B_bytes", "builds": [{"arm", "path"}], "evals": [{"arm", "f", "path", "uncapped"}]} ("evals" optional).
+    Each evaluation's budget is recomputed from B and its arm's F: ceil((B + f * F) / MiB) MiB, in bytes."""
     B = int(inputs["B_bytes"])
-    return [mpg_build(e["path"].replace("$ROOT", root), e["arm"], B) for e in inputs["builds"]]
+    builds = [mpg_build(e["path"].replace("$ROOT", root), e["arm"], B) for e in inputs["builds"]]
+    F = {b["arm"]: b["F_bytes"] for b in builds}
+    mib = 2 ** 20
+    evals = []
+    for e in inputs.get("evals", []):
+        budget = math.ceil((B + float(e["f"]) * F[e["arm"]]) / mib) * mib
+        un = e.get("uncapped")
+        r = mpg_eval(e["path"].replace("$ROOT", root), budget, un.replace("$ROOT", root) if un else None)
+        r.update({"arm": e["arm"], "f": e["f"]})
+        evals.append(r)
+    return {"builds": builds, "evals": evals}
 
 
 def main(argv=None):
@@ -431,6 +507,13 @@ def main(argv=None):
         comps, gates = analyze_dpg(inputs, a.root, a.resamples)
     else:
         comps, gates = analyze_mpg(inputs, a.root), {}
+    if a.study == "mpg":
+        Path(a.out).write_text(json.dumps({"study": "mpg", "analyzer": "Qdrant-side independent (t43_independent.py)",
+                                           "results": comps}, indent=1))
+        print(json.dumps({"builds": len(comps["builds"]), "evals": len(comps["evals"]),
+                          "consistent": all(e["consistent"] for e in comps["evals"]),
+                          "caps_enforced": all(e["cap_enforced"] for e in comps["evals"])}))
+        return
     counts = defaultdict(lambda: defaultdict(int))
     for c in comps:
         if "decision" in c:

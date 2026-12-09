@@ -25,7 +25,13 @@ every value, identical decisions).
   no duplicate (batch, query, budget) across windows and parts, G1 recall 1.0 at the exhaustive knob of every exhaustive
   arm on the independent sets.
 - **D-PG:** the 18 comparisons (S = 8 "not run"); `scored_total == sum(shard_scored)`; the DLI-best exhaustive gate.
-- **M-PG:** each build's knob (C1), F and the three budgets; the evaluation tables are added when those runs exist.
+- **M-PG:** each build's knob (C1), F and the three budgets; and (added 2026-12-09) each capped evaluation, recomputed
+  from its `eval/rows.jsonl`: per pass the mean G1 recall, p50/p95 client latency (order statistic s[⌊p·n⌋]) and mean
+  scored work; answer consistency (hits and work equal across passes, equal to the build's hits and to the uncapped
+  full-memory evaluation); the cap (the recorded cgroup limit and memory+swap limit equal to the budget recomputed here
+  from B and F, verified by the host, peak charge not above it). Major faults, read bytes and cgroup peaks are carried
+  as recorded measurements. No bootstrap: M-PG is descriptive. Runs on the MetaCentrum frontend (small files, seconds;
+  author, 9 Dec: no job); D-PG runs locally (author), F-PG as a job.
 
 ## Tests and format check
 - 7 tests on synthetic data with planted answers pass (C1 boundary, interpolation, upper bound, A2 bound rule, the
@@ -35,6 +41,17 @@ every value, identical decisions).
   queries, 21 batches) and the D-PG 100K gate (validation). Every gate passes: 0 hit, sum and duplicate mismatches, and
   every exhaustive arm's known answer holds in every batch. No ratio value was printed or recorded: these are
   validation rows and a format check only.
+
+## Addition of 9 December 2026 (M-PG evaluations), before any PostgreSQL M-PG output was opened
+Written from the protocol's "Memory — M-PG" section and its amendments (final B = 423,067,648 bytes) and the
+cross-check request's M-PG list. A format check on one capped run (C-CLI f = ¼, 26399739, against the uncapped
+26396395) printed only pass/fail flags: format readable, consistent, cap enforced. Tests: 8 of 8 pass (new:
+`test_mpg_eval_recomputes_and_checks`).
+
+| File | sha256 |
+|---|---|
+| `t43_independent.py` | `d44d215091c4c1d3a51a22d8e73dd976b17d562f90da244c77b6d5e5ccbcd851` |
+| `test_t43_independent.py` | `2a3a05d45c878f63dd5506329de8792cf8b5202debb94f1d5c45b036772c19b1` |
 
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.

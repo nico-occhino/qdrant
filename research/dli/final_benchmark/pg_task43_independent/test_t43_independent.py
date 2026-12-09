@@ -137,3 +137,45 @@ def test_fpg_load_merges_windows_and_runs_gates(tmp_path):
     # the same batch in two windows is a duplicate
     _, rep4 = T.fpg_load([p1, p1], "dli_best", "test_ind_1")
     assert rep4["duplicate_rows"] == len(rows1) and not rep4["pass"]
+
+
+def _mpg_eval_dir(root, name, hits, scored, lat_ms, limit, peak, build_hits=None):
+    d = Path(root) / name
+    (d / "eval").mkdir(parents=True)
+    with open(d / "eval" / "rows.jsonl", "w") as f:
+        for ps in range(1, len(hits) + 1):
+            for q, (h, sc, l) in enumerate(zip(hits[ps - 1], scored[ps - 1], lat_ms[ps - 1])):
+                f.write(json.dumps({"arm": "x", "pass": ps, "query": q, "knob": 7, "recall30_g1": h,
+                                    "build_recall30_g1": (build_hits or hits[0])[q], "consistent": True,
+                                    "scored": sc, "client_ns": int(l * 1e6), "server_ns": 0}) + "\n")
+    (d / "cgroup-host.json").write_text(json.dumps({"requested_bytes": limit, "limit_verified": True, "observation": {
+        "memory_limit_bytes": limit, "memory_plus_swap_limit_bytes": limit, "peak_charged_bytes": peak}}))
+    (d / "eval" / "passes.json").write_text(json.dumps({"passes": [
+        {"pass": ps, "server_major_faults": 10 * ps, "server_read_bytes": 100 * ps, "cgroup_peak": {"charged": peak}}
+        for ps in range(1, len(hits) + 1)]}))
+    return d
+
+
+def test_mpg_eval_recomputes_and_checks(tmp_path):
+    """2026-12-09: the capped-evaluation check (recall, order-statistic latency, consistency, cap) on planted data."""
+    n, mib = 1000, 2 ** 20
+    hits = [[27] * n] * 3                                   # mean G1 recall exactly 0.9
+    scored = [[7000 + q for q in range(n)]] * 3
+    lat = [[float(q + 1) for q in range(n)]] * 3            # 1..1000 ms
+    budget = 900 * mib
+    d = _mpg_eval_dir(tmp_path, "ok", hits, scored, lat, budget, budget - 5)
+    u = _mpg_eval_dir(tmp_path, "uncapped", hits, scored, lat, 96 * 2 ** 30, 10)
+    r = T.mpg_eval(d, budget, uncapped=u)
+    p1 = r["passes"][0]
+    assert abs(p1["mean_recall_g1"] - 0.9) < 1e-12 and p1["queries"] == n
+    assert p1["p50_client_ms"] == 501.0 and p1["p95_client_ms"] == 951.0, p1   # s[500], s[950]
+    assert r["consistent"] and r["cap_enforced"] and r["recorded"][2]["server_major_faults"] == 30
+    assert not T.mpg_eval(d, budget + mib, uncapped=u)["cap_enforced"], "budget different from the limit"
+    bad = [list(h) for h in hits]
+    bad[2] = [27] * (n - 1) + [26]
+    r2 = T.mpg_eval(_mpg_eval_dir(tmp_path, "bad", bad, scored, lat, budget, budget), budget, uncapped=u)
+    assert not r2["consistent"] and r2["mismatches"]["across_passes"] == 1 and r2["mismatches"]["against_build"] == 1
+    assert not T.mpg_eval(_mpg_eval_dir(tmp_path, "over", hits, scored, lat, budget, budget + 1), budget)["cap_enforced"]
+    u2 = _mpg_eval_dir(tmp_path, "uncapped2", hits, [[7001 + q for q in range(n)]] * 3, lat, 96 * 2 ** 30, 10)
+    r3 = T.mpg_eval(_mpg_eval_dir(tmp_path, "ok2", hits, scored, lat, budget, budget), budget, uncapped=u2)
+    assert r3["mismatches"]["against_uncapped"] == n and not r3["consistent"]
