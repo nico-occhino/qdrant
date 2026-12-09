@@ -211,7 +211,8 @@
    "staging": "a13-20261204/in-ec7e011f9554 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
    "script": "pbs-ec7e011f9554/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'delete and rerun and go on'; A13.11)",
-   "status": "submitted 2026-12-08 23:09 UTC"
+   "status": "submitted 2026-12-08 23:09 UTC",
+   "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes."
   },
   {
    "job": "26409405.pbs-m1.metacentrum.cz",
@@ -235,7 +236,8 @@
    "staging": "a13-20261204/in-ec7e011f9554 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
    "script": "pbs-ec7e011f9554/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'delete and rerun and go on'; A13.11)",
-   "status": "submitted 2026-12-08 23:09 UTC"
+   "status": "submitted 2026-12-08 23:09 UTC",
+   "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes."
   },
   {
    "job": "26411862.pbs-m1.metacentrum.cz",
@@ -270,7 +272,8 @@
    "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
-   "status": "submitted 2026-12-09 01:23 CET"
+   "status": "submitted 2026-12-09 01:23 CET",
+   "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes."
   },
   {
    "job": "26411865.pbs-m1.metacentrum.cz",
@@ -307,7 +310,8 @@
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
    "status": "submitted 2026-12-09 01:23 CET",
-   "outcome": "held 2026-12-09 08:14 CET while queued (its equality comparison had flagged a difference); released 08:20 after the comparison passed (difference = random segment uuids only)."
+   "outcome": "held 2026-12-09 08:14 CET while queued (its equality comparison had flagged a difference); released 08:20 after the comparison passed (difference = random segment uuids only).",
+   "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes."
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
