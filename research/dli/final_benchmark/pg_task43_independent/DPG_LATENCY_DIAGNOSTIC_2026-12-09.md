@@ -46,3 +46,12 @@ cluster boundaries.
 2. A dated engineering note on the coordinator (e.g. TCP_NODELAY on its shard connections) and a latency-only rerun,
    declared as a rerun, before the freeze.
 3. A descriptive per-part latency table (server time vs round trip) beside the family.
+
+## Author decision, 9 December 2026
+**Rerun with a fallback.** The PostgreSQL side reruns the 25 D-PG main parts with every node of a part (coordinator
+and shards) in one cluster, declared as a rerun in a dated note before any new data; the original runs stay recorded.
+Single-cluster placement is chosen because every single-cluster part in the original data showed a 1–2 ms round-trip
+gap (all-haldan, all-adan, hildor+hildor), and it changes no code. Work counts are deterministic, so the rerun's work
+values must equal the agreed originals (a check, not a new estimate); the latency cells are taken from the rerun.
+If the rerun is not complete and cross-checked by **2 January 2027**, option 1 applies: the work cells as agreed,
+the latency cells as computed here with this note as their stated limitation.
