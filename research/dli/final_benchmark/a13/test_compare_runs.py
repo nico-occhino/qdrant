@@ -31,6 +31,19 @@ def test():
         write(t / "s3", rows, seg("aaa", 9))
         assert C.compare(t / "s1", t / "s2")["pass"], "random segment uuids must be ignored"
         assert not C.compare(t / "s1", t / "s3")["pass"], "segment sizes must still match"
+        # 2026-12-10: nested publication ids, micro-second timings and segment order are ignored; contents are not
+        pub = lambda src, dst, pts, us, segs: [{"batch": 0, "live": 10, "segments": segs, "publications": [
+            {"target_level": 1, "source_uuids": [src], "destination_uuid": dst, "expected_output_points": pts,
+             "published_output_points": pts, "optimizer_micros": us}], "maintenance": {"buckets_after": 4}}]
+        A = [{"uuid": "x", "live": 5}, {"uuid": "y", "live": 7}]
+        B = [{"uuid": "q", "live": 7}, {"uuid": "p", "live": 5}]
+        write(t / "p1", rows, pub("u1", "u2", 10, 100, A))
+        write(t / "p2", rows, pub("v1", "v2", 10, 999, B))
+        write(t / "p3", rows, pub("v1", "v2", 11, 999, B))
+        write(t / "p4", rows, pub("v1", "v2", 10, 999, [{"uuid": "q", "live": 7}, {"uuid": "p", "live": 6}]))
+        assert C.compare(t / "p1", t / "p2")["pass"], "publication ids, micros and segment order must be ignored"
+        assert not C.compare(t / "p1", t / "p3")["pass"], "published points must still match"
+        assert not C.compare(t / "p1", t / "p4")["pass"], "segment sizes must still match as a set"
         work = [dict(r) for r in rows]
         work[1]["scored_total"] += 1
         write(t / "c", work, batches)
