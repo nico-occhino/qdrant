@@ -257,7 +257,8 @@
    "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
-   "status": "submitted 2026-12-09 01:23 CET"
+   "status": "submitted 2026-12-09 01:23 CET",
+   "outcome": "exit 0, COMPLETE.json, A13.6a parity passed on both evaluated batches (EVAL_PARITY 2/2) at b_max 10,240."
   },
   {
    "job": "26411864.pbs-m1.metacentrum.cz",
@@ -280,7 +281,8 @@
    "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
-   "status": "submitted 2026-12-09 01:23 CET"
+   "status": "submitted 2026-12-09 01:23 CET",
+   "outcome": "exit 0; compare_runs.py against 26377828 (old code, same CPU model EPYC 9474F): PASS, 72,000 rows and 21 maintenance records equal (first comparison flagged only the random segment uuids; the tool now excludes uuids, with a test that sizes still must match). Gate-check output a13-20261204/gate-checks/eqgate-C-CLI-26411865.json."
   },
   {
    "job": "26411866.pbs-m1.metacentrum.cz",
@@ -291,7 +293,8 @@
    "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
-   "status": "submitted 2026-12-09 01:23 CET"
+   "status": "submitted 2026-12-09 01:23 CET",
+   "outcome": "exit 0, COMPLETE.json, A13.6a parity passed on both evaluated batches (EVAL_PARITY 2/2) at b_max 10,240."
   },
   {
    "job": "26411867.pbs-m1.metacentrum.cz",
@@ -303,7 +306,8 @@
    "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
-   "status": "submitted 2026-12-09 01:23 CET"
+   "status": "submitted 2026-12-09 01:23 CET",
+   "outcome": "held 2026-12-09 08:14 CET while queued (its equality comparison had flagged a difference); released 08:20 after the comparison passed (difference = random segment uuids only)."
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."

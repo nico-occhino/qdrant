@@ -25,6 +25,12 @@ def test():
         write(t / "b", timing, [{"batch": 0, "live": 10, "writes_seconds": 9.0,
                                  "maintenance": {"buckets_after": 4, "train_seconds": 7.0}}])
         assert C.compare(t / "a", t / "b")["pass"], "timing fields must be ignored"
+        seg = lambda u, live: [{"batch": 0, "live": 10, "segments": [{"uuid": u, "live": live}], "maintenance": {"buckets_after": 4}}]
+        write(t / "s1", rows, seg("aaa", 10))
+        write(t / "s2", rows, seg("bbb", 10))
+        write(t / "s3", rows, seg("aaa", 9))
+        assert C.compare(t / "s1", t / "s2")["pass"], "random segment uuids must be ignored"
+        assert not C.compare(t / "s1", t / "s3")["pass"], "segment sizes must still match"
         work = [dict(r) for r in rows]
         work[1]["scored_total"] += 1
         write(t / "c", work, batches)

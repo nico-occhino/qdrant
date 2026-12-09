@@ -5,8 +5,9 @@
 Both are `run/` directories of `a13.pbs MODE=parity` jobs on the 1M W1 plan at the same settings (b_max 500). Compared:
 * every row of `batch_NN/rows.jsonl` and `batch_NN/parity_sequential/rows.jsonl`, in order, with `elapsed_ns` removed
   (work, recall and every other field must be equal);
-* every record of `batches.jsonl`, with timing fields removed (any key ending in `seconds`, and `elapsed_ns`): live
-  count, live-set digest and the whole maintenance record (buckets, splits, replay, entropy, routing loss, ...).
+* every record of `batches.jsonl`, with timing fields removed (any key ending in `seconds`, and `elapsed_ns`) and the
+  segment `uuid`s (random per run by design, 2026-12-09): live count, live-set digest, segment sizes and the whole
+  maintenance record (buckets, splits, replay, entropy, routing loss, ...).
 Exit 0 and `"pass": true` only if everything is equal and the same files exist on both sides.
 """
 import argparse
@@ -17,7 +18,7 @@ from pathlib import Path
 
 def strip(x):
     if isinstance(x, dict):
-        return {k: strip(v) for k, v in x.items() if not (k.endswith("seconds") or k == "elapsed_ns")}
+        return {k: strip(v) for k, v in x.items() if not (k.endswith("seconds") or k in ("elapsed_ns", "uuid"))}
     if isinstance(x, list):
         return [strip(v) for v in x]
     return x
