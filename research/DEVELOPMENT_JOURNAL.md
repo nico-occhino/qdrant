@@ -321,8 +321,10 @@ learned search only arrived in November (§X).
 vectors, cosine, $k = 10$, 64 buckets.
 
 ### Phase F (26 Sep): the honest baseline
-At Recall@10 ≈ 0.90, centroid routing needed **10,197** candidates and the MLP **14,504** (+42%). HNSW took 0.16 ms
-against 3.5 ms. The MLP had **24 of 64 buckets empty**: no corpus point was ever predicted there.
+At Recall@10 ≈ 0.90 (nprobe 4), centroid routing needed **10,197** candidates and the MLP **14,504** (+42%). Median
+latency was 3.53 ms (centroid) and 4.91 ms (MLP) against 0.16 ms for HNSW at ef 16 (corrected 9 Dec against
+`docs/lmi-phase-f.md`; this line previously read "0.16 ms against 3.5 ms", which was the centroid's time). The MLP had
+**24 of 64 buckets empty**: no corpus point was ever predicted there.
 
 ### Phase F.2 (27 Sep): diagnosis, not tuning
 - **Finding:** the 30-epoch baseline was **underfit**. All 24 empty classes had training examples (1–29 each), but

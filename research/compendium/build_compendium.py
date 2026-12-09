@@ -27,6 +27,8 @@ REPO = HERE.parent.parent                     # ~/work/qdrant
 FB = REPO / "research/dli/final_benchmark"
 PG = REPO.parent / "postgresql-cli-20261128"  # ~/work/postgresql-cli-20261128
 PG_DOCS = PG / "docs/research"
+WIN = Path("/mnt/c/Users/nicoo/Workspace")              # Windows workspace (read only)
+SANDBOX = WIN / "Sandbox/cli-stat-router"               # Bellitto's statistical-router proposal (20-22 Oct)
 JOURNAL = "research/DEVELOPMENT_JOURNAL.md"
 
 # --------------------------------------------------------------------------------------------------------------
@@ -42,6 +44,21 @@ SOURCES = [
     ("Static LMI (Sep–Oct)", "SISAP 2023 subset build (10.12M)", "git", "archive/thesis/lmi-integration:docs/lmi-sisap2023.md"),
     ("Static LMI (Sep–Oct)", "Phase G: 10M failure analysis", "git", "archive/thesis/lmi-integration:docs/lmi-phase-g.md"),
     ("Static LMI (Sep–Oct)", "Phase G2 (Qdrant 1.19)", "git", "archive/thesis/lmi-mainline:docs/lmi-phase-g2-qdrant119.md"),
+    ("Static LMI (Sep–Oct)", "Phase F.4 and earlier: static LMI research report (accepted SISAP23 campaign, 3 Nov)", "win", "Learning stuff/Progress_Ladder/STATIC_LMI_RESEARCH_REPORT.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Final research report (stages A–F)", "sandbox", "results/FINAL_RESEARCH_REPORT.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage A: one fixed partition (300K)", "sandbox", "RESULTS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage A.1: five partition seeds", "sandbox", "results/stage_a_robustness/STAGE_A_1_FINDINGS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage B.0: controlled updates", "sandbox", "results/stage_b_controlled/STAGE_B_0_FINDINGS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage B.1: original CLI and independent indexes", "sandbox", "results/stage_b1/B1_FINDINGS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Statistical replacement extension", "sandbox", "results/stage_b1/STATISTICAL_REPLACEMENT_FINDINGS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage B.2: CLI training dose", "sandbox", "results/stage_b2/B2_FINDINGS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage B conclusions", "sandbox", "results/STAGE_B_RESEARCH_CONCLUSIONS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage C: three-seed confirmation", "sandbox", "results/stage_c/STAGE_C_CONCLUSIONS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage D: router vs redistribution", "sandbox", "results/stage_d/STAGE_D_FINDINGS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage E: matched IVF comparison (findings)", "sandbox", "results/stage_e/STAGE_E_FINDINGS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage E conclusions", "sandbox", "results/stage_e/STAGE_E_CONCLUSIONS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage F: arrival and query shift (findings)", "sandbox", "results/stage_f/STAGE_F_FINDINGS.md"),
+    ("Statistical routing (Bellitto, 20–22 Oct)", "Stage F conclusions", "sandbox", "results/stage_f/STAGE_F_CONCLUSIONS.md"),
     ("Static LMI (Nov)", "Static LMI vs IVF routing ablation (Tiers 1–3B)", "file", "research/lmi/LMI_VS_IVF_ROUTING_ABLATION.md"),
     ("Static LMI (Nov)", "Filtered search probing study", "file", "research/lmi/filtering/FILTER_PROBING_REPORT.md"),
     ("Static LMI (Nov)", "Supervised routing: 1M results", "file", "research/lmi/supervised_routing/RESULTS_1M.md"),
@@ -112,12 +129,16 @@ def read_source(kind, loc):
     if kind == "pg":
         p = PG_DOCS / loc
         return p.read_text() if p.exists() else None
+    if kind in ("win", "sandbox"):
+        p = (WIN if kind == "win" else SANDBOX) / loc
+        return p.read_text(encoding="utf-8", errors="replace") if p.exists() else None
     r = subprocess.run(["git", "-C", str(REPO), "show", loc], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
 
 
 def source_ref(kind, loc):
-    return {"file": loc, "pg": f"PostgreSQL repo: docs/research/{loc}", "git": f"git {loc}"}[kind]
+    return {"file": loc, "pg": f"PostgreSQL repo: docs/research/{loc}", "git": f"git {loc}",
+            "win": f"Windows workspace: {loc}", "sandbox": f"Sandbox cli-stat-router: {loc}"}[kind]
 
 
 def parse_tables(text):
@@ -159,26 +180,30 @@ def table(section, caption, header, rows, source, note=None):
 S1 = "static"
 table(S1, "Phase F–F.4 (99,780 LAION CLIP-768, cosine, k = 10, 64 buckets): MLP router against centroid routing",
       ["Measurement", "Centroid (IVF) control", "MLP router", "Note"],
-      [["Candidates at Recall@10 ≈ 0.90 (Phase F, 30 epochs)", "10,197", "14,504", "+42%; 24 of 64 buckets empty"],
-       ["Candidates near 0.90 (F.2, 4,096-sample / 60-epoch models)", "10,231", "9,372–9,566", "undertraining fixed"],
-       ["Candidates saved at 0.90 / 0.95 (F.3, frozen, test panel)", "—", "9.6–10.0% / 4.3–4.5%", "1 of 3 seeds met the 0.01 margin at 0.90; all at 0.95"],
-       ["Recall@10 at 4 probes (F.4)", "oracle 0.980", "0.882", "0.098 lost to routing"],
-       ["Latency (Phase F)", "HNSW 0.16 ms", "3.5 ms", ""]],
-      J("Part III") + "; docs/lmi-phase-f*.md (archive tags)")
+      [["Candidates at nprobe 4 (Phase F, 30 epochs): recall 0.8975 centroid / 0.9015 MLP", "10,197", "14,504", "+42%; 24 of 64 MLP buckets empty"],
+       ["Median latency at nprobe 4 (Phase F; HNSW ef 16: 0.16 ms at recall 0.9000)", "3.53 ms", "4.91 ms", "component harness, not HTTP"],
+       ["Candidates near 0.90 (F.2, 4,096-sample / 60-epoch models)", "10,231.49", "9,372.16–9,565.69", "training accuracy of the 30-epoch baseline 71.73%"],
+       ["Candidates saved at 0.90 / 0.95 (F.3, frozen, test panel)", "—", "9.61–10.02% / 4.25–4.50%", "1 of 3 models passed both gates at 0.90; 3 of 3 at 0.95"],
+       ["Recall@10 at 4 probes (F.4)", "oracle 0.9803", "0.8822", "headroom 0.0981 [0.0883, 0.1081]; retrieval-target MLP 0.9071"]],
+      "docs/lmi-phase-f.md, lmi-phase-f2.md, lmi-phase-f3.md, lmi-phase-f4.md (tag archive/thesis/lmi-integration); checked against the originals 9 Dec")
 table(S1, "Phase G (SISAP 2023 subset, 10,120,191 vectors, B = 3,162): coverage at the same postings",
       ["nprobe", "Oracle coverage", "Router coverage"],
-      [["1", "0.664", "0.559"], ["4", "0.949", "0.819"], ["8", "0.999", "0.892"], ["16", "1.000", "0.940"]],
-      J("Part V") + "; docs/lmi-phase-g.md",
-      "Accepted build (5 Oct): mean Recall@10 0.815 at 17,667 candidates per query; HTTP p50 13.3 ms, p95 171 ms. "
-      "Decision G1: router-limited (oracle–router gap 0.13 > partition ceiling 0.05).")
+      [["1", "0.6641884", "0.5592886"], ["2", "0.8343487", "0.7100902"], ["4", "0.9493988", "0.8188577"],
+       ["8", "0.9988277", "0.8924349"], ["16", "1.0000000", "0.9395190"], ["32", "1.0000000", "0.9684770"]],
+      "docs/lmi-phase-g.md and docs/lmi-sisap2023.md (tag archive/thesis/lmi-integration); checked against the originals 9 Dec",
+      "Router column = candidate-gold coverage, not returned recall. Accepted build (5 Oct): mean Recall@10 0.8153 at "
+      "17,667 candidates per query; HTTP p50 13.30 ms, p95 170.99 ms. Decision G1: router-limited (mean oracle–router "
+      "gap 0.1305 against a partition ceiling loss of 0.0506).")
 table(S1, "SISAP23 matched campaign, Qdrant 1.19.2, 10.12M (accepted 3 Nov): methods at recall ≥ 0.95",
       ["Method", "Median latency (ms)", "Recall@10 (panel)", "Index-only bytes", "Build time (s)"],
-      [["LMI, nprobe 30", "36.9", "0.960", "48.6 MB", "1,989"],
-       ["HNSW-A (m 16, ef_c 100), ef 256", "1.38", "0.958", "516–702 MB (HNSW A/B)", "6,911"],
-       ["HNSW-B (m 32, ef_c 200), ef 128", "1.34", "0.957", "516–702 MB (HNSW A/B)", "—"],
-       ["Plain (exhaustive)", "564", "0.997", "—", "—"]],
-      J("Part VI"),
-      "LMI decomposition: 117,212 candidates (1.16% of the corpus), 33.4 ms scoring and 3.1 ms routing (scoring 91%).")
+      [["LMI, nprobe 30", "36.879", "0.9600", "48.570 MB", "1,988.8"],
+       ["HNSW-A (m 16, ef_c 100), ef 256", "1.379", "0.9578", "515.828 MB", "6,910.9"],
+       ["HNSW-B (m 32, ef_c 200), ef 128", "1.339", "0.9570", "702.166 MB", "22,882.9"],
+       ["Plain (exhaustive)", "563.645", "0.9965", "—", "—"]],
+      "STATIC_LMI_RESEARCH_REPORT.md (Windows Progress_Ladder; accepted analysis manifest final-scientific-analysis-20261103); checked 9 Dec",
+      "LMI at nprobe 30: about 117,212 candidates (1.158% of the corpus), routing 3.138 ms and candidate scoring 33.412 ms "
+      "on average. HNSW is about 26.7× (A) and 27.5× (B) lower in median latency at these points; LMI uses 10.6–14.5× less "
+      "index-only space. Build times are source-defined construction phases, not a controlled total-cost comparison.")
 table(S1, "Static LMI against IVF on the same partition (Tiers 1–3B, 18–19 Nov)",
       ["Measurement", "Value"],
       [["Centroid / MLP work ratio, fixed partition (Tier 1, B = 64…4,096)", "0.555–0.995 (MLP never better)"],
@@ -197,6 +222,18 @@ table(S1, "Filtered search (SISAP23 300K, 19 Nov) and supervised routing (1M, 19
        ["Adoption criterion", "not met: B0 stays the default"],
        ["Supervised routing, best router A4occ", "−1.1% candidates at native matched 0.95 (gate: ≥ 10%); no 10M job"]],
       J("Parts X–XI") + "; research/lmi/filtering/FILTER_PROBING_REPORT.md; research/lmi/supervised_routing/")
+
+table("compare", "Same question across studies: does a learned (MLP) router beat centroid-style routing?",
+      ["Study", "Setting", "MLP-routed arm", "Centroid / statistical arm", "Source"],
+      [["Phase F (26 Sep)", "Qdrant, 100K, 64 buckets, nprobe 4", "14,504 candidates (recall 0.9015)", "centroid 10,197 (0.8975)", "docs/lmi-phase-f.md"],
+       ["Static ablation (18–19 Nov)", "Qdrant, 1M–10M, fixed partition", "never better", "centroid/MLP work 0.555–0.995", "LMI_VS_IVF_ROUTING_ABLATION.md"],
+       ["Bellitto Stage C (21 Oct)", "Python sandbox, 300K, 3 seeds, insertion-only, nominal 2K", "original CLI .646 recall@30", "statistical CLI-style .828; IVF .772", "Sandbox stage_c/STAGE_C_CONCLUSIONS.md"],
+       ["A8 (1 Dec)", "Qdrant, 1M, 12 cells", "CLI", "C-CLI better in all 12 cells (R 0.34–0.60)", "RESULTS_A8_CLI.md"],
+       ["A11 (5 Dec)", "Qdrant production path, 1M", "CLI 30.26 / 14.27 ms (W1 / W2)", "C-CLI 10.01 / 7.89 ms", "RESULTS_A11_LATENCY.md"],
+       ["PostgreSQL CLI replication", "PostgreSQL, 1M plans", "CLI", "C-CLI / CLI work 0.392–0.610", "PG cli/CLI_PG_REPLICATION_RESULTS.md"]],
+      "see each row",
+      "Across engines, scales and implementations the centroid-style or statistical router matched or beat the MLP router; "
+      "no study found a robust MLP advantage. Bellitto's sandbox measures recall at a nominal candidate budget, not W@0.90.")
 
 S2 = "dynamic"
 table(S2, "The dynamic index against a static LMI over the same data (Qdrant, R@30 = 0.90 unless stated)",
@@ -277,7 +314,7 @@ table(S4, "Same experiment, same dataset (LAION 1M, W1 insert-only): DLI-best an
       "The same quantity measured by independent runs and paths agrees to the fourth digit; W1's two seeds are one plan.")
 table(S4, "Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",
       ["Study", "Engine, scale", "Learned arm", "HNSW", "Source"],
-      [["SISAP23 matched (Nov 3)", "Qdrant 1.19, 10.12M, R@10 ≥ 0.95", "LMI 36.9 ms", "1.38 ms (≈27×)", J("Part VI")],
+      [["SISAP23 matched (Nov 3)", "Qdrant 1.19, 10.12M, R@10 ≥ 0.95", "LMI 36.879 ms", "1.379 / 1.339 ms (≈27×)", "STATIC_LMI_RESEARCH_REPORT.md"],
        ["Static ablation Tier 3A", "Qdrant 1.20, 10M, R@10 ≈ 0.95", "20.5 ms", "1.30 ms (≈16×)", J("Part IX")],
        ["Static ablation Tier 3B", "Qdrant 1.20, 10M", "IVF-8192 12.4 ms (R 0.946)", "0.95 ms (R 0.952)", J("Part IX")],
        ["Static 10M (PostgreSQL)", "PostgreSQL + pgvector, 10M, equal recall", "LMI 188 ms (median)", "11.8 ms (≈16×)", J("Part XIII")],
@@ -306,6 +343,49 @@ table(S5, "Qdrant and PostgreSQL side by side: the questions both engines answer
        ["Static router (10.12M)", "bit-identical to Qdrant's accepted router (max |Δ| = 0 on 128 probes)", "—", "paired archive came from another training", "DEVELOPMENT_JOURNAL.md Part XXI"]],
       "PostgreSQL repo docs/research/CROSS_ENGINE_SYNTHESIS.md (released results, 7 Dec)")
 
+S6 = "bellitto"
+table(S6, "Stage A and A.1: one fixed physical partition (SISAP23 LAION 300K, 512 buckets), Recall@30 at a nominal 5K candidates",
+      ["Router", "Stage A (seed 42, 200 held-out queries)", "Stage A.1 (5 seeds, 1,000 untouched queries)"],
+      [["IVF-768, empirical spherical means", ".8430", ".8493"], ["IVF-768, trained spherical centroids", ".8338", "—"],
+       ["PCA-256, Euclidean nearest mean", ".8200", ".8357"], ["PCA-256, total-covariance head (S), no prior", ".8345", ".8407 (full) / .8401 (diagonal)"],
+       ["Same head, population prior", ".8258", "prior lowers recall by about .0056"]],
+      "Sandbox cli-stat-router: RESULTS.md; results/FINAL_RESEARCH_REPORT.md §4.1–4.2",
+      "Stage A paired differences (10,000 bootstrap resamples): S − IVF −0.0085 [−0.0182, +0.0008]; S − PCA +0.0145 "
+      "[−0.0027, +0.0340]; prior − no prior −0.0087 [−0.0178, −0.0017].")
+table(S6, "Stages B.1–C: original CLI against the no-gradient statistical system (300K, Recall@30 at nominal 2K)",
+      ["Stage", "Stream", "CLI", "Statistical (diagonal)", "IVF-768", "PCA-256", "Update time (s)"],
+      [["B.1 (5/3 epochs)", "insertion-only", ".449", ".762", "—", "—", "49.9 CLI / 16.4 S"],
+       ["B.1 (5/3 epochs)", "moderate deletion", ".521", ".786", "—", "—", "33.8 CLI / 10.8 S"],
+       ["B.2 (10 batches, 165K)", "insertion", ".527 (5/3) → .686 (30/20)", ".774 (reference)", "—", "—", "15.69 → 53.68 CLI"],
+       ["C (3 seeds, 30/20 epochs)", "insertion-only", ".646", ".828", ".772", ".735", "416 / 21 / 31 / 21"],
+       ["C (3 seeds, 30/20 epochs)", "moderate deletion", ".693", ".842", ".806", ".771", "—"],
+       ["C (3 seeds, 30/20 epochs)", "balanced", ".855", ".879", ".897", ".875", "—"]],
+      "Sandbox: results/FINAL_RESEARCH_REPORT.md §4.4–4.5; STAGE_C_CONCLUSIONS.md",
+      "Stage C: CLI neural training was about 96% of its update wall time; backends and split kernels differed, so the "
+      "S − IVF gap cannot be credited to the statistical score alone.")
+table(S6, "Stage D and E: matched dynamic systems (300K, 3 seeds, 400 fresh queries), final Recall@30 at nominal 2K",
+      ["Stream", "I-L", "I-R", "P-L", "P-R", "S-L", "S-R"],
+      [["D: insertion-only", "—", "—", ".7153", ".7685", ".7401", ".7936"],
+       ["E: insertion only, 300K active", ".7653", ".7988", ".7330", ".7737", ".7603", ".8063"],
+       ["E: moderate deletion, 165K active", ".8007", ".8174", ".7671", ".7887", ".7988", ".8191"],
+       ["E: balanced, 30K active", ".8911", ".8915", ".8636", ".8632", ".8632", ".8619"]],
+      "Sandbox: results/FINAL_RESEARCH_REPORT.md §4.6, §5 (Stage E table)",
+      "I = full-dimensional empirical IVF-768, P = PCA-256 nearest centroid, S = PCA-256 statistical head; L/R = local / "
+      "global post-split redistribution. E primary contrast S-R − I-R = +0.76 points (seeds +1.78, +.38, +.10); at 5,000 "
+      "actual candidates −0.0063. On identical postings S − I = −.0137 (insertion-only). Update wall time 37.45 s I-R, "
+      "18.99 s P-R, 17.60 s S-R.")
+table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift (F.2, VIBE CLIP-512, 100K), Recall@30 at nominal 2K",
+      ["Test", "I-R", "P-R", "S-R"],
+      [["F.1 spatial-block arrivals (mean of two seeds)", ".7898", ".7584", ".7995"],
+       ["F.1 shuffled arrivals", ".7958", ".7648", ".8004"],
+       ["F.1 ordered minus shuffled", "−.0060", "−.0064", "−.0009"],
+       ["F.2 text queries (out of distribution)", ".6462", ".1102", ".5023"],
+       ["F.2 held-out image control", ".8422", ".8428", ".8379"]],
+      "Sandbox: results/FINAL_RESEARCH_REPORT.md §6",
+      "F.2: S − I = −14.39 points on text queries [about −17.00, −11.71]; at 5K, I/P/S text recall .7884/.2099/.6571. "
+      "Verdict of the campaign: statistical routing is a viable, conditional alternative to neural retraining, not a "
+      "robust general advantage over full-dimensional IVF.")
+
 PENDING = [
     ("A14.3 CLI and C-CLI on the multi-node cluster (Family D-CLI)", "analysis complete (26412201), held for the independent check"),
     ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "A13.11 bucket sizes; gates passed; pilots running"),
@@ -325,7 +405,7 @@ def fmt(v):
     if v is None:
         return "—"
     a = abs(v)
-    return f"{v:,.0f}" if a >= 1000 else (f"{v:.1f}" if a >= 100 else (f"{v:.2f}" if a >= 1 else f"{v:.3f}"))
+    return f"{v:,.0f}" if a >= 1000 else (f"{v:.1f}" if a >= 100 else (f"{v:.2f}" if a >= 1 else f"{v:.4f}"))
 
 
 def scale(vmin, vmax, log, a, b):
@@ -534,6 +614,11 @@ def build_charts():
                                       ("Q5 trigger: % of E1R gain", [(21.3, None, None), (39.4, None, None)])],
                                      ["Qdrant", "PostgreSQL"], "value (each row on its own unit; read across engines, not down)",
                                      log=True)
+    CHARTS["bellE"] = bars_chart("bellE", "Bellitto Stage E: final Recall@30 at nominal 2K, redistributing arms (mean of 3 seeds)",
+                                 ["insertion only", "moderate deletion", "balanced", "F.2 text queries", "F.2 image control"],
+                                 {"I-R (IVF-768)": [0.7988, 0.8174, 0.8915, 0.6462, 0.8422],
+                                  "P-R (PCA-256)": [0.7737, 0.7887, 0.8632, 0.1102, 0.8428],
+                                  "S-R (statistical)": [0.8063, 0.8191, 0.8619, 0.5023, 0.8379]}, "Recall@30")
     CHARTS["tenM"] = bars_chart("tenM", "10M scale: vectors scored at Recall@30 = 0.90, dynamic against static (log scale)",
                                 ["H-10M (Qdrant)", "Emma path (Qdrant)", "Q1 (PostgreSQL)"],
                                 {"dynamic: DLI-slot / G0": [305000, 296000, None],
@@ -639,7 +724,7 @@ def main():
         ("overview", "Overview"), ("static", "1. Static learned index (September – November)"),
         ("dynamic", "2. The dynamic index (November)"), ("final", "3. The final benchmark (26 Nov – 7 Dec)"),
         ("compare", "4. Comparisons across studies"), ("engines", "5. Qdrant and PostgreSQL side by side"),
-        ("pending", "6. Pending (no values until agreed)"), ("appendix", "Appendix: every table, verbatim"),
+        ("bellitto", "6. Statistical routing proposal (Bellitto)"), ("pending", "7. Pending (no values until agreed)"), ("appendix", "Appendix: every table, verbatim"),
     ]
     nav = "".join(f'<a href="#{k}">{esc(v)}</a>' for k, v in sections)
     c = CHARTS
@@ -667,7 +752,12 @@ def main():
         f'<section id="engines"><h2>5. Qdrant and PostgreSQL side by side</h2>{render_curated("engines")}{render_chart(c["engines"])}'
         f'<p class="muted">Latency is never compared across engines (different storage, planner and filters); only work '
         f'and recall on the same plans are.</p></section>',
-        '<section id="pending"><h2>6. Pending (no values until agreed)</h2><div class="card">'
+        f'<section id="bellitto"><h2>6. Statistical routing proposal (Bellitto, 20–22 October)</h2><p>A separate sandbox '
+        f'campaign (Python, single thread, SISAP23 LAION 300K and VIBE CLIP-512) testing the supervisor\'s proposal: replace '
+        f'CLI\'s continually retrained MLP with a fixed PCA representation plus incremental bucket statistics. It measures '
+        f'Recall@30 at a nominal candidate budget (full buckets visited), not W@0.90, and runs outside Qdrant, so its '
+        f'numbers are compared with the thesis only in direction.</p>{render_curated("bellitto")}{render_chart(c["bellE"])}</section>',
+        '<section id="pending"><h2>7. Pending (no values until agreed)</h2><div class="card">'
         + html_table(["Study", "State on 9 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
         f'<section id="appendix"><h2>Appendix: every table, verbatim</h2><input id="appsearch" class="search" '
         f'placeholder="Filter tables by any text (e.g. W2, HNSW, 10M, PostgreSQL)…">{"".join(appendix)}'
