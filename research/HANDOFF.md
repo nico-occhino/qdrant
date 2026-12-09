@@ -25,6 +25,8 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   C-CLI pilots continue; CLI and IVF/5 pilots replaced (26425237 after gate 26425235; 26425238); parity gates rerun
   with threads 26425233–36. **When each gate finishes: `a13/compare_runs.py` its run/ against the one-thread gate
   (E1 26409403, DLI-best 26409405, CLI 26411863, C-CLI 26411866); rows must be identical before any window.**
+- **18:50 CET:** DLI-best pilot 26409406 COMPLETE (exit 0, 5 h 45 m, **169 GB of 192**: window jobs keep their
+  larger memory request); pilot check **brackets** at batches 0 and 5. E1, HNSW and DLI-best checked; C-CLI 5/6.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

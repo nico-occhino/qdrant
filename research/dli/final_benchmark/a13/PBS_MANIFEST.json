@@ -247,7 +247,9 @@
    "authorised": "2026-12-09 (author: 'delete and rerun and go on'; A13.11)",
    "status": "submitted 2026-12-08 23:09 UTC",
    "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes.",
-   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)",
+   "outcome": "COMPLETED 2026-12-09 (exit 0, walltime 05:44:36, peak memory 169 GB of 192, node hildor2; one thread, see threads_note); batches 0-5",
+   "pilot_check": "a13_analyze.py pilot (2026-12-09 18:50 CET, frontend): brackets at batches 0 and 5 (knobs 80,000-113,000 at batch 0; 56,000-80,000 at batch 5); pilot-check/pilot-DLI-best.json sha256 64616960...7c32"
   },
   {
    "job": "26411862.pbs-m1.metacentrum.cz",
