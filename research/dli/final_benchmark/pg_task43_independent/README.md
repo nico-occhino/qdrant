@@ -79,5 +79,14 @@ On the MetaCentrum frontend, no job: `t43_independent.py` `56457de0…7293` on `
 sha256 `475a1020620af22129c477cfd5c228da20f672e36607cca9657d24baaf5a8e4a`. Summary line: B 423,067,648; all 30 runs
 admitted (6 builds, 6 base, 18 capped); every capped evaluation consistent and its cap enforced.
 
+## M-PG comparison, 9 December 2026: AGREED
+After the hash above was committed, PostgreSQL's `MPG.json` (sha256 `b64713bd…c713`, equal to the published hash) was
+compared with `compare_mpg.py` (sha256 `a697aee6a62a192885f92eba034e8f33d9013033d6c267e8676035337908b899`): **859 values, 0 disagreements at 1e-9 relative**
+(B; per-arm base peaks; F, knob, knob recall and the three budgets per build; per capped evaluation and pass: queries,
+recall, p50, p95, consistency, budget, limit, major faults, read bytes and every cgroup peak component). No entry of
+theirs is missing from mine. Flags: all 30 runs admitted, every capped evaluation consistent (across passes, with the
+build and with the uncapped base run), every cap enforced, every recomputed budget equal to the list's, every base
+knob equal to the build's. M-PG is descriptive; no decisions. One attempt, no correction.
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
