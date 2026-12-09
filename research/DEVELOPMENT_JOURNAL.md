@@ -135,7 +135,7 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
     exists before any row.
   - **PostgreSQL:** the cross-engine replication (R3) agrees with Qdrant on the algorithmic questions (multi-level
     penalty 2.35 against 2.40; retraining under drift +10.3 against +11.4 pp); its Task 4.3 runs are in progress
-    (F-PG re-planned to finish 13–18 Dec; M-PG capped runs submitted; D-PG gate 20 Dec). Part XXI tells the whole track.
+    (F-PG re-planned to finish 13–18 Dec; all 18 M-PG capped runs completed and passed; D-PG gate passed 7 Dec). Part XXI tells the whole track.
 
 **Timeline.**
 
@@ -1374,8 +1374,9 @@ The contrast with Qdrant (Part II, Part VIII) shapes everything below:
   - **Page leak:** drained mutable-buffer pages are never reused: about 15.6 GiB, 40% of the 10M index (later counted
     as 2,039,405 unreachable pages). It wastes space; it does not corrupt answers. The fix exists only on the unmerged
     engineering branches (`engineering/dli-best-20261127`, `engineering/dli-planner-20261124`), so every Task 4.3 run
-    uses the leaking build. A re-measurement job (26399688) failed at start on 8 Dec (an unbound shell variable); its
-    fix is staged.
+    uses the leaking build. A re-measurement job (26399688) failed at start on 8 Dec (an unbound shell variable); the
+    fixed re-measurement then passed at 10M (reported by the PostgreSQL side, 9 Dec): 0 unreachable pages, 1,002
+    protected build pages, index 40.2 → 25.7 GB. Caveat: its peak memory was 93.4 of 96 GiB.
   - **Planner:** the DLI inherits IVFFlat's cost estimate, so the default planner never chooses it. Every experiment
     forces the named index plan and audits that it was used. A temporal cost estimator exists only on the planner branch.
 
@@ -1452,13 +1453,18 @@ only, never across engines.
     the fixed runner (the ninth, 26378980, was admitted to batch 8 and resumed as 26406184/85).
   - The remainder was re-planned from measured times: 363 jobs, about 4,230 node-hours, expected to finish 13–18 Dec
     (approved by the author on 8 Dec). The 64 continuation jobs (26399958–26400022) are queued.
-- **M-PG (memory).** The process base B was redefined by the author as peak anonymous plus peak shared memory,
-  first measured on 100K snapshots, then **finalised at 1M on 8 Dec: 423,067,648 bytes** (Qdrant's B is defined
-  differently, so the two memory studies are not a cross-engine comparison). The six 1M builds (26375533–38) give each
-  arm's snapshot and footprint F; the 18 capped evaluations (26399722–39) were submitted on 8 Dec.
+- **M-PG (memory).** The fixed memory B changed definition twice (corrected 9 Dec):
+  - at 100K (7 Dec): peak anonymous memory + the configured 256 MiB shared_buffers = 318,783,488 bytes;
+  - at 1M, same definition (8 Dec): 401,018,880 bytes;
+  - **final (8 Dec): peak anonymous + measured peak shared memory, both at 1M = 423,067,648 bytes** (the shared
+    peak was 22 MB above shared_buffers).
+  Qdrant's B is defined differently, so the two memory studies are not a cross-engine comparison. The six 1M builds
+  (26375533–38) give each arm's snapshot and footprint F; all 18 capped evaluations (26399722–39) completed and passed
+  their consistency gates. Qdrant's independent check runs from the published input list (9 Dec).
 - **D-PG (distribution).** The 2-node gate passed (26348226). Of 25 main parts (26377786–810), 24 passed; 26377809
   exited after 18 s on node zenon12 with empty logs and was rerun as 26395824 with the zenon cluster excluded (cause not
-  determined). The D-PG gate date is 20 Dec.
+  determined). The D-PG gate passed on 7 Dec; all 25 main parts are admissible, 26395824 under the stop-check
+  note. Its analysis job is 26415851.
 - **A13 (100M):** not run on PostgreSQL (author, 8 Dec). PostgreSQL's scale evidence is its 10.12M studies; its role in
   A13 is the independent analysis.
 
@@ -2125,8 +2131,8 @@ Results freeze about 10 January 2027; submission 10 March 2027.
   independent check, then `RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton written).
 - **A13:** the six pilots → the grid note (dated, before any test row) → the ingest and evaluation windows → analysis
   and agreement. Stop rule: not completed by the freeze means reported as not completed.
-- **PostgreSQL:** F-PG remainder (finishing 13–18 Dec), M-PG capped evaluations, D-PG gate 20 Dec; then Qdrant's
-  independent Task 4.3 analyzer (`pg_task43_independent/`).
+- **PostgreSQL:** F-PG remainder (finishing 13–18 Dec; its independent check runs as a job); M-PG independent check
+  (9 Dec, on the frontend); D-PG independent check locally once 26415851 publishes (`pg_task43_independent/`).
 - **Writing:** the stable chapters from the released results; the supervisor status (`research/SUPERVISOR_STATUS_2026-12-08.md`).
 
 ### Earlier priority lists (kept as written, oldest first)
