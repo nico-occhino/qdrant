@@ -21,6 +21,7 @@ cite several documents by path, so those stay where they are.
 | [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md) | The project-wide account, September – December: summary, timeline, every phase, negative results, lessons |
 | [SUPERVISOR_STATUS_2026-12-08.md](SUPERVISOR_STATUS_2026-12-08.md) | One-page status for the supervisor meeting: released, running, PostgreSQL, questions, timeline |
 | [compendium/RESULTS_COMPENDIUM.html](compendium/RESULTS_COMPENDIUM.html) | Every result since September in one HTML report: curated tables with sources, charts, Qdrant and PostgreSQL side by side, Bellitto's campaign, every table verbatim (CSV exports beside it) |
+| [UPSTREAM_MERGE_AUDIT_2026-12-09.md](UPSTREAM_MERGE_AUDIT_2026-12-09.md) | Merge, rebase and upstream audit of both repositories: recommendations, test-merge results, pinned versions |
 | [HANDOFF.md](HANDOFF.md) | Operational state for the next working session: jobs, staging, rules, what to do next |
 | [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md) | How to build and test locally (WSL) and on MetaCentrum |
 
