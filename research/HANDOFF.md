@@ -27,6 +27,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   (E1 26409403, DLI-best 26409405, CLI 26411863, C-CLI 26411866); rows must be identical before any window.**
 - **18:50 CET:** DLI-best pilot 26409406 COMPLETE (exit 0, 5 h 45 m, **169 GB of 192**: window jobs keep their
   larger memory request); pilot check **brackets** at batches 0 and 5. E1, HNSW and DLI-best checked; C-CLI 5/6.
+- **21:20 CET:** C-CLI pilot 26411867 COMPLETE (exit 0, 6 h 35 m, 111 GB). Pilot check: **upper bound at the first
+  grid point** (budget 1,000 already gives val recall 0.955 at batch 0, 0.987 at batch 5). For the grid note: C-CLI
+  needs grid points below 1,000 or its cells are A2 upper bounds (author's decision). Remaining: CLI and IVF/5 pilots.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

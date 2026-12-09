@@ -328,9 +328,10 @@
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
    "status": "submitted 2026-12-09 01:23 CET",
-   "outcome": "held 2026-12-09 08:14 CET while queued (its equality comparison had flagged a difference); released 08:20 after the comparison passed (difference = random segment uuids only).",
+   "outcome": "COMPLETED 2026-12-09 (exit 0, walltime 06:34:55, peak memory 111 GB of 192, node haldan10; build threads 1, see threads_note); batches 0-5",
    "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes.",
-   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)",
+   "pilot_check": "a13_analyze.py pilot (2026-12-09 21:20 CET, frontend): upper bound at the FIRST grid point (budget 1,000) at batches 0 and 5 (mean val recall 0.955 and 0.987 there): A2 bound, so C-CLI comparisons would be 'not decidable (upper bound)' unless the grid note starts lower (author's decision); pilot-check/pilot-C-CLI.json sha256 f0b00c32...701a"
   },
   {
    "job": "26413575.pbs-m1.metacentrum.cz",
