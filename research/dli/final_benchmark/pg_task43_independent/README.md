@@ -104,5 +104,12 @@ folder in WSL and deleted after the run. Tests: 11 of 11 (new: `test_dpg_parts_r
 | `t43_independent.py` | `3c6d8658a5caa694fb015713e20114c4a8678e0a685c7ff325723906c756194a` |
 | `test_t43_independent.py` | `e30e119964b3e896dc93beef5c58507d12cd26c8eecfeb04dd7e59ec8a7caef6` |
 
+## D-PG run of 9 December 2026 (before opening PostgreSQL's `DPG.json`)
+Locally in WSL (no job; author's choice), `t43_independent.py` as committed in `fafc6ea64`, on `dpg_inputs.json`
+`7eeb42fa…1b09`, 10,000 resamples, 4 min 13 s. Output kept at `$ROOT/a10-20261202/t43-independent-qdrant/DPG_independent.json`,
+sha256 `9a895284d5a7a588b95f17bbf8b00edaeb4f1ac73f56c8aeeec1485e9c740ced`. Gates: all six (arm, S) pass (admission,
+query ranges, work sums, duplicates, DLI-best exhaustive known answer). Decision counts: worse 7, not decidable (upper
+bound) 5, not run 6 (S = 8).
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
