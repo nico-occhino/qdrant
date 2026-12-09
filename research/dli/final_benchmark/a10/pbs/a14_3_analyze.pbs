@@ -11,7 +11,10 @@
 #     re-checked before analysis; any failure stops the job:
 #     - SHA256SUMS of its job directory: all files for runs that wrote COMPLETE.json; all except node-*.log for runs
 #       with the persist cleanup fault (script before 42999be7a: the servers kept writing their logs after hashing);
-#     - a10_3_run_gates.py on its kept rows and the published W1 plan (query range for split parts).
+#     - a10_3_run_gates.py on its kept rows and the published W1 plan (query range for split parts; batch range for
+#       a part cut short or resumed, A14.6);
+#     - A14.6 (2026-12-09 update): a run recovered post hoc (RECOVERY.json: "persist hang" or "partial batches") is
+#       admitted on its post-hoc SHA256SUMS, all files, instead of COMPLETE.json or a persist-phase FAILED.json.
 #  2. a14_3_analyze.py (Family D-CLI, 16 comparisons; §5 bootstrap, 10,000 resamples, seed 20261204).
 # A partial input list (a10_3_make_inputs.py --partial) runs as a pipeline check only and says so in its output path.
 #   qsub -v IN=<staged dir> a14_3_analyze.pbs
@@ -58,17 +61,22 @@ for r in spec["runs"]:
     run = r["path"].replace("$ROOT", root)
     jobdir = os.path.dirname(run)
     num = r["job"].split(".")[0]
-    tag = f"{r['arm']}-S{r['S']}-{r.get('queries', 'all').replace(':', '-')}-{num}"
+    tag = f"{r['arm']}-S{r['S']}-{r.get('queries', 'all').replace(':', '-')}-b{r.get('batches', 'all').replace(':', '-')}-{num}"
     problems = []
     complete = os.path.exists(f"{jobdir}/COMPLETE.json")
+    recovered = os.path.exists(f"{jobdir}/RECOVERY.json")
     if complete != (r["completion"] == "complete"):
         problems.append(f"completion on disk differs from the input list ({r['completion']})")
-    if not complete:
+    if recovered:
+        kind = json.load(open(f"{jobdir}/RECOVERY.json"))["kind"]
+        if not r["completion"].startswith(kind):
+            problems.append(f"RECOVERY.json kind {kind} differs from the input list ({r['completion']})")
+    elif not complete:
         f = json.load(open(f"{jobdir}/FAILED.json"))
         if f.get("phase") != "persist":
             problems.append(f"FAILED.json phase {f.get('phase')}")
     lines = open(f"{jobdir}/SHA256SUMS").read().splitlines()
-    if not complete:
+    if not complete and not recovered:
         lines = [x for x in lines if not (x.split("  ", 1)[1].startswith("./node-") and x.endswith(".log"))]
     c = subprocess.run(["sha256sum", "-c", "--quiet", "-"], input="\n".join(lines) + "\n", cwd=jobdir,
                        capture_output=True, text=True)
@@ -76,7 +84,8 @@ for r in spec["runs"]:
         problems.append("SHA256SUMS: " + (c.stdout + c.stderr).strip()[-300:])
     g = f"{out}/{tag}.json"
     cmd = [sys.executable, "-I", f"{h}/a10_3_run_gates.py", "--run", run, "--plan", plan, "--arm", r["arm"],
-           "--set", "test", "--out", g] + (["--queries", r["queries"]] if "queries" in r else [])
+           "--set", "test", "--out", g] + (["--queries", r["queries"]] if "queries" in r else []) \
+        + (["--batches", r["batches"]] if "batches" in r else [])
     p = subprocess.run(cmd, capture_output=True, text=True)
     if p.returncode != 0:
         problems.append("gates: " + (p.stdout + p.stderr).strip()[-300:])
