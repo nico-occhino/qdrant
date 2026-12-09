@@ -146,7 +146,8 @@
    "walltime": "24:00:00",
    "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
    "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
-   "status": "submitted 2026-12-08 12:16 UTC"
+   "status": "submitted 2026-12-08 12:16 UTC",
+   "pilot_check": "a13_analyze.py pilot (2026-12-09): brackets at batches 0 and 5, first grid point (ef 30) already reaches 0.90 (upper bound, A2); pilot-check/pilot-HNSW-IVF5.json."
   },
   {
    "job": "26394580.pbs-m1.metacentrum.cz",
@@ -187,7 +188,8 @@
    "walltime": "60:00:00",
    "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
    "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
-   "status": "submitted 2026-12-08 12:16 UTC"
+   "status": "submitted 2026-12-08 12:16 UTC",
+   "outcome": "FAILED 2026-12-09 08:18 CET, exit 101 after 9 h 17 min (phase run): 'static optimizers did not settle' at batch 5. The harness waited at most 4 h (hard-coded) for the batch-5 rebuild of 32.5M points with 10,000 lists; batch 0's rebuild of 10M took 3.1 h (settle 11,197 s). Batches 0-4 logged; no batch-5 evaluation. Peak RSS 50.5 GB. Engineering fault (the wait limit), fixed in d0d9ada63 (DLI_P3_SETTLE_LIMIT_S, 50 h for IVF5); rerun as 26413575."
   },
   {
    "job": "26409403.pbs-m1.metacentrum.cz",
@@ -312,6 +314,17 @@
    "status": "submitted 2026-12-09 01:23 CET",
    "outcome": "held 2026-12-09 08:14 CET while queued (its equality comparison had flagged a difference); released 08:20 after the comparison passed (difference = random segment uuids only).",
    "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes."
+  },
+  {
+   "job": "26413575.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, IVF5: recorded rerun of 26394582 with the settle limit fixed (MODE=pilot)",
+   "commit": "d0d9ada63",
+   "staging": "a13-20261204/in-d0d9ada63e1b",
+   "script": "pbs-d0d9ada63e1b/a13.pbs",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb (any CPU vendor, as the other pilots)",
+   "walltime": "60:00:00",
+   "authorised": "overnight shepherd authorisation (author, 2026-12-09: 'monitor, fix, submit and go on')",
+   "status": "submitted 2026-12-09 08:49 CET"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
