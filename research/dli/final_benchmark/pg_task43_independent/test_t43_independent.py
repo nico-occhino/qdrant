@@ -179,3 +179,58 @@ def test_mpg_eval_recomputes_and_checks(tmp_path):
     u2 = _mpg_eval_dir(tmp_path, "uncapped2", hits, [[7001 + q for q in range(n)]] * 3, lat, 96 * 2 ** 30, 10)
     r3 = T.mpg_eval(_mpg_eval_dir(tmp_path, "ok2", hits, scored, lat, budget, budget), budget, uncapped=u2)
     assert r3["mismatches"]["against_uncapped"] == n and not r3["consistent"]
+
+
+def test_mpg_published_format_and_B(tmp_path):
+    """2026-12-09: the published M-PG list (dir, base runs, budget_bytes); B recomputed as max anonymous + max shared."""
+    import hashlib
+    n, mib = 10, 2 ** 20
+    hits, scored, lat = [[27] * n] * 3, [[7000] * n] * 3, [[1.0] * n] * 3
+    b = tmp_path / "build" / "x"
+    b.mkdir(parents=True)
+    with open(b / "rows.jsonl", "w") as f:
+        for budget, h in ((1000, 26), (2000, 27)):
+            for q in range(n):
+                f.write(json.dumps({"batch": 20, "budget": budget, "query": q, "recall30_g1": h, "k_eff": 30}) + "\n")
+    (tmp_path / "build" / "nodes").mkdir()
+    (tmp_path / "build" / "nodes" / "n1.F-bytes.txt").write_text("1000000000\n")
+    base = _mpg_eval_dir(tmp_path, "base", hits, scored, lat, 96 * 2 ** 30, 10)
+    pj = json.loads((base / "eval" / "passes.json").read_text())
+    for i, x in enumerate(pj["passes"]):
+        x["cgroup_peak"].update({"anonymous": 100 + i, "shared": 300 - i})
+    (base / "eval" / "passes.json").write_text(json.dumps(pj))
+    B = 102 + 300
+    budget = -(-(B + 0.5 * 1000000000) // mib) * mib
+    ev = _mpg_eval_dir(tmp_path, "cap", hits, scored, lat, int(budget), 5)
+    for d in (tmp_path / "build", base, ev):
+        files = [p for p in d.rglob("*") if p.is_file() and p.name != "SHA256SUMS"]
+        (d / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(p.read_bytes()).hexdigest()}  ./{p.relative_to(d)}\n" for p in files))
+    sha = lambda d: hashlib.sha256((d / "SHA256SUMS").read_bytes()).hexdigest()
+    inputs = {"builds": [{"arm": "x", "dir": str(tmp_path / "build"), "sha256sums_sha256": sha(tmp_path / "build")}],
+              "base": [{"arm": "x", "knob": 2000, "dir": str(base), "sha256sums_sha256": sha(base)}],
+              "evals": [{"arm": "x", "knob": 2000, "f": 0.5, "budget_bytes": int(budget), "dir": str(ev),
+                         "sha256sums_sha256": sha(ev)}]}
+    r = T.analyze_mpg(inputs, str(tmp_path))
+    assert r["B_bytes"] == B and r["B_peak_anonymous"] == 102 and r["B_peak_shared"] == 300
+    assert r["admitted"] and r["builds"][0]["knob"]["budget"] == 2000 and r["base"][0]["knob_equals_build"]
+    e = r["evals"][0]
+    assert e["budget_matches_list"] and e["cap_enforced"] and e["consistent"], e
+    inputs["evals"][0]["sha256sums_sha256"] = "0" * 64
+    assert not T.analyze_mpg(inputs, str(tmp_path))["admitted"]
+
+
+def _fpg_rows():
+    return [{"query": q, "budget": b, "ids": list(range(1, 31)), "hits": 30, "k_eff": 30, "index_scored": 10,
+             "rerank_scored": 5, "scored_total": 15, "elapsed_ns": 1} for q in (0, 1) for b in (1000, 2000)]
+
+
+def test_fpg_batch_ranges(tmp_path):
+    """2026-12-09: a (path, (lo, hi)) entry reads only its batches, so overlapping windows are not duplicates."""
+    rows1 = [dict(r, batch=t) for t in (1, 2, 3) for r in _fpg_rows()]
+    rows2 = [dict(r, batch=t) for t in (3, 4) for r in _fpg_rows()]
+    p1 = write_run(tmp_path, "w1", "dli_best", "test_ind_1", rows1, [])
+    p2 = write_run(tmp_path, "w2", "dli_best", "test_ind_1", rows2, [])
+    _, dup = T.fpg_load([p1, p2], "dli_best", "test_ind_1")
+    assert dup["duplicate_rows"] > 0
+    data, rep = T.fpg_load([(p1, (1, 3)), (p2, (3, 5))], "dli_best", "test_ind_1")
+    assert rep["duplicate_rows"] == 0 and sorted(data) == [1, 2, 3, 4]

@@ -53,5 +53,25 @@ cross-check request's M-PG list. A format check on one capped run (C-CLI f = ¼,
 | `t43_independent.py` | `d44d215091c4c1d3a51a22d8e73dd976b17d562f90da244c77b6d5e5ccbcd851` |
 | `test_t43_independent.py` | `2a3a05d45c878f63dd5506329de8792cf8b5202debb94f1d5c45b036772c19b1` |
 
+## Dated note of 9 December 2026: input format (before running M-PG or opening any PostgreSQL M-PG output)
+The PostgreSQL side published `mpg_inputs.json` (sha256 `510f7f946b2a4e7d5d1cecbd2e61df6b4078c6a1d2537c7708184feb7468e3c5`)
+in a format that differs from what this analyzer read, and flagged the differences. Adapted, with no change to any
+estimator, threshold or check:
+- entries locate their run as `dir` (`path` still accepted);
+- no top-level `B_bytes`: B is recomputed from the `base` section (six full-memory 1M runs) as max peak anonymous +
+  max peak shared memory over their passes, the definition of the 8 December final-B amendment;
+- the `base` runs are evaluated (recall, latency, consistency; no cap) and used as the uncapped reference for each
+  arm's capped evaluations; each base knob is checked against the knob recomputed from the build;
+- each capped evaluation's recomputed budget is compared with the list's `budget_bytes`;
+- admission: every run's `SHA256SUMS` must verify and its own hash must equal the list's `sha256sums_sha256`.
+F-PG (flagged at the same time): an entry's `batches` range (half-open `lo:hi`) is honoured; only those batches of
+that window are read, so a cut window's half-written batch and a resumed window's overlap are not counted twice.
+Tests: 10 of 10 (new: `test_mpg_published_format_and_B`, `test_fpg_batch_ranges`).
+
+| File | sha256 |
+|---|---|
+| `t43_independent.py` | `56457de09d7223664667f0b383ab67ea38df50c6757442501fa2f830068a7293` |
+| `test_t43_independent.py` | `dcd3128cb26980e349a1234d5563b5138068e75e6514d069286081ecf0085e30` |
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.

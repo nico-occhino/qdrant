@@ -211,21 +211,24 @@ def finish(r, x, y, family, size, decider):
 # ---------- F-PG loading and gates ----------
 
 def fpg_load(paths, arm, set_, lat_key="elapsed_ns"):
-    """Merge one (arm, set) over its windows and query parts. Returns ({batch: data}, gate report)."""
+    """Merge one (arm, set) over its windows and query parts. Returns ({batch: data}, gate report).
+    A path may be (path, (lo, hi)) (2026-12-09): only batches lo <= t < hi of that window are read, so a cut window's
+    half-written batch and a resumed window's overlap are never counted twice."""
     cells = defaultdict(lambda: defaultdict(dict))     # batch -> budget -> query -> row
     oracle = {}
     rep = {"rows": 0, "sum_mismatch": 0, "hits_mismatch": 0, "duplicate_rows": 0, "excluded_batches": [],
            "known_answer": {}}
     for p in paths:
+        p, (blo, bhi) = (p, (0, 10 ** 9)) if isinstance(p, (str, Path)) else p
         for f in glob.glob(str(Path(p) / "run" / "*" / "oracle.jsonl")):
             for line in open(f):
                 o = json.loads(line)
-                if o["arm"] == arm and o["set"] == set_:
+                if o["arm"] == arm and o["set"] == set_ and blo <= o["batch"] < bhi:
                     oracle[(o["batch"], o["query"])] = set(o["ties"])
         for f in glob.glob(str(Path(p) / "run" / "*" / "rows.jsonl")):
             for line in open(f):
                 r = json.loads(line)
-                if r["arm"] != arm or r["set"] != set_:
+                if r["arm"] != arm or r["set"] != set_ or not blo <= r["batch"] < bhi:
                     continue
                 rep["rows"] += 1
                 q = cells[r["batch"]][r["budget"]]
@@ -296,7 +299,11 @@ def analyze_fpg(inputs, root, resamples, log=print):
     where = defaultdict(list)                     # (workload, arm, set) -> [paths]
     for e in inputs["runs"]:
         for st in e["sets"]:
-            where[(e["workload"], e["arm"], st)].append(e["path"].replace("$ROOT", root))
+            loc = e.get("path", e.get("dir")).replace("$ROOT", root)
+            if "batches" in e:
+                lo, hi = (int(x) for x in str(e["batches"]).split(":"))
+                loc = (loc, (lo, hi))
+            where[(e["workload"], e["arm"], st)].append(loc)
     cache, gates, out = {}, {}, []
 
     def get(wl, arm, st):
@@ -466,7 +473,8 @@ def mpg_eval(path, budget_bytes, uncapped=None, k=30):
                   "limit_bytes": obs["memory_limit_bytes"], "memsw_limit_bytes": obs["memory_plus_swap_limit_bytes"],
                   "peak_charged_bytes": obs["peak_charged_bytes"], "limit_verified": bool(host["limit_verified"])}
     c = out["cap"]
-    out["cap_enforced"] = (c["requested_bytes"] == c["limit_bytes"] == c["memsw_limit_bytes"] == budget_bytes
+    out["cap_enforced"] = (None if budget_bytes is None else
+                           c["requested_bytes"] == c["limit_bytes"] == c["memsw_limit_bytes"] == budget_bytes
                            and c["limit_verified"] and c["peak_charged_bytes"] <= budget_bytes)
     recorded = json.load(open(path / "eval" / "passes.json"))
     out["recorded"] = [{"pass": x["pass"], "server_major_faults": x["server_major_faults"],
@@ -475,21 +483,64 @@ def mpg_eval(path, budget_bytes, uncapped=None, k=30):
     return out
 
 
+def checksums(d, expected_sha=None):
+    """Admission: SHA256SUMS of a run directory verifies (`sha256sum -c`), and its own hash equals the input list's."""
+    import hashlib
+    import subprocess
+    sums = Path(d) / "SHA256SUMS"
+    own = hashlib.sha256(sums.read_bytes()).hexdigest()
+    ok = subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=d, capture_output=True).returncode == 0
+    return {"verified": ok, "sums_sha256": own, "matches_list": expected_sha is None or own == expected_sha}
+
+
+def mpg_B_from_base(base_dirs):
+    """Final B (amendment of 8 Dec): the peak anonymous memory plus the peak shared memory, each the maximum over the
+    six full-memory 1M runs and their passes (recorded cgroup peaks, `eval/passes.json`)."""
+    anon, shared = [], []
+    for d in base_dirs:
+        for x in json.load(open(Path(d) / "eval" / "passes.json"))["passes"]:
+            anon.append(int(x["cgroup_peak"]["anonymous"]))
+            shared.append(int(x["cgroup_peak"]["shared"]))
+    return max(anon) + max(shared), max(anon), max(shared)
+
+
 def analyze_mpg(inputs, root):
-    """INPUTS: {"B_bytes", "builds": [{"arm", "path"}], "evals": [{"arm", "f", "path", "uncapped"}]} ("evals" optional).
-    Each evaluation's budget is recomputed from B and its arm's F: ceil((B + f * F) / MiB) MiB, in bytes."""
-    B = int(inputs["B_bytes"])
-    builds = [mpg_build(e["path"].replace("$ROOT", root), e["arm"], B) for e in inputs["builds"]]
+    """INPUTS, the PostgreSQL side's published format (dated note of 9 Dec 2026): {"builds": [{"arm", "dir", ...}],
+    "base": [{"arm", "knob", "dir", ...}], "evals": [{"arm", "knob", "f", "budget_bytes", "dir", ...}]}, each entry
+    with `sha256sums_sha256`; `path` is accepted for `dir` and a top-level `B_bytes` overrides the recomputation.
+    B is recomputed from the base runs; each evaluation's budget is recomputed from B and its arm's F,
+    ceil((B + f * F) / MiB) MiB in bytes, and compared with the list's `budget_bytes`; each evaluation is checked
+    against its arm's base run (the uncapped full-memory evaluation at the same knob)."""
+    loc = lambda e: e.get("dir", e.get("path")).replace("$ROOT", root)
+    admission = {}
+    for kind in ("builds", "base", "evals"):
+        for e in inputs.get(kind, []):
+            admission[f'{kind}/{e["arm"]}/{e.get("f", "-")}'] = checksums(loc(e), e.get("sha256sums_sha256"))
+    base = {e["arm"]: e for e in inputs.get("base", [])}
+    if "B_bytes" in inputs:
+        B, anon, shared = int(inputs["B_bytes"]), None, None
+    else:
+        B, anon, shared = mpg_B_from_base([loc(e) for e in base.values()])
+    builds = [mpg_build(loc(e), e["arm"], B) for e in inputs["builds"]]
     F = {b["arm"]: b["F_bytes"] for b in builds}
+    knobs = {b["arm"]: (b["knob"] or {}).get("budget") for b in builds}
     mib = 2 ** 20
+    base_out = []
+    for arm, e in sorted(base.items()):
+        r = mpg_eval(loc(e), budget_bytes=None)
+        r.update({"arm": arm, "knob": e.get("knob"), "knob_equals_build": e.get("knob") == knobs.get(arm)})
+        base_out.append(r)
     evals = []
     for e in inputs.get("evals", []):
         budget = math.ceil((B + float(e["f"]) * F[e["arm"]]) / mib) * mib
-        un = e.get("uncapped")
-        r = mpg_eval(e["path"].replace("$ROOT", root), budget, un.replace("$ROOT", root) if un else None)
-        r.update({"arm": e["arm"], "f": e["f"]})
+        un = base.get(e["arm"])
+        r = mpg_eval(loc(e), budget, loc(un) if un else None)
+        r.update({"arm": e["arm"], "f": e["f"], "knob": e.get("knob"),
+                  "budget_matches_list": e.get("budget_bytes") in (None, budget)})
         evals.append(r)
-    return {"builds": builds, "evals": evals}
+    return {"B_bytes": B, "B_peak_anonymous": anon, "B_peak_shared": shared, "admission": admission,
+            "admitted": all(v["verified"] and v["matches_list"] for v in admission.values()),
+            "builds": builds, "base": base_out, "evals": evals}
 
 
 def main(argv=None):
@@ -510,7 +561,8 @@ def main(argv=None):
     if a.study == "mpg":
         Path(a.out).write_text(json.dumps({"study": "mpg", "analyzer": "Qdrant-side independent (t43_independent.py)",
                                            "results": comps}, indent=1))
-        print(json.dumps({"builds": len(comps["builds"]), "evals": len(comps["evals"]),
+        print(json.dumps({"B_bytes": comps["B_bytes"], "admitted": comps["admitted"],
+                          "builds": len(comps["builds"]), "base": len(comps["base"]), "evals": len(comps["evals"]),
                           "consistent": all(e["consistent"] for e in comps["evals"]),
                           "caps_enforced": all(e["cap_enforced"] for e in comps["evals"])}))
         return
