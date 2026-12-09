@@ -73,5 +73,11 @@ Tests: 10 of 10 (new: `test_mpg_published_format_and_B`, `test_fpg_batch_ranges`
 | `t43_independent.py` | `56457de09d7223664667f0b383ab67ea38df50c6757442501fa2f830068a7293` |
 | `test_t43_independent.py` | `dcd3128cb26980e349a1234d5563b5138068e75e6514d069286081ecf0085e30` |
 
+## M-PG run of 9 December 2026 (before opening PostgreSQL's `MPG.json`)
+On the MetaCentrum frontend, no job: `t43_independent.py` `56457de0…7293` on `mpg_inputs.json` `510f7f94…e3c5`,
+8 min 57 s (most of it the checksum verification). Output `$ROOT/a10-20261202/t43-independent-qdrant/MPG_independent.json`,
+sha256 `475a1020620af22129c477cfd5c228da20f672e36607cca9657d24baaf5a8e4a`. Summary line: B 423,067,648; all 30 runs
+admitted (6 builds, 6 base, 18 capped); every capped evaluation consistent and its cap enforced.
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
