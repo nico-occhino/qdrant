@@ -353,7 +353,9 @@
    "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
    "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
    "status": "submitted 2026-12-09 16:37 UTC",
-   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26409403 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)"
+   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26409403 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)",
+   "outcome": "COMPLETED 2026-12-10 (exit 0; job.log threads=8; 21 batches; parity-batches.txt = 2: 8-thread evaluation equal to one-thread on the same snapshot at batches 5 and 10)",
+   "thread_check": "PASSED 2026-12-10 00:35 CET: a13/compare_runs.py (sha256 e97ebc09..., commit 382f769a1) --ref 26409403 --new 26425233: every rows/reference_costs file at batches 5 and 10 (parallel and sequential) identical; batches.jsonl identical after removing timing and random ids. First attempt flagged batches.jsonl: the differences were only nested random segment ids in optimizer publications, optimizer_micros (timing) and segment-list order (follows the random ids); the comparator was extended for exactly these with tests that contents still fail (382f769a1), and the rerun passed. Result gate-check/threads-E1.json. Conclusion: build and evaluation threads change no row, no live set and no maintenance record for E1."
   },
   {
    "job": "26425234.pbs-m1.metacentrum.cz",
@@ -363,7 +365,9 @@
    "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
    "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
    "status": "submitted 2026-12-09 16:37 UTC",
-   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26409405 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)"
+   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26409405 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)",
+   "outcome": "COMPLETED 2026-12-10 (exit 0; job.log threads=8; 21 batches; parity-batches.txt = 2: 8-thread evaluation equal to one-thread on the same snapshot at batches 5 and 10)",
+   "thread_check": "PASSED 2026-12-10 00:35 CET: a13/compare_runs.py (sha256 e97ebc09..., commit 382f769a1) --ref 26409405 --new 26425234: every rows/reference_costs file at batches 5 and 10 (parallel and sequential) identical; batches.jsonl identical after removing timing and random ids. First attempt flagged batches.jsonl: the differences were only nested random segment ids in optimizer publications, optimizer_micros (timing) and segment-list order (follows the random ids); the comparator was extended for exactly these with tests that contents still fail (382f769a1), and the rerun passed. Result gate-check/threads-DLI-best.json. Conclusion: build and evaluation threads change no row, no live set and no maintenance record for DLI-best."
   },
   {
    "job": "26425235.pbs-m1.metacentrum.cz",

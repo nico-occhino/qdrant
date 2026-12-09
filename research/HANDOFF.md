@@ -30,6 +30,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **21:20 CET:** C-CLI pilot 26411867 COMPLETE (exit 0, 6 h 35 m, 111 GB). Pilot check: **upper bound at the first
   grid point** (budget 1,000 already gives val recall 0.955 at batch 0, 0.987 at batch 5). For the grid note: C-CLI
   needs grid points below 1,000 or its cells are A2 upper bounds (author's decision). Remaining: CLI and IVF/5 pilots.
+- **2026-12-10 00:35 CET:** thread gates **E1 26425233 and DLI-best 26425234 PASSED** (8 threads; rows, live sets and
+  maintenance identical to the one-thread gates; `compare_runs.py` extended for nested random ids, micros and segment
+  order, `382f769a1`). CLI 26425235 and C-CLI 26425236 running; then the CLI pilot 26425237 starts by dependency.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
