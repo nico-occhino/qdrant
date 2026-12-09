@@ -111,5 +111,12 @@ sha256 `9a895284d5a7a588b95f17bbf8b00edaeb4f1ac73f56c8aeeec1485e9c740ced`. Gates
 query ranges, work sums, duplicates, DLI-best exhaustive known answer). Decision counts: worse 7, not decidable (upper
 bound) 5, not run 6 (S = 8).
 
+## D-PG comparison, 9 December 2026: AGREED
+After the hash above was committed, PostgreSQL's `DPG.json` (sha256 `8d9e4bbb…7d6f`, equal to its `OUTPUT_SHA256SUMS`)
+was compared with `compare_dpg.py` (sha256 `de4670282ad71b87be578a12f10f49532b7b64183eb646a854d10200355eab46`): **18 comparisons, 618 values, 0 disagreements at
+1e-9 relative, identical decisions** (worse 7, not decidable (upper bound) 5, not run 6). Compared per comparison: the
+decision, R, both intervals, attained batches and their list, upper-bound batches of each arm, rejected resamples and
+every per-batch X and Y. One attempt, no correction. The local copy of the rows was deleted after the run.
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
