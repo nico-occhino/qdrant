@@ -20,6 +20,11 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   (`$A13/pilot-check/pilot-E1.json`). M-PG and D-PG (work) independent checks AGREED; D-PG latency rerun with
   single-cluster placement queued (26424103–127; author's decision, fallback 2 Jan). DLI-best 3/6 batches, C-CLI on
   batch 1; CLI and IVF/5 queued. Note: run `a13_analyze.py` without `-I` (it imports `analyze_final.py` beside it).
+- **17:37 CET — ONE-THREAD FINDING (A13 E-5):** every A13 job so far ran single-threaded (`NCPUS=1` from MetaCentrum's
+  default `ompthreads=1`). Fixed in `c580ae302` (staged `in-c580ae3023fa`). Author: fix forward. Running DLI-best and
+  C-CLI pilots continue; CLI and IVF/5 pilots replaced (26425237 after gate 26425235; 26425238); parity gates rerun
+  with threads 26425233–36. **When each gate finishes: `a13/compare_runs.py` its run/ against the one-thread gate
+  (E1 26409403, DLI-best 26409405, CLI 26411863, C-CLI 26411866); rows must be identical before any window.**
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

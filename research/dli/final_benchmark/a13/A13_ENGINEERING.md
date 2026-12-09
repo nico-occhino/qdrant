@@ -81,3 +81,15 @@ Started 2026-12-04 at the author's request, before the 100M data are available.
   study); `a13.pbs` passes 180000 (50 h) for IVF/5. Rerun 26413575 (commit `d0d9ada63`).
 - Projection: if a rebuild grows with the data, one at 100M takes roughly 30 h; windows must start with a rebuild batch
   so it never meets a window end.
+
+## E-5 Thread count (found 2026-12-09)
+MetaCentrum appends `ompthreads=1` to every `select`, and PBS then exports `NCPUS=1` (and `OMP_NUM_THREADS=1`).
+`a13.pbs` used `NCPUS` for `QDRANT_DLI_BUILD_CPUS` and `DLI_EVAL_THREADS`, so every A13 job up to this date ran its
+build and work pass on one thread (measured: E1 pilot 0.85 cores on average, DLI-best 0.94, C-CLI 1.9 of 16). The
+A13.6a parity gates therefore compared one thread with one thread and never tested parallel evaluation. Fix
+(`c580ae302`): `NCPUS=${PBS_NCPUS}`; `OMP_NUM_THREADS` stays 1 (torch training unchanged). Author's choice, "fix
+forward": the running DLI-best (26409406) and C-CLI (26411867) pilots finish on one thread (their purpose, whether the
+frozen grid brackets the 0.90 crossing, does not depend on speed); the queued CLI and IVF/5 pilots were deleted and
+resubmitted on the fix (26425237, 26425238); the four parity gates are rerun with real threads (26425233–36), and each
+rerun's rows must equal its one-thread gate's (`compare_runs.py`), which also tests that build threads change no
+result. No window job runs before those comparisons pass. Pilot wall times before the fix are one-thread times.

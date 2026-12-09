@@ -147,7 +147,8 @@
    "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
    "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
    "status": "submitted 2026-12-08 12:16 UTC",
-   "pilot_check": "a13_analyze.py pilot (2026-12-09): brackets at batches 0 and 5, first grid point (ef 30) already reaches 0.90 (upper bound, A2); pilot-check/pilot-HNSW-IVF5.json."
+   "pilot_check": "a13_analyze.py pilot (2026-12-09): brackets at batches 0 and 5, first grid point (ef 30) already reaches 0.90 (upper bound, A2); pilot-check/pilot-HNSW-IVF5.json.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26394580.pbs-m1.metacentrum.cz",
@@ -201,7 +202,8 @@
    "script": "pbs-ec7e011f9554/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'delete and rerun and go on'; A13.11)",
    "status": "submitted 2026-12-08 23:09 UTC",
-   "outcome": "exit 0, COMPLETE.json, parity gate passed on both evaluated batches (EVAL_PARITY 2/2), 2026-12-09 ~04:10 CET; pilot released."
+   "outcome": "exit 0, COMPLETE.json, parity gate passed on both evaluated batches (EVAL_PARITY 2/2), 2026-12-09 ~04:10 CET; pilot released.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26409404.pbs-m1.metacentrum.cz",
@@ -217,7 +219,8 @@
    "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes.",
    "progress": "batch 0 (10M) ingested in 3,192 s; levels L1 100K/10 buckets, L3 9.9M/1,000 buckets; 67 GB at 2 h.",
    "outcome": "COMPLETED 2026-12-09 16:01 UTC: exit 0, walltime 06:48:25, peak memory 120 GB (of 192), node tyra14; batches 0-5 (batch 1 ingest 10,567 s); COMPLETE.json and SHA256SUMS written",
-   "pilot_check": "a13_analyze.py pilot (2026-12-09 17:20 CET, frontend): brackets at batches 0 and 5 (0.90 crossed inside the grid: knobs 80,000-113,000 at batch 0, 113,000-160,000 at batch 5); pilot-check/pilot-E1.json sha256 a284158a...e51b"
+   "pilot_check": "a13_analyze.py pilot (2026-12-09 17:20 CET, frontend): brackets at batches 0 and 5 (0.90 crossed inside the grid: knobs 80,000-113,000 at batch 0, 113,000-160,000 at batch 5); pilot-check/pilot-E1.json sha256 a284158a...e51b",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26409405.pbs-m1.metacentrum.cz",
@@ -229,7 +232,8 @@
    "script": "pbs-ec7e011f9554/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'delete and rerun and go on'; A13.11)",
    "status": "submitted 2026-12-08 23:09 UTC",
-   "outcome": "exit 0, COMPLETE.json, parity gate passed on both evaluated batches (EVAL_PARITY 2/2), 2026-12-09 ~04:10 CET; pilot released."
+   "outcome": "exit 0, COMPLETE.json, parity gate passed on both evaluated batches (EVAL_PARITY 2/2), 2026-12-09 ~04:10 CET; pilot released.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26409406.pbs-m1.metacentrum.cz",
@@ -242,7 +246,8 @@
    "script": "pbs-ec7e011f9554/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'delete and rerun and go on'; A13.11)",
    "status": "submitted 2026-12-08 23:09 UTC",
-   "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes."
+   "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26411862.pbs-m1.metacentrum.cz",
@@ -254,7 +259,8 @@
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
    "status": "submitted 2026-12-09 01:23 CET",
-   "outcome": "exit 0 (4 h 31 min, EPYC 7543 on cl_halmir, like the reference); compare_runs.py against 26377826 (old code): PASS, 72,000 rows and 21 maintenance records equal. Gate-check output a13-20261204/gate-checks/eqgate-CLI-26411862.json."
+   "outcome": "exit 0 (4 h 31 min, EPYC 7543 on cl_halmir, like the reference); compare_runs.py against 26377826 (old code): PASS, 72,000 rows and 21 maintenance records equal. Gate-check output a13-20261204/gate-checks/eqgate-CLI-26411862.json.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26411863.pbs-m1.metacentrum.cz",
@@ -266,7 +272,8 @@
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
    "status": "submitted 2026-12-09 01:23 CET",
-   "outcome": "exit 0, COMPLETE.json, A13.6a parity passed on both evaluated batches (EVAL_PARITY 2/2) at b_max 10,240."
+   "outcome": "exit 0, COMPLETE.json, A13.6a parity passed on both evaluated batches (EVAL_PARITY 2/2) at b_max 10,240.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26411864.pbs-m1.metacentrum.cz",
@@ -280,7 +287,7 @@
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
    "status": "submitted 2026-12-09 01:23 CET",
    "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes.",
-   "outcome": "held 2026-12-09 12:18 CET while queued until its equality comparison passed; released 12:19."
+   "outcome": "DELETED while queued 2026-12-09 17:37 CET (never started): staged before the thread fix; replaced by 26425237 (author: fix forward)"
   },
   {
    "job": "26411865.pbs-m1.metacentrum.cz",
@@ -292,7 +299,8 @@
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
    "status": "submitted 2026-12-09 01:23 CET",
-   "outcome": "exit 0; compare_runs.py against 26377828 (old code, same CPU model EPYC 9474F): PASS, 72,000 rows and 21 maintenance records equal (first comparison flagged only the random segment uuids; the tool now excludes uuids, with a test that sizes still must match). Gate-check output a13-20261204/gate-checks/eqgate-C-CLI-26411865.json."
+   "outcome": "exit 0; compare_runs.py against 26377828 (old code, same CPU model EPYC 9474F): PASS, 72,000 rows and 21 maintenance records equal (first comparison flagged only the random segment uuids; the tool now excludes uuids, with a test that sizes still must match). Gate-check output a13-20261204/gate-checks/eqgate-C-CLI-26411865.json.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26411866.pbs-m1.metacentrum.cz",
@@ -304,7 +312,8 @@
    "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
    "status": "submitted 2026-12-09 01:23 CET",
-   "outcome": "exit 0, COMPLETE.json, A13.6a parity passed on both evaluated batches (EVAL_PARITY 2/2) at b_max 10,240."
+   "outcome": "exit 0, COMPLETE.json, A13.6a parity passed on both evaluated batches (EVAL_PARITY 2/2) at b_max 10,240.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26411867.pbs-m1.metacentrum.cz",
@@ -318,7 +327,8 @@
    "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
    "status": "submitted 2026-12-09 01:23 CET",
    "outcome": "held 2026-12-09 08:14 CET while queued (its equality comparison had flagged a difference); released 08:20 after the comparison passed (difference = random segment uuids only).",
-   "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes."
+   "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes.",
+   "threads_note": "ran on ONE thread (QDRANT_DLI_BUILD_CPUS=1, DLI_EVAL_THREADS=1): MetaCentrum's default ompthreads=1 made PBS export NCPUS=1; fixed in c580ae302 (2026-12-09)"
   },
   {
    "job": "26413575.pbs-m1.metacentrum.cz",
@@ -329,7 +339,67 @@
    "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb (any CPU vendor, as the other pilots)",
    "walltime": "60:00:00",
    "authorised": "overnight shepherd authorisation (author, 2026-12-09: 'monitor, fix, submit and go on')",
-   "status": "submitted 2026-12-09 08:49 CET"
+   "status": "submitted 2026-12-09 08:49 CET",
+   "outcome": "DELETED while queued 2026-12-09 17:37 CET (never started): staged before the thread fix; replaced by 26425238 (author: fix forward)"
+  },
+  {
+   "job": "26425233.pbs-m1.metacentrum.cz",
+   "kind": "A13.6a parity gate RERUN with real threads, E1 (MODE=parity, default b / b_max under A13.11)",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "walltime": "12:00:00",
+   "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
+   "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
+   "status": "submitted 2026-12-09 16:37 UTC",
+   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26409403 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)"
+  },
+  {
+   "job": "26425234.pbs-m1.metacentrum.cz",
+   "kind": "A13.6a parity gate RERUN with real threads, DLI-best (MODE=parity, default b / b_max under A13.11)",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "walltime": "12:00:00",
+   "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
+   "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
+   "status": "submitted 2026-12-09 16:37 UTC",
+   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26409405 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)"
+  },
+  {
+   "job": "26425235.pbs-m1.metacentrum.cz",
+   "kind": "A13.6a parity gate RERUN with real threads, CLI (MODE=parity, default b / b_max under A13.11)",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "walltime": "12:00:00",
+   "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
+   "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
+   "status": "submitted 2026-12-09 16:37 UTC",
+   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26411863 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)"
+  },
+  {
+   "job": "26425236.pbs-m1.metacentrum.cz",
+   "kind": "A13.6a parity gate RERUN with real threads, C-CLI (MODE=parity, default b / b_max under A13.11)",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "walltime": "12:00:00",
+   "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
+   "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
+   "status": "submitted 2026-12-09 16:37 UTC",
+   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26411866 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)"
+  },
+  {
+   "job": "26425237.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, CLI (b_max 10,240), real threads; replaces 26411864",
+   "depend": "afterok:26425235",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb",
+   "walltime": "24:00:00",
+   "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
+   "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
+   "status": "submitted 2026-12-09 16:37 UTC"
+  },
+  {
+   "job": "26425238.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, IVF/5, real threads; replaces 26413575 (50 h settle limit, A13.10 60 h)",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb",
+   "walltime": "60:00:00",
+   "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
+   "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
+   "status": "submitted 2026-12-09 16:37 UTC"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
