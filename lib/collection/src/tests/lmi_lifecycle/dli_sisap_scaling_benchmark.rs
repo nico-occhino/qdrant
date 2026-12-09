@@ -2606,6 +2606,13 @@ async fn dli_best_maintenance_and_proportional_serving_in_configured_collection(
     }
 }
 
+/// How long a static rebuild may take before the run fails: `DLI_P3_SETTLE_LIMIT_S` seconds, default 4 h (every study
+/// before A13). A13's IVF/5 rebuilds 32.5M+ points with 10,000 lists, which took longer than 4 h in the pilot
+/// (26394582, 2026-12-09), so its jobs set a limit inside their 60 h window.
+fn static_settle_limit() -> Duration {
+    Duration::from_secs(std::env::var("DLI_P3_SETTLE_LIMIT_S").map_or(4 * 3600, |v| v.parse().expect("DLI_P3_SETTLE_LIMIT_S")))
+}
+
 /// Arm S of `research/dli/static_qdrant_vs_dli/`: wait until Qdrant's ordinary
 /// optimizers are idle (collection Green, optimizer status Ok) for two consecutive
 /// polls one second apart. Nothing is triggered or forced; an optimizer error fails.
@@ -3111,7 +3118,7 @@ async fn dli_phase3_workload() {
         }
         let writes_seconds = batch_started.elapsed().as_secs_f64();
         let settle_seconds = if static_system && rebuild_now {
-            settle_static_optimizers(&collection, Duration::from_secs(4 * 3600)).await
+            settle_static_optimizers(&collection, static_settle_limit()).await
         } else {
             0.0
         };
@@ -3545,7 +3552,7 @@ async fn dli_service_workload() {
         }
         let writes_seconds = window_started.elapsed().as_secs_f64();
         let settle_seconds = if static_system {
-            settle_static_optimizers(&collection, Duration::from_secs(4 * 3600)).await
+            settle_static_optimizers(&collection, static_settle_limit()).await
         } else {
             let s = Instant::now();
             settle_dli_maintenance(&local, Duration::from_secs(4 * 3600)).await;
