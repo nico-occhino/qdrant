@@ -57,3 +57,19 @@ Started 2026-12-04 at the author's request, before the 100M data are available.
   C-CLI 1.23 → 0.105 ms at 3,409 buckets, 8.6 → 0.47 ms at 17,000; CLI (MLP) 0.071 → 0.026 ms and 0.47 → 0.092 ms.
 - **Code-equality gate:** `compare_runs.py` compares a new parity run at b_max 500 with 26377826/28 (rows and
   maintenance records, timing fields excluded).
+
+## E-2 resume, redone after the CLI change (2026-12-09)
+- **Found:** a run split into windows equalled the uninterrupted run on every search row, but a reopened window replayed
+  WAL operations its segments already held: the segment's deleted count rose by the previous batch's deletes, and the
+  MLP CLI's drift signal `h_batch` shifted (5.4389 against 5.4445 on the synthetic plan). The old code (`0d0b3a475`)
+  shows exactly the same, so it predates the batched placement; it was not compared by the A13.10 local check.
+  A14.2 (reopened, no inserts after) and A14.3 (no reopen) are not affected.
+- **Cause:** the window ended with `stop_gracefully()`, which flushes nothing; a plain flush did not help either, since
+  only the update handler's flush worker acknowledges the WAL.
+- **Fix:** `LocalShard::flush_and_ack_for_test` (one pass of the flush worker: flush the WAL and every segment, persist
+  clocks, acknowledge the WAL) at the end of every window, in `cli_collection_workload` and `dli_phase3_workload`.
+- **Check (synthetic plan, 12,000 rows, 3 batches with 5% deletes; split 0:2 + 2:3 against uninterrupted):**
+  CLI and C-CLI: 192/192 rows equal, `h_batch` and deleted counts equal, no other per-batch difference (apart from the
+  per-process step counter). DLI-best (b = 200): 240/240 rows equal and identical levels; publications and segment
+  listings differ only in random UUIDs and timings, as between any two runs.
+- **Consequence:** A13 window jobs must use a commit with this fix (the pilots, which never reopen, are unaffected).

@@ -3296,6 +3296,11 @@ async fn dli_phase3_workload() {
         "source_head": std::env::var("DLI_BENCH_HEAD").ok(),
     });
     std::fs::write(output.join("summary.json"), serde_json::to_vec_pretty(&summary).unwrap()).unwrap();
+    if fixed_root.is_some() {
+        // A13 E-2 (2026-12-09): persist every segment at the window's last batch boundary, so the next window reopens
+        // exactly this state instead of the last periodic flush plus a WAL replay (see `cli_collection_workload`).
+        local.flush_and_ack_local_for_test().await;
+    }
     collection.stop_gracefully().await;
 }
 
@@ -4346,6 +4351,15 @@ async fn cli_collection_workload() {
             local.force_flush_local_for_test().await;
             copy_dir(&root_path.join("storage/0"), keep);
             println!("CLI_COLLECTION kept copy of batch {index} at {}", keep.display());
+        }
+    }
+    if fixed_root.is_some() {
+        // A13 E-2 (2026-12-09): persist every segment and the CLI state at the window's last batch boundary and acknowledge the WAL, so the
+        // next window reopens exactly this state. Without it the reopen started from the last periodic flush and
+        // the WAL replayed later operations (deletes counted again, inserts re-routed, extra drift-signal entries:
+        // a split MLP run's h_batch differed from the uninterrupted run's).
+        for replica in &replicas {
+            replica.flush_and_ack_local_for_test().await;
         }
     }
     collection.stop_gracefully().await;

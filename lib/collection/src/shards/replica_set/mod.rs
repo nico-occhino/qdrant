@@ -404,6 +404,15 @@ impl ShardReplicaSet {
         }
     }
 
+    /// Test-only: `LocalShard::flush_and_ack_for_test` on the local shard (flush, then acknowledge the WAL).
+    #[cfg(test)]
+    pub(crate) async fn flush_and_ack_local_for_test(&self) {
+        use crate::shards::shard::Shard;
+        if let Some(Shard::Local(local)) = &*self.local.read().await {
+            local.flush_and_ack_for_test().await;
+        }
+    }
+
     /// The local shard's segments, for tests to inspect their layout and schema.
     #[cfg(any(test, feature = "testing"))]
     pub async fn local_segments_for_test(
