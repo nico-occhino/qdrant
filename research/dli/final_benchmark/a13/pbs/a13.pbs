@@ -39,6 +39,10 @@ A13="$ROOT/a13-20261204"
 FB="$ROOT/final-benchmark-20261126"
 BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
 EXPECTED_COMMIT=$(cat "$IN/native.commit")
+# 2026-12-09 fix: MetaCentrum adds ompthreads=1 to every select, so PBS exports NCPUS=1 (and OMP_NUM_THREADS=1);
+# every A13 job before this fix ran its build and work pass on one thread. The job's CPU count is PBS_NCPUS.
+# OMP_NUM_THREADS stays 1 (torch training as before).
+NCPUS=${PBS_NCPUS:-$(nproc)}
 LABEL="$MODE${ARM:+-$ARM}${WINDOW:+-w${WINDOW/:/-}}"
 OUT="$A13/runs/a13-$LABEL-$PBS_JOBID"
 mkdir -p "$A13/runs"; mkdir "$OUT"
@@ -53,7 +57,7 @@ finish() {
   exit $rc
 }
 trap finish EXIT
-echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID label=$LABEL commit=$EXPECTED_COMMIT"
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID label=$LABEL commit=$EXPECTED_COMMIT threads=$NCPUS"
 { lscpu; free -g; df -h "$SCRATCHDIR"; } > "$OUT/hardware.txt"
 grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
 
