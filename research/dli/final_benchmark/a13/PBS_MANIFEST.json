@@ -160,7 +160,8 @@
    "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
    "status": "submitted 2026-12-08 12:16 UTC",
    "hold": "2026-12-08 22:19 CET, qhold while queued (author: 'Hold both now'): projected write time alone far above 24 h (measured CLI insert cost grows with the bucket count; see a13/A13_CLI_FEASIBILITY_NOTE.md). Never started; no data. Correction 2026-12-08 23:55 CET: the hold lost a race with the scheduler; PBS had already dispatched the job (stime 22:20:50, one minute after qhold), so it runs on grogu4 with Hold_Types=u set. 26394581 (C-CLI) stayed held.",
-   "decision": "2026-12-09 00:01 CET, author: 'let it run until batch 1'. Kept running only to measure CLI insert and maintenance cost at about 40,000 buckets on the pilot CPU; deleted (qdel) as soon as batch 1 is logged. Its rows are not pilot evidence for the grid (it cannot reach batch 5)."
+   "decision": "2026-12-09 00:01 CET, author: 'let it run until batch 1'. Kept running only to measure CLI insert and maintenance cost at about 40,000 buckets on the pilot CPU; deleted (qdel) as soon as batch 1 is logged. Its rows are not pilot evidence for the grid (it cannot reach batch 5).",
+   "measurement": "qdel 2026-12-09 02:01 CET after batch 1 was logged (author's decision). batch 0: 10M live, 5,461 buckets after the first maintenance (40,000 built), writes 2,533 s, maintenance 945 s; batch 1: 14.5M live, 5,993 buckets, writes 1,558 s (0.346 ms per insert), maintenance 215 s. Not pilot evidence."
   },
   {
    "job": "26394581.pbs-m1.metacentrum.cz",

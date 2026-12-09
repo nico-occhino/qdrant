@@ -55,3 +55,13 @@ queued (author, 2026-12-08); they never started.
   1,337 s at 10M (16 CPUs, older CPU). Expect several hours for that one build, inside one window; the window plan must
   leave room for it. It will be sized from the pilots' measured build times.
 - **HNSW** pilot (26394579): batch 0 (10M) ingested in 801 s, batch 1 in 349 s; on course to finish in about 2–3 h.
+
+## Correction, 2026-12-09 02:05 CET (measured on the old-code CLI pilot 26394580, b_max 500, grogu4)
+- The pilot ran to batch 1 and was deleted as decided. Batch 0 (build on 10M): 40,000 buckets built (2·n / b_max),
+  **5,461 left after the first maintenance step** removed the empty ones: the MLP router assigned no point to about
+  86% of its outputs, so buckets average about 1,800 points, not about 290. Batch 1 (to 14.5M, 5,993 buckets):
+  writes 1,558 s for 4.5M inserts = **0.35 ms per insert**, maintenance 215 s.
+- So the CLI (MLP) projection above (about 580 h at 100M) was too pessimistic: it assumed the bucket count grows as at
+  1M (one per about 290 points). The C-CLI projection rests on centroid routing, which does not collapse this way; it
+  is not re-measured here. The A13.11 decision follows the prior theses' 100M settings and does not depend on the CLI
+  projection. The MLP collapse at 10M (86% empty outputs) is descriptive and worth reporting with CLI at scale.
