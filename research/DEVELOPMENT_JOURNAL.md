@@ -63,7 +63,7 @@ negative results; §17 says where every piece of evidence is. The results themse
 - [Part XXI: the PostgreSQL integration (2 November – 8 December)](#part-xxi-the-postgresql-integration-2-november--8-december)
 - [Part XXII: A10.1 results, and the A11 and A10.3 jobs (3–4 December)](#part-xxii-a101-results-and-the-a11-and-a103-jobs-34-december)
 - [Part XXIII: A11 results, A10.3, A12, A13, C1 and A14 (4–6 December)](#part-xxiii-a11-results-a103-a12-a13-c1-and-a14-46-december)
-- [Part XXIV: A14 runs, A13 at 100M, A16, recovery and the audit (7–8 December)](#part-xxiv-a14-runs-a13-at-100m-a16-recovery-and-the-audit-78-december)
+- [Part XXIV: A14 runs, A13 at 100M, A16, recovery and the audit (7–9 December)](#part-xxiv-a14-runs-a13-at-100m-a16-recovery-and-the-audit-79-december)
 
 **Synthesis**
 - [14. Cross-cutting lessons](#14-cross-cutting-lessons)
@@ -123,6 +123,9 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
     latency percentile convention, A14.5); A14.3 main runs on the cluster. Under filters C-CLI keeps its edge to
     s = 0.03; under a memory cap the MLP-routed CLI does not fit B + F even at f = 1.0; on the production path C-CLI is
     the cheapest learned arm per query and the slowest to maintain.
+- **Status, 9 Dec** (added): A14.3's analysis is complete and waits for the independent check. A13 runs at the
+  prior theses' 100M bucket sizes (A13.11); the CLI write path was made 5–20× faster with bit-identical results; every
+  gate has passed; the pilots are running (Part XXIV).
 - **Status, 8 Dec** (added):
   - **A14.3:** every run is measured and admissible except one resumed part (26394660, queued). Six runs that hung
     after measuring and one cut by its walltime were recovered under A14.6, written before the analysis; two runs
@@ -163,6 +166,8 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 7 Dec | A13 | 100M data available and verified; branch recorded; CLI arms and 60 h IVF jobs added (A13.10); prepare and parity jobs submitted | 100M study under way |
 | 7–8 Dec | A14.3 | DNS outage, six runs hung after measuring, one walltime cut; recovered under A14.6; one resumed part | Analysis waits for the resumed part |
 | 8 Dec | A13 | Prepare and parity complete; six pilots queued; analyzer written before data | Pilots queued |
+| 8–9 Dec | A13.11 | 100M bucket sizes from the prior theses (b 10K, b_max 10,240); CLI placement batched, bit-identical, 5–20× faster | All gates passed; pilots under way |
+| 9 Dec | A14.3 | Resumed part complete; input list frozen; analysis 26412201 (41/41 admitted) | Held for the independent check |
 | 2 Nov – 8 Dec | PostgreSQL | Native `lmi`, `dli` (temporal) and CLI access methods; R3 replication of Phase 3; second analyzer for Qdrant; Task 4.3 (F-PG, M-PG, D-PG) | Algorithmic findings reproduce; Task 4.3 running (Part XXI) |
 
 ---
@@ -1650,7 +1655,7 @@ only, never across engines.
 
 ---
 
-## Part XXIV: A14 runs, A13 at 100M, A16, recovery and the audit (7–8 December)
+## Part XXIV: A14 runs, A13 at 100M, A16, recovery and the audit (7–9 December)
 
 *Sources: `PREREGISTRATION.md` A13.9, A13.10, A14.6, A16; `a10/PBS_MANIFEST.json`, `a13/PBS_MANIFEST.json`, `a13/A13_ENGINEERING.md`, `results/RESULTS_A16_SNAPSHOTS_TRANSFER.md`.*
 
@@ -1737,6 +1742,44 @@ only, never across engines.
   answer, timed = work) and the frozen families. The tests caught one real problem: a loader reused from A11 required a
   latency field that A13's work rows may not carry. The PostgreSQL agent wrote its own A13 analyzer from the protocol
   alone and committed its hash first.
+
+### A13 at 100M: the bucket-size problem and A13.11 (8–9 December)
+*Sources: `a13/A13_CLI_FEASIBILITY_NOTE.md`, `PREREGISTRATION.md` A13.11, `a13/A13_ENGINEERING.md`, `a13/PBS_MANIFEST.json`.*
+- **The question (author):** will 24 h windows be enough at 100M? For HNSW yes (its pilot ingested 32.5M points in
+  about 1.2 h). For the CLI arms, no: every CLI insert scores every bucket, and at b_max = 500 the bucket count grows
+  with the data. Measured on A11's 1M runs (EPYC 9554): C-CLI 1.0 → 5.6 ms per insert from 517 to 3,409 buckets.
+- **What the earlier theses did at 100M** (checked in their texts): Sommerová recommends b = 10K above 10M (b = 5K cost
+  14,035 s per batch against 1,316 s at 100M); Plhák ran 100M at arity 10, bucket 10K; Jakubík used bucket capacity
+  10,240 at 10M and 100M; Procházka's LMI used 10,000 buckets (about √n). IVF's √n lists and HNSW m = 16 already
+  matched them. A13 had simply inherited the 1M sizes.
+- **Decision (author, A13.11):** b = 10,000 for E1 and DLI-best, b_max = 10,240 for CLI and C-CLI at 100M. The 1M
+  results keep the 1M sizes, and each scale is shown with its own. The b = 5,000 pilots were deleted after 3 h 20 min
+  with no batch logged; the held C-CLI pilot was deleted.
+- **A race worth knowing:** a `qhold` placed while PBS was dispatching did not stop the CLI pilot (it started a minute
+  later). The author let it run to batch 1 as a measurement: at 10M the MLP router left **86% of its 40,000 buckets
+  empty** (5,461 kept), and inserts cost 0.35 ms each. So my CLI projection (bucket count growing as at 1M) was too
+  pessimistic; it is corrected in the note. The MLP's collapse at scale is itself a finding.
+- **Making CLI inserts faster without changing a result.** Three steps, each bit-identical by construction and tested:
+  routing scores computed once per insert (the MLP ran twice), an exact multi-centroid kernel (eight sums side by
+  side, each in the original order), and **placement in batches**: upserts are queued and routed together under one
+  router, so each block of centroids or MLP rows is read once per batch instead of once per point. Searches, bucket
+  counts and snapshots taken while upserts are queued see them where they will be placed. Local timing per insert:
+  C-CLI 8.6 → 0.47 ms at 17,000 buckets (18×), CLI 0.47 → 0.09 ms (5×).
+  - **Lesson from the first attempt:** parallelising one insert at a time gained only 6–10×: each insert read the
+    whole router (about 1 GB for C-CLI at 340,000 buckets), so memory bandwidth, not arithmetic, was the limit.
+  - **Lesson from the test:** the end-to-end test first "failed" between 1 and 4 threads; the cause was the thread
+    count stored in the snapshot's parameters, not the routing. The test now compares with that field set equal.
+- **Gates (9 Dec):** the A13.6a parity gate passed for all four arms at the new sizes. The **code-equality gate** (the
+  new code at b_max = 500 must reproduce the old code's 1M rows, on the reference run's CPU model) passed for C-CLI:
+  72,000 rows and 21 maintenance records equal. Its first comparison flagged only Qdrant's random segment UUIDs, which
+  the tool now ignores (with a test that segment sizes must still match); the C-CLI pilot was held until it passed.
+
+### A14.3 analysis (9 December)
+- The resumed part 26394660 completed on EPYC 7543 with the same server binary; the input list was frozen (41 runs,
+  sha256 `50a5fdfd…2d9b`).
+- The analysis job's admission predated A14.6 and would have rejected the recovered runs: it now admits a run carrying
+  `RECOVERY.json` on its post-hoc checksums and gates each part on its batch range. Analysis 26412201: 41/41 admitted,
+  output hash `afce003c…22bd`, held unread for the PostgreSQL side's independent check.
 
 ### Documentation (7–8 December)
 - **Reorganisation** (`b8814bfad`, 39 moves, nothing deleted): `research/README.md` is the index; results documents

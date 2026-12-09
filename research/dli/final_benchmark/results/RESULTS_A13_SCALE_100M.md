@@ -16,6 +16,9 @@ document reports A13 as not completed, with the pilot evidence marked descriptiv
   {0, 5, 10, 15, 20}; batch 0 descriptive. Gold G1 (top-30 with ties) from one streaming exact pass (prepare job
   26377668, plan sha256 `f4b8d08c…`). The official 100M gold (over all 102.1M rows) overlaps our batch-20 gold at 0.974,
   descriptive only.
+- **Bucket sizes (A13.11, 2026-12-09):** E1 and DLI-best b = 10,000 (Sommerová's 100M recommendation, Plhák's 100M
+  setting); CLI and C-CLI b_max = 10,240 (Jakubík's 10M and 100M setting). The 1M values beside them come from the 1M
+  sizes (b = 5,000, b_max = 500); the difference is stated with every comparison of directions.
 - **Arms.** DLI-best, E1, HNSW m = 16, IVF rebuilt every 5 batches (IVF/5, 10,000 buckets), CLI (MLP routing) and C-CLI
   (centroid routing). S-LMI not run (A13.3, A13.10).
 - **Resources.** Pilots at 16 CPUs, 192 GB, 400 GB SSD (author's choice within A13's E-3 exception of up to 384 GB).
@@ -24,7 +27,13 @@ document reports A13 as not completed, with the pilot evidence marked descriptiv
 ## 0. Jobs and gates
 - **E-1 parity gate (A13.6a)** on the 1M W1 plan: DLI-best, E1 (26282698/99), HNSW (26280967), IVF5 (26280968), CLI and
   C-CLI (26377826/28, 18,000 rows): all passed.
-- **Selection pilot (A13.4):** 26394576, 26394578–81, 26394582 (IVF/5). Bracketing per arm at batches 0 and 5:
+- **A13.11 gates (2026-12-09):** A13.6a parity at the new sizes passed for E1 (26409403), DLI-best (26409405), CLI
+  (26411863) and C-CLI (26411866). CLI code-equality gates (new batched placement, b_max 500, against the old-code runs
+  26377826/28): C-CLI 26411865 passed (72,000 rows and 21 maintenance records equal); CLI 26411862 — .
+- **Selection pilot (A13.4):** HNSW 26394579 (complete), IVF/5 26394582, and under A13.11 E1 26409404, DLI-best 26409406,
+  CLI 26411864, C-CLI 26411867. The b = 5,000 / b_max = 500 pilots 26394576, 26394578 and 26394581 were deleted
+  before logging a batch; the old-code CLI pilot 26394580 ran to batch 1 as a cost measurement only. Bracketing per arm
+  at batches 0 and 5:
 
   | Arm | Batch 0 | Batch 5 | Verdict |
   |---|---|---|---|

@@ -8,7 +8,24 @@ the author restores it with `ssh -M -S ~/.ssh/metacentrum-control -fN <user>@per
 The Kerberos ticket on the frontend lasts ~10 h and cannot be renewed past that; when it expires (`klist`), the author
 logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 
-## Current state (2026-12-08, evening): read this first
+## Current state (2026-12-09, ~08:30 CET): read this first
+- **A14.3:** analysis 26412201 COMPLETE (admission 41/41 with the A14.6 rule; `A14_3.json` sha256
+  `afce003c44b46df78ce36dd47107ba65fb43c99737c7fb5d2e965be93d7022bd`, on MetaCentrum under `a10-20261202/analysis/`).
+  Input list `a10/a14_3_inputs.json` sha256 `50a5fdfd…2d9b`. Values unread: next is the PostgreSQL independent check,
+  then `results/RESULTS_A14_3_DISTRIBUTED_CLI.md`.
+- **A13 under A13.11** (b = 10,000 for E1/DLI-best via `E_BUFFER`/`DLI_E_BUFFER`; b_max = 10,240 for CLI/C-CLI via
+  `BMAX`): staging `a13-20261204/in-ec7e011f9554` (E1, DLI-best) and `in-68b945051164` (CLI, C-CLI, batched placement).
+  - Gates passed: A13.6a parity 26409403 (E1), 26409405 (DLI-best), 26411863 (CLI), 26411866 (C-CLI); C-CLI
+    code-equality 26411865 (`a13/compare_runs.py` vs 26377828; output `a13-20261204/gate-checks/`). CLI code-equality
+    26411862 running on cl_halmir (reference 26377826): when it ends, run `compare_runs.py` and `qrls 26411864` (the
+    CLI pilot is held by its dependency) only if it passes.
+  - Pilots: HNSW 26394579 done; IVF/5 26394582 running (batch 5, about 15–20 h total of 60 h); E1 26409404, DLI-best
+    26409406, C-CLI 26411867 queued; CLI 26411864 waiting on its gates.
+  - Then: `a13/a13_analyze.py pilot` per arm → `a13/GRID_NOTE_DRAFT.md` → the author freezes the grid note → windows.
+- **Overnight shepherd:** a session cron job (every 30 min at :07/:37) monitors these; it dies with the session.
+- **PostgreSQL:** F-PG remainder re-planned (finish 13–18 Dec), M-PG capped runs, D-PG rerun 26395824 (gate 20 Dec).
+
+## State on 2026-12-08, evening (kept as written)
 - **A14.3:** every run measured. Six S = 2 runs that hung after measuring (26364120/22/23/36/37/39) and the walltime-cut
   26364119 (batches 0–16) are admitted under A14.6 (`a10/a14_3_recover.py`, `RECOVERY.json` in each run). The resumed
   part **26394660** (CLI, S = 2, queries 375:500, `--eval-from 17`, side commit `2cb5ef49a`, same source key) is queued.

@@ -28,6 +28,10 @@ What the thesis may claim, claim by claim: [EVIDENCE_INDEX](EVIDENCE_INDEX.md).
   for the access). Data verified, plan and gold built, parity gates passed. Six selection pilots are queued (one per
   arm: DLI-best, E1, HNSW, IVF rebuilt every 5 batches, CLI, C-CLI). Then a dated grid note, then the ingest and
   evaluation windows (≤ 24 h each; IVF up to 60 h). The analysis code is written and tested before any data.
+- **Update, 9 December:** A14.3's analysis is complete and waits for the independent check. A13 now uses the bucket
+  sizes the earlier theses used at 100M (10,000 points per bucket for the DLI, 10,240 for the CLI; amendment A13.11),
+  because the 1M sizes would have made the CLI insert cost explode; the CLI write path was made 12–20× faster with
+  bit-identical results, and every gate has passed so far.
 - **Stop rule:** if A13's test runs cannot finish by the freeze, A13 is reported as not completed and the 1M results
   stand.
 

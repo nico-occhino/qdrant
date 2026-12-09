@@ -73,8 +73,8 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 
 | Study | State (8 Dec) | Where it will be |
 |---|---|---|
-| A14.3 (distributed CLI) | all runs measured; recovered runs admitted under A14.6; the resumed part 26394660 queued | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton) after analysis and agreement |
-| A13 (100M scale; DLI-best, E1, HNSW, IVF/5, CLI, C-CLI) | plan, gold and parity gates done; six pilots queued; analyzer written | `FB/results/RESULTS_A13_SCALE_100M.md` (skeleton); stop rule: not complete by about 10 Jan → reported as not completed |
+| A14.3 (distributed CLI) | analysis complete (9 Dec, 41/41 admitted), held for the independent check | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton) after analysis and agreement |
+| A13 (100M scale; DLI-best, E1, HNSW, IVF/5, CLI, C-CLI) | A13.11 bucket sizes (9 Dec); all gates passed (CLI equality gate running); pilots running or queued | `FB/results/RESULTS_A13_SCALE_100M.md` (skeleton); stop rule: not complete by about 10 Jan → reported as not completed |
 | PostgreSQL F-PG, M-PG, D-PG | F-PG re-planned (finish 13–18 Dec); M-PG capped runs submitted; D-PG one rerun, gate 20 Dec | PostgreSQL repository |
 
 ## 7. Stated limits (claims the thesis must not make)
