@@ -8,7 +8,15 @@ the author restores it with `ssh -M -S ~/.ssh/metacentrum-control -fN <user>@per
 The Kerberos ticket on the frontend lasts ~10 h and cannot be renewed past that; when it expires (`klist`), the author
 logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 
-## Current state (2026-12-09, ~08:30 CET): read this first
+## Current state (2026-12-09, ~10:45 CET): read this first
+- **A13 since 08:30:** E1 pilot 26409404 running (tyra14); DLI-best 26409406 and C-CLI 26411867 queued; CLI pilot
+  26411864 waits for the CLI code-equality gate 26411862 (running; on completion run `a13/compare_runs.py` against
+  `runs/a13-parity-CLI-26377826…/run`, then it starts by dependency; delete it if the comparison fails). IVF/5 pilot
+  26394582 FAILED on the 4 h rebuild wait; rerun 26413575 (commit `d0d9ada63`, 50 h wait) queued. Pilots may run on any
+  CPU vendor. **Window jobs must use `5210df07c` or later** (flush and acknowledge the WAL at window end).
+- **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
+
+## Current state (2026-12-09, ~08:30 CET; kept as written)
 - **A14.3:** analysis 26412201 COMPLETE (admission 41/41 with the A14.6 rule; `A14_3.json` sha256
   `afce003c44b46df78ce36dd47107ba65fb43c99737c7fb5d2e965be93d7022bd`, on MetaCentrum under `a10-20261202/analysis/`).
   Input list `a10/a14_3_inputs.json` sha256 `50a5fdfd…2d9b`. Values unread: next is the PostgreSQL independent check,

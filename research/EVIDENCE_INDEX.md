@@ -69,6 +69,13 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | A12 for the CLI arms: C-CLI is the cheapest learned arm per query on the production path but the slowest to maintain; CLI is never cheaper than DLI-best; HNSW is cheaper than every learned arm at every QF on W1 | `FB/results/RESULTS_A14_1_A12_CLI.md` | PR A14.1 | D, 2A |
 | PostgreSQL's Task 4.3 (F-PG, M-PG, D-PG) | PostgreSQL repository | its preregistration | **running** |
 
+## 5b. Related evidence outside the benchmark
+
+| Claim | Evidence | Protocol | Level |
+|---|---|---|---|
+| Incremental statistics (PCA + bucket means and covariance) can replace CLI's retrained MLP at much lower maintenance cost, without a robust advantage over full-dimensional IVF; a PCA-projected router fails on cross-modal queries | Bellitto's sandbox, `Workspace/Sandbox/cli-stat-router/results/FINAL_RESEARCH_REPORT.md` (outside the repositories) | its own frozen stage protocols (E, F) | D (one-thread Python sandbox, 300K; recall at a nominal budget, compared with the thesis only in direction) |
+| Across six studies and both engines, a centroid-style or statistical router matched or beat a trained MLP router | `research/compendium/RESULTS_COMPENDIUM.html` §4 | each study's own | D (synthesis of released results) |
+
 ## 6. Not yet claimable (running or held)
 
 | Study | State (8 Dec) | Where it will be |

@@ -42,6 +42,7 @@ negative results; §17 says where every piece of evidence is. The results themse
 - [Part IV: scaling engineering, Phase S (1–6 October)](#part-iv-scaling-engineering-phase-s-16-october)
 - [Part V: Phase G, the 10M failure analysis (5–11 October)](#part-v-phase-g-the-10m-failure-analysis-511-october)
 - [Part VI: the SISAP23 matched campaign on MetaCentrum (13 October – 3 November)](#part-vi-the-sisap23-matched-campaign-on-metacentrum-13-october--3-november)
+- [Part VIb: the statistical-routing proposal (Bellitto, 20–22 October)](#part-vib-the-statistical-routing-proposal-bellitto-2022-october)
 - [Part VII: forward-port to Qdrant v1.20 (10–12 November)](#part-vii-forward-port-to-qdrant-v120-1012-november)
 
 **The dynamic index (November)**
@@ -147,6 +148,7 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 1–6 Oct | Scaling | Phase S/S.3: compact postings, streaming build, batch/tch routing, spherical k-means, 10M builds | 10M build feasible |
 | 5–11 Oct | Diagnosis | Phase G: 10.12M recall 0.815 at nprobe 4, router-limited; independent audit | Router is the bottleneck |
 | 13 Oct – 3 Nov | HPC campaign | SISAP23 matched Plain/LMI/HNSW at 10.12M; a chain of infrastructure incidents | **Accepted 3 Nov:** LMI 27× slower than HNSW at recall 0.95 |
+| 20–22 Oct | Bellitto's proposal | Sandbox: PCA + incremental statistics instead of CLI's MLP, stages A–F on 300K and VIBE | Cheaper than CLI, no robust gain over IVF (Part VIb) |
 | 10–12 Nov | Port | v1.20 port, 9,980/9,980 identical rankings | Compatible |
 | 12–18 Nov | DLI | 45 continuations: functional DLI, 300K and 10M runs, audit, H-10M | DLI costs more than static |
 | 18–19 Nov | Ablation | Static LMI versus IVF, Tiers 1–3B (1M offline to 10M native) | IVF wins everywhere |
@@ -279,8 +281,9 @@ routing state and postings of **segment-local offsets** (`PointOffsetType`), nev
   learning's Learning-to-Prompt (`Records/aligns.txt`, 30 Sep).
 - A statistical router research note followed (14 Oct).
 
-These were not implemented. The later ablation (§IX) and the analysis in §XI show why a geometry-plus-statistics
-router is the natural control any learned router must beat.
+These were not implemented in Qdrant. The statistical router was tested in a separate sandbox on 20–22 October
+(Part VIb). The later ablation (§IX) and the analysis in §XI show why a geometry-plus-statistics router is the natural
+control any learned router must beat.
 
 ---
 
@@ -498,6 +501,45 @@ exited 0 and passed the final validator.
 **Interpretation.** The gap is the *volume* of vectors that bucket partitioning must score to reach high recall, not
 neural inference. That diagnosis drove everything after it: the IVF ablation (§IX) and supervised routing (§XI) both
 attack routing quality, because routing quality sets the candidate volume.
+
+---
+
+## Part VIb: the statistical-routing proposal (Bellitto, 20–22 October)
+
+*Added 9 December 2026. Source: the sandbox campaign `C:\Users\nicoo\Workspace\Sandbox\cli-stat-router` (Windows,
+outside the repositories): `results/FINAL_RESEARCH_REPORT.md`, `results/FINAL_ARTIFACT_INDEX.md`, the stage findings
+under `results/stage_*`, and `results/communication/` (briefs for Bellitto and David). Numbers below are copied from
+the final report.*
+
+**The proposal.** Giovanni Bellitto suggested (Part I) that CLI's continually retrained MLP could be replaced by a fixed
+PCA representation plus incremental bucket statistics: current bucket means and a regularized (total or diagonal)
+covariance, updated in closed form as points arrive, with no gradient training. Candidate distances stay in the original
+space. A one-thread Python sandbox tested it on the SISAP23 LAION 300K files and, for query shift, on VIBE's CLIP-512
+text-to-image set. It measures Recall@30 at a nominal candidate budget (whole buckets visited), not W@0.90, and runs
+outside Qdrant.
+
+| Stage | Question | Result |
+|---|---|---|
+| A (seed 42, 200 held-out queries) | one fixed partition (512 buckets), Recall@30 at nominal 5K | empirical IVF-768 .8430, statistical head .8345, PCA nearest mean .8200; S − IVF −0.0085 [−0.0182, +0.0008] |
+| A.1 (5 partition seeds, 1,000 queries) | the same, more seeds | IVF .8493, S full .8407 / diagonal .8401, PCA .8357; the population prior costs about .0056 |
+| B.0 | incremental statistics on shared postings | all 72 checks pass (mean error 2.53e-7) |
+| B.1 / B.2 | original CLI against the statistical system, 300K streams | 5/3 epochs: CLI .449 vs .762 (insertion); 30/20 epochs raises CLI to .686 vs .774 |
+| C (3 seeds, 36 arms) | full systems, nominal 2K | insertion: CLI .646, statistical .828, IVF .772, PCA .735; update 416 s vs 21 s (CLI training 96% of its time); balanced: IVF best (.897) |
+| D (3 seeds) | router versus post-split redistribution | redistribution +.053, statistical head +.025; on identical postings S − P only +.0106 |
+| E (3 seeds, 54 arms) | matched dynamic IVF-768 | insertion: S-R .8063, I-R .7988, P-R .7737; reverses at 5,000 candidates (−.0063); IVF wins balanced streams and same-postings ranking |
+| F.1 | arrival-order shift | ordered: I-R .7898, P-R .7584, S-R .7995; transient losses for all |
+| F.2 | text queries against image vectors | I-R .6462, P-R .1102, S-R .5023 (image controls about .84 for all) |
+
+- **Verdict of the campaign:** incremental statistics are a viable, conditional alternative to neural retraining:
+  much cheaper to maintain than the adapted CLI, and better in growing streams than that CLI. They are **not** a robust
+  advantage over full-dimensional IVF, and a PCA-projected router fails badly on cross-modal queries.
+- **What it means for the thesis.** It is the first of six studies (with Phase F, the static ablation, A8, A11 and
+  PostgreSQL's CLI replication) in which a centroid-style or statistical router matches or beats a trained MLP router;
+  none found a robust MLP advantage (`research/compendium/RESULTS_COMPENDIUM.html` §4). Its numbers are compared with
+  the thesis's only in direction.
+- **Engineering lessons recorded there:** a host's application control blocked a SciPy DLL (it ran on the system
+  Python's libraries with a documented adapter); a seed-42 partition turned out to be built with Euclidean
+  MiniBatchKMeans, corrected in A.1; 33 queries had ambiguous exact top-30 ties and got a tie-safe sensitivity run.
 
 ---
 
@@ -1783,6 +1825,28 @@ only, never across engines.
   `RECOVERY.json` on its post-hoc checksums and gates each part on its batch range. Analysis 26412201: 41/41 admitted,
   output hash `afce003c…22bd`, held unread for the PostgreSQL side's independent check.
 
+### 9 December: pilots, two harness faults, the compendium
+- **Pilots under A13.11.** E1 and DLI-best passed A13.6a at b = 10,000 (26409403/05); CLI and C-CLI passed it at
+  b_max 10,240 (26411863/66). The **C-CLI code-equality gate passed** (26411865): the batched placement reproduced all
+  72,000 rows and 21 maintenance records of the old-code run on the same CPU model. Its first comparison flagged only
+  Qdrant's random segment UUIDs; the tool now ignores them (with a test that segment sizes still must match), and the
+  C-CLI pilot was held until it passed. The pilots were allowed on any CPU vendor (author: grids do not depend on the
+  CPU); the E1 pilot started on tyra14 (EPYC 7543).
+- **IVF/5 pilot failed on a hidden wait limit** (26394582, 9 h 17 min): the harness gave a static rebuild at most 4 h,
+  hard-coded. The first rebuild (10M points, 10,000 lists) took 3.1 h; the batch-5 rebuild of 32.5M did not fit.
+  `DLI_P3_SETTLE_LIMIT_S` (default unchanged) now sets it; IVF/5 jobs use 50 h. Rerun 26413575.
+- **The resume check found a pre-existing fault.** Redone locally because the CLI code changed, it showed that a
+  reopened window replays WAL operations its segments already hold: the deleted count rose by the previous batch's
+  deletes and the MLP CLI's drift signal shifted (5.4389 against 5.4445). The old code behaves identically; A13.10's
+  check had compared rows only. A window now ends with one pass of Qdrant's own flush worker (flush and acknowledge the
+  WAL, `5210df07c`); split runs then equal uninterrupted ones in rows, drift signal and deleted counts (CLI, C-CLI) and
+  in rows and levels (DLI-best).
+- **Window planner** (`a13/a13_windows.py`): windows from each pilot's measured times, chained with `afterok`.
+- **Results compendium** (`research/compendium/RESULTS_COMPENDIUM.html`, with CSVs and its build script): every result
+  since September in one report, with Qdrant and PostgreSQL side by side and Bellitto's campaign. Building it meant
+  checking the September–October numbers against the original phase reports: all matched except Phase F's latency
+  (corrected in Part III).
+
 ### Documentation (7–8 December)
 - **Reorganisation** (`b8814bfad`, 39 moves, nothing deleted): `research/README.md` is the index; results documents
   are in `research/dli/final_benchmark/results/`, frozen protocols and drafts in `protocol/`, cross-check requests in
@@ -1859,6 +1923,8 @@ only, never across engines.
 18. **A resumable driver is cheaper than a longer walltime** (added 8 Dec). With `--eval-from` (Qdrant) and window recovery (PostgreSQL F-PG), a cut job costs only its unfinished batches.
 
 ### Process
+0. **Compare every field a check records, not only the headline rows** (added 9 Dec). The A13.10 resume check passed on
+   rows while a drift signal and a deleted count differed; the A16 and C1 checks found defects the same way.
 1. **Coding agents** (Codex, then Claude Code) did most implementation and documentation. That needed explicit rules:
    - no push without asking;
    - verify state before acting;
@@ -1911,6 +1977,10 @@ only, never across engines.
 | 7–8 Dec | Recovering 26364119 with the existing gate | Gates failed on its half-written batch 17 | Incomplete last batch excluded explicitly; resumed part for 17–20 |
 | 7–8 Dec | F-PG wave 1 sized from early batches (PostgreSQL) | 22 windows cut at 24 h; 9 W2 windows stopped at the delete-cleanup gate | One extra VACUUM; partial windows admitted and resumed; re-plan from measured times |
 | 8 Dec | PostgreSQL page-leak re-measurement (26399688) | Failed at start: an unbound shell variable | Fix staged; check scripts with `set -u` locally first |
+| 20–22 Oct | Statistical routing instead of CLI's MLP (Bellitto) | Cheaper and better than the adapted CLI; no robust advantage over IVF-768; fails on text queries (.5023 vs .6462) | A trained router is not needed; full-dimensional IVF stays the reference |
+| 8 Dec | CLI at b_max 500 at 100M | Insert cost grows with the bucket count; the MLP left 86% of 40,000 buckets empty at 10M | A13.11: the prior theses' 100M bucket sizes; batched placement |
+| 9 Dec | IVF/5 pilot with a 4 h rebuild wait | Failed at the batch-5 rebuild (32.5M points) | Wait limit configurable (50 h for IVF/5) |
+| 9 Dec | E-2 resume checked on rows only | WAL replay on reopen shifted the CLI drift signal unseen | Flush and acknowledge at window end; compare every recorded field |
 
 ---
 
@@ -1973,6 +2043,18 @@ on the `research/dli-emma-path-20261120` branch, on Windows or in the PostgreSQL
    the priority lists in date order (§17).
 5. **Privacy:** a username inside a cluster path and two local paths were replaced with neutral descriptions.
 
+**Addendum, 9 December (old and new folders).** Checked against the documents outside the repositories:
+- the Windows `Learning stuff/DEVELOPMENT_JOURNAL.md` is a 13 November snapshot (17 entries) of the early DLI journal,
+  superseded by `research/dli/history/DEVELOPMENT_JOURNAL.md`;
+- the root `STATIC_LMI_RESEARCH_REPORT.md` is the `Progress_Ladder` copy with one formula reformatted (numbers equal);
+- `Progress_Ladder/THESIS_RESULTS_CONSOLIDATED_2026-12-06.md` (the author's consolidated results) was audited on
+  6 Dec (`~/worktrees/CONSOLIDATED_RESULTS_AUDIT_2026-12-06.md`); the compendium now supersedes it as the complete
+  results view;
+- four files in `~/worktrees/` are identical copies of repository documents; `THESIS_CONTEXT_2026-11-28.md` there is
+  a superseded chat handoff;
+- the sandbox `Sandbox/cli-stat-router` (Bellitto's proposal) had no entry in this journal: Part VIb.
+These locations are indexed in `research/README.md` §7. Nothing outside the repositories was edited.
+
 **Still open.** The cluster job scripts and manifests (`*.pbs`, `PBS_MANIFEST.json`) contain the MetaCentrum
 storage path with the account name. They are hashed evidence of what ran, so they were not edited; the thesis should
 cite `$ROOT` instead.
@@ -1993,6 +2075,8 @@ cite `$ROOT` instead.
 | Emma path (DLI) | branch `research/dli-emma-path-20261120` | `research/dli/emma_path/` | MetaCentrum `dli-emma-path-20261120/results/`; Windows `Research-Results/2026-11-20-dli-emma-path/`; staging `research-admin/experiments/2026-11-20-dli-emma-path/` |
 | Policy replay, tie-break, DLI-best pilot, static-vs-DLI | branch `research/final-benchmark-20261126` | `research/dli/{policy_replay,allocation_tiebreak,dli_best,static_qdrant_vs_dli}/` | MetaCentrum `$ROOT/dli-emma-path-20261120/results/`; Windows `Research-Results/2026-11-2[2-5]-*` |
 | Final benchmark, A8, A9 | branch `research/final-benchmark-20261126` (CLI: `research/cli-20261128`) | `research/dli/final_benchmark/` (`derived/` holds the small analysis JSONs) | MetaCentrum `$ROOT/final-benchmark-20261126/`, `$ROOT/a9-20261130/`; analysed on MetaCentrum, only derived JSON kept locally |
+| Bellitto's statistical routing (Oct) | sandbox, not a repository | Windows `Workspace/Sandbox/cli-stat-router/results/` (`FINAL_RESEARCH_REPORT.md`, stage findings) | the same folder (per-arm CSVs and manifests) |
+| All results, one view | branch `research/final-benchmark-20261126` | `research/compendium/RESULTS_COMPENDIUM.html` (+ `key_numbers.csv`, `all_tables.csv`, `build_compendium.py`) | built from the documents above |
 | A10 (Task 4.3) | branch `research/final-benchmark-20261126` | `research/dli/final_benchmark/a10/` | MetaCentrum `$ROOT/a10-20261202/` (plans, smoke, results); not copied locally |
 | A11, A12, A14, A15, A16 | the same branch | `research/dli/final_benchmark/results/` (results), `a10/`, `a15/`, `a16/` (code and records), `research/INTEGRATION_STATUS.md` | MetaCentrum `$ROOT/a10-20261202/`; A15 and A16 local (debug server) |
 | A13 (100M) | the same branch | `research/dli/final_benchmark/a13/` | MetaCentrum `$ROOT/a13-20261204/` (corpus, plan, runs); the source data in the CODA group's folder |
@@ -2021,7 +2105,15 @@ you can see what an archive holds without connecting the disk.
 - **Scripts:** `~/research-admin/archive/backup-to-external-20261120.sh`, `backup-retry-c25-20261120.sh`,
   `cleanup-bulk-20261120.py` (logs next to them).
 
-### Next priorities (8 December)
+### Next priorities (9 December)
+Results freeze about 10 January 2027; submission 10 March 2027.
+- **A13:** pilots (E1 running; DLI-best, C-CLI, IVF/5 rerun queued; CLI after its equality gate) → grid note (author
+  freezes) → window chains on a commit with the window flush (`5210df07c` or later) → analysis and agreement.
+- **A14.3:** the PostgreSQL side's independent check, then the results document.
+- **Thesis:** the compendium is the source for tables and figures; the MLP-versus-centroid pattern across six studies
+  is worth a section.
+
+### Next priorities (8 December, kept as written)
 Results freeze about 10 January 2027; submission 10 March 2027.
 - **A14.3:** when the resumed part 26394660 finishes, the input list, the analysis job, the PostgreSQL agent's
   independent check, then `RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton written).

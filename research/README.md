@@ -20,6 +20,7 @@ cite several documents by path, so those stay where they are.
 | [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) | What the Qdrant and PostgreSQL integrations do, the tests behind each claim, what is not supported (incl. A15 crash injection, A16 snapshots and shard transfer) |
 | [DEVELOPMENT_JOURNAL.md](DEVELOPMENT_JOURNAL.md) | The project-wide account, September – December: summary, timeline, every phase, negative results, lessons |
 | [SUPERVISOR_STATUS_2026-12-08.md](SUPERVISOR_STATUS_2026-12-08.md) | One-page status for the supervisor meeting: released, running, PostgreSQL, questions, timeline |
+| [compendium/RESULTS_COMPENDIUM.html](compendium/RESULTS_COMPENDIUM.html) | Every result since September in one HTML report: curated tables with sources, charts, Qdrant and PostgreSQL side by side, Bellitto's campaign, every table verbatim (CSV exports beside it) |
 | [HANDOFF.md](HANDOFF.md) | Operational state for the next working session: jobs, staging, rules, what to do next |
 | [BUILD_ENVIRONMENT.md](BUILD_ENVIRONMENT.md) | How to build and test locally (WSL) and on MetaCentrum |
 
@@ -78,3 +79,19 @@ Every folder, what it is, and whether it holds work not on the current branches.
 - **PostgreSQL documentation:** a reorganization plan in the same form as this folder's (112 moves into 13 folders;
   11 documents pinned because code and records cite them by path) is prepared for the PostgreSQL session in
   `~/worktrees/docs-reorg-postgresql/` (`INSTRUCTIONS.md`, `moves.json`, `reorg.py`).
+
+## 7. Documents outside the repositories (audited 2026-12-09)
+
+Nothing here was edited; this is where each lives and how it relates to the repository record.
+
+| Location | What | Status |
+|---|---|---|
+| Windows `Workspace/Learning stuff/Progress_Ladder/` | Phase A–G reports (A–D as PDF only), `STATIC_LMI_RESEARCH_REPORT.md` (the accepted SISAP23 campaign), `SISAP23_LMI_INCIDENT_REPORT_2026-10-26.md`, `lmi-comprehensive-audit.md`, `PROJECT_EXPLAINER.md`, `POSTGRESQL_LEARNED_INDEXES_REPORT.md`, `THESIS_RESULTS_CONSOLIDATED_2026-12-06.md`, `Supervisor_Aligned_LMI_Priorities.md` | primary sources for September–October (the compendium checks its numbers against them); the consolidated results are superseded by the compendium |
+| Windows `Workspace/Learning stuff/` (root) | `STATIC_LMI_RESEARCH_REPORT.md` (13 Nov: the `Progress_Ladder` copy with one formula reformatted), `DEVELOPMENT_JOURNAL.md` (13 Nov snapshot of the early DLI journal), `PG_AGENT_PROMPT_2026-11-23.md` | copies or snapshots; the repository versions govern |
+| Windows `Workspace/Learning stuff/Learned/` | the prior theses and papers (Sommerová, Plhák, Jakubík, Procházka, LMI) | references |
+| Windows `Workspace/Sandbox/cli-stat-router/` | Bellitto's statistical-routing campaign, stages A–F (20–22 Oct) | its only record; summarised in the journal Part VIb and the compendium §6 |
+| WSL `~/worktrees/` (loose files) | `MULTILEVEL_DIAGNOSIS.md`, `PHASE3_PREFLIGHT.md`, `PHASE3_PREREGISTRATION.md`, `RESULTS_10M.md` | identical copies of repository documents (`emma_path/`, branch `research/dli-emma-path-20261120`) |
+| WSL `~/worktrees/` (loose files) | `CONSOLIDATED_RESULTS_AUDIT_2026-12-06.md`, `THESIS_CONTEXT_2026-11-28.md`, `TESTING_INTERVIEW_GUIDE.md` (also in `Progress_Ladder`) | unique: an audit of the consolidated results, a superseded chat handoff, an interview guide |
+| WSL `~/thesis-audit/THESIS_RESULTS_AUDIT.md` | the 24 Nov results audit | historical |
+| WSL `~/research-admin/` | experiment evidence trees and the external-disk backup index | evidence (journal §17) |
+| WSL `~/worktrees/docs-reorg-postgresql/`, `~/worktrees/page-leak/` | the PostgreSQL reorganization kit; a PostgreSQL worktree for the page-leak work | tools and a worktree |

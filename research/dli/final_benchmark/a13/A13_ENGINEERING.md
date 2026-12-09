@@ -73,3 +73,11 @@ Started 2026-12-04 at the author's request, before the 100M data are available.
   per-process step counter). DLI-best (b = 200): 240/240 rows equal and identical levels; publications and segment
   listings differ only in random UUIDs and timings, as between any two runs.
 - **Consequence:** A13 window jobs must use a commit with this fix (the pilots, which never reopen, are unaffected).
+
+## Static rebuild wait (2026-12-09)
+- The IVF/5 pilot 26394582 failed after 9 h 17 min: "static optimizers did not settle" at batch 5. The harness waited at
+  most 4 h (hard-coded) for a static rebuild; batch 0's rebuild of 10M points with 10,000 lists took 3.1 h, so the
+  32.5M rebuild did not fit. `DLI_P3_SETTLE_LIMIT_S` now sets the wait (default 4 h, unchanged for every earlier
+  study); `a13.pbs` passes 180000 (50 h) for IVF/5. Rerun 26413575 (commit `d0d9ada63`).
+- Projection: if a rebuild grows with the data, one at 100M takes roughly 30 h; windows must start with a rebuild batch
+  so it never meets a window end.

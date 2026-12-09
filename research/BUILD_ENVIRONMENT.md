@@ -17,7 +17,7 @@ unset LIBTORCH LIBTORCH_BYPASS_VERSION_CHECK
 
 Changing the torch environment rebuilds `torch-sys` and everything that depends on it.
 
-**Updated 2026-12-03 and 2026-12-05.** The sections below were added after the first version (2026-11-20). They record
+**Updated 2026-12-03, 2026-12-05 and 2026-12-09** (A13 jobs, CLI batched placement, window flush; § A13 at the end). The sections below were added after the first version (2026-11-20). They record
 how the benchmark binaries, the research server and the MetaCentrum builds are made, and (2026-12-05) the work
 counters, parallel evaluation, resumable runs and the A10.3 multi-node server jobs.
 
@@ -69,6 +69,11 @@ counters, parallel evaluation, resumable runs and the A10.3 multi-node server jo
     plan's digest before continuing. Locally, DLI-best and IVF rows equal an uninterrupted run's exactly; HNSW reopens
     correctly but its rows differ, as between any two HNSW builds. Both unset: unchanged behaviour. The final
     benchmark's own runs never resume (A7.5: a killed job is not extended or resumed).
+    **Since 2026-12-09 (`5210df07c`)** every window ends with `flush_and_ack_local_for_test()` (one pass of Qdrant's flush
+    worker: flush the WAL and every segment, persist clocks, acknowledge the WAL). Before it, a reopened window replayed
+    WAL operations its segments already held (deletes counted again, CLI inserts re-routed, the MLP CLI drift signal
+    shifted); `stop_gracefully()` flushes nothing and a plain `full_flush()` does not acknowledge the WAL. A13 window
+    jobs must use a commit with this fix.
 - **Research server settings** (A10.3; environment variables, no config file edits):
   `QDRANT__CLUSTER__ENABLED=true`, `QDRANT__SERVICE__HARDWARE_REPORTING=true` (needed for `dli_scored`),
   `QDRANT__SERVICE__MAX_REQUEST_SIZE_MB=512` (one 5,000-point insert chunk is about 40 MB of JSON), and
@@ -97,10 +102,15 @@ In the job:
    (`mv` of a job-private directory).
 4. Run the in-job unit tests (named `--exact` tests) and Python known-answer tests before any measurement.
 - **Nodes.** `cpu_vendor=amd`, and the job checks AVX and FMA. `zenon*` nodes run about 2× slower than
-  `alfrid`/`tyra`; size walltimes for them or exclude them (`cl_zenon=False`).
-- **Memory.** 96 GB per job (author rule), except the A10.2 memory-budget evaluation jobs.
-- **Walltime.** At most 24 h per job (author rule, 2026-11-29); a longer workload is split, never extended beyond
-  24 h. Evaluation time grows with the live set, so project a split from the first batches (A10.3: about 8 s per
+  `alfrid`/`tyra`; size walltimes for them or exclude them (`cl_zenon=False`). Jobs that exit within seconds with empty
+  logs have all started on zenon12 or zenon7 (26377809, 26400002, 26375333; other zenon nodes completed normally).
+  The binaries are generic x86-64 (no `target-cpu` flags; SIMD chosen at run time), so a job that does not time
+  anything may run on Intel nodes too (the A13 pilots, 2026-12-09).
+- **Memory.** 96 GB per job (author rule), except the A10.2 memory-budget evaluation jobs, A13 (pilots 192 GB with
+  400 GB SSD; windows up to 384 GB with 800 GB SSD; measured peaks: HNSW pilot 110 GB, IVF/5 pilot 144 GB in the
+  cgroup) and the A14.3 runs lowered to 48 GB per node while queued (author's decision).
+- **Walltime.** At most 24 h per job (author rule, 2026-11-29; IVF/5 windows of A13 up to 60 h, A13.10); a longer
+  workload is split, never extended beyond the rule. Evaluation time grows with the live set, so project a split from the first batches (A10.3: about 8 s per
   1,000 live points for 250 queries on one node) rather than from the first batch alone.
 - **Memory** is requested per node in multi-node jobs (A10.3b): `select=S:ncpus=8:mem=96gb:...` gives S × 96 GB.
 - **Analysis jobs** also request 96 GB (three that did not are recorded as resource deviations, 2026-12-05).
@@ -185,7 +195,13 @@ research/dli/final_benchmark/{test_fb_plan,test_oracle_check,test_analyze_final,
 research/dli/final_benchmark/a10/{test_a10_plan,test_a10_gates}.py
 research/dli/final_benchmark/a10/{test_a10_3_run_gates,test_a10_3_analyze,test_a10_3_make_inputs,test_a10_3_gate_check}.py
 research/dli/final_benchmark/a10/{test_a11_gates,test_a11_analyze}.py
-research/dli/final_benchmark/a13/test_a13_plan.py
+research/dli/final_benchmark/a13/{test_a13_plan,test_a13_analyze,test_a13_windows,test_compare_runs}.py
+research/dli/final_benchmark/a10/{test_a14_3_analyze,test_a14_4_analyze,test_a14_4_make_inputs}.py
+research/dli/final_benchmark/pg_task43_independent/test_t43_independent.py
+# CLI write path (2026-12-08/09): bit-identical batched placement, and every CLI suite
+cargo test --release -p segment --features testing,lmi-training,cli-research --lib insert_speed_tests
+cargo test --release -p segment --features testing,lmi-training,cli-research \
+  --test cli_stage_a --test cli_stage_b --test cli_segment --test cli_filtered
 ```
 
 - **Known pre-existing failures under features.** `cargo check -p storage --features dli-research --tests` fails on
@@ -201,3 +217,28 @@ For an upstream sync, also run the full `segment`, `collection` and `shard` lib 
 
 `main` follows upstream **release tags** (not `upstream/dev`) by merge, never rebase:
 experiment provenance files cite exact commit SHAs, and a merge keeps them valid.
+
+## A13 (100M) jobs and settings (added 2026-12-09)
+
+- **Job script** `research/dli/final_benchmark/a13/pbs/a13.pbs`, modes `prepare` (HDF5 → flat Float16 corpus, plan and
+  streamed G1 gold, `--rows 100000000`), `parity` (the A13.6a gate on the 1M W1 plan: each evaluated batch re-evaluated
+  on one thread, rows must match), `pilot` (batches 0–5, validation panel at batches 0 and 5) and `window`
+  (`WINDOW=lo:hi`, state on shared storage, atomic swap). Staging per commit: `$ROOT/a13-20261204/in-<sha12>/`
+  (bundle, commit, hard-linked `vendor.tar` and `cargo-config.toml`) and `pbs-<sha12>/a13.pbs`.
+- **A13.11 bucket sizes:** `E_BUFFER` (default 10000) → harness `DLI_E_BUFFER` (b of E1 and DLI-best; harness default
+  5,000, so earlier studies are unchanged); `BMAX` (default 10240) → `CLI_BMAX`. Override with `-v E_BUFFER=…,BMAX=…`
+  (the 1M code-equality gate uses `BMAX=500`).
+- **`DLI_P3_SETTLE_LIMIT_S`** (harness, default 14400 = 4 h): how long a static rebuild may take. IVF/5 jobs set 180000
+  (50 h); the first IVF/5 pilot (26394582) failed when its batch-5 rebuild of 32.5M points passed 4 h.
+- **CLI placement in batches** (`cli_core.rs`, `routing.rs`, 2026-12-08): upserts are queued and placed in batches of up
+  to 1,024 under one router; routing scores are bit-identical to one-at-a-time placement. `CLI_THREADS` (default 8)
+  sizes the placement thread pool. `cli_core::set_pending_max(n)` changes the batch size (tests; 1 = the old
+  behaviour); it never changes a result.
+- **Gates for changed code:** `a13/compare_runs.py --ref <old run> --new <new run>` compares every row and maintenance
+  record of two parity runs (timing fields and random segment UUIDs excluded). Run the new code on the reference run's
+  CPU model: the MLP's SIMD path can differ between models.
+- **Window planning:** `a13/a13_windows.py plan` projects every batch from a pilot's measured times and cuts windows
+  under the target (20 h; 50 h for IVF/5); `chain` writes the `qsub` commands, each window `afterok` its predecessor.
+- **Local builds** use `CARGO_TARGET_DIR=~/work/qdrant-cli-target`. The collection test binary's file name does not
+  change with the feature set or the checkout (`collection-f7926829a1b14eb9` on 2026-12-09), so building another
+  checkout into the same target directory overwrites it: rebuild before using it again.
