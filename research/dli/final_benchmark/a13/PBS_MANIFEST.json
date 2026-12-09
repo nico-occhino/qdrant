@@ -215,7 +215,9 @@
    "authorised": "2026-12-09 (author: 'delete and rerun and go on'; A13.11)",
    "status": "submitted 2026-12-08 23:09 UTC",
    "resource_change": "2026-12-09 08:38 CET, qalter while queued (author: 'yes go on'): select without cpu_vendor=amd, i.e. 1:ncpus=16:mem=192gb:scratch_ssd=400gb, so Intel nodes qualify. Pilots fix grids from work and recall on the validation panel, which do not depend on the CPU model; the binary is generic x86-64 (no target-cpu flags, runtime SIMD dispatch). Window jobs, which time latency, stay on one CPU model. Reason: the pilots waited for 'Insufficient amount of resource: ncpus' on AMD nodes.",
-   "progress": "batch 0 (10M) ingested in 3,192 s; levels L1 100K/10 buckets, L3 9.9M/1,000 buckets; 67 GB at 2 h."
+   "progress": "batch 0 (10M) ingested in 3,192 s; levels L1 100K/10 buckets, L3 9.9M/1,000 buckets; 67 GB at 2 h.",
+   "outcome": "COMPLETED 2026-12-09 16:01 UTC: exit 0, walltime 06:48:25, peak memory 120 GB (of 192), node tyra14; batches 0-5 (batch 1 ingest 10,567 s); COMPLETE.json and SHA256SUMS written",
+   "pilot_check": "a13_analyze.py pilot (2026-12-09 17:20 CET, frontend): brackets at batches 0 and 5 (0.90 crossed inside the grid: knobs 80,000-113,000 at batch 0, 113,000-160,000 at batch 5); pilot-check/pilot-E1.json sha256 a284158a...e51b"
   },
   {
    "job": "26409405.pbs-m1.metacentrum.cz",

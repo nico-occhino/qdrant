@@ -16,6 +16,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   `runs/a13-parity-CLI-26377826…/run`, then it starts by dependency; delete it if the comparison fails). IVF/5 pilot
   26394582 FAILED on the 4 h rebuild wait; rerun 26413575 (commit `d0d9ada63`, 50 h wait) queued. Pilots may run on any
   CPU vendor. **Window jobs must use `5210df07c` or later** (flush and acknowledge the WAL at window end).
+- **17:20 CET:** E1 pilot 26409404 COMPLETE (exit 0, 6 h 48 m, 120 GB); pilot check: **brackets** at batches 0 and 5
+  (`$A13/pilot-check/pilot-E1.json`). M-PG and D-PG (work) independent checks AGREED; D-PG latency rerun with
+  single-cluster placement queued (26424103–127; author's decision, fallback 2 Jan). DLI-best 3/6 batches, C-CLI on
+  batch 1; CLI and IVF/5 queued. Note: run `a13_analyze.py` without `-I` (it imports `analyze_final.py` beside it).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
