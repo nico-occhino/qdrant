@@ -32,6 +32,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   `a13/compare_runs.py`), parity gates 26411863/66, pilots 26411864/67. CLI batched placement committed `68b945051`
   (bit-identical; routing 12–20× faster for C-CLI). A14.3 resumed part 26394660 running on EPYC 7543.
 
+- **2026-12-09 03:19 CET:** 26394660 complete and gated; A14.3 input list frozen (`a10/a14_3_inputs.json`, 41 runs,
+  sha256 `50a5fdfd…2d9b`); analysis 26412201 submitted (commit `37ff3729c`, A14.6 admission). Next: its output hash →
+  PostgreSQL independent check → `RESULTS_A14_3_DISTRIBUTED_CLI.md`.
+
 ## State on 2026-12-07 (~21:00 UTC; kept as written)
 - **Released:** primary, A8, A9, A10.1, A10.2, A10.3, A11, A12, and (7 Dec) A14.1, A14.2, A14.4 (each with two-analyzer agreement). Task 4.3 is answered
   on Qdrant. **Integration:** `research/INTEGRATION_STATUS.md` (both engines; A15 crash injection passed every trial:

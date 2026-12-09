@@ -2155,7 +2155,8 @@
    "place": "scatter",
    "walltime": "20:00:00",
    "authorised": "2026-12-08 (author: 'can you retrieve the job data until batch 16 and then restart it from 17?')",
-   "status": "submitted 2026-12-08 12:27 UTC"
+   "status": "submitted 2026-12-08 12:27 UTC",
+   "outcome": "exit 0 after 2 h 11 min on turin46 + turin5 (EPYC 7543), COMPLETE.json, gates pass (batches 17-21, known answer 1.0), SHA256SUMS verified, source key 33abc73e2175425c9a6962e9 (same binary as A14.3)."
   },
   {
    "job": "26364120.pbs-m1.metacentrum.cz",
@@ -2595,6 +2596,15 @@
    "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen; gates passed)",
    "status": "submitted 2026-12-07",
    "resource_change": "2026-12-07 ~17:00 UTC, while queued (qalter, same job id): mem 96gb -> 48gb per node. Deviation from A10.3b (96 GB per node), author's decision ('48 GB per node'). Reason: the queued S=2/S=4 runs need 2-4 turin nodes with 96 GB free at once; only 2 turin nodes had that free. Measured peak of A14.3 jobs: gates ~10 GB (run + in-process reference), main runs 4.9-7.9 GB. CPU model (EPYC 7543, cl_turin), 8 CPUs per node, scratch, place=scatter and walltime unchanged; the memory request is not a limit the runs approach, so the measurements are unaffected. Running jobs keep 96 GB."
+  },
+  {
+   "job": "26412201.pbs-m1.metacentrum.cz",
+   "kind": "A14.3 analysis (Family D-CLI), frozen input list a10/a14_3_inputs.json sha256 50a5fdfd056791895115fb1d3f5bef128a37876f878cded6df192f1fcf182d9b (41 runs, all EPYC 7543)",
+   "commit": "37ff3729c",
+   "staging": "a10-20261202/in-37ff3729ca47",
+   "script": "pbs-37ff3729ca47/a14_3_analyze.pbs (A14.6 admission)",
+   "authorised": "author, 2026-12-08 ('go on'), and the overnight authorisation of 2026-12-09",
+   "status": "submitted 2026-12-09 03:19 CET"
   }
  ],
  "gate_dry_run": {
