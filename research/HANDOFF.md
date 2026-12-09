@@ -26,6 +26,12 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   26395824; page-leak job 26399688 failed at start (fix staged). Qdrant's independent Task 4.3 analyzer:
   `dli/final_benchmark/pg_task43_independent/`.
 
+- **2026-12-09 overnight (shepherd every 30 min, author's authorisation):** A13.11 decided (b = 10,000 for E1/DLI-best,
+  b_max = 10,240 for CLI/C-CLI). b = 5,000 pilots 26394576/78 and C-CLI 26394581 deleted. Submitted: E1/DLI-best parity
+  gates 26409403/05 → pilots 26409404/06; CLI/C-CLI equality gates 26411862/65 (b_max 500, compare with 26377826/28 via
+  `a13/compare_runs.py`), parity gates 26411863/66, pilots 26411864/67. CLI batched placement committed `68b945051`
+  (bit-identical; routing 12–20× faster for C-CLI). A14.3 resumed part 26394660 running on EPYC 7543.
+
 ## State on 2026-12-07 (~21:00 UTC; kept as written)
 - **Released:** primary, A8, A9, A10.1, A10.2, A10.3, A11, A12, and (7 Dec) A14.1, A14.2, A14.4 (each with two-analyzer agreement). Task 4.3 is answered
   on Qdrant. **Integration:** `research/INTEGRATION_STATUS.md` (both engines; A15 crash injection passed every trial:

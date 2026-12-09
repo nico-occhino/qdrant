@@ -233,6 +233,74 @@
    "script": "pbs-ec7e011f9554/a13.pbs (sha256 48179b64...)",
    "authorised": "2026-12-09 (author: 'delete and rerun and go on'; A13.11)",
    "status": "submitted 2026-12-08 23:09 UTC"
+  },
+  {
+   "job": "26411862.pbs-m1.metacentrum.cz",
+   "kind": "A13.11 CLI code-equality gate, CLI: MODE=parity at b_max 500 on the 1M W1 plan; passes only if a13/compare_runs.py finds every row and maintenance record equal to 26377826 (old code)",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_halmir (EPYC 7543)=True (the reference run's cluster and CPU model)",
+   "walltime": "12:00:00",
+   "commit": "68b945051",
+   "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
+   "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
+   "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
+   "status": "submitted 2026-12-09 01:23 CET"
+  },
+  {
+   "job": "26411863.pbs-m1.metacentrum.cz",
+   "kind": "A13.11 gate: A13.6a parity, CLI at b_max 10,240 on the 1M W1 plan",
+   "select": "script default",
+   "walltime": "12:00:00",
+   "commit": "68b945051",
+   "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
+   "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
+   "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
+   "status": "submitted 2026-12-09 01:23 CET"
+  },
+  {
+   "job": "26411864.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot under A13.11, CLI at b_max 10,240 (MODE=pilot)",
+   "depend": "afterok:26411862:26411863; deleted if the equality comparison fails",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "commit": "68b945051",
+   "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
+   "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
+   "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
+   "status": "submitted 2026-12-09 01:23 CET"
+  },
+  {
+   "job": "26411865.pbs-m1.metacentrum.cz",
+   "kind": "A13.11 CLI code-equality gate, C-CLI: MODE=parity at b_max 500 on the 1M W1 plan; passes only if a13/compare_runs.py finds every row and maintenance record equal to 26377828 (old code)",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd:cl_elmu1 (EPYC 9474F)=True (the reference run's cluster and CPU model)",
+   "walltime": "12:00:00",
+   "commit": "68b945051",
+   "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
+   "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
+   "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
+   "status": "submitted 2026-12-09 01:23 CET"
+  },
+  {
+   "job": "26411866.pbs-m1.metacentrum.cz",
+   "kind": "A13.11 gate: A13.6a parity, C-CLI at b_max 10,240 on the 1M W1 plan",
+   "select": "script default",
+   "walltime": "12:00:00",
+   "commit": "68b945051",
+   "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
+   "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
+   "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
+   "status": "submitted 2026-12-09 01:23 CET"
+  },
+  {
+   "job": "26411867.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot under A13.11, C-CLI at b_max 10,240 (MODE=pilot)",
+   "depend": "afterok:26411865:26411866; deleted if the equality comparison fails",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "commit": "68b945051",
+   "staging": "a13-20261204/in-68b945051164 (vendor.tar and cargo-config.toml hard-linked; Cargo.lock unchanged)",
+   "script": "pbs-68b945051164/a13.pbs (sha256 48179b64...)",
+   "authorised": "2026-12-09 (author: 'monitor, fix, submit and go on'; A13.11)",
+   "status": "submitted 2026-12-09 01:23 CET"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
