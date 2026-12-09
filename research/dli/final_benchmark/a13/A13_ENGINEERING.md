@@ -46,3 +46,14 @@ Started 2026-12-04 at the author's request, before the 100M data are available.
 - **Known cost:** the CLI harness inserts one point per update (reproducible offsets); A14.3 measured about 1.6 ms per
   point, so about 45 h of writes per CLI arm at 100M, spread over several windows.
 
+
+## A13.11 additions (2026-12-09)
+- **Bucket sizes:** `DLI_E_BUFFER` (harness, default 5,000) and `a13.pbs` `E_BUFFER=10000`, `BMAX=10240`.
+- **CLI placement in batches** (`cli_core.rs`, `routing.rs`): upserts are queued and placed in batches of up to 1,024
+  under one router (centroid or MLP scores computed block by block, bit-identical to scoring one at a time); searches,
+  censuses and snapshots taken while upserts are queued see them where they will be placed. Tests: bitwise kernel and
+  batch routing (unit), and `cli_batched_placement_is_bit_identical` (byte-identical state, searches and snapshots for
+  batches of 1, 7 and 1,024 on 1 and 4 threads). Local timing (Intel 285H, 16 threads), routing per insert:
+  C-CLI 1.23 → 0.105 ms at 3,409 buckets, 8.6 → 0.47 ms at 17,000; CLI (MLP) 0.071 → 0.026 ms and 0.47 → 0.092 ms.
+- **Code-equality gate:** `compare_runs.py` compares a new parity run at b_max 500 with 26377826/28 (rows and
+  maintenance records, timing fields excluded).

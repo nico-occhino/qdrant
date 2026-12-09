@@ -276,10 +276,12 @@ fn cli_stage_a_plan() {
     }
 }
 
-/// 2026-12-08 (insert speed): inserts and maintenance with buckets scored in parallel leave a state byte-identical to
-/// the sequential path, for MLP and centroid routing, through builds, inserts, deletes and maintenance.
+/// 2026-12-08 (insert speed): upserts placed in batches (any batch size, any thread count) leave a CLI state
+/// byte-identical to placing each upsert at once (snapshots compared with the stored thread count set equal), for MLP and centroid routing, through build, upserts, re-upserts,
+/// deletes and maintenance; searches while upserts are still queued return what they return after placement.
 #[test]
-fn cli_parallel_routing_is_bit_identical() {
+fn cli_batched_placement_is_bit_identical() {
+    use segment::index::lmi_index::cli_core::set_pending_max;
     let _scope = ambient::test_guard();
     let dim = 16;
     let n = 5_000usize;
@@ -296,29 +298,46 @@ fn cli_parallel_routing_is_bit_identical() {
         }
         normalize(&mut vectors[id * dim..(id + 1) * dim]);
     }
+    let queries: Vec<Vec<f32>> = (0..8).map(|i| vectors[(97 + 613 * i) * dim..(98 + 613 * i) * dim].to_vec()).collect();
     for routing in [RoutingKind::Mlp, RoutingKind::Centroid] {
-        let run = |par_min: usize| {
-            segment::index::lmi_index::cli_core::set_parallel_routing_min(par_min);
+        let run = |pending_max: usize, threads: usize| {
+            set_pending_max(pending_max);
             let mut params = CliParams::thesis(100, routing, DriftSignal::Entropy);
             params.build_epochs = 3;
             params.finetune_epochs = 2;
-            params.threads = 4;
+            params.threads = threads;
             let init: Vec<u32> = (1..=1_000).collect();
             let (mut core, _) = CliCore::build(params, dim, SliceVectors { data: &vectors, dim }, n + 1, &init).unwrap();
+            let mut log = Vec::new();
             for batch in 0..4u32 {
-                let ids: Vec<u32> = (1_001 + batch * 1_000..=2_000 + batch * 1_000).collect();
-                core.insert(&ids);
+                for id in 1_001 + batch * 1_000..=2_000 + batch * 1_000 {
+                    core.upsert(id, true);
+                }
+                // Re-upserts (an update is a delete then an insert) of placed and of still-queued ids.
+                core.upsert(5 + batch, true);
+                core.upsert(1_995 + batch * 1_000, true);
+                // Searches and a snapshot while upserts may still be queued.
+                for q in &queries {
+                    log.push(serde_json::to_string(&core.search(q, &[50, 300, usize::MAX], 10)).unwrap());
+                }
+                log.push(format!("{:?}", core.census()));
+                let mid = core.snapshot().with_threads(0).to_bytes().unwrap();
                 if batch == 1 {
                     let gone: Vec<u32> = (1..=2_000).filter(|id| id % 5 == 0).collect();
                     core.delete(&gone);
                 }
                 core.maintain().unwrap();
+                log.push(format!("{}", mid.len()));
+                log.push(format!("{:x}", mid.iter().fold(0u64, |h, &b| h.wrapping_mul(0x100_0000_01B3) ^ b as u64)));
             }
-            core.snapshot().to_bytes().unwrap()
+            (core.snapshot().with_threads(0).to_bytes().unwrap(), log)
         };
-        let parallel = run(1);
-        let sequential = run(usize::MAX);
-        segment::index::lmi_index::cli_core::set_parallel_routing_min(16_384);
-        assert_eq!(parallel, sequential, "{routing:?}: parallel routing changed the CLI state");
+        let one_by_one = run(1, 1);
+        for (pending_max, threads) in [(7, 4), (1024, 4), (1024, 1), (7, 1)] {
+            let batched = run(pending_max, threads);
+            assert!(one_by_one.1 == batched.1, "{routing:?} {pending_max}/{threads}: searches, censuses or snapshots differ");
+            assert!(one_by_one.0 == batched.0, "{routing:?} {pending_max}/{threads}: final CLI state differs");
+        }
+        set_pending_max(1024);
     }
 }

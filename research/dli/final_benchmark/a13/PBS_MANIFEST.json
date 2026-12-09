@@ -173,7 +173,8 @@
    "deviation": "192 GB (A13 E-3 allows up to 384 GB, sized to need: ~50 GB of vectors at 32.5M points); IVF5 60 h per A13.10",
    "authorised": "2026-12-07/08 (author: 'go on with step 1 and 2'; '192 GB, 400 GB SSD')",
    "status": "submitted 2026-12-08 12:16 UTC",
-   "hold": "2026-12-08 22:19 CET, qhold while queued (author: 'Hold both now'): projected write time alone far above 24 h (measured CLI insert cost grows with the bucket count; see a13/A13_CLI_FEASIBILITY_NOTE.md). Never started; no data."
+   "hold": "2026-12-08 22:19 CET, qhold while queued (author: 'Hold both now'): projected write time alone far above 24 h (measured CLI insert cost grows with the bucket count; see a13/A13_CLI_FEASIBILITY_NOTE.md). Never started; no data.",
+   "cancelled": "2026-12-09 ~00:30 CET, qdel while held (never started): b_max 500 superseded by A13.11; C-CLI pilot rerun at b_max 10,240 after the code gates."
   },
   {
    "job": "26394582.pbs-m1.metacentrum.cz",

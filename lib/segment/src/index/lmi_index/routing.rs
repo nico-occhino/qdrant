@@ -201,39 +201,55 @@ impl MlpRouter {
         Ok(values)
     }
 
-    /// `forward`, with the rows of every linear layer of at least `min_rows` outputs computed in parallel on `pool`
-    /// (CLI write path, 2026-12-08). Each output is the same expression as in `forward_validated` (bias plus the same
-    /// SIMD dot product of the same row and input), so the result is bit-identical to `forward`; only the order in
-    /// which rows are computed changes. Errors as `forward` (wrong input, a non-finite activation).
-    pub fn forward_parallel(&self, query: &[f32], min_rows: usize, pool: &rayon::ThreadPool) -> OperationResult<Vec<f32>> {
+    /// `forward` for a batch of queries (CLI placement, 2026-12-08). Every output is the same expression as in
+    /// `forward_validated` (bias plus the same SIMD dot product of the same row and input), so each query's result is
+    /// bit-identical to `forward`. Rows are taken in blocks of 256 (which stay in cache while every query of the batch
+    /// uses them), blocks in parallel on `pool`. Errors as `forward` (wrong input, a non-finite activation).
+    pub fn forward_batch(&self, queries: &[Vec<f32>], pool: &rayon::ThreadPool) -> OperationResult<Vec<Vec<f32>>> {
         use rayon::prelude::*;
+        const BLOCK: usize = 256;
         let (input_dim, _) = self.shapes()?;
-        if query.len() != input_dim || query.iter().any(|v| !v.is_finite()) {
+        if queries.iter().any(|q| q.len() != input_dim || q.iter().any(|v| !v.is_finite())) {
             return Err(OperationError::service_error(
                 "LMI router input has wrong dimension or non-finite values",
             ));
         }
-        let mut values = query.to_vec();
+        let mut values: Vec<Vec<f32>> = queries.to_vec();
         for layer in &self.layers {
             match layer {
                 RouterLayer::Linear(linear) => {
+                    let rows: Vec<&[f32]> = linear.weights.chunks_exact(linear.in_features).collect();
                     let input = &values;
-                    let row = |(row, &bias): (&[f32], &f32)| bias + DotProductMetric::similarity(row, input);
-                    let output: Vec<f32> = if linear.out_features >= min_rows {
-                        pool.install(|| {
-                            linear.weights.par_chunks_exact(linear.in_features).zip(&linear.bias).map(row).collect()
-                        })
-                    } else {
-                        linear.weights.chunks_exact(linear.in_features).zip(&linear.bias).map(row).collect()
-                    };
-                    if output.iter().any(|v| !v.is_finite()) {
+                    let parts: Vec<Vec<f32>> = pool.install(|| {
+                        rows.par_chunks(BLOCK)
+                            .zip(linear.bias.par_chunks(BLOCK))
+                            .map(|(rs, bs)| {
+                                let w = rs.len();
+                                let mut m = vec![0.0f32; input.len() * w];
+                                for (p, v) in input.iter().enumerate() {
+                                    for (i, (row, &bias)) in rs.iter().zip(bs).enumerate() {
+                                        m[p * w + i] = bias + DotProductMetric::similarity(row, v);
+                                    }
+                                }
+                                m
+                            })
+                            .collect()
+                    });
+                    let mut next: Vec<Vec<f32>> = input.iter().map(|_| Vec::with_capacity(linear.out_features)).collect();
+                    for (bi, part) in parts.iter().enumerate() {
+                        let w = (linear.out_features - bi * BLOCK).min(BLOCK);
+                        for (p, row) in next.iter_mut().enumerate() {
+                            row.extend_from_slice(&part[p * w..(p + 1) * w]);
+                        }
+                    }
+                    if next.iter().flatten().any(|v| !v.is_finite()) {
                         return Err(OperationError::service_error(
                             "LMI router produced non-finite activations/logits",
                         ));
                     }
-                    values = output;
+                    values = next;
                 }
-                RouterLayer::ReLU => values.iter_mut().for_each(|v| *v = v.max(0.0)),
+                RouterLayer::ReLU => values.iter_mut().flatten().for_each(|v| *v = v.max(0.0)),
             }
         }
         Ok(values)

@@ -134,6 +134,13 @@ fn fnv1a(bytes: &[u8]) -> u64 {
 }
 
 impl CliSnapshot {
+    /// Sets the stored `params.threads`, the one field that legitimately differs between runs at different thread
+    /// counts, so their states can be compared byte for byte (tests).
+    pub fn with_threads(mut self, threads: usize) -> Self {
+        self.params.threads = threads;
+        self
+    }
+
     /// `QCLISTA1` · u64 payload length · u64 FNV-1a of the payload · bincode payload.
     pub fn to_bytes(&self) -> OperationResult<Vec<u8>> {
         let payload = bincode::serialize(self)
@@ -185,6 +192,54 @@ pub struct CliCore<V: CliVectors> {
     /// Entropies of the current batch's inserts (MLP only).
     batch_entropy: Vec<f64>,
     stopped: AtomicBool,
+    /// Upserted ids not yet placed (2026-12-08, insert speed), in upsert order. They are live, with `assign` =
+    /// `PENDING`, and are routed together by `flush_pending` under the same router, before anything that changes the
+    /// router or reads `assign`. Searches and snapshots in the meantime see them where they will be placed.
+    pending: Vec<u32>,
+    /// Per-bucket pending ids under the current router, computed once for read-only users while `pending` is unchanged.
+    pending_view: std::sync::Mutex<Option<std::sync::Arc<Vec<Vec<u32>>>>>,
+}
+
+/// `assign` value of an id upserted but not yet placed (see `CliCore::pending`).
+const PENDING: u32 = u32::MAX - 1;
+
+/// Pending upserts that trigger a placement batch. Placement results never depend on it (one router per batch).
+static PENDING_MAX: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(1024);
+
+/// Overrides `PENDING_MAX` (tests; 1 = place every upsert at once, the behaviour before 2026-12-08).
+pub fn set_pending_max(n: usize) {
+    PENDING_MAX.store(n.max(1), std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Routing scores held at once by a placement batch (vectors × buckets), bounding its memory to about 128 MB.
+const BATCH_CELLS: usize = 32 << 20;
+
+/// `dot` of every `xs` row with every centroid, as `logits` computes each one (bit-identical). Centroids are taken in
+/// blocks of 256 (about 0.8 MB at d = 768, which stays in cache while every vector of the batch is scored against it),
+/// blocks in parallel on `pool`.
+fn centroid_logits_batch(xs: &[Vec<f32>], cs: &[Vec<f32>], pool: &rayon::ThreadPool) -> Vec<Vec<f32>> {
+    use rayon::prelude::*;
+    const BLOCK: usize = 256;
+    let parts: Vec<Vec<f32>> = pool.install(|| {
+        cs.par_chunks(BLOCK)
+            .map(|block| {
+                let w = block.len();
+                let mut m = vec![0.0f32; xs.len() * w];
+                for (p, x) in xs.iter().enumerate() {
+                    dots_into(x, block, &mut m[p * w..(p + 1) * w]);
+                }
+                m
+            })
+            .collect()
+    });
+    let mut out: Vec<Vec<f32>> = xs.iter().map(|_| Vec::with_capacity(cs.len())).collect();
+    for (bi, part) in parts.iter().enumerate() {
+        let w = (cs.len() - bi * BLOCK).min(BLOCK);
+        for (p, row) in out.iter_mut().enumerate() {
+            row.extend_from_slice(&part[p * w..(p + 1) * w]);
+        }
+    }
+    out
 }
 
 
@@ -219,21 +274,7 @@ fn dots_into(x: &[f32], cs: &[Vec<f32>], out: &mut [f32]) {
     }
 }
 
-/// Bucket count from which the CLI write path scores buckets in parallel (`set_parallel_routing_min` lowers it in
-/// tests and parity checks). Below it the per-insert work is too small to pay for the thread hand-off.
-/// The default is set from `insert_routing_timing` (2026-12-08, 16 threads): centroid scoring in parallel is slower
-/// than the sequential kernel at 3,409 buckets and 2.3x faster at 34,000; parallel MLP scoring is slower up to 34,000
-/// outputs and 10x faster at 340,000. So centroids switch at 16,384 buckets and the MLP at 4x that.
-static PAR_ROUTING_MIN: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(16_384);
-/// The MLP's threshold is this multiple of `PAR_ROUTING_MIN`.
-const MLP_PAR_FACTOR: usize = 4;
-
-/// Overrides the bucket count from which inserts score buckets in parallel (results never depend on it).
-pub fn set_parallel_routing_min(buckets: usize) {
-    PAR_ROUTING_MIN.store(buckets.max(1), std::sync::atomic::Ordering::Relaxed);
-}
-
-/// The CLI write path's thread pool, sized once from the first core's `params.threads` (CLI_THREADS in the harness).
+/// The CLI placement thread pool, sized once from the first core's `params.threads` (CLI_THREADS in the harness).
 fn routing_pool(threads: usize) -> &'static rayon::ThreadPool {
     static POOL: std::sync::OnceLock<rayon::ThreadPool> = std::sync::OnceLock::new();
     POOL.get_or_init(|| {
@@ -262,29 +303,6 @@ impl<V: CliVectors> CliCore<V> {
             Routing::Centroid(c) => {
                 let mut out = vec![0.0; c.len()];
                 dots_into(x, c, &mut out);
-                out
-            }
-        }
-    }
-
-    /// `logits` for the write path (inserts and maintenance re-placement): bit-identical values, with the buckets
-    /// scored in parallel once there are at least `PAR_ROUTING_MIN` of them and `params.threads > 1`. Searches keep
-    /// `logits`, since the evaluation already runs queries in parallel.
-    fn logits_write(&self, x: &[f32]) -> Vec<f32> {
-        use rayon::prelude::*;
-        let base = PAR_ROUTING_MIN.load(std::sync::atomic::Ordering::Relaxed);
-        let min = if matches!(self.routing, Routing::Mlp(_)) { base.saturating_mul(MLP_PAR_FACTOR) } else { base };
-        if self.params.threads <= 1 || self.n_buckets() < min {
-            return self.logits(x);
-        }
-        let pool = routing_pool(self.params.threads);
-        match &self.routing {
-            Routing::Mlp(r) => r.forward_parallel(x, min, pool).expect("router forward"),
-            Routing::Centroid(c) => {
-                let mut out = vec![0.0; c.len()];
-                pool.install(|| {
-                    out.par_chunks_mut(256).zip(c.par_chunks(256)).for_each(|(o, cs)| dots_into(x, cs, o));
-                });
                 out
             }
         }
@@ -358,6 +376,8 @@ impl<V: CliVectors> CliCore<V> {
             maintenances: 0,
             batch_entropy: Vec::new(),
             stopped: AtomicBool::new(false),
+            pending: Vec::new(),
+            pending_view: std::sync::Mutex::new(None),
             params,
         };
         let (labels, centers) = core.kmeans(sample, b)?;
@@ -368,12 +388,11 @@ impl<V: CliVectors> CliCore<V> {
         };
         let train_seconds = train_started.elapsed().as_secs_f64();
         if core.params.routing == RoutingKind::Mlp {
-            let h: f64 = holdout.iter().map(|&id| entropy_bits(&core.logits(&*core.vectors.row(id)))).sum();
+            // The same per-id entropies as before, summed in the same order (routed in batches).
+            let h: f64 = core.route_ids(holdout).iter().map(|r| r.1).sum();
             core.h_init = h / holdout.len() as f64;
         }
-        for &id in init_ids {
-            core.place(id);
-        }
+        core.place_many(init_ids);
         let sizes = core.census();
         let rec = MaintenanceRecord {
             buckets_before: 0,
@@ -409,36 +428,97 @@ impl<V: CliVectors> CliCore<V> {
         }
     }
 
-    fn place(&mut self, id: u32) {
-        let z = self.logits_write(&*self.vectors.row(id));
-        self.place_with(id, &z);
-    }
-
-    /// Places `id` by the argmax of logits already computed for its vector under the current router.
-    fn place_with(&mut self, id: u32, z: &[f32]) {
+    /// Places `id` in `bucket` (the argmax of its logits under the current router).
+    fn place_in(&mut self, id: u32, bucket: usize) {
         self.ensure(id);
-        let bucket = argmax(z);
         self.assign[id as usize] = bucket as u32;
         self.live[id as usize] = true;
         self.buckets[bucket].push(id);
     }
 
-    /// Spec §3: insert by argmax; records the entropy under the current (pre-maintenance) router. The logits are
-    /// computed once and used for both (2026-12-08; before, the MLP ran twice per insert with the same result).
+    /// (argmax bucket, entropy in bits; 0 for centroid routing) of each id under the current router, in order. Each
+    /// value equals what routing the ids one at a time with `logits` gives (bit-identical scores, same argmax and
+    /// entropy functions); the ids are routed in batches of at most `BATCH_CELLS / buckets`.
+    fn route_ids(&self, ids: &[u32]) -> Vec<(usize, f64)> {
+        let step = (BATCH_CELLS / self.n_buckets().max(1)).clamp(1, 4096);
+        let mlp = self.params.routing == RoutingKind::Mlp;
+        let pool = routing_pool(self.params.threads);
+        let mut out = Vec::with_capacity(ids.len());
+        for chunk in ids.chunks(step) {
+            let xs: Vec<Vec<f32>> = chunk.iter().map(|&id| self.vectors.row(id).into_owned()).collect();
+            let zs = match &self.routing {
+                Routing::Mlp(r) => r.forward_batch(&xs, pool).expect("router forward"),
+                Routing::Centroid(cs) => centroid_logits_batch(&xs, cs, pool),
+            };
+            out.extend(zs.iter().map(|z| (argmax(z), if mlp { entropy_bits(z) } else { 0.0 })));
+        }
+        out
+    }
+
+    /// Places every id (in order) by its argmax under the current router, routing them in batches.
+    fn place_many(&mut self, ids: &[u32]) {
+        let routed = self.route_ids(ids);
+        for (&id, &(b, _)) in ids.iter().zip(&routed) {
+            self.place_in(id, b);
+        }
+    }
+
+    /// Places every pending upsert, in upsert order, recording its entropy as an immediate insert would have.
+    pub fn flush_pending(&mut self) {
+        if self.pending.is_empty() {
+            return;
+        }
+        let ids = std::mem::take(&mut self.pending);
+        let routed = self.route_ids(&ids);
+        let mlp = self.params.routing == RoutingKind::Mlp;
+        for (&id, &(b, e)) in ids.iter().zip(&routed) {
+            if mlp {
+                self.batch_entropy.push(e);
+            }
+            self.place_in(id, b);
+        }
+        *self.pending_view.get_mut().unwrap() = None;
+    }
+
+    /// Per-bucket pending ids under the current router (read-only users), or `None` when nothing is pending.
+    fn pending_by_bucket(&self) -> Option<std::sync::Arc<Vec<Vec<u32>>>> {
+        if self.pending.is_empty() {
+            return None;
+        }
+        let mut view = self.pending_view.lock().unwrap();
+        if view.is_none() {
+            let mut by = vec![Vec::new(); self.n_buckets()];
+            for (&id, &(b, _)) in self.pending.iter().zip(&self.route_ids(&self.pending)) {
+                by[b].push(id);
+            }
+            *view = Some(std::sync::Arc::new(by));
+        }
+        view.clone()
+    }
+
+    /// Spec §3: insert by argmax; records the entropy under the current (pre-maintenance) router. Routed in batches
+    /// (2026-12-08); the state equals inserting the ids one by one.
     pub fn insert(&mut self, ids: &[u32]) {
+        self.flush_pending();
         for &id in ids {
             self.ensure(id);
             assert!(!self.live[id as usize], "id {id} inserted twice");
-            let z = self.logits_write(&*self.vectors.row(id));
-            if self.params.routing == RoutingKind::Mlp {
-                self.batch_entropy.push(entropy_bits(&z));
+            self.live[id as usize] = true;
+            self.assign[id as usize] = PENDING;
+        }
+        let routed = self.route_ids(ids);
+        let mlp = self.params.routing == RoutingKind::Mlp;
+        for (&id, &(b, e)) in ids.iter().zip(&routed) {
+            if mlp {
+                self.batch_entropy.push(e);
             }
-            self.place_with(id, &z);
+            self.place_in(id, b);
         }
     }
 
     /// Spec §3: delete marks dead; bucket lists keep the id until maintenance (lazy removal).
     pub fn delete(&mut self, ids: &[u32]) {
+        self.flush_pending();
         for &id in ids {
             assert!(self.live[id as usize], "id {id} deleted while not live");
             self.unplace(id);
@@ -460,13 +540,25 @@ impl<V: CliVectors> CliCore<V> {
     /// Stage B write path (`VectorIndex::update_vector`): `Some` routes the (new) vector, replacing any previous
     /// placement of `id` (spec §3: an update is a delete then an insert); `None` removes it. Idempotent for WAL
     /// replay: re-applying the same operation leaves the same state.
+    ///
+    /// 2026-12-08: an upsert is queued (`pending`) and placed with the next batch of up to `PENDING_MAX` upserts, or
+    /// earlier by anything that needs the placement; the resulting state equals placing it at once.
     pub fn upsert(&mut self, id: u32, present: bool) {
         self.ensure(id);
         if self.live[id as usize] {
+            if self.assign[id as usize] == PENDING {
+                self.flush_pending();
+            }
             self.unplace(id);
         }
         if present {
-            self.insert(&[id]);
+            self.live[id as usize] = true;
+            self.assign[id as usize] = PENDING;
+            self.pending.push(id);
+            *self.pending_view.get_mut().unwrap() = None;
+            if self.pending.len() >= PENDING_MAX.load(std::sync::atomic::Ordering::Relaxed) {
+                self.flush_pending();
+            }
         }
     }
 
@@ -475,19 +567,32 @@ impl<V: CliVectors> CliCore<V> {
     }
 
     /// The persisted state (Stage B). Bucket lists are not stored: `restore` derives them from `assign` and `live`.
+    /// Pending upserts are stored where they will be placed, with their entropies, so the snapshot equals the one
+    /// taken after placing them.
     pub fn snapshot(&self) -> CliSnapshot {
+        let mut assign = self.assign.clone();
+        let mut batch_entropy = self.batch_entropy.clone();
+        if !self.pending.is_empty() {
+            let mlp = self.params.routing == RoutingKind::Mlp;
+            for (&id, &(b, e)) in self.pending.iter().zip(&self.route_ids(&self.pending)) {
+                assign[id as usize] = b as u32;
+                if mlp {
+                    batch_entropy.push(e);
+                }
+            }
+        }
         CliSnapshot {
             params: self.params.clone(),
             dim: self.dim,
             routing: self.routing.clone(),
-            assign: self.assign.clone(),
+            assign,
             live: self.live.clone(),
             buckets: self.n_buckets(),
             h_init: self.h_init,
             buckets_last: self.buckets_last,
             replay_fixed: self.replay_fixed,
             maintenances: self.maintenances,
-            batch_entropy: self.batch_entropy.clone(),
+            batch_entropy,
         }
     }
 
@@ -517,6 +622,8 @@ impl<V: CliVectors> CliCore<V> {
             maintenances: snap.maintenances,
             batch_entropy: snap.batch_entropy,
             stopped: AtomicBool::new(false),
+            pending: Vec::new(),
+            pending_view: std::sync::Mutex::new(None),
         };
         core.check_membership()?;
         Ok(core)
@@ -528,7 +635,8 @@ impl<V: CliVectors> CliCore<V> {
 
     /// Live size of every allocated bucket.
     pub fn census(&self) -> Vec<usize> {
-        (0..self.n_buckets()).map(|b| self.live_members(b).len()).collect()
+        let pending = self.pending_by_bucket();
+        (0..self.n_buckets()).map(|b| self.live_members(b).len() + pending.as_ref().map_or(0, |v| v[b].len())).collect()
     }
 
     fn sample_without_replacement(&mut self, ids: &[u32], n: usize) -> Vec<u32> {
@@ -585,6 +693,7 @@ impl<V: CliVectors> CliCore<V> {
     /// Spec §4 / v2 §0: one maintenance step after a committed plan batch.
     pub fn maintain(&mut self) -> OperationResult<MaintenanceRecord> {
         let started = Instant::now();
+        self.flush_pending();
         // One RNG stream per maintenance step, derived from (seed, step), so a reloaded core continues identically.
         self.maintenances += 1;
         self.rng = StdRng::seed_from_u64(self.params.seed ^ self.maintenances.wrapping_mul(0x9E37_79B9_7F4A_7C15));
@@ -730,9 +839,7 @@ impl<V: CliVectors> CliCore<V> {
         for &b in &affected {
             self.buckets[b].clear();
         }
-        for &id in &movers {
-            self.place(id);
-        }
+        self.place_many(&movers);
         rec.reassigned = movers.len();
         let now: Vec<usize> = probe.iter().map(|&id| argmax(&self.logits(&*self.vectors.row(id)))).collect();
         rec.l_route = (!probe.is_empty() && self.params.routing == RoutingKind::Mlp).then(|| routing_accuracy_loss(&stored, &now));
@@ -784,6 +891,9 @@ impl<V: CliVectors> CliCore<V> {
 
     /// G2: every live id is in exactly one bucket (its assigned one) and the sizes sum to the live count.
     pub fn check_membership(&self) -> OperationResult<()> {
+        if !self.pending.is_empty() {
+            return Err(OperationError::service_error("G2: pending upserts not placed (flush first)"));
+        }
         let mut seen = vec![false; self.live.len()];
         let mut total = 0usize;
         for (b, members) in self.buckets.iter().enumerate() {
@@ -845,9 +955,15 @@ impl<V: CliVectors> CliCore<V> {
             v.truncate(k);
             v.into_iter().map(|(s, id)| (id, s)).collect::<Vec<_>>()
         };
+        let pending = self.pending_by_bucket();
         for b in order {
             for &id in &self.buckets[b] {
                 if self.live[id as usize] && self.assign[id as usize] == b as u32 && visible(id) {
+                    scored.push((dot(query, &*self.vectors.row(id)), id));
+                }
+            }
+            for &id in pending.as_ref().map_or(&[][..], |v| &v[b][..]) {
+                if visible(id) {
                     scored.push((dot(query, &*self.vectors.row(id)), id));
                 }
             }
@@ -872,6 +988,7 @@ impl<V: CliVectors> CliCore<V> {
         let z = self.logits(query);
         let mut order: Vec<usize> = (0..z.len()).collect();
         order.sort_by(|&a, &b| z[b].total_cmp(&z[a]).then(a.cmp(&b)));
+        let pending = self.pending_by_bucket();
         let mut out = Vec::new();
         for b in order {
             if out.len() >= width {
@@ -879,6 +996,11 @@ impl<V: CliVectors> CliCore<V> {
             }
             for &id in &self.buckets[b] {
                 if self.live[id as usize] && self.assign[id as usize] == b as u32 && visible(id) {
+                    out.push(id);
+                }
+            }
+            for &id in pending.as_ref().map_or(&[][..], |v| &v[b][..]) {
+                if visible(id) {
                     out.push(id);
                 }
             }
@@ -903,6 +1025,7 @@ impl<V: CliVectors> CliCore<V> {
     /// the core still holds as live but that is no longer `visible` is deleted, so censuses are live counts.
     /// Returns the number removed.
     pub fn sync_visibility(&mut self, visible: &dyn Fn(u32) -> bool) -> usize {
+        self.flush_pending();
         let gone: Vec<u32> =
             (0..self.live.len() as u32).filter(|&id| self.live[id as usize] && !visible(id)).collect();
         for &id in &gone {
@@ -959,9 +1082,9 @@ mod insert_speed_tests {
     }
 
     #[test]
-    fn forward_parallel_matches_forward_bitwise() {
+    fn batch_routing_matches_single_bitwise() {
         let mut r = rng(0xF00D);
-        let (d, h, b) = (768, 128, 5_000);
+        let (d, h, b) = (768, 128, 1_000);
         let lin = |i: usize, o: usize, r: &mut dyn FnMut() -> f32| LinearLayer {
             in_features: i,
             out_features: o,
@@ -971,20 +1094,20 @@ mod insert_speed_tests {
         let router = MlpRouter {
             layers: vec![RouterLayer::Linear(lin(d, h, &mut r)), RouterLayer::ReLU, RouterLayer::Linear(lin(h, b, &mut r))],
         };
+        let cs: Vec<Vec<f32>> = (0..b + 3).map(|_| (0..d).map(|_| r()).collect()).collect();
         let pool = rayon::ThreadPoolBuilder::new().num_threads(4).build().unwrap();
-        for _ in 0..5 {
-            let x: Vec<f32> = (0..d).map(|_| r()).collect();
-            let want = router.forward(&x).unwrap();
-            for min in [1, 100, 4_096, usize::MAX] {
-                let got = router.forward_parallel(&x, min, &pool).unwrap();
-                assert_eq!(got.len(), want.len());
-                assert!(got.iter().zip(&want).all(|(a, b)| a.to_bits() == b.to_bits()), "min_rows {min}");
-            }
+        let xs: Vec<Vec<f32>> = (0..37).map(|_| (0..d).map(|_| r()).collect()).collect();
+        let mlp = router.forward_batch(&xs, &pool).unwrap();
+        let cen = centroid_logits_batch(&xs, &cs, &pool);
+        for (p, x) in xs.iter().enumerate() {
+            let want = router.forward(x).unwrap();
+            assert!(mlp[p].len() == want.len() && mlp[p].iter().zip(&want).all(|(a, b)| a.to_bits() == b.to_bits()), "mlp {p}");
+            assert!(cen[p].len() == cs.len() && cen[p].iter().zip(&cs).all(|(a, c)| a.to_bits() == dot(x, c).to_bits()), "centroid {p}");
         }
-        assert!(router.forward_parallel(&[0.0; 3], 1, &pool).is_err(), "wrong dimension rejected");
+        assert!(router.forward_batch(&[vec![0.0; 3]], &pool).is_err(), "wrong dimension rejected");
     }
 
-    /// Timing only (run with --ignored --nocapture): per-insert routing cost, old path against the new one.
+    /// Timing only (run with --ignored --nocapture): routing cost per insert, one at a time against batches of 1,024.
     #[test]
     #[ignore]
     fn insert_routing_timing() {
@@ -992,40 +1115,30 @@ mod insert_speed_tests {
         let mut r = rng(0xBEEF);
         let d = 768;
         let pool = rayon::ThreadPoolBuilder::new().num_threads(16).build().unwrap();
-        let reps = 200;
-        let xs: Vec<Vec<f32>> = (0..reps).map(|_| (0..d).map(|_| r()).collect()).collect();
-        for b in [3_409usize, 34_000, 340_000] {
+        let xs: Vec<Vec<f32>> = (0..1024).map(|_| (0..d).map(|_| r()).collect()).collect();
+        for b in [3_409usize, 17_000, 34_000] {
             let cs: Vec<Vec<f32>> = (0..b).map(|_| (0..d).map(|_| r()).collect()).collect();
             let t = Instant::now();
             let mut sink = 0.0f32;
-            for x in &xs { let z: Vec<f32> = cs.iter().map(|c| dot(x, c)).collect(); sink += z[0]; }
-            let old = t.elapsed().as_secs_f64() / reps as f64;
+            for x in &xs[..64] { let z: Vec<f32> = cs.iter().map(|c| dot(x, c)).collect(); sink += z[0]; }
+            let old = t.elapsed().as_secs_f64() / 64.0;
             let t = Instant::now();
-            for x in &xs { let mut o = vec![0.0; b]; dots_into(x, &cs, &mut o); sink += o[0]; }
-            let kern = t.elapsed().as_secs_f64() / reps as f64;
-            let t = Instant::now();
-            for x in &xs {
-                let mut o = vec![0.0; b];
-                pool.install(|| { use rayon::prelude::*; o.par_chunks_mut(256).zip(cs.par_chunks(256)).for_each(|(o, c)| dots_into(x, c, o)); });
-                sink += o[0];
-            }
-            let par = t.elapsed().as_secs_f64() / reps as f64;
-            println!("centroid B={b}: old {:.3} ms, kernel {:.3} ms ({:.1}x), kernel+16 threads {:.3} ms ({:.1}x) [{sink}]",
-                old * 1e3, kern * 1e3, old / kern, par * 1e3, old / par);
-        }
-        for b in [3_436usize, 34_000, 340_000] {
+            let z = centroid_logits_batch(&xs, &cs, &pool);
+            sink += z[0][0];
+            let new = t.elapsed().as_secs_f64() / xs.len() as f64;
+            println!("centroid B={b}: old {:.3} ms/insert, batch {:.4} ms/insert ({:.0}x) [{sink}]", old * 1e3, new * 1e3, old / new);
             let lin = |i: usize, o: usize, r: &mut dyn FnMut() -> f32| LinearLayer {
                 in_features: i, out_features: o,
                 weights: (0..i * o).map(|_| r() * 0.05).collect(), bias: (0..o).map(|_| r() * 0.1).collect(),
             };
             let router = MlpRouter { layers: vec![RouterLayer::Linear(lin(d, 128, &mut r)), RouterLayer::ReLU, RouterLayer::Linear(lin(128, b, &mut r))] };
             let t = Instant::now();
-            for x in &xs { let a = router.forward(x).unwrap(); let c = router.forward(x).unwrap(); assert_eq!(a.len(), c.len()); }
-            let old = t.elapsed().as_secs_f64() / reps as f64;
+            for x in &xs[..64] { let _ = router.forward(x).unwrap(); let _ = router.forward(x).unwrap(); }
+            let old = t.elapsed().as_secs_f64() / 64.0;
             let t = Instant::now();
-            for x in &xs { let _ = router.forward_parallel(x, 2048, &pool).unwrap(); }
-            let new = t.elapsed().as_secs_f64() / reps as f64;
-            println!("MLP B={b}: old (two forwards) {:.3} ms, once + 16 threads {:.3} ms ({:.1}x)", old * 1e3, new * 1e3, old / new);
+            let _ = router.forward_batch(&xs, &pool).unwrap();
+            let new = t.elapsed().as_secs_f64() / xs.len() as f64;
+            println!("MLP B={b}: old (two forwards) {:.3} ms/insert, batch {:.4} ms/insert ({:.0}x)", old * 1e3, new * 1e3, old / new);
         }
     }
 }
