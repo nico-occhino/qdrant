@@ -9,7 +9,7 @@ before or after data.
 |---|---|
 | `PREREGISTRATION.md` | Protocol §1–§13, amendments A1–A16, notes A13.6a–A13.11, A14.5, A14.6, correction C1 |
 | [protocol/](protocol/) | The freeze record and the drafts that became A9 and A10 (kept as written) |
-| [results/](results/) | Every released results document, the comparison with the prior theses, the C1 census; and two skeletons marked DRAFT (A14.3, A13), which hold no values |
+| [results/](results/) | Every released results document, the comparison with the prior theses, the C1 census; and one skeleton marked DRAFT (A13), which holds no values |
 | [crosschecks/](crosschecks/) | Requests to the independent analyzer and their outcomes |
 | `a9/`, `a10/`, `a13/` | Scripts, job scripts (`pbs/`), input lists, manifests and engineering notes of A9, A10–A12/A14/A16, A13 |
 | `a15/`, `a16/` | Per-trial and per-run records of the crash-injection and snapshot/transfer tests |
@@ -38,8 +38,8 @@ before or after data.
 | Against the prior theses | [results/COMPARISON_WITH_PRIOR_THESES.md](results/COMPARISON_WITH_PRIOR_THESES.md) | — | draft; numbers re-checked 7 Dec |
 
 **Running (8 Dec):**
-- **A14.3** (distributed CLI): analysis 26412201 complete (41/41 runs admitted, A14.6 rule), held for the independent
-  check. Skeleton: [results/RESULTS_A14_3_DISTRIBUTED_CLI.md](results/RESULTS_A14_3_DISTRIBUTED_CLI.md).
+- **A14.3** (distributed CLI): **released 9 Dec** after the independent check agreed:
+  [results/RESULTS_A14_3_DISTRIBUTED_CLI.md](results/RESULTS_A14_3_DISTRIBUTED_CLI.md).
 - **A13** (100M), under **A13.11** (9 Dec: bucket size 10,000 for E1/DLI-best and b_max 10,240 for CLI/C-CLI, the prior
   theses' 100M settings): every A13.6a parity gate passed; the C-CLI code-equality gate passed (new batched CLI
   placement reproduces 72,000 old rows exactly); pilots running or queued (HNSW done). Analyzer `a13/a13_analyze.py`.

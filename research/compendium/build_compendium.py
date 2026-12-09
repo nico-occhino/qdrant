@@ -97,6 +97,7 @@ SOURCES = [
     ("Final benchmark (Qdrant)", "A14.1 A12 for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_1_A12_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.2 memory for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_2_MEMORY_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.4 filtering for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_4_FILTERING_CLI.md"),
+    ("Final benchmark (Qdrant)", "A14.3 multi-node cluster for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_3_DISTRIBUTED_CLI.md"),
     ("Final benchmark (Qdrant)", "A16 snapshots and shard transfer", "file", "research/dli/final_benchmark/results/RESULTS_A16_SNAPSHOTS_TRANSFER.md"),
     ("Final benchmark (Qdrant)", "C1 census check", "file", "research/dli/final_benchmark/results/C1_CENSUS_CHECK.md"),
     ("Final benchmark (Qdrant)", "Comparison with prior FI MU theses", "file", "research/dli/final_benchmark/results/COMPARISON_WITH_PRIOR_THESES.md"),
@@ -293,6 +294,17 @@ table(S3, "A10.3 multi-node Qdrant cluster (1M W1, test panel): per arm, mean ov
        ["HNSW", "1", "8,354 (upper bound)", "3.31"], ["HNSW", "2", "16,350 (upper bound)", "3.61"],
        ["HNSW", "4", "26,890 (upper bound)", "3.62"]],
       "research/dli/final_benchmark/results/RESULTS_A10_DISTRIBUTED.md §2")
+table(S3, "A14.3 CLI arms on the multi-node cluster (1M W1): Family D-CLI, R [95% CI] and decision",
+      ["Comparison", "Work", "Latency"],
+      [["CLI S = 2 / S = 1", "1.405 [1.384, 1.428] worse", "0.771 [0.769, 0.773] better"],
+       ["CLI S = 4 / S = 1", "2.015 [1.983, 2.052] worse", "0.576 [0.575, 0.578] better"],
+       ["C-CLI S = 2 / S = 1", "1.523 [1.505, 1.543] worse", "0.824 [0.822, 0.826] better"],
+       ["C-CLI S = 4 / S = 1", "2.466 [2.429, 2.495] worse", "0.795 [0.793, 0.797] better"],
+       ["CLI / HNSW at S = 2", "0.999 [0.978, 1.022] not decidable (upper bound)", "7.150 [7.136, 7.165] worse"],
+       ["CLI / HNSW at S = 4", "0.871 [0.854, 0.892] not decidable (upper bound)", "5.320 [5.302, 5.335] worse"],
+       ["C-CLI / HNSW at S = 2", "0.455 [0.447, 0.464] not decidable (upper bound)", "3.717 [3.709, 3.727] worse"],
+       ["C-CLI / HNSW at S = 4", "0.448 [0.440, 0.455] not decidable (upper bound)", "3.574 [3.561, 3.584] worse"]],
+      "research/dli/final_benchmark/results/RESULTS_A14_3_DISTRIBUTED_CLI.md (released 9 Dec, two analyzers)")
 table(S3, "A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",
       ["Workload", "Arm", "Mean latency (ms)", "Mean W@0.90 (scored vectors)"],
       [["W1", "HNSW", "0.652", "not recorded"], ["W1", "C-CLI", "10.01", "4,880"], ["W1", "DLI-best", "26.21", "16,829"],
@@ -387,7 +399,6 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
-    ("A14.3 CLI and C-CLI on the multi-node cluster (Family D-CLI)", "analysis complete (26412201), held for the independent check"),
     ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "A13.11 bucket sizes; gates passed; pilots running"),
     ("PostgreSQL Task 4.3: F-PG filtering", "runs in progress (finish 13–18 Dec)"),
     ("PostgreSQL Task 4.3: M-PG memory budget", "capped evaluations submitted"),

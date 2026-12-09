@@ -1,0 +1,2698 @@
+{
+ "estimator": "analyze_final.py (unchanged)",
+ "resamples": 10000,
+ "family": "D-CLI",
+ "family_size": 16,
+ "cpus": {
+  "C-CLI/S=1": [
+   "AMD EPYC 7543 32-Core Processor"
+  ],
+  "C-CLI/S=2": [
+   "AMD EPYC 7543 32-Core Processor"
+  ],
+  "C-CLI/S=4": [
+   "AMD EPYC 7543 32-Core Processor"
+  ],
+  "CLI/S=1": [
+   "AMD EPYC 7543 32-Core Processor"
+  ],
+  "CLI/S=2": [
+   "AMD EPYC 7543 32-Core Processor"
+  ],
+  "CLI/S=4": [
+   "AMD EPYC 7543 32-Core Processor"
+  ],
+  "HNSW/S=1": [
+   "AMD EPYC 7543 32-Core Processor"
+  ],
+  "HNSW/S=2": [
+   "AMD EPYC 7543 32-Core Processor"
+  ],
+  "HNSW/S=4": [
+   "AMD EPYC 7543 32-Core Processor"
+  ]
+ },
+ "decisions": {
+  "worse": 8,
+  "not decidable (upper bound)": 4,
+  "better": 4
+ },
+ "comparisons": [
+  {
+   "X": "CLI S=2",
+   "Y": "CLI S=1",
+   "metric": "work",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.4050196896562832,
+   "ci95": [
+    1.3836323976466107,
+    1.4277240229153625
+   ],
+   "ci_bonferroni": [
+    1.3717659175398342,
+    1.4400969698121977
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "per_batch": {
+    "1": {
+     "X": 7916.217098671843,
+     "Y": 5442.739197952342,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "2": {
+     "X": 9434.54451957309,
+     "Y": 6857.047479955605,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "3": {
+     "X": 10660.084795478238,
+     "Y": 7622.668340909279,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "4": {
+     "X": 12003.692794900464,
+     "Y": 8482.02972330115,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "5": {
+     "X": 12669.677573529661,
+     "Y": 9201.484415929377,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "6": {
+     "X": 13459.260038715996,
+     "Y": 9427.314896281921,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "7": {
+     "X": 14056.730210256495,
+     "Y": 9767.40398201812,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "8": {
+     "X": 15006.432512712061,
+     "Y": 10781.979261272014,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "9": {
+     "X": 15879.593586932611,
+     "Y": 11501.318641808146,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "10": {
+     "X": 16724.95556204389,
+     "Y": 12173.132988751677,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "11": {
+     "X": 17393.554382775328,
+     "Y": 12677.948774411003,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "12": {
+     "X": 17994.844645645848,
+     "Y": 12959.10824130214,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "13": {
+     "X": 18686.689507874293,
+     "Y": 13243.97017518268,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "14": {
+     "X": 19040.019490945917,
+     "Y": 13827.253087912371,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "15": {
+     "X": 19786.797108823794,
+     "Y": 13821.074052631824,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "16": {
+     "X": 19932.876348860562,
+     "Y": 13880.046850000133,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "17": {
+     "X": 20574.413727497125,
+     "Y": 14930.402469240371,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "18": {
+     "X": 21079.42240768324,
+     "Y": 15240.534283019373,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "19": {
+     "X": 21730.932980769663,
+     "Y": 15075.132332036712,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "20": {
+     "X": 22567.266319101327,
+     "Y": 15538.249763855803,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    }
+   }
+  },
+  {
+   "X": "CLI S=2",
+   "Y": "HNSW S=2",
+   "metric": "work",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.99860490622109,
+   "ci95": [
+    0.9775639621366281,
+    1.0220975550633171
+   ],
+   "ci_bonferroni": [
+    0.9660013695491151,
+    1.0352901197232751
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "per_batch": {
+    "1": {
+     "X": 7916.217098671843,
+     "Y": 26022.028,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "2": {
+     "X": 9434.54451957309,
+     "Y": 11048.458,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "3": {
+     "X": 10660.084795478238,
+     "Y": 26061.368,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "4": {
+     "X": 12003.692794900464,
+     "Y": 11076.443,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "5": {
+     "X": 12669.677573529661,
+     "Y": 26079.91,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "6": {
+     "X": 13459.260038715996,
+     "Y": 11098.225,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "7": {
+     "X": 14056.730210256495,
+     "Y": 26099.563,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "8": {
+     "X": 15006.432512712061,
+     "Y": 11108.082,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "9": {
+     "X": 15879.593586932611,
+     "Y": 26113.326,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "10": {
+     "X": 16724.95556204389,
+     "Y": 11118.089,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "11": {
+     "X": 17393.554382775328,
+     "Y": 12776.075,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "12": {
+     "X": 17994.844645645848,
+     "Y": 13746.587,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "13": {
+     "X": 18686.689507874293,
+     "Y": 12953.005,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "14": {
+     "X": 19040.019490945917,
+     "Y": 13793.234,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "15": {
+     "X": 19786.797108823794,
+     "Y": 12945.495,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "16": {
+     "X": 19932.876348860562,
+     "Y": 13773.042,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "17": {
+     "X": 20574.413727497125,
+     "Y": 12855.591,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "18": {
+     "X": 21079.42240768324,
+     "Y": 16378.85,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "19": {
+     "X": 21730.932980769663,
+     "Y": 15609.26,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "20": {
+     "X": 22567.266319101327,
+     "Y": 16397.646,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    }
+   }
+  },
+  {
+   "X": "CLI S=2",
+   "Y": "CLI S=1",
+   "metric": "latency",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.7712001237470693,
+   "ci95": [
+    0.7691922382311885,
+    0.77270868921129
+   ],
+   "ci_bonferroni": [
+    0.7683620709290226,
+    0.7736173816862457
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "per_batch": {
+    "1": {
+     "X": 15156406.5,
+     "Y": 18178284.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "2": {
+     "X": 14944305.5,
+     "Y": 18204085.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "3": {
+     "X": 19783416.0,
+     "Y": 25548258.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "4": {
+     "X": 19566617.5,
+     "Y": 25137264.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "5": {
+     "X": 19662986.0,
+     "Y": 25613834.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "6": {
+     "X": 20106971.5,
+     "Y": 24649160.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "7": {
+     "X": 19464892.0,
+     "Y": 25109430.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "8": {
+     "X": 26776268.5,
+     "Y": 35596265.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "9": {
+     "X": 27258510.0,
+     "Y": 35261042.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "10": {
+     "X": 26817082.0,
+     "Y": 35430988.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "11": {
+     "X": 26649653.5,
+     "Y": 35785575.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "12": {
+     "X": 26592811.5,
+     "Y": 33713734.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "13": {
+     "X": 26770992.0,
+     "Y": 34208014.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "14": {
+     "X": 26301080.5,
+     "Y": 34511204.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "15": {
+     "X": 26436450.5,
+     "Y": 34056024.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "16": {
+     "X": 26754692.0,
+     "Y": 34461047.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "17": {
+     "X": 36284163.0,
+     "Y": 48801894.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "18": {
+     "X": 36904546.5,
+     "Y": 49475752.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "19": {
+     "X": 36776133.5,
+     "Y": 48454872.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "20": {
+     "X": 36822765.0,
+     "Y": 46670826.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    }
+   }
+  },
+  {
+   "X": "CLI S=2",
+   "Y": "HNSW S=2",
+   "metric": "latency",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 7.150494770053351,
+   "ci95": [
+    7.135521221647857,
+    7.164699967172966
+   ],
+   "ci_bonferroni": [
+    7.127314851247351,
+    7.17239133416941
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "per_batch": {
+    "1": {
+     "X": 15156406.5,
+     "Y": 3694595.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "2": {
+     "X": 14944305.5,
+     "Y": 2918891.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "3": {
+     "X": 19783416.0,
+     "Y": 3976163.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "4": {
+     "X": 19566617.5,
+     "Y": 3168529.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "5": {
+     "X": 19662986.0,
+     "Y": 3932413.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "6": {
+     "X": 20106971.5,
+     "Y": 3118960.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "7": {
+     "X": 19464892.0,
+     "Y": 4024068.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "8": {
+     "X": 26776268.5,
+     "Y": 3235470.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "9": {
+     "X": 27258510.0,
+     "Y": 3978313.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "10": {
+     "X": 26817082.0,
+     "Y": 3189510.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "11": {
+     "X": 26649653.5,
+     "Y": 3449488.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "12": {
+     "X": 26592811.5,
+     "Y": 3591651.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "13": {
+     "X": 26770992.0,
+     "Y": 3532167.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "14": {
+     "X": 26301080.5,
+     "Y": 3768565.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "15": {
+     "X": 26436450.5,
+     "Y": 3338664.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "16": {
+     "X": 26754692.0,
+     "Y": 3535032.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "17": {
+     "X": 36284163.0,
+     "Y": 4193847.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "18": {
+     "X": 36904546.5,
+     "Y": 3875794.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "19": {
+     "X": 36776133.5,
+     "Y": 3531942.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "20": {
+     "X": 36822765.0,
+     "Y": 4085103.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    }
+   }
+  },
+  {
+   "X": "C-CLI S=2",
+   "Y": "C-CLI S=1",
+   "metric": "work",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 1.523157382331462,
+   "ci95": [
+    1.5047831548959927,
+    1.5433231971563712
+   ],
+   "ci_bonferroni": [
+    1.496112934177642,
+    1.5534223158114997
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "per_batch": {
+    "1": {
+     "X": 6196.986380952496,
+     "Y": 4023.3761359004457,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "2": {
+     "X": 6329.8161796691165,
+     "Y": 4267.258546357683,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "3": {
+     "X": 6687.259950848593,
+     "Y": 4356.281355440485,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "4": {
+     "X": 6917.239798511842,
+     "Y": 4503.460654508686,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "5": {
+     "X": 6957.224503743419,
+     "Y": 4565.289093484483,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "6": {
+     "X": 7098.050378698274,
+     "Y": 4671.31306303732,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "7": {
+     "X": 7149.648679446262,
+     "Y": 4809.337750000074,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "8": {
+     "X": 7261.670067605706,
+     "Y": 4910.262727619132,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "9": {
+     "X": 7256.795846318103,
+     "Y": 4950.747425447384,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "10": {
+     "X": 7349.453572742079,
+     "Y": 4916.173346153896,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "11": {
+     "X": 7496.386220472538,
+     "Y": 4925.636766169212,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "12": {
+     "X": 7547.313118526994,
+     "Y": 4943.4238445093115,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "13": {
+     "X": 7685.1644775414325,
+     "Y": 4987.703270218901,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "14": {
+     "X": 7796.87743859661,
+     "Y": 5076.764660098588,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "15": {
+     "X": 7758.1132129965345,
+     "Y": 5107.772451837205,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "16": {
+     "X": 7937.694283878649,
+     "Y": 5236.7407301039275,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "17": {
+     "X": 8103.052870349631,
+     "Y": 5252.121623529568,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "18": {
+     "X": 8278.40536794598,
+     "Y": 5324.157782096663,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "19": {
+     "X": 8383.430118232183,
+     "Y": 5394.719949766478,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "20": {
+     "X": 8478.473442642118,
+     "Y": 5383.298925519,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    }
+   }
+  },
+  {
+   "X": "C-CLI S=2",
+   "Y": "HNSW S=2",
+   "metric": "work",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.4545699792506261,
+   "ci95": [
+    0.44653789310448394,
+    0.46442518322548143
+   ],
+   "ci_bonferroni": [
+    0.44203926982397457,
+    0.46961538254358487
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "per_batch": {
+    "1": {
+     "X": 6196.986380952496,
+     "Y": 26022.028,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "2": {
+     "X": 6329.8161796691165,
+     "Y": 11048.458,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "3": {
+     "X": 6687.259950848593,
+     "Y": 26061.368,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "4": {
+     "X": 6917.239798511842,
+     "Y": 11076.443,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "5": {
+     "X": 6957.224503743419,
+     "Y": 26079.91,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "6": {
+     "X": 7098.050378698274,
+     "Y": 11098.225,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "7": {
+     "X": 7149.648679446262,
+     "Y": 26099.563,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "8": {
+     "X": 7261.670067605706,
+     "Y": 11108.082,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "9": {
+     "X": 7256.795846318103,
+     "Y": 26113.326,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "10": {
+     "X": 7349.453572742079,
+     "Y": 11118.089,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "11": {
+     "X": 7496.386220472538,
+     "Y": 12776.075,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "12": {
+     "X": 7547.313118526994,
+     "Y": 13746.587,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "13": {
+     "X": 7685.1644775414325,
+     "Y": 12953.005,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "14": {
+     "X": 7796.87743859661,
+     "Y": 13793.234,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "15": {
+     "X": 7758.1132129965345,
+     "Y": 12945.495,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "16": {
+     "X": 7937.694283878649,
+     "Y": 13773.042,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "17": {
+     "X": 8103.052870349631,
+     "Y": 12855.591,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "18": {
+     "X": 8278.40536794598,
+     "Y": 16378.85,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "19": {
+     "X": 8383.430118232183,
+     "Y": 15609.26,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "20": {
+     "X": 8478.473442642118,
+     "Y": 16397.646,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    }
+   }
+  },
+  {
+   "X": "C-CLI S=2",
+   "Y": "C-CLI S=1",
+   "metric": "latency",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.8237422454143383,
+   "ci95": [
+    0.8221298271766289,
+    0.8257834813750242
+   ],
+   "ci_bonferroni": [
+    0.8213581672999802,
+    0.8267967219408645
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "per_batch": {
+    "1": {
+     "X": 11004766.0,
+     "Y": 14298162.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "2": {
+     "X": 11120075.0,
+     "Y": 14353943.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "3": {
+     "X": 10995870.0,
+     "Y": 14618720.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "4": {
+     "X": 11167301.5,
+     "Y": 14538571.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "5": {
+     "X": 11132342.5,
+     "Y": 14745407.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "6": {
+     "X": 11329449.5,
+     "Y": 14822941.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "7": {
+     "X": 11627859.5,
+     "Y": 14754217.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "8": {
+     "X": 11720403.5,
+     "Y": 15159766.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "9": {
+     "X": 11888336.0,
+     "Y": 15572052.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "10": {
+     "X": 11826654.0,
+     "Y": 15518122.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "11": {
+     "X": 14882770.5,
+     "Y": 15604772.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "12": {
+     "X": 14909363.5,
+     "Y": 15419423.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "13": {
+     "X": 15190261.0,
+     "Y": 15264572.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "14": {
+     "X": 15024569.0,
+     "Y": 14904739.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "15": {
+     "X": 15740596.0,
+     "Y": 15013363.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "16": {
+     "X": 15011294.0,
+     "Y": 19962765.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "17": {
+     "X": 15485810.0,
+     "Y": 20345139.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "18": {
+     "X": 15842237.5,
+     "Y": 20212026.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "19": {
+     "X": 16149502.0,
+     "Y": 20206613.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "20": {
+     "X": 16106643.0,
+     "Y": 20218678.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    }
+   }
+  },
+  {
+   "X": "C-CLI S=2",
+   "Y": "HNSW S=2",
+   "metric": "latency",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.717205388340492,
+   "ci95": [
+    3.7094379371823876,
+    3.726625191514267
+   ],
+   "ci_bonferroni": [
+    3.7055967245887484,
+    3.7320717470184737
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "per_batch": {
+    "1": {
+     "X": 11004766.0,
+     "Y": 3694595.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "2": {
+     "X": 11120075.0,
+     "Y": 2918891.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "3": {
+     "X": 10995870.0,
+     "Y": 3976163.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "4": {
+     "X": 11167301.5,
+     "Y": 3168529.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "5": {
+     "X": 11132342.5,
+     "Y": 3932413.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "6": {
+     "X": 11329449.5,
+     "Y": 3118960.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "7": {
+     "X": 11627859.5,
+     "Y": 4024068.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "8": {
+     "X": 11720403.5,
+     "Y": 3235470.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "9": {
+     "X": 11888336.0,
+     "Y": 3978313.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "10": {
+     "X": 11826654.0,
+     "Y": 3189510.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "11": {
+     "X": 14882770.5,
+     "Y": 3449488.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "12": {
+     "X": 14909363.5,
+     "Y": 3591651.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "13": {
+     "X": 15190261.0,
+     "Y": 3532167.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "14": {
+     "X": 15024569.0,
+     "Y": 3768565.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "15": {
+     "X": 15740596.0,
+     "Y": 3338664.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "16": {
+     "X": 15011294.0,
+     "Y": 3535032.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "17": {
+     "X": 15485810.0,
+     "Y": 4193847.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "18": {
+     "X": 15842237.5,
+     "Y": 3875794.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "19": {
+     "X": 16149502.0,
+     "Y": 3531942.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "20": {
+     "X": 16106643.0,
+     "Y": 4085103.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    }
+   }
+  },
+  {
+   "X": "CLI S=4",
+   "Y": "CLI S=1",
+   "metric": "work",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.014911543728463,
+   "ci95": [
+    1.982743812740024,
+    2.0523143634763805
+   ],
+   "ci_bonferroni": [
+    1.9651376339069848,
+    2.068020335506889
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "per_batch": {
+    "1": {
+     "X": 12197.198843051956,
+     "Y": 5442.739197952342,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "2": {
+     "X": 13735.051784482923,
+     "Y": 6857.047479955605,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "3": {
+     "X": 14930.746454926983,
+     "Y": 7622.668340909279,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "4": {
+     "X": 16857.055148598472,
+     "Y": 8482.02972330115,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "5": {
+     "X": 18484.319564199002,
+     "Y": 9201.484415929377,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "6": {
+     "X": 19742.808258834935,
+     "Y": 9427.314896281921,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "7": {
+     "X": 20190.592115108204,
+     "Y": 9767.40398201812,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "8": {
+     "X": 20861.75346391836,
+     "Y": 10781.979261272014,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "9": {
+     "X": 22509.651958763337,
+     "Y": 11501.318641808146,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "10": {
+     "X": 23972.34828985541,
+     "Y": 12173.132988751677,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "11": {
+     "X": 24630.82665090127,
+     "Y": 12677.948774411003,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "12": {
+     "X": 25417.444490066686,
+     "Y": 12959.10824130214,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "13": {
+     "X": 26326.168891170826,
+     "Y": 13243.97017518268,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "14": {
+     "X": 27467.088013514123,
+     "Y": 13827.253087912371,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "15": {
+     "X": 28218.193368421445,
+     "Y": 13821.074052631824,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "16": {
+     "X": 28842.30631823365,
+     "Y": 13880.046850000133,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "17": {
+     "X": 28709.374,
+     "Y": 14930.402469240371,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "18": {
+     "X": 30009.79364285796,
+     "Y": 15240.534283019373,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "19": {
+     "X": 32065.53145964181,
+     "Y": 15075.132332036712,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "20": {
+     "X": 33199.62604883325,
+     "Y": 15538.249763855803,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    }
+   }
+  },
+  {
+   "X": "CLI S=4",
+   "Y": "HNSW S=4",
+   "metric": "work",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.8709522028824009,
+   "ci95": [
+    0.8540478459149559,
+    0.8915979058778032
+   ],
+   "ci_bonferroni": [
+    0.8443871368441614,
+    0.9014572091173867
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "per_batch": {
+    "1": {
+     "X": 12197.198843051956,
+     "Y": 22456.537,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "2": {
+     "X": 13735.051784482923,
+     "Y": 12013.953,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "3": {
+     "X": 14930.746454926983,
+     "Y": 43543.454,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "4": {
+     "X": 16857.055148598472,
+     "Y": 33034.024,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "5": {
+     "X": 18484.319564199002,
+     "Y": 22496.608,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "6": {
+     "X": 19742.808258834935,
+     "Y": 12115.862,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "7": {
+     "X": 20190.592115108204,
+     "Y": 43620.348,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "8": {
+     "X": 20861.75346391836,
+     "Y": 33054.555,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "9": {
+     "X": 22509.651958763337,
+     "Y": 22524.4,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "10": {
+     "X": 23972.34828985541,
+     "Y": 12166.202,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "11": {
+     "X": 24630.82665090127,
+     "Y": 43687.342,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "12": {
+     "X": 25417.444490066686,
+     "Y": 31761.815,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "13": {
+     "X": 26326.168891170826,
+     "Y": 21158.846,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "14": {
+     "X": 27467.088013514123,
+     "Y": 10620.013,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "15": {
+     "X": 28218.193368421445,
+     "Y": 42079.638,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "16": {
+     "X": 28842.30631823365,
+     "Y": 31577.082,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "17": {
+     "X": 28709.374,
+     "Y": 19826.082,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "18": {
+     "X": 30009.79364285796,
+     "Y": 9206.995,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "19": {
+     "X": 32065.53145964181,
+     "Y": 40660.031,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "20": {
+     "X": 33199.62604883325,
+     "Y": 30161.52,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    }
+   }
+  },
+  {
+   "X": "CLI S=4",
+   "Y": "CLI S=1",
+   "metric": "latency",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.5763921143862685,
+   "ci95": [
+    0.5745707970527126,
+    0.5778269508065917
+   ],
+   "ci_bonferroni": [
+    0.5738527458842367,
+    0.5785821012888043
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "per_batch": {
+    "1": {
+     "X": 11167163.5,
+     "Y": 18178284.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "2": {
+     "X": 11518126.0,
+     "Y": 18204085.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "3": {
+     "X": 14411075.5,
+     "Y": 25548258.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "4": {
+     "X": 14651273.5,
+     "Y": 25137264.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "5": {
+     "X": 14430810.5,
+     "Y": 25613834.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "6": {
+     "X": 14775128.5,
+     "Y": 24649160.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "7": {
+     "X": 15132255.0,
+     "Y": 25109430.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "8": {
+     "X": 19153399.0,
+     "Y": 35596265.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "9": {
+     "X": 19281389.5,
+     "Y": 35261042.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "10": {
+     "X": 20099307.5,
+     "Y": 35430988.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "11": {
+     "X": 19519304.5,
+     "Y": 35785575.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "12": {
+     "X": 19868175.5,
+     "Y": 33713734.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "13": {
+     "X": 19878616.5,
+     "Y": 34208014.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "14": {
+     "X": 20646857.5,
+     "Y": 34511204.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "15": {
+     "X": 20536521.0,
+     "Y": 34056024.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "16": {
+     "X": 27043290.5,
+     "Y": 34461047.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "17": {
+     "X": 21095913.0,
+     "Y": 48801894.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "18": {
+     "X": 28071270.5,
+     "Y": 49475752.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "19": {
+     "X": 26999846.0,
+     "Y": 48454872.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "20": {
+     "X": 27250262.5,
+     "Y": 46670826.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    }
+   }
+  },
+  {
+   "X": "CLI S=4",
+   "Y": "HNSW S=4",
+   "metric": "latency",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 5.3203637416059335,
+   "ci95": [
+    5.302175551276805,
+    5.334992570601051
+   ],
+   "ci_bonferroni": [
+    5.2938280368615995,
+    5.343130499281237
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "per_batch": {
+    "1": {
+     "X": 11167163.5,
+     "Y": 2821098.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "2": {
+     "X": 11518126.0,
+     "Y": 2535670.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "3": {
+     "X": 14411075.5,
+     "Y": 4386661.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "4": {
+     "X": 14651273.5,
+     "Y": 3388421.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "5": {
+     "X": 14430810.5,
+     "Y": 2760394.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "6": {
+     "X": 14775128.5,
+     "Y": 2694793.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "7": {
+     "X": 15132255.0,
+     "Y": 4231976.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "8": {
+     "X": 19153399.0,
+     "Y": 3873403.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "9": {
+     "X": 19281389.5,
+     "Y": 3266101.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "10": {
+     "X": 20099307.5,
+     "Y": 2846433.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "11": {
+     "X": 19519304.5,
+     "Y": 4645268.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "12": {
+     "X": 19868175.5,
+     "Y": 3874532.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "13": {
+     "X": 19878616.5,
+     "Y": 3317091.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "14": {
+     "X": 20646857.5,
+     "Y": 2947586.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "15": {
+     "X": 20536521.0,
+     "Y": 4877488.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "16": {
+     "X": 27043290.5,
+     "Y": 4486470.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "17": {
+     "X": 21095913.0,
+     "Y": 3988273.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "18": {
+     "X": 28071270.5,
+     "Y": 2818143.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "19": {
+     "X": 26999846.0,
+     "Y": 4362211.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "20": {
+     "X": 27250262.5,
+     "Y": 4341071.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    }
+   }
+  },
+  {
+   "X": "C-CLI S=4",
+   "Y": "C-CLI S=1",
+   "metric": "work",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 2.4658843905707277,
+   "ci95": [
+    2.4290345271662908,
+    2.494500921556009
+   ],
+   "ci_bonferroni": [
+    2.4098852860702973,
+    2.5111997255857816
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "per_batch": {
+    "1": {
+     "X": 8846.803770440369,
+     "Y": 4023.3761359004457,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "2": {
+     "X": 9848.962938095403,
+     "Y": 4267.258546357683,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "3": {
+     "X": 10539.249647962946,
+     "Y": 4356.281355440485,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "4": {
+     "X": 10658.858990417733,
+     "Y": 4503.460654508686,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "5": {
+     "X": 11162.480293059383,
+     "Y": 4565.289093484483,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "6": {
+     "X": 11520.053469630675,
+     "Y": 4671.31306303732,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "7": {
+     "X": 11572.51256666681,
+     "Y": 4809.337750000074,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "8": {
+     "X": 11753.932247191175,
+     "Y": 4910.262727619132,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "9": {
+     "X": 12189.342654261862,
+     "Y": 4950.747425447384,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "10": {
+     "X": 12511.753998212354,
+     "Y": 4916.173346153896,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "11": {
+     "X": 12678.815840438625,
+     "Y": 4925.636766169212,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "12": {
+     "X": 12820.338804570278,
+     "Y": 4943.4238445093115,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "13": {
+     "X": 12889.214043010947,
+     "Y": 4987.703270218901,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "14": {
+     "X": 13016.055131701782,
+     "Y": 5076.764660098588,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "15": {
+     "X": 12902.925383392409,
+     "Y": 5107.772451837205,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "16": {
+     "X": 12792.53733155101,
+     "Y": 5236.7407301039275,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "17": {
+     "X": 12927.50348060238,
+     "Y": 5252.121623529568,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "18": {
+     "X": 13169.804389671586,
+     "Y": 5324.157782096663,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "19": {
+     "X": 13352.154203791684,
+     "Y": 5394.719949766478,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "20": {
+     "X": 13531.41835089774,
+     "Y": 5383.298925519,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    }
+   }
+  },
+  {
+   "X": "C-CLI S=4",
+   "Y": "HNSW S=4",
+   "metric": "work",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.4475646056051123,
+   "ci95": [
+    0.44026225460358914,
+    0.4545858253048597
+   ],
+   "ci_bonferroni": [
+    0.4356955828447828,
+    0.45878969545647225
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "not decidable (upper bound)",
+   "per_batch": {
+    "1": {
+     "X": 8846.803770440369,
+     "Y": 22456.537,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "2": {
+     "X": 9848.962938095403,
+     "Y": 12013.953,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "3": {
+     "X": 10539.249647962946,
+     "Y": 43543.454,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "4": {
+     "X": 10658.858990417733,
+     "Y": 33034.024,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "5": {
+     "X": 11162.480293059383,
+     "Y": 22496.608,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "6": {
+     "X": 11520.053469630675,
+     "Y": 12115.862,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "7": {
+     "X": 11572.51256666681,
+     "Y": 43620.348,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "8": {
+     "X": 11753.932247191175,
+     "Y": 33054.555,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "9": {
+     "X": 12189.342654261862,
+     "Y": 22524.4,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "10": {
+     "X": 12511.753998212354,
+     "Y": 12166.202,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "11": {
+     "X": 12678.815840438625,
+     "Y": 43687.342,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "12": {
+     "X": 12820.338804570278,
+     "Y": 31761.815,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "13": {
+     "X": 12889.214043010947,
+     "Y": 21158.846,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "14": {
+     "X": 13016.055131701782,
+     "Y": 10620.013,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "15": {
+     "X": 12902.925383392409,
+     "Y": 42079.638,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "16": {
+     "X": 12792.53733155101,
+     "Y": 31577.082,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "17": {
+     "X": 12927.50348060238,
+     "Y": 19826.082,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "18": {
+     "X": 13169.804389671586,
+     "Y": 9206.995,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "19": {
+     "X": 13352.154203791684,
+     "Y": 40660.031,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "20": {
+     "X": 13531.41835089774,
+     "Y": 30161.52,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    }
+   }
+  },
+  {
+   "X": "C-CLI S=4",
+   "Y": "C-CLI S=1",
+   "metric": "latency",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 0.7954748612353066,
+   "ci95": [
+    0.793391260065813,
+    0.7974954113144865
+   ],
+   "ci_bonferroni": [
+    0.79234966996696,
+    0.7985984460094244
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "better",
+   "per_batch": {
+    "1": {
+     "X": 8518430.5,
+     "Y": 14298162.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "2": {
+     "X": 11890776.0,
+     "Y": 14353943.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "3": {
+     "X": 11846340.5,
+     "Y": 14618720.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "4": {
+     "X": 12423417.0,
+     "Y": 14538571.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "5": {
+     "X": 12894642.0,
+     "Y": 14745407.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "6": {
+     "X": 12784415.0,
+     "Y": 14822941.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "7": {
+     "X": 12947318.5,
+     "Y": 14754217.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "8": {
+     "X": 13319246.5,
+     "Y": 15159766.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "9": {
+     "X": 13843039.0,
+     "Y": 15572052.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "10": {
+     "X": 12818233.0,
+     "Y": 15518122.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "11": {
+     "X": 12739764.5,
+     "Y": 15604772.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "12": {
+     "X": 12560021.0,
+     "Y": 15419423.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "13": {
+     "X": 12844624.5,
+     "Y": 15264572.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "14": {
+     "X": 12642756.5,
+     "Y": 14904739.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "15": {
+     "X": 14899423.5,
+     "Y": 15013363.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "16": {
+     "X": 13963939.5,
+     "Y": 19962765.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "17": {
+     "X": 14271169.0,
+     "Y": 20345139.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "18": {
+     "X": 13690526.5,
+     "Y": 20212026.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "19": {
+     "X": 14138065.5,
+     "Y": 20206613.5,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    },
+    "20": {
+     "X": 13917961.0,
+     "Y": 20218678.0,
+     "X_kind": "interpolated",
+     "Y_kind": "interpolated"
+    }
+   }
+  },
+  {
+   "X": "C-CLI S=4",
+   "Y": "HNSW S=4",
+   "metric": "latency",
+   "family": "D-CLI",
+   "family_size": 16,
+   "batches": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "attained_both": 20,
+   "attained_share": 1.0,
+   "R": 3.5736002514825205,
+   "ci95": [
+    3.5606004820036414,
+    3.584049847348696
+   ],
+   "ci_bonferroni": [
+    3.554523149243769,
+    3.589776294530988
+   ],
+   "bonferroni_level": 0.996875,
+   "resamples_not_reached": 0,
+   "status": "ok",
+   "decision": "worse",
+   "per_batch": {
+    "1": {
+     "X": 8518430.5,
+     "Y": 2821098.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "2": {
+     "X": 11890776.0,
+     "Y": 2535670.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "3": {
+     "X": 11846340.5,
+     "Y": 4386661.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "4": {
+     "X": 12423417.0,
+     "Y": 3388421.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "5": {
+     "X": 12894642.0,
+     "Y": 2760394.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "6": {
+     "X": 12784415.0,
+     "Y": 2694793.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "7": {
+     "X": 12947318.5,
+     "Y": 4231976.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "8": {
+     "X": 13319246.5,
+     "Y": 3873403.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "9": {
+     "X": 13843039.0,
+     "Y": 3266101.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "10": {
+     "X": 12818233.0,
+     "Y": 2846433.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "11": {
+     "X": 12739764.5,
+     "Y": 4645268.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "12": {
+     "X": 12560021.0,
+     "Y": 3874532.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "13": {
+     "X": 12844624.5,
+     "Y": 3317091.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "14": {
+     "X": 12642756.5,
+     "Y": 2947586.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "15": {
+     "X": 14899423.5,
+     "Y": 4877488.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "16": {
+     "X": 13963939.5,
+     "Y": 4486470.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "17": {
+     "X": 14271169.0,
+     "Y": 3988273.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "18": {
+     "X": 13690526.5,
+     "Y": 2818143.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "19": {
+     "X": 14138065.5,
+     "Y": 4362211.5,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    },
+    "20": {
+     "X": 13917961.0,
+     "Y": 4341071.0,
+     "X_kind": "interpolated",
+     "Y_kind": "upper_bound"
+    }
+   }
+  }
+ ]
+}

@@ -67,6 +67,7 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | CLI arms under filters (Family F-CLI, exploratory): C-CLI needs 0.24–0.51× DLI-best's work at s ≥ 0.1; CLI's edge is smaller and gone by s = 0.03 | `FB/results/RESULTS_A14_4_FILTERING_CLI.md` | PR A14.4 | 2A |
 | CLI arms under a memory cap: C-CLI degrades like DLI-best (17× and 34× at f = 0.5 and 0.25); the MLP-routed CLI does not fit B + F even at f = 1.0 | `FB/results/RESULTS_A14_2_MEMORY_CLI.md` | PR A14.2, A14.5 | D, 2A |
 | A12 for the CLI arms: C-CLI is the cheapest learned arm per query on the production path but the slowest to maintain; CLI is never cheaper than DLI-best; HNSW is cheaper than every learned arm at every QF on W1 | `FB/results/RESULTS_A14_1_A12_CLI.md` | PR A14.1 | D, 2A |
+| CLI arms on the multi-node cluster: sharding multiplies work (CLI 1.41× / 2.01×, C-CLI 1.52× / 2.47× at S = 2 / 4) but both get faster with every node (CLI 0.77× / 0.58×, C-CLI 0.82× / 0.80×); HNSW stays 3.6–7.2× faster | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` | PR A14.3, A14.6 | 2A |
 | PostgreSQL's Task 4.3 (F-PG, M-PG, D-PG) | PostgreSQL repository | its preregistration | **running** |
 
 ## 5b. Related evidence outside the benchmark
@@ -80,7 +81,7 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 
 | Study | State (8 Dec) | Where it will be |
 |---|---|---|
-| A14.3 (distributed CLI) | analysis complete (9 Dec, 41/41 admitted), held for the independent check | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton) after analysis and agreement |
+| A14.3 (distributed CLI) | **released 9 Dec** (see §5) | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton) after analysis and agreement |
 | A13 (100M scale; DLI-best, E1, HNSW, IVF/5, CLI, C-CLI) | A13.11 bucket sizes (9 Dec); all gates passed (CLI equality gate running); pilots running or queued | `FB/results/RESULTS_A13_SCALE_100M.md` (skeleton); stop rule: not complete by about 10 Jan → reported as not completed |
 | PostgreSQL F-PG, M-PG, D-PG | F-PG re-planned (finish 13–18 Dec); M-PG capped runs submitted; D-PG one rerun, gate 20 Dec | PostgreSQL repository |
 

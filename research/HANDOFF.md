@@ -9,6 +9,7 @@ The Kerberos ticket on the frontend lasts ~10 h and cannot be renewed past that;
 logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 
 ## Current state (2026-12-09, ~10:45 CET): read this first
+- **A14.3 RELEASED (9 Dec):** the PostgreSQL independent check agreed (26413368; 720 values, max 4.0e-14); `results/RESULTS_A14_3_DISTRIBUTED_CLI.md`. Merge/upstream policy: wait until after the freeze (author, 9 Dec; `UPSTREAM_MERGE_AUDIT_2026-12-09.md`).
 - **12:20 CET:** CLI code-equality gate 26411862 PASSED (72,000 rows, 21 records equal to 26377826); CLI pilot 26411864 released. Every A13.11 gate has passed.
 - **A13 since 08:30:** E1 pilot 26409404 running (tyra14); DLI-best 26409406 and C-CLI 26411867 queued; CLI pilot
   26411864 waits for the CLI code-equality gate 26411862 (running; on completion run `a13/compare_runs.py` against

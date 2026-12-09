@@ -27,7 +27,7 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
 | Persistence and clean reopen | yes, without retraining; corrupt state rejected | yes; stale or corrupt state falls back and is reconstructed | yes; state persisted at every flush; torn state rejected on open |
 | Snapshot / restore | tested (E2) | yes (A16: collection and shard snapshots, also during writes; fixed 7 Dec) | yes (A16, the same tests) |
 | Shard transfer between nodes (`move_shard`) | not tested | yes (A16: `snapshot` and `stream_records`, quiet and under writes, 4/4) | yes (A16, 4/4) |
-| Multi-node cluster (one shard per node) | not tested | yes (A10.3: 19 runs, S = 1, 2, 4) | yes: 2-node gate equals the in-process reference on 24,192/24,192 rows for CLI and C-CLI (A14.3); main runs at S = 1, 2, 4 complete, analysis held for the independent check (9 Dec) |
+| Multi-node cluster (one shard per node) | not tested | yes (A10.3: 19 runs, S = 1, 2, 4) | yes: 2-node gate equals the in-process reference on 24,192/24,192 rows for CLI and C-CLI (A14.3); main runs at S = 1, 2, 4 complete; results released 9 Dec (RESULTS_A14_3_DISTRIBUTED_CLI.md) |
 | Abrupt kill (SIGKILL) and restart | not tested | yes (A15: 8/8 trials, incl. kills during publication) | yes (A15: CLI and C-CLI, 32/32 each, incl. kills during a step) |
 
 **Evidence (tests and jobs):**

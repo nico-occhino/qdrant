@@ -1842,6 +1842,12 @@ only, never across engines.
   WAL, `5210df07c`); split runs then equal uninterrupted ones in rows, drift signal and deleted counts (CLI, C-CLI) and
   in rows and levels (DLI-best).
 - **Window planner** (`a13/a13_windows.py`): windows from each pilot's measured times, chained with `afterok`.
+- **A14.3 released.** The PostgreSQL side's independent check (26413368) agreed on all 16 rows (720 values, maximum
+  difference 4.0e-14, identical decisions). Sharding multiplies the CLI arms' work (CLI 1.41× / 2.01×, C-CLI 1.52× /
+  2.47× at S = 2 / 4, less than DLI-best's 2.19× / 2.56×), but unlike DLI-best both get faster with every node (CLI
+  0.77× / 0.58×, C-CLI 0.82× / 0.80×); HNSW stays 3.6–7.2× faster (`RESULTS_A14_3_DISTRIBUTED_CLI.md`).
+- **Merge policy** (author, after `UPSTREAM_MERGE_AUDIT_2026-12-09.md`): no rebase; merges into `main` and any upstream
+  update wait until after the results freeze.
 - **Results compendium** (`research/compendium/RESULTS_COMPENDIUM.html`, with CSVs and its build script): every result
   since September in one report, with Qdrant and PostgreSQL side by side and Bellitto's campaign. Building it meant
   checking the September–October numbers against the original phase reports: all matched except Phase F's latency
