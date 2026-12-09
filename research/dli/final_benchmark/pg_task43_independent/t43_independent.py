@@ -333,12 +333,35 @@ def analyze_fpg(inputs, root, resamples, log=print):
 
 # ---------- D-PG ----------
 
+def rows_admission(d, rel, expected_sums_sha=None):
+    """Admission of one file without the whole run directory (2026-12-09): the run's SHA256SUMS hashes to the input
+    list's `sha256sums_sha256`, and the file's own hash equals its SHA256SUMS entry."""
+    import hashlib
+    sums = (Path(d) / "SHA256SUMS").read_bytes()
+    own = hashlib.sha256(sums).hexdigest()
+    listed = {ln.split()[1].lstrip("*").removeprefix("./"): ln.split()[0] for ln in sums.decode().splitlines() if ln.strip()}
+    h = hashlib.sha256()
+    with open(Path(d) / rel, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return {"sums_matches_list": expected_sums_sha is None or own == expected_sums_sha,
+            "file_matches_sums": listed.get(rel) == h.hexdigest()}
+
+
 def dpg_load(paths, arm):
+    """paths: run dirs, or (dir, (qlo, qhi), sums_sha) (2026-12-09): a part reads only its queries qlo <= q < qhi
+    (rows outside are counted in `out_of_range` and fail the gate) and is admitted by `rows_admission`."""
     cells = defaultdict(lambda: defaultdict(dict))
-    rep = {"rows": 0, "sum_mismatch": 0, "duplicate_rows": 0, "known_answer": {}}
+    rep = {"rows": 0, "sum_mismatch": 0, "duplicate_rows": 0, "out_of_range": 0, "known_answer": {}, "admission": {}}
     for p in paths:
+        p, (qlo, qhi), sha = (p, (0, 10 ** 9), None) if isinstance(p, (str, Path)) else p
+        if sha is not None:
+            rep["admission"][str(p)] = rows_admission(p, f"{arm}/rows.jsonl", sha)
         for line in open(Path(p) / arm / "rows.jsonl"):
             r = json.loads(line)
+            if not qlo <= r["query"] < qhi:
+                rep["out_of_range"] += 1
+                continue
             rep["rows"] += 1
             q = cells[r["batch"]][r["budget"]]
             if r["query"] in q:
@@ -364,14 +387,20 @@ def dpg_load(paths, arm):
                    "lat": np.array([[by_b[b][q]["client_elapsed_ns"] for b in budgets] for q in queries], float)}
     rep["batches"] = sorted(data)
     rep["queries"] = len(data[min(data)]["queries"]) if data else 0
-    rep["pass"] = rep["sum_mismatch"] == 0 and rep["duplicate_rows"] == 0 and all(rep["known_answer"].values())
+    rep["pass"] = (rep["sum_mismatch"] == 0 and rep["duplicate_rows"] == 0 and rep["out_of_range"] == 0
+                   and all(rep["known_answer"].values())
+                   and all(a["sums_matches_list"] and a["file_matches_sums"] for a in rep["admission"].values()))
     return data, rep
 
 
 def analyze_dpg(inputs, root, resamples, log=print):
     where = defaultdict(list)
     for e in inputs["runs"]:
-        where[(e["arm"], int(e["S"]))].append(e["path"].replace("$ROOT", root))
+        loc = e.get("path", e.get("dir")).replace("$ROOT", root)
+        if "queries" in e:
+            lo, hi = (int(x) for x in str(e["queries"]).split(":"))
+            loc = (loc, (lo, hi), e.get("sha256sums_sha256"))
+        where[(e["arm"], int(e["S"]))].append(loc)
     cache, gates, out = {}, {}, []
 
     def get(arm, S):

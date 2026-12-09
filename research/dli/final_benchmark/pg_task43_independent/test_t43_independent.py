@@ -234,3 +234,29 @@ def test_fpg_batch_ranges(tmp_path):
     assert dup["duplicate_rows"] > 0
     data, rep = T.fpg_load([(p1, (1, 3)), (p2, (3, 5))], "dli_best", "test_ind_1")
     assert rep["duplicate_rows"] == 0 and sorted(data) == [1, 2, 3, 4]
+
+
+def test_dpg_parts_ranges_and_admission(tmp_path):
+    """2026-12-09: D-PG parts read only their query range and are admitted by SHA256SUMS."""
+    import hashlib
+
+    def part(name, qs, extra=()):
+        d = tmp_path / name
+        (d / "dli_best").mkdir(parents=True)
+        with open(d / "dli_best" / "rows.jsonl", "w") as f:
+            for q in list(qs) + list(extra):
+                for b in (1000, 2_000_000):
+                    f.write(json.dumps({"batch": 1, "budget": b, "query": q, "recall30_g1": 30, "k_eff": 30,
+                                        "scored_total": 6, "shard_scored": [3, 3], "client_elapsed_ns": 5}) + "\n")
+        h = hashlib.sha256((d / "dli_best" / "rows.jsonl").read_bytes()).hexdigest()
+        (d / "SHA256SUMS").write_text(f"{h}  ./dli_best/rows.jsonl\n")
+        return d, hashlib.sha256((d / "SHA256SUMS").read_bytes()).hexdigest()
+    a, ha = part("a", range(0, 2))
+    b, hb = part("b", range(2, 4))
+    data, rep = T.dpg_load([(a, (0, 2), ha), (b, (2, 4), hb)], "dli_best")
+    assert rep["pass"] and data[1]["queries"] == [0, 1, 2, 3]
+    c, hc = part("c", range(2, 4), extra=[0])
+    _, rep2 = T.dpg_load([(a, (0, 2), ha), (c, (2, 4), hc)], "dli_best")
+    assert rep2["out_of_range"] == 2 and not rep2["pass"]
+    _, rep3 = T.dpg_load([(a, (0, 2), "0" * 64), (b, (2, 4), hb)], "dli_best")
+    assert not rep3["pass"]

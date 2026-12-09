@@ -88,5 +88,21 @@ theirs is missing from mine. Flags: all 30 runs admitted, every capped evaluatio
 build and with the uncapped base run), every cap enforced, every recomputed budget equal to the list's, every base
 knob equal to the build's. M-PG is descriptive; no decisions. One attempt, no correction.
 
+## Dated note of 9 December 2026: D-PG input format (before running D-PG or opening PostgreSQL's `DPG.json`)
+PostgreSQL's analysis job 26415851 (exit 0) published `dpg_inputs.json` (sha256
+`7eeb42fab0a0f6cc0b16aa82b8a00f7f8212cf7214f36d0511d00b2414d61b09`, from its `OUTPUT_SHA256SUMS`): 25 parts, each a
+query range of one (arm, S). Adapted, with no change to any estimator, threshold or decision rule:
+- entries locate their run as `dir` (`path` still accepted);
+- each part reads only its `queries` range (half-open `lo:hi`); rows outside it are counted and fail the gate;
+- admission without the whole directory: the run's `SHA256SUMS` hashes to the list's `sha256sums_sha256`, and the
+  part's `<arm>/rows.jsonl` hashes to its `SHA256SUMS` entry.
+Run locally (author, 9 Dec): only each part's `rows.jsonl` and `SHA256SUMS` (about 1.0 GB) are copied to a temporary
+folder in WSL and deleted after the run. Tests: 11 of 11 (new: `test_dpg_parts_ranges_and_admission`).
+
+| File | sha256 |
+|---|---|
+| `t43_independent.py` | `3c6d8658a5caa694fb015713e20114c4a8678e0a685c7ff325723906c756194a` |
+| `test_t43_independent.py` | `e30e119964b3e896dc93beef5c58507d12cd26c8eecfeb04dd7e59ec8a7caef6` |
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
