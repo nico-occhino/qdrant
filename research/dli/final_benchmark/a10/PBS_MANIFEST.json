@@ -2604,7 +2604,8 @@
    "staging": "a10-20261202/in-37ff3729ca47",
    "script": "pbs-37ff3729ca47/a14_3_analyze.pbs (A14.6 admission)",
    "authorised": "author, 2026-12-08 ('go on'), and the overnight authorisation of 2026-12-09",
-   "status": "submitted 2026-12-09 03:19 CET"
+   "status": "submitted 2026-12-09 03:19 CET",
+   "outcome": "exit 0 (13 min); admission 41/41 pass; A14_3.json sha256 afce003c44b46df78ce36dd47107ba65fb43c99737c7fb5d2e965be93d7022bd; gates/admission.json sha256 56ae380d0836114737e458d224cc9e2c9df191573a2871703d363f6812d8eb24. Held for the independent check."
   }
  ],
  "gate_dry_run": {

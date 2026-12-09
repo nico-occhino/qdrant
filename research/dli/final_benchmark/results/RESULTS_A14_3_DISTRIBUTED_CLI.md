@@ -30,9 +30,13 @@ agreement (A9.6d: 1e-9 relative on every value, identical decisions). Nothing he
     batches and passed their in-job gates, then hung in the persist phase; admitted with post-hoc checksums
     (`RECOVERY.json`).
   - **Partial and resumed (A14.6):** 26364119 (CLI, S = 2, queries 375:500) admitted for batches 0–16; batches 17–20
-    from the resumed part 26394660. — (its state and CPU, when it completes)
+    from the resumed part 26394660 (complete 2026-12-09, gates pass, EPYC 7543, same binary).
   - CPU model of every node: — (the dry-run of the input list found EPYC 7543 on every admitted run so far)
-- **Input list:** `../a10/a14_3_inputs.json` — (commit, sha256). **Analysis:** job — , output `A14_3.json` sha256 — .
+- **Input list:** `../a10/a14_3_inputs.json` (commit `37ff3729c`; sha256
+  `50a5fdfd056791895115fb1d3f5bef128a37876f878cded6df192f1fcf182d9b`; 41 runs, every node AMD EPYC 7543).
+  **Analysis:** job 26412201 (2026-12-09; admission 41/41 with the A14.6 rule), output `A14_3.json` sha256
+  `afce003c44b46df78ce36dd47107ba65fb43c99737c7fb5d2e965be93d7022bd`, on MetaCentrum under
+  `a10-20261202/analysis/a14-3-37ff3729ca47-26412201…/`. Values are not read until the independent check agrees.
 - **Independent check:** PostgreSQL side, job — , — numeric checks, maximum relative difference — , decision mismatches — .
 
 ## 1. Family D-CLI (16; R [95% CI], decision)

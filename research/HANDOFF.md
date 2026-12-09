@@ -36,6 +36,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   sha256 `50a5fdfd…2d9b`); analysis 26412201 submitted (commit `37ff3729c`, A14.6 admission). Next: its output hash →
   PostgreSQL independent check → `RESULTS_A14_3_DISTRIBUTED_CLI.md`.
 
+- **2026-12-09 04:20 CET:** A14.3 analysis 26412201 COMPLETE (admission 41/41; `A14_3.json` sha256 `afce003c…22bd`),
+  held for the PostgreSQL independent check (inputs sha256 `50a5fdfd…2d9b`). A13.6a gates at b = 10,000 PASSED for E1
+  (26409403) and DLI-best (26409405); pilots 26409404/06 queued.
+
 ## State on 2026-12-07 (~21:00 UTC; kept as written)
 - **Released:** primary, A8, A9, A10.1, A10.2, A10.3, A11, A12, and (7 Dec) A14.1, A14.2, A14.4 (each with two-analyzer agreement). Task 4.3 is answered
   on Qdrant. **Integration:** `research/INTEGRATION_STATUS.md` (both engines; A15 crash injection passed every trial:
