@@ -118,5 +118,19 @@ was compared with `compare_dpg.py` (sha256 `de4670282ad71b87be578a12f10f49532b7b
 decision, R, both intervals, attained batches and their list, upper-bound batches of each arm, rejected resamples and
 every per-batch X and Y. One attempt, no correction. The local copy of the rows was deleted after the run.
 
+## Addition of 9 December 2026: D-PG rerun check (before any rerun data existed)
+For the author's single-cluster rerun (`DPG_LATENCY_DIAGNOSTIC_2026-12-09.md`; PostgreSQL note `4ef1a95`, jobs
+26424103–26424127, all queued when this was written). `t43_independent.py dpg-rerun --orig-inputs <original
+dpg_inputs.json> --inputs <rerun dpg_inputs.json>` independently repeats the PostgreSQL side's `dpg_rerun_check.py`:
+every (arm, S, batch, budget, query) must have the same `scored_total` and `recall30_g1` in both, over the same keys;
+per rerun part it reports the hosts and the median `shard_client_ns − shard_server_ns` per shard. Then the ordinary
+`dpg` analysis runs on the rerun inputs (latency cells used; work cells must equal the agreed ones). Runs locally,
+like the original D-PG check. Tests: 12 of 12 (new: `test_dpg_rerun_check`).
+
+| File | sha256 |
+|---|---|
+| `t43_independent.py` | `252dbadcbb06019052ac58975672176825c72cece4e78229bd4c4d54f34176e6` |
+| `test_t43_independent.py` | `4fae8df6efa59e84b6e43fa590b639d8fe665594bea433f28b8133b6dd53c7bf` |
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.

@@ -260,3 +260,22 @@ def test_dpg_parts_ranges_and_admission(tmp_path):
     assert rep2["out_of_range"] == 2 and not rep2["pass"]
     _, rep3 = T.dpg_load([(a, (0, 2), "0" * 64), (b, (2, 4), hb)], "dli_best")
     assert not rep3["pass"]
+
+
+def test_dpg_rerun_check(tmp_path):
+    """2026-12-09: the rerun must reproduce work and recall exactly; per-shard round-trip gaps are reported."""
+    def part(name, scored, gap_ns):
+        d = tmp_path / name
+        (d / "hnsw").mkdir(parents=True)
+        (d / "hosts.txt").write_text("a1 a2\n")
+        with open(d / "hnsw" / "rows.jsonl", "w") as f:
+            for q in range(4):
+                f.write(json.dumps({"batch": 1, "budget": 30, "query": q, "scored_total": scored + q,
+                                    "recall30_g1": 30, "shard_server_ns": [2_000_000, 2_000_000],
+                                    "shard_client_ns": [3_000_000, 2_000_000 + gap_ns]}) + "\n")
+        return {"runs": [{"arm": "hnsw", "S": 2, "queries": "0:4", "dir": str(d)}]}
+    o = part("orig", 100, 38_000_000)
+    r = T.dpg_rerun_check(o, part("rerun", 100, 1_500_000), str(tmp_path))
+    assert r["all_equal"] and abs(r["parts"][0]["median_gap_ms"][1] - 1.5) < 1e-9
+    r2 = T.dpg_rerun_check(o, part("bad", 101, 1_500_000), str(tmp_path))
+    assert not r2["all_equal"] and r2["cells"]["hnsw|S=2"]["value_differences"] == 4

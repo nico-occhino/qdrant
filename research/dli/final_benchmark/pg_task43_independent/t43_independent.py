@@ -424,6 +424,44 @@ def analyze_dpg(inputs, root, resamples, log=print):
     return out, gates
 
 
+def dpg_rerun_check(orig_inputs, rerun_inputs, root):
+    """D-PG single-cluster rerun check (author decision of 9 Dec 2026; written before any rerun data existed).
+    Per (arm, S): every (batch, budget, query) row of the rerun must have the same `scored_total` and `recall30_g1`
+    as the original, and the two row sets must cover the same keys. Per rerun part: its hosts and the median
+    `shard_client_ns - shard_server_ns` per shard (ms), expected about 1-2 ms after single-cluster placement."""
+    def key_rows(inputs):
+        out = defaultdict(dict)
+        for e in inputs["runs"]:
+            d = e.get("dir", e.get("path")).replace("$ROOT", root)
+            lo, hi = (int(x) for x in str(e.get("queries", "0:1000000000")).split(":"))
+            for line in open(Path(d) / e["arm"] / "rows.jsonl"):
+                r = json.loads(line)
+                if lo <= r["query"] < hi:
+                    out[(e["arm"], int(e["S"]))][(r["batch"], r["budget"], r["query"])] = (r["scored_total"],
+                                                                                           r["recall30_g1"])
+        return out
+    o, n = key_rows(orig_inputs), key_rows(rerun_inputs)
+    cells = {}
+    for cell in sorted(set(o) | set(n)):
+        a, b = o.get(cell, {}), n.get(cell, {})
+        diff = sum(a[k] != b[k] for k in set(a) & set(b))
+        cells[f"{cell[0]}|S={cell[1]}"] = {"rows_original": len(a), "rows_rerun": len(b),
+                                           "keys_only_one_side": len(set(a) ^ set(b)), "value_differences": diff,
+                                           "equal": diff == 0 and set(a) == set(b)}
+    parts = []
+    for e in rerun_inputs["runs"]:
+        d = Path(e.get("dir", e.get("path")).replace("$ROOT", root))
+        gaps = defaultdict(list)
+        for line in open(d / e["arm"] / "rows.jsonl"):
+            r = json.loads(line)
+            for i, (c, sv) in enumerate(zip(r["shard_client_ns"], r["shard_server_ns"])):
+                gaps[i].append((c - sv) / 1e6)
+        hosts = (d / "hosts.txt").read_text().split() if (d / "hosts.txt").exists() else []
+        parts.append({"arm": e["arm"], "S": e["S"], "queries": e.get("queries"), "hosts": hosts,
+                      "median_gap_ms": [float(np.median(gaps[i])) for i in sorted(gaps)]})
+    return {"cells": cells, "all_equal": all(c["equal"] for c in cells.values()), "parts": parts}
+
+
 # ---------- M-PG ----------
 
 def mpg_build(path, arm, B, fs=(1.0, 0.5, 0.25)):
@@ -574,13 +612,20 @@ def analyze_mpg(inputs, root):
 
 def main(argv=None):
     p = argparse.ArgumentParser()
-    p.add_argument("study", choices=["fpg", "dpg", "mpg"])
+    p.add_argument("study", choices=["fpg", "dpg", "mpg", "dpg-rerun"])
+    p.add_argument("--orig-inputs", help="dpg-rerun: the original D-PG inputs list")
     p.add_argument("--inputs", required=True)
     p.add_argument("--root", required=True)
     p.add_argument("--out", required=True)
     p.add_argument("--resamples", type=int, default=RESAMPLES)
     a = p.parse_args(argv)
     inputs = json.loads(Path(a.inputs).read_text())
+    if a.study == "dpg-rerun":
+        r = dpg_rerun_check(json.loads(Path(a.orig_inputs).read_text()), inputs, a.root)
+        Path(a.out).write_text(json.dumps(r, indent=1))
+        print(json.dumps({"all_equal": r["all_equal"],
+                          "max_gap_ms": max(max(x["median_gap_ms"] or [0]) for x in r["parts"])}))
+        return
     if a.study == "fpg":
         comps, gates = analyze_fpg(inputs, a.root, a.resamples)
     elif a.study == "dpg":
