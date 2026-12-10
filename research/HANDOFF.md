@@ -33,6 +33,11 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-10 00:35 CET:** thread gates **E1 26425233 and DLI-best 26425234 PASSED** (8 threads; rows, live sets and
   maintenance identical to the one-thread gates; `compare_runs.py` extended for nested random ids, micros and segment
   order, `382f769a1`). CLI 26425235 and C-CLI 26425236 running; then the CLI pilot 26425237 starts by dependency.
+- **2026-12-10 01:31 CET — A13 FULL RUNS STARTED for E1, DLI-best, HNSW:** grid note A13.12 frozen by the author
+  (grids unchanged). First windows 0:5 (16 CPU, 384 GB, 24 h, `c580ae302`): E1 26434005, DLI-best 26434006, HNSW
+  26434007 (after its real-thread gate 26433993). Plan later windows from the measured ones (the pilot-based planner's
+  line fit projects 0 h for DLI batches: do not chain from it). C-CLI grid: author decides later; CLI, IVF/5 pilots
+  pending.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

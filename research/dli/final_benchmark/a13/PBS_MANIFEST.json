@@ -418,6 +418,34 @@
    "authorised": "2026-12-10 (author: 'go on with the full a13 jobs where possible'; same fix as 26425233-36)",
    "status": "submitted 2026-12-10 ~01:40 CET",
    "check": "in-job DLI_EVAL_PARITY 8 threads vs 1; then compare_runs.py against 26280967 (one thread)"
+  },
+  {
+   "job": "26434005.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 1 of E1: W1-100M batches 0-4 (MODE=window, WINDOW=0:5), test panel at batch 0 (descriptive), grid frozen in A13.12; state saved to $A13/state/E1",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "commit": "c580ae3023fa (staging in-c580ae3023fa, script pbs-c580ae3023fa/a13.pbs)",
+   "authorised": "2026-12-10 (author: 'can we go on with the full a13 jobs where possible'; grid note A13.12 frozen: 'Freeze and start')",
+   "status": "submitted 2026-12-10 00:31 UTC"
+  },
+  {
+   "job": "26434006.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 1 of DLI-best: W1-100M batches 0-4 (MODE=window, WINDOW=0:5), test panel at batch 0 (descriptive), grid frozen in A13.12; state saved to $A13/state/DLI-best",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "commit": "c580ae3023fa (staging in-c580ae3023fa, script pbs-c580ae3023fa/a13.pbs)",
+   "authorised": "2026-12-10 (author: 'can we go on with the full a13 jobs where possible'; grid note A13.12 frozen: 'Freeze and start')",
+   "status": "submitted 2026-12-10 00:31 UTC"
+  },
+  {
+   "job": "26434007.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 1 of HNSW: W1-100M batches 0-4 (MODE=window, WINDOW=0:5), test panel at batch 0 (descriptive), grid frozen in A13.12; state saved to $A13/state/HNSW",
+   "depend": "afterok:26433993 (HNSW real-thread parity gate)",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cpu_vendor=amd",
+   "walltime": "24:00:00",
+   "commit": "c580ae3023fa (staging in-c580ae3023fa, script pbs-c580ae3023fa/a13.pbs)",
+   "authorised": "2026-12-10 (author: 'can we go on with the full a13 jobs where possible'; grid note A13.12 frozen: 'Freeze and start')",
+   "status": "submitted 2026-12-10 00:31 UTC"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
