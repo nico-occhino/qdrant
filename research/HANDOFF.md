@@ -55,6 +55,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   submitted (26446472). E1 26439622 and DLI-best 26440108 windows 5:11 running; IVF/5 pilot 26437654 queued (halmir).
 - **22:15 CET:** grid note **A13.13 frozen** (CLI, C-CLI grids unchanged; first point = one whole bucket, A2 bounds).
   First windows CLI 26446620 and C-CLI 26446623 (0:5, halmir) submitted. Only IVF/5 (pilot 26437654) lacks a grid.
+- **22:30 CET, author's advance decisions (A13 E-7):** IVF/5 grid may be frozen unchanged overnight only if its pilot
+  brackets at batches 0 and 5 (else wait); windows may request up to 768 GB when the previous window projects >384 GB.
+  GitHub push blocked: the ssh agent at ~/.ssh/agent.sock is dead (author restarts it).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

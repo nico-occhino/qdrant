@@ -103,3 +103,11 @@ later A13 window and pilot requests `cluster=halmir`** (31 nodes, AMD EPYC 7543,
 A10.3 and A14). The HNSW window (26434007) and the IVF/5 pilot (26425238) were deleted and resubmitted on halmir
 (26437653, 26437654); the E1 and DLI-best first windows and the CLI pilot (turin25) were already on EPYC 7543.
 `a13_windows.py chain` now emits `cluster=halmir` and 384 GB (`--mem` for later windows).
+
+## E-7 Author's advance decisions, 2026-12-10 ~22:30 CET (before leaving overnight)
+- **IVF/5 grid:** if the IVF/5 pilot (26437654) brackets 0.90 inside the staged nprobe grid (1 … 8,192, 10,000) at
+  both batches 0 and 5, the agent may freeze the IVF/5 grid unchanged as dated note A13.14 ("frozen by the author's
+  advance approval of 2026-12-10") and submit its first window. Any other pilot outcome (a bound, not attained, a
+  failure) waits for the author.
+- **Memory (exception to E-3's 384 GB, A13 windows only):** when a window's measured peak projects the next window
+  above 384 GB, that window requests up to 768 GB (halmir nodes have 1 TB). Recorded per job with the projection.
