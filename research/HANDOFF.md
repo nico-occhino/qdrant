@@ -41,6 +41,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **02:20 CET:** all real-thread gates PASSED: CLI 26425235 and C-CLI 26425236 identical to their one-thread gates;
   HNSW 26433993 by A13.6a's in-job definition (8 vs 1 thread equal; cross-job HNSW differs by design). HNSW window
   26434007 and CLI pilot 26425237 released. Windows E1 26434005, DLI-best 26434006 queued.
+- **2026-12-10 10:35 CET — A13 pinned to EPYC 7543 (`cluster=halmir`, author; A13 E-6).** HNSW window 26434007
+  (EPYC 7302P) and IVF/5 pilot 26425238 (zenon3, EPYC 7351, very slow) deleted; reruns 26437653, 26437654 on halmir.
+  E1 26434005 and DLI-best 26434006 windows run on halmir24/25 (7543). Partial state copy `state/HNSW.tmp-26434007…`
+  (24 GB) left in place: delete only with the author's OK. Every later window: `cluster=halmir`.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

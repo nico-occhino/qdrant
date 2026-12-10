@@ -93,3 +93,13 @@ frozen grid brackets the 0.90 crossing, does not depend on speed); the queued CL
 resubmitted on the fix (26425237, 26425238); the four parity gates are rerun with real threads (26425233–36), and each
 rerun's rows must equal its one-thread gate's (`compare_runs.py`), which also tests that build threads change no
 result. No window job runs before those comparisons pass. Pilot wall times before the fix are one-thread times.
+
+## E-6 One CPU model for timed jobs (author, 2026-12-10)
+A13 windows had asked only for `cpu_vendor=amd`, so they landed on any AMD node: the first E1 and DLI-best windows on
+halmir24/25 (AMD EPYC 7543), the first HNSW window on vinca2 (EPYC 7302P), and the IVF/5 pilot on zenon3 (EPYC 7351,
+2017; 6 h 42 m still in batch 0, against 3 h 15 m for the whole batch on one thread of an EPYC 9554). Windows time
+latency (Family B-100M compares DLI-best's latency with HNSW's), so the author pinned A13 to one CPU model: **every
+later A13 window and pilot requests `cluster=halmir`** (31 nodes, AMD EPYC 7543, 1 TB each; the same CPU model as
+A10.3 and A14). The HNSW window (26434007) and the IVF/5 pilot (26425238) were deleted and resubmitted on halmir
+(26437653, 26437654); the E1 and DLI-best first windows and the CLI pilot (turin25) were already on EPYC 7543.
+`a13_windows.py chain` now emits `cluster=halmir` and 384 GB (`--mem` for later windows).

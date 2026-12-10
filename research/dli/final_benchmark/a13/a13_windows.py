@@ -18,8 +18,9 @@ Windows are greedy: batches are added while the projected window stays under `ta
 50 h for IVF5's 60 h windows). A batch that alone exceeds the target is reported as infeasible; it is never split.
 
 `chain` prints the qsub commands (run them on the frontend) for MODE=window jobs of one arm, each `-W depend=afterok`
-on the previous one (and on `--after` for the first), with the resources of A13 windows (16 CPUs, 192 GB, 800 GB SSD,
-AMD) and the walltime of the job rule (24 h; IVF5 60 h).
+on the previous one (and on `--after` for the first), with the resources of A13 windows (16 CPUs, 384 GB, 800 GB SSD,
+cluster halmir = AMD EPYC 7543 only, A13 E-6 of 2026-12-10, so every timed window runs on one CPU model) and the
+walltime of the job rule (24 h; IVF5 60 h). `--mem` overrides the memory for later windows (author's decision).
 """
 import argparse
 import json
@@ -95,9 +96,9 @@ def windows(seconds, target_hours):
     return res, infeasible
 
 
-def chain(win, arm, stage, pbs, after=None):
+def chain(win, arm, stage, pbs, after=None, mem="384gb"):
     walltime = "60:00:00" if arm == "IVF5" else "24:00:00"
-    sel = "1:ncpus=16:mem=192gb:scratch_ssd=800gb:cpu_vendor=amd"
+    sel = f"1:ncpus=16:mem={mem}:scratch_ssd=800gb:cluster=halmir"
     lines = ["set -e", f"cd {pbs}", f"prev={after or ''}"]
     for w in win["windows"]:
         lo, hi = w["window"].split(":")
