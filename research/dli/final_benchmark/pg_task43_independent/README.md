@@ -150,6 +150,14 @@ analyzer's hashes before running. Tests: 13 of 13 (new: `test_fpg_query_ranges_a
 | `test_t43_independent.py` | `9cb8f6ba9fe3db6089ef0edcfb8791398e214b7ce0354780844364ce4b65a9dd` |
 | `t43_independent_fpg.pbs` | `6a45c7c53fd8b153a102a3139326dcb4fc167919958eb891d6d3b1190f7f0be0` |
 
+## F-PG run of 10 December 2026 (before opening PostgreSQL's `FPG.json`)
+Job 26446734 (exit 0, about 1 h; analyzer `13ece743…b7b7` on `fpg_inputs.json` `6c67d586…9ce8`). Output
+`$ROOT/a10-20261202/t43-independent-qdrant/fpg-20261210/FPG_independent-26446734.pbs-m1.metacentrum.cz.json`,
+sha256 `02112576ff97722e05128d25a752de917d9cb7146b1eabea7c524f2f02ed8f6e`. Gates: all 78 (workload, arm, set) cells
+pass (admission, batch and query ranges, work sums, hits against the oracle, duplicates, known answer). Decision
+counts: F-PG-A supported 11; F-PG-B worse 7, not decidable (upper bound) 15; F-PG-IVF better 13, worse 6, equivalent 1,
+inconclusive 2; F-PG-CLI better 17, equivalent 3, worse 2; correlated: descriptive 7, not attained 7.
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
 - **F-PG, attempt 1 (2026-12-10 ~23:00 CET):** job 26446734 (`t43_independent_fpg.pbs`, 4 CPUs, 48 GB, 12 h) on the list
