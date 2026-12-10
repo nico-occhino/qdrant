@@ -44,3 +44,8 @@ HNSW 1.0 h; a window adds the test panel and the timed single-thread pass at bat
   is at the 384 GB cap of E-3 before page cache. Whether later windows need more than 384 GB is decided from the
   measured windows, before those windows.
 - **Code:** commit `c580ae302` (staging `in-c580ae3023fa`; contains the E-2 WAL fix and the thread fix).
+
+## Outcome (2026-12-10)
+- E1, DLI-best, HNSW frozen as proposed (A13.12). CLI and C-CLI frozen with the grid unchanged (A13.13): the author
+  first chose lower budgets, then, on the correction that the CLI search scores whole buckets (budgets below the first
+  bucket give identical rows), froze the staged grid. IVF/5: after its pilot.
