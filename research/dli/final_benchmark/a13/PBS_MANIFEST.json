@@ -453,7 +453,7 @@
    "commit": "c580ae3023fa (staging in-c580ae3023fa, script pbs-c580ae3023fa/a13.pbs)",
    "authorised": "2026-12-10 (author: 'can we go on with the full a13 jobs where possible'; grid note A13.12 frozen: 'Freeze and start')",
    "status": "submitted 2026-12-10 00:31 UTC",
-   "outcome": "DELETED 2026-12-10 10:31 CET while saving state (run phase finished: batches 0-4 ingested and batch 0 evaluated in ~1 h), exit 271, by the author's decision to pin A13 to one CPU model (A13 E-6): it ran on vinca2, AMD EPYC 7302P, not EPYC 7543 like the E1/DLI-best windows. Its output directory is kept as a record and is NOT used; the partial state copy $A13/state/HNSW.tmp-26434007... (24 GB, incomplete) was left in place (not reopened: the script only loads state/HNSW); deletion awaits the author. Replaced by 26437653."
+   "outcome": "DELETED 2026-12-10 10:31 CET while saving state (run phase finished: batches 0-4 ingested and batch 0 evaluated in ~1 h), exit 271, by the author's decision to pin A13 to one CPU model (A13 E-6): it ran on vinca2, AMD EPYC 7302P, not EPYC 7543 like the E1/DLI-best windows. Its output directory is kept as a record and is NOT used; the partial state copy $A13/state/HNSW.tmp-26434007... (24 GB, incomplete) was left in place (not reopened: the script only loads state/HNSW); deleted 2026-12-10 ~10:45 CET with the author's OK ('delete the tmp state'). Replaced by 26437653."
   },
   {
    "job": "26437653.pbs-m1.metacentrum.cz",

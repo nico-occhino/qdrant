@@ -44,7 +44,7 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-10 10:35 CET — A13 pinned to EPYC 7543 (`cluster=halmir`, author; A13 E-6).** HNSW window 26434007
   (EPYC 7302P) and IVF/5 pilot 26425238 (zenon3, EPYC 7351, very slow) deleted; reruns 26437653, 26437654 on halmir.
   E1 26434005 and DLI-best 26434006 windows run on halmir24/25 (7543). Partial state copy `state/HNSW.tmp-26434007…`
-  (24 GB) left in place: delete only with the author's OK. Every later window: `cluster=halmir`.
+  (24 GB) deleted 10:45 CET with the author's OK. Every later window: `cluster=halmir`.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
