@@ -1639,6 +1639,23 @@ three different things; fixed-budget recall depends on soft budgets).
     the 1M W1 plan must reproduce every row (work and recall) of the earlier CLI and C-CLI parity runs
     (26377826/28), which used the old code.
 
+#### A13.12 Grid note, 2026-12-10 (FROZEN by the author 2026-12-10, before any A13 test row): E1, DLI-best, HNSW
+- **Evidence:** the A13.4 selection pilots on the validation panel at batches 0 and 5 (`a13_analyze.py pilot`,
+  `$A13/pilot-check/`): E1 (26409404) brackets 0.90 between budgets 80,000 and 113,000 (batch 0) and 113,000 and
+  160,000 (batch 5); DLI-best (26409406) between 80,000 and 113,000 and between 56,000 and 80,000; HNSW (26394579)
+  reaches 0.90 at its first point, ef 30, at both batches.
+- **Frozen grids:** E1 and DLI-best keep the staged budgets 1,000, 2,000, 3,500, 5,000, 7,000, 10,000, 14,000, 20,000,
+  28,000, 40,000, 50,000, 56,000, 80,000, 113,000, 160,000, 226,000, 320,000 and 2,000,000 (exhaustive); HNSW keeps
+  ef 30, 45, 64, 90, 128, 181, 256, 362, 512, 724, 1,024, 1,448, 2,048. ef 30 is the smallest meaningful point
+  (ef ≥ k), so HNSW cells carry A2 upper bounds where the first point already reaches 0.90, as at 1M.
+- **Not covered:** C-CLI (its pilot reaches 0.90 at budget 1,000, the first point; the author decides its grid later),
+  CLI and IVF/5 (pilots pending). No test row of those arms is produced before their grid note.
+- **First windows:** batches 0–4 (`WINDOW=0:5`) per arm, 16 CPUs, 384 GB (E-3), 800 GB SSD, AMD, 24 h, commit
+  `c580ae302` (thread fix A13 E-5 and WAL fix E-2); HNSW only after its real-thread parity gate (26433993) passes.
+  Later windows are planned from the measured windows (the pilot-based planner's line fit is not usable for spiky DLI
+  ingest); memory above 384 GB for the last windows, if needed, is decided before those windows.
+- Draft: `a13/GRID_NOTE_DRAFT.md` (kept as written).
+
 ### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
   order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed
