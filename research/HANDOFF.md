@@ -48,6 +48,8 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **13:20 CET:** E1 window 1 (0:5) COMPLETE (5 h 02 m, 152 GB; state/E1 saved). E1 window 2 **5:11** submitted
   (26439622; projected ~14 h from window 1's measured times; plan 11:16, 16:21 after it). DLI-best window 1 saving
   state; CLI pilot 3/6; HNSW window and IVF/5 pilot queued on halmir.
+- **13:48 CET:** DLI-best window 1 COMPLETE (5 h 36 m, 131 GB; state/DLI-best saved); window 2 **5:11** submitted
+  (26440108, ~14 h projected). E1 window 2 26439622 queued.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

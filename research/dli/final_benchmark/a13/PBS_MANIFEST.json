@@ -443,7 +443,8 @@
    "walltime": "24:00:00",
    "commit": "c580ae3023fa (staging in-c580ae3023fa, script pbs-c580ae3023fa/a13.pbs)",
    "authorised": "2026-12-10 (author: 'can we go on with the full a13 jobs where possible'; grid note A13.12 frozen: 'Freeze and start')",
-   "status": "submitted 2026-12-10 00:31 UTC"
+   "status": "submitted 2026-12-10 00:31 UTC",
+   "outcome": "COMPLETED 2026-12-10 13:44 CET (exit 0, walltime 05:35:51, PBS mem 131 GB, halmir25 EPYC 7543); batches 0-4, state saved to $A13/state/DLI-best (after_window 0:5). Measured: ingest 3160/4955/2731/3210/1311 s; batch-0 test evaluation ~2,759 s at 10M; state save 32 min."
   },
   {
    "job": "26434007.pbs-m1.metacentrum.cz",
@@ -483,6 +484,16 @@
    "plan": "from the measured window 1 (not the pilot planner): ingest ~0.75 h/batch x 6 = 4.5 h; evaluation proportional to live from batch 0's 51 min: batch 5 (32.5M) ~2.8 h, batch 10 (55M) ~4.7 h; state load + save ~2 h; projected ~14 h of 24. Planned next: 11:16 (~13 h), 16:21 (~16 h, evaluation at 100M ~8.5 h), each re-projected from the previous window.",
    "authorised": "2026-12-10 (author: 'go on with the jobs'; A13.12 frozen)",
    "status": "submitted 2026-12-10 12:20 UTC"
+  },
+  {
+   "job": "26440108.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 2 of DLI-best: batches 5-10 (WINDOW=5:11), test panel at batches 5 and 10; reopens state/DLI-best",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "24:00:00",
+   "commit": "c580ae3023fa",
+   "plan": "from window 1: ingest ~0.9 h/batch x 6 = 5.4 h; evaluation proportional to live from batch 0's 46 min: batch 5 ~2.5 h, batch 10 ~4.2 h; state load + save ~2 h; projected ~14 h of 24",
+   "authorised": "2026-12-10 (author: 'push and go on with the jobs')",
+   "status": "submitted 2026-12-10 12:48 UTC"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
