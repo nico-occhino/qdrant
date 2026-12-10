@@ -12,7 +12,7 @@ author freezes it** (A13.4: grids are frozen in a dated note before any test row
 | DLI-best (b = 10,000) | 26409406 | same | between 80,000 and 113,000 | between 56,000 and 80,000 | brackets |
 | HNSW (m 16, ef_c 100) | 26394579 | ef 30 … 2,048 | at the first point, ef 30 (val recall 0.924) | at ef 30 (0.930) | upper bound (A2) |
 | C-CLI (b_max 10,240) | 26411867 | DLI budgets as above | at the first point, 1,000 (0.955) | at 1,000 (0.987) | upper bound (A2) |
-| CLI (b_max 10,240) | 26425237 | — | pilot pending (starts after its thread gate) | | pending |
+| CLI (b_max 10,240) | 26425237 | DLI budgets as above | at the first point, 1,000 (0.955) | at 1,000 (0.987) | upper bound (A2) |
 | IVF/5 | 26425238 | nprobe 1 … 8,192, 10,000 | pilot pending (the 1-thread pilot 26394582 bracketed batch 0 at nprobe 8–16 but failed before batch 5) | | pending |
 
 All pilots before 2026-12-09 17:37 CET ran single-threaded (A13 E-5); thread count changes no row (thread gates E1
@@ -27,7 +27,8 @@ All pilots before 2026-12-09 17:37 CET ran single-threaded (A13 E-5); thread cou
    A2 upper bound (0.90 already at budget 1,000). Options: (a) keep the grid and report C-CLI's bounds; (b) add points
    below 1,000 for C-CLI only (e.g. 125, 250, 500, 700) before any C-CLI test row — a dated amendment, since it is
    not foreseen by A13.4. The pilot cannot say where between 0 and 1,000 the crossing lies.
-4. **CLI and IVF/5:** after their pilots.
+4. **CLI (added 2026-12-10):** same situation as C-CLI: 0.90 at budget 1,000 at both pilot batches. The C-CLI
+   decision applies to both CLI arms (same grid). **IVF/5:** after its pilot (26437654, queued on halmir).
 
 ## Proposed first windows (author to decide with the grids)
 The window planner (`a13_windows.py plan`) is **not usable as is**: its least-squares line through the pilot's

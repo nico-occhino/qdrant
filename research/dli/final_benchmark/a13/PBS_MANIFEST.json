@@ -402,7 +402,9 @@
    "walltime": "24:00:00",
    "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
    "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
-   "status": "submitted 2026-12-09 16:37 UTC"
+   "status": "submitted 2026-12-09 16:37 UTC",
+   "outcome": "COMPLETED 2026-12-10 (exit 0, walltime 11:53:52, max RSS 115 GB, turin25 EPYC 7543, real threads); batches 0-5; survived the MetaCentrum login outage of 10 Dec afternoon",
+   "pilot_check": "a13_analyze.py pilot (2026-12-10 22:00 CET): upper bound at the FIRST grid point (budget 1,000) at batches 0 and 5 (val recall 0.955 and 0.987), as C-CLI: CLI cells would be A2 bounds unless the grid note starts lower (author). pilot-check/pilot-CLI.json sha256 0bb81f8872da10b8..."
   },
   {
    "job": "26425238.pbs-m1.metacentrum.cz",
@@ -464,7 +466,8 @@
    "walltime": "24:00:00",
    "commit": "c580ae3023fa",
    "authorised": "2026-12-10 (author: 'Pin to EPYC 7543')",
-   "status": "submitted 2026-12-10 09:31 UTC"
+   "status": "submitted 2026-12-10 09:31 UTC",
+   "outcome": "COMPLETED 2026-12-10 20:03 CET (exit 0, walltime 00:56:09, PBS mem 88 GB, halmir24 EPYC 7543); batches 0-4, state/HNSW saved (after_window 0:5). Measured: ingest 850/365/368/404/383 s; batch-0 test evaluation ~879 s at 10M; state save 74 s."
   },
   {
    "job": "26437654.pbs-m1.metacentrum.cz",
@@ -494,6 +497,16 @@
    "plan": "from window 1: ingest ~0.9 h/batch x 6 = 5.4 h; evaluation proportional to live from batch 0's 46 min: batch 5 ~2.5 h, batch 10 ~4.2 h; state load + save ~2 h; projected ~14 h of 24",
    "authorised": "2026-12-10 (author: 'push and go on with the jobs')",
    "status": "submitted 2026-12-10 12:48 UTC"
+  },
+  {
+   "job": "26446472.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 2 of HNSW: batches 5-12 (WINDOW=5:13), test panel at batches 5 and 10; reopens state/HNSW",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "24:00:00",
+   "commit": "c580ae3023fa",
+   "plan": "from window 1: ingest ~0.1-0.3 h/batch x 8; evaluation proportional to live from batch 0's 15 min: batch 5 ~0.8 h, batch 10 ~1.4 h; projected well under 12 h. Remaining 13:21 (evaluations 15 and 20) after it.",
+   "authorised": "2026-12-10 (author: 'go on with the jobs')",
+   "status": "submitted 2026-12-10 21:00 UTC"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."

@@ -50,6 +50,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   state; CLI pilot 3/6; HNSW window and IVF/5 pilot queued on halmir.
 - **13:48 CET:** DLI-best window 1 COMPLETE (5 h 36 m, 131 GB; state/DLI-best saved); window 2 **5:11** submitted
   (26440108, ~14 h projected). E1 window 2 26439622 queued.
+- **2026-12-10 22:00 CET (after the MetaCentrum login outage):** all jobs survived. CLI pilot COMPLETE: upper bound at
+  budget 1,000 like C-CLI (author decides both CLI grids). HNSW window 1 COMPLETE (56 min; state/HNSW); window 2 **5:13**
+  submitted (26446472). E1 26439622 and DLI-best 26440108 windows 5:11 running; IVF/5 pilot 26437654 queued (halmir).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
