@@ -132,5 +132,23 @@ like the original D-PG check. Tests: 12 of 12 (new: `test_dpg_rerun_check`).
 | `t43_independent.py` | `252dbadcbb06019052ac58975672176825c72cece4e78229bd4c4d54f34176e6` |
 | `test_t43_independent.py` | `4fae8df6efa59e84b6e43fa590b639d8fe665594bea433f28b8133b6dd53c7bf` |
 
+## Dated note of 10 December 2026: F-PG input format (before running F-PG or opening any PostgreSQL F-PG output)
+The PostgreSQL side published `fpg_inputs.json` (sha256 `6c67d586eab967bd7d68cad077d5bac504b5267411abb1ca2f9ed96e793b9ce8`;
+363 windows, 78 cells, 2 replaced jobs not admitted). Each entry carries `dir`, `batches` (half-open lo:hi), `queries`
+("all" or lo:hi; 32 half-panel entries) and `sha256sums_sha256`. Adapted, with no change to any estimator, threshold,
+family or decision rule:
+- each window reads only its `batches` and its `queries` range; rows of the right batches outside the query range
+  are counted (`out_of_range`) and fail the gate;
+- admission: each window's `SHA256SUMS` hashes to the list's value, and each `run/*/rows.jsonl` and
+  `run/*/oracle.jsonl` hashes to its line in it.
+Run as a MetaCentrum job (author's choice), `t43_independent_fpg.pbs`, which verifies the input list's and the
+analyzer's hashes before running. Tests: 13 of 13 (new: `test_fpg_query_ranges_and_admission`).
+
+| File | sha256 |
+|---|---|
+| `t43_independent.py` | `13ece7430e6d2b17d97616b5e053e1b460ff84ce9469f8adadb2b739640976b7` |
+| `test_t43_independent.py` | `9cb8f6ba9fe3db6089ef0edcfb8791398e214b7ce0354780844364ce4b65a9dd` |
+| `t43_independent_fpg.pbs` | `6a45c7c53fd8b153a102a3139326dcb4fc167919958eb891d6d3b1190f7f0be0` |
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.

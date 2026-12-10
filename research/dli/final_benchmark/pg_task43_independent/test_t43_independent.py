@@ -279,3 +279,20 @@ def test_dpg_rerun_check(tmp_path):
     assert r["all_equal"] and abs(r["parts"][0]["median_gap_ms"][1] - 1.5) < 1e-9
     r2 = T.dpg_rerun_check(o, part("bad", 101, 1_500_000), str(tmp_path))
     assert not r2["all_equal"] and r2["cells"]["hnsw|S=2"]["value_differences"] == 4
+
+
+def test_fpg_query_ranges_and_admission(tmp_path):
+    """2026-12-10: F-PG entries carry `queries` ranges and `sha256sums_sha256`; rows outside the range fail the gate."""
+    import hashlib
+    rows = [dict(r, batch=1) for r in _fpg_rows()]          # queries 0 and 1
+    p = write_run(tmp_path, "half", "dli_best", "test_ind_1", rows, [])
+    d = Path(p)
+    files = [f for f in d.rglob("*.jsonl")]
+    (d / "SHA256SUMS").write_text("".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  ./{f.relative_to(d)}\n" for f in files))
+    sha = hashlib.sha256((d / "SHA256SUMS").read_bytes()).hexdigest()
+    data, rep = T.fpg_load([(p, (0, 10 ** 9), (0, 2), sha)], "dli_best", "test_ind_1")
+    assert rep["pass"] and rep["out_of_range"] == 0 and data[1]["queries"] == [0, 1]
+    _, rep2 = T.fpg_load([(p, (0, 10 ** 9), (0, 1), sha)], "dli_best", "test_ind_1")
+    assert rep2["out_of_range"] > 0 and not rep2["pass"]
+    _, rep3 = T.fpg_load([(p, (0, 10 ** 9), (0, 2), "0" * 64)], "dli_best", "test_ind_1")
+    assert not rep3["pass"]

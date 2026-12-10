@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N t43-indep-fpg
+#PBS -l select=1:ncpus=4:mem=48gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+# Qdrant-side independent F-PG analysis (PostgreSQL Task 4.3), as a MetaCentrum job (author, 2026-12-09: "job for
+# f-pg"). Reads the published input list and the kept rows in place; writes only into $OUTDIR.
+#   qsub -v INPUTS=<fpg_inputs.json>,INPUTS_SHA=<sha256>,ANALYZER_SHA=<sha256>,OUTDIR=<dir> t43_independent_fpg.pbs
+set -euo pipefail
+: "${INPUTS:?}" "${INPUTS_SHA:?}" "${ANALYZER_SHA:?}" "${OUTDIR:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+PY=$ROOT/envs/py312-torch251/bin/python
+cd "$OUTDIR"
+exec > >(tee "job-$PBS_JOBID.log") 2>&1
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID"
+echo "$INPUTS_SHA  $INPUTS" | sha256sum -c -
+echo "$ANALYZER_SHA  t43_independent.py" | sha256sum -c -
+/usr/bin/time -v "$PY" -I t43_independent.py fpg --inputs "$INPUTS" --root "$ROOT" --out "FPG_independent-$PBS_JOBID.json" \
+    > "fpg-$PBS_JOBID.log" 2> "fpg-$PBS_JOBID.time"
+sha256sum "FPG_independent-$PBS_JOBID.json" | tee "FPG_independent-$PBS_JOBID.sha256"
+tail -1 "fpg-$PBS_JOBID.log"
+echo "END $(date -u +%FT%TZ)"

@@ -218,17 +218,33 @@ def fpg_load(paths, arm, set_, lat_key="elapsed_ns"):
     oracle = {}
     rep = {"rows": 0, "sum_mismatch": 0, "hits_mismatch": 0, "duplicate_rows": 0, "excluded_batches": [],
            "known_answer": {}}
+    rep["out_of_range"] = 0
+    rep["admission"] = {}
     for p in paths:
-        p, (blo, bhi) = (p, (0, 10 ** 9)) if isinstance(p, (str, Path)) else p
+        if isinstance(p, (str, Path)):
+            p, (blo, bhi), (qlo, qhi), sha = p, (0, 10 ** 9), (0, 10 ** 9), None
+        elif len(p) == 2:
+            (p, (blo, bhi)), (qlo, qhi), sha = p, (0, 10 ** 9), None
+        else:
+            p, (blo, bhi), (qlo, qhi), sha = p
+        if sha is not None:      # 2026-12-10: SHA256SUMS hash = the list's; every rows/oracle file = its SHA256SUMS line
+            files = [str(Path(f).relative_to(p)) for pat in ("rows.jsonl", "oracle.jsonl")
+                     for f in glob.glob(str(Path(p) / "run" / "*" / pat))]
+            adm = [rows_admission(p, f, sha) for f in files] or [{"sums_matches_list": False, "file_matches_sums": False}]
+            rep["admission"][str(p)] = {"sums_matches_list": all(a["sums_matches_list"] for a in adm),
+                                        "file_matches_sums": all(a["file_matches_sums"] for a in adm)}
         for f in glob.glob(str(Path(p) / "run" / "*" / "oracle.jsonl")):
             for line in open(f):
                 o = json.loads(line)
-                if o["arm"] == arm and o["set"] == set_ and blo <= o["batch"] < bhi:
+                if o["arm"] == arm and o["set"] == set_ and blo <= o["batch"] < bhi and qlo <= o["query"] < qhi:
                     oracle[(o["batch"], o["query"])] = set(o["ties"])
         for f in glob.glob(str(Path(p) / "run" / "*" / "rows.jsonl")):
             for line in open(f):
                 r = json.loads(line)
                 if r["arm"] != arm or r["set"] != set_ or not blo <= r["batch"] < bhi:
+                    continue
+                if not qlo <= r["query"] < qhi:
+                    rep["out_of_range"] += 1
                     continue
                 rep["rows"] += 1
                 q = cells[r["batch"]][r["budget"]]
@@ -269,7 +285,8 @@ def fpg_load(paths, arm, set_, lat_key="elapsed_ns"):
     rep["batches"] = sorted(data)
     rep["oracle_rows"] = len(oracle)
     rep["pass"] = (rep["sum_mismatch"] == 0 and rep["hits_mismatch"] == 0 and rep["duplicate_rows"] == 0
-                   and all(rep["known_answer"].values()))
+                   and rep["out_of_range"] == 0 and all(rep["known_answer"].values())
+                   and all(a["sums_matches_list"] and a["file_matches_sums"] for a in rep["admission"].values()))
     return data, rep
 
 
@@ -300,9 +317,9 @@ def analyze_fpg(inputs, root, resamples, log=print):
     for e in inputs["runs"]:
         for st in e["sets"]:
             loc = e.get("path", e.get("dir")).replace("$ROOT", root)
-            if "batches" in e:
-                lo, hi = (int(x) for x in str(e["batches"]).split(":"))
-                loc = (loc, (lo, hi))
+            b = (0, 10 ** 9) if "batches" not in e else tuple(int(x) for x in str(e["batches"]).split(":"))
+            q = (0, 10 ** 9) if str(e.get("queries", "all")) == "all" else tuple(int(x) for x in str(e["queries"]).split(":"))
+            loc = (loc, b, q, e.get("sha256sums_sha256"))
             where[(e["workload"], e["arm"], st)].append(loc)
     cache, gates, out = {}, {}, []
 
