@@ -152,3 +152,6 @@ analyzer's hashes before running. Tests: 13 of 13 (new: `test_fpg_query_ranges_a
 
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
+- **F-PG, attempt 1 (2026-12-10 ~23:00 CET):** job 26446734 (`t43_independent_fpg.pbs`, 4 CPUs, 48 GB, 12 h) on the list
+  `6c67d586…9ce8`, analyzer `13ece743…b7b7`; output in `$ROOT/a10-20261202/t43-independent-qdrant/fpg-20261210/`. Its hash is
+  committed before PostgreSQL's F-PG output is opened.
