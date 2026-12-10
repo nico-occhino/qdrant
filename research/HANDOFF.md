@@ -45,6 +45,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   (EPYC 7302P) and IVF/5 pilot 26425238 (zenon3, EPYC 7351, very slow) deleted; reruns 26437653, 26437654 on halmir.
   E1 26434005 and DLI-best 26434006 windows run on halmir24/25 (7543). Partial state copy `state/HNSW.tmp-26434007…`
   (24 GB) deleted 10:45 CET with the author's OK. Every later window: `cluster=halmir`.
+- **13:20 CET:** E1 window 1 (0:5) COMPLETE (5 h 02 m, 152 GB; state/E1 saved). E1 window 2 **5:11** submitted
+  (26439622; projected ~14 h from window 1's measured times; plan 11:16, 16:21 after it). DLI-best window 1 saving
+  state; CLI pilot 3/6; HNSW window and IVF/5 pilot queued on halmir.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
