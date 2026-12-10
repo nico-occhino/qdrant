@@ -158,6 +158,25 @@ pass (admission, batch and query ranges, work sums, hits against the oracle, dup
 counts: F-PG-A supported 11; F-PG-B worse 7, not decidable (upper bound) 15; F-PG-IVF better 13, worse 6, equivalent 1,
 inconclusive 2; F-PG-CLI better 17, equivalent 3, worse 2; correlated: descriptive 7, not attained 7.
 
+## F-PG comparison, 10 December 2026: decision families AGREED; correlated rows: two coverage questions
+After the hash above was committed, PostgreSQL's `FPG.json` (job 26446733, exit 0; sha256 `af7b83d9…cba5`, equal to its
+`OUTPUT_SHA256SUMS`; its rebuilt input list equals the published `6c67d586…9ce8`) was compared with `compare_fpg.py`
+(sha256 `9254256d399dfe2f255ecea70b2a6ce2c9ce94602372c8a0fbf164c4dc3a0f99`), matching comparisons by (workload, set, X, Y, metric): mine 91, theirs 87, 87 matched; 4,454 values.
+- **F-PG-A (11), F-PG-B (22), F-PG-IVF (22), F-PG-CLI (22): AGREED.** Every decision, R, both intervals, attained
+  batches, bound batches, rejected resamples, every per-batch X and Y and every index-only R and interval equal at
+  1e-9. The only differing field is `decision_before_bound_rule`: empty in mine when no bound applies, equal to the
+  final decision in theirs (62 cases, all identical decisions) — representation, not a value.
+- **Correlated (descriptive, 10 matched rows): every R, interval and attained count equal.** Representation
+  differences: label wording ("descriptive (correlated)" vs "descriptive"); `batches` = eligible batches in mine,
+  attained batches in theirs; HNSW bound batches at correlated 0.01 recorded per batch in mine (`Y_kind`
+  upper_bound at batches 1–2) and as `upper_bound_y` in theirs; mine also lists a per-batch X where Y is not attained.
+- **Two coverage questions (no decision depends on them), for the PostgreSQL side and the author:** (1) index-only
+  ratios on the correlated rows: mine computes them (cross-check request: "reported beside every total-work ratio"),
+  theirs leaves them empty (5 rows); (2) correlated **latency** rows R(DLI-best, HNSW) and R(DLI-best, IVFFlat) at
+  correlated 0.1 and 0.01: in mine (4 rows), absent in theirs. Which reading of the protocol holds decides whether
+  these rows are reported; neither changes any decision.
+One attempt, no correction.
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
 - **F-PG, attempt 1 (2026-12-10 ~23:00 CET):** job 26446734 (`t43_independent_fpg.pbs`, 4 CPUs, 48 GB, 12 h) on the list
