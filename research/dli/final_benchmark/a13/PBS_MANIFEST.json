@@ -378,7 +378,9 @@
    "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
    "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
    "status": "submitted 2026-12-09 16:37 UTC",
-   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26411863 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)"
+   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26411863 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)",
+   "outcome": "COMPLETED 2026-12-10 (exit 0; threads=8; 21 batches; parity-batches.txt = 2)",
+   "thread_check": "PASSED 2026-12-10 02:20 CET: compare_runs.py (382f769a1) --ref 26411863 --new 26425235: every row file and batches.jsonl identical (first attempt). gate-check/threads-CLI.json"
   },
   {
    "job": "26425236.pbs-m1.metacentrum.cz",
@@ -388,7 +390,9 @@
    "commit": "c580ae3023fa (a13.pbs: NCPUS=${PBS_NCPUS}); staging a13-20261204/in-c580ae3023fa (vendor.tar and cargo-config.toml hard-linked from in-ec7e011f9554), script pbs-c580ae3023fa/a13.pbs (sha256 cce8623c...); contains the E-2 WAL fix 5210df07c",
    "authorised": "2026-12-09 (author: 'Fix forward' after the one-thread finding)",
    "status": "submitted 2026-12-09 16:37 UTC",
-   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26411866 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)"
+   "check": "in-job DLI_EVAL_PARITY now compares 8 threads with 1 (before: 1 with 1); then a13/compare_runs.py of its run/ against the one-thread gate 26411866 (work rows and maintenance records must be identical: tests that build and evaluation threads change no result)",
+   "outcome": "COMPLETED 2026-12-10 (exit 0; threads=8; 21 batches; parity-batches.txt = 2)",
+   "thread_check": "PASSED 2026-12-10 02:20 CET: compare_runs.py (382f769a1) --ref 26411866 --new 26425236: every row file and batches.jsonl identical (first attempt). gate-check/threads-C-CLI.json"
   },
   {
    "job": "26425237.pbs-m1.metacentrum.cz",
@@ -417,7 +421,9 @@
    "commit": "c580ae3023fa (staging in-c580ae3023fa)",
    "authorised": "2026-12-10 (author: 'go on with the full a13 jobs where possible'; same fix as 26425233-36)",
    "status": "submitted 2026-12-10 ~01:40 CET",
-   "check": "in-job DLI_EVAL_PARITY 8 threads vs 1; then compare_runs.py against 26280967 (one thread)"
+   "check": "in-job DLI_EVAL_PARITY 8 threads vs 1; then compare_runs.py against 26280967 (one thread)",
+   "outcome": "COMPLETED 2026-12-10 (exit 0; threads=8; node eluo1-1; 21 batches; parity-batches.txt = 2)",
+   "thread_check": "PASSED by the A13.6a definition for HNSW: in-job, batches 5 and 10, all 14,000 rows of rows.jsonl equal to parity_sequential/rows.jsonl (8 threads vs 1 on the same flushed snapshot). The cross-job comparison with 26280967 differs in ~12,950 rows per evaluated batch, as A13.6a records: Qdrant's multi-threaded HNSW graph build is not deterministic across runs; recorded, not a gate. gate-check/threads-HNSW.json"
   },
   {
    "job": "26434005.pbs-m1.metacentrum.cz",

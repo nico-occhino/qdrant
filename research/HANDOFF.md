@@ -38,6 +38,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   26434007 (after its real-thread gate 26433993). Plan later windows from the measured ones (the pilot-based planner's
   line fit projects 0 h for DLI batches: do not chain from it). C-CLI grid: author decides later; CLI, IVF/5 pilots
   pending.
+- **02:20 CET:** all real-thread gates PASSED: CLI 26425235 and C-CLI 26425236 identical to their one-thread gates;
+  HNSW 26433993 by A13.6a's in-job definition (8 vs 1 thread equal; cross-job HNSW differs by design). HNSW window
+  26434007 and CLI pilot 26425237 released. Windows E1 26434005, DLI-best 26434006 queued.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
