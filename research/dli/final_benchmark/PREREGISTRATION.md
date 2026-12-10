@@ -1656,6 +1656,19 @@ three different things; fixed-budget recall depends on soft budgets).
   ingest); memory above 384 GB for the last windows, if needed, is decided before those windows.
 - Draft: `a13/GRID_NOTE_DRAFT.md` (kept as written).
 
+#### A13.13 Grid note, 2026-12-10 (FROZEN by the author 2026-12-10, before any CLI or C-CLI test row): CLI, C-CLI
+- **Evidence:** the A13.4 pilots (validation panel, batches 0 and 5): CLI (26425237) and C-CLI (26411867) reach 0.90
+  at the first grid point, budget 1,000 (val recall 0.955 at batch 0, 0.987 at batch 5 for both).
+- **Frozen grid:** the staged budgets 1,000 … 320,000 and 2,000,000, unchanged. Lower budgets were considered and
+  rejected: the CLI search scores whole buckets until the candidates reach the budget (spec §1), so any budget below
+  the first bucket's size (about 6,000 vectors at these sizes) scores the same single bucket and gives identical rows.
+  The first point is the arm's minimum work, a structural floor like HNSW's ef 30.
+- **Consequence under A2:** CLI and C-CLI W values at the first point are upper bounds. In Family CLI-100M,
+  R(CLI, Y), a bound on CLI keeps a "better" decision (the true R can only be smaller); cells against HNSW, where both
+  arms are bounds, are "not decidable (upper bound)". No threshold, family or estimator changes.
+- **First windows:** batches 0–4 (`WINDOW=0:5`), 16 CPUs, 384 GB, 800 GB SSD, `cluster=halmir` (A13 E-6), 24 h,
+  commit `c580ae302`.
+
 ### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
   order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed
