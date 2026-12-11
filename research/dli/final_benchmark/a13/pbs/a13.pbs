@@ -59,6 +59,10 @@ finish() {
 trap finish EXIT
 echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID label=$LABEL commit=$EXPECTED_COMMIT threads=$NCPUS"
 { lscpu; free -g; df -h "$SCRATCHDIR"; } > "$OUT/hardware.txt"
+# 2026-12-11: record the process limits (DLI-best window 26440108 failed with ENOMEM while 216 GB were free)
+{ ulimit -a; echo "max_map_count $(cat /proc/sys/vm/max_map_count)"; echo "overcommit_memory $(cat /proc/sys/vm/overcommit_memory)";
+  echo "overcommit_ratio $(cat /proc/sys/vm/overcommit_ratio)"; grep -E "CommitLimit|Committed_AS" /proc/meminfo;
+  cat /sys/fs/cgroup/memory.max 2>/dev/null || cat /sys/fs/cgroup/memory/memory.limit_in_bytes 2>/dev/null; } > "$OUT/limits.txt" 2>&1 || true
 grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
 
 phase=verify_inputs
