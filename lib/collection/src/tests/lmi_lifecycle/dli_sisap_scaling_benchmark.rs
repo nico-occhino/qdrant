@@ -4305,11 +4305,28 @@ async fn cli_collection_workload() {
                 }
             }
             if let Some(timed_rows) = timed_rows.as_mut() {
+                // A13 E-9 (author, 2026-12-11): with CLI_TIMED_KNOBS=w090 only the W@0.90 grid point is timed, i.e.
+                // the first budget whose summed G1 hits on this batch's work pass meet C1 (10·S ≥ 9·Σk_eff); no
+                // budget is timed if none does. The latency estimand (A13.4: single-thread latency at that point)
+                // is unchanged; timing every budget (the default) took ~9 h per evaluated batch at 10M.
+                let timed_budgets: Vec<usize> = if std::env::var("CLI_TIMED_KNOBS").as_deref() == Ok("w090") {
+                    let qs: Vec<usize> = (0..panel.queries.len()).filter(|qi| a11_query_range().contains(qi)).collect();
+                    let need: usize = qs.iter().map(|&qi| panel.k_eff(qi)).sum::<usize>() * 9;
+                    budgets
+                        .iter()
+                        .copied()
+                        .find(|&b| 10 * qs.iter().map(|&qi| recalls[&(qi, b)]).sum::<usize>() >= need)
+                        .into_iter()
+                        .collect()
+                } else {
+                    budgets.clone()
+                };
+                println!("CLI_TIMED_BUDGETS set={set} budgets={timed_budgets:?}");
                 for (qi, q) in panel.queries.iter().enumerate() {
                     if !a11_query_range().contains(&qi) {
                         continue;
                     }
-                    for &budget in &budgets {
+                    for &budget in &timed_budgets {
                         std::hint::black_box(search(q.clone(), budget, filter.clone()).await);
                     }
                 }
@@ -4317,7 +4334,7 @@ async fn cli_collection_workload() {
                     if !a11_query_range().contains(&qi) {
                         continue;
                     }
-                    for &budget in &budgets {
+                    for &budget in &timed_budgets {
                         let (ids, _, elapsed) = search(q.clone(), budget, filter.clone()).await;
                         let g1 = super::dli_selection_frontier::recall_g1(&ids, &ties[qi]);
                         assert_eq!(g1, recalls[&(qi, budget)], "timed answer differs from the work replay");

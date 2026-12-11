@@ -176,7 +176,7 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
     IVF5)     ENVS+=(DLI_P3_SYSTEM=static DLI_P3_STATIC_BUCKETS=10000 DLI_P3_STATIC_SEGMENTS=1 DLI_P3_STATIC_INDEXING_KB=20000
                      DLI_P3_STATIC_NPROBES="$(nprobes 10000)" LMI_RESEARCH_ROUTER=centroid DLI_P3_STATIC_REBUILD_EVERY=5
                      DLI_P3_SETTLE_LIMIT_S=180000) ;;  # 50 h: a rebuild of 32.5M+ points exceeded the 4 h default (26394582)
-    CLI|C-CLI) ENVS+=(CLI_ROUTING=$([[ $ARM == CLI ]] && echo mlp || echo centroid) CLI_SIGNAL=entropy CLI_BMAX="$BMAX"
+    CLI|C-CLI) ENVS+=(CLI_ROUTING=$([[ $ARM == CLI ]] && echo mlp || echo centroid) CLI_SIGNAL=entropy CLI_BMAX="$BMAX" CLI_TIMED_KNOBS=w090
                      DLI_FRONTIER_BUDGETS=$DLI_BUDGETS) ;;
     HNSW)     ENVS+=(DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
                      DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS) ;;

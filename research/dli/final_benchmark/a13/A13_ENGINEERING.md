@@ -121,3 +121,13 @@ the collection. The jobs did not record their limits, so this is a hypothesis. E
 (`38118b1dd`) writes `limits.txt` per job (`ulimit -a`, `vm.max_map_count`, overcommit settings, CommitLimit, the
 cgroup limit); the window is rerun from its intact state at 768 GB (A13 E-7) as 26450007. If the rerun fails the
 same way, `limits.txt` decides the next step; the author is told before any second rerun.
+
+## E-9 CLI timed pass at the W@0.90 point only (author, 2026-12-11)
+The CLI harness's single-thread timed pass timed all 18 budgets for every query (C-CLI: about 33 s per query, about
+9 h per evaluated batch at 10M), so CLI windows could not fit 24 h. The A13 latency estimand is the single-thread
+latency at the W@0.90 grid point (A13.4), and CLI latency is descriptive (A13.10). With `CLI_TIMED_KNOBS=w090`
+(set for CLI and C-CLI by `a13.pbs`), the timed pass times only the first budget whose summed G1 hits on the same
+batch's work pass meet C1 (10·S ≥ 9·Σk_eff); the timed = work gate applies to that budget. Default behaviour (every
+budget) is unchanged for every other study. Local check (synthetic 12,000-row plan, 3 batches, C-CLI): timed rows only
+at budget 100, which is the C1 crossing at both evaluated batches; test passes. C-CLI window 1 (26446623) keeps its
+full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is replaced on the new code.
