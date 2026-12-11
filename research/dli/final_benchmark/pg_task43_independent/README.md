@@ -196,6 +196,12 @@ differences are representation only, as before: decision wording ("descriptive (
 theirs), HNSW bound batches at correlated 0.01 (per-batch `Y_kind` in mine, `upper_bound_y` [1, 2] in theirs), and
 `decision_before_bound_rule` (empty in mine when no bound applies). **F-PG can be released.**
 
+## D-PG descriptive rerun, run of 11 December 2026 (before opening PostgreSQL's `DPG-RERUN.json`)
+Locally (author's choice), `t43_independent.py` `13ece743…b7b7` `dpg` on the rerun list `dpg_rerun_inputs.json`
+`700da7bf…955c` (25 single-cluster parts). Output kept at `$ROOT/a10-20261202/t43-independent-qdrant/DPG_RERUN_independent.json`,
+sha256 `ef6ade60edcd5771c7dc2adc9075404be31026e0d6cccc13f097ab39075eb220`. Gates: all six (arm, S) pass. Labels (descriptive
+sensitivity analysis, no decisions by the author's rule of 11 Dec): worse 8, not decidable (upper bound) 4, not run 6.
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
 - **F-PG, attempt 1 (2026-12-10 ~23:00 CET):** job 26446734 (`t43_independent_fpg.pbs`, 4 CPUs, 48 GB, 12 h) on the list
