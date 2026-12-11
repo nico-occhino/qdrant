@@ -71,6 +71,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   compendium §5 (four new side-by-side tables, a filtering chart, 6 new PostgreSQL sources; rebuilt: 2,320 rows, 93
   documents). Author's decisions 11 Dec: D-PG fallback + descriptive rerun; F-PG correlated rows included;
   A15-PG/A16-PG frozen; CLI timed pass only at the W@0.90 point (A13 E-9, local test running).
+- **13:55 CET:** A13 E-9 committed (`c58df413a`, staged `in-c58df413ac38`): CLI arms time only the W@0.90 point. CLI
+  window 1 26446620 deleted and rerun as 26461714. **All later A13 windows use `pbs-c58df413ac38`.** C-CLI window 1
+  26446623 keeps its full timing (fits 24 h).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

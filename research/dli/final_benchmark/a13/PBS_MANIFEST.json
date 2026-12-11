@@ -518,7 +518,8 @@
    "walltime": "24:00:00",
    "commit": "c580ae3023fa",
    "authorised": "2026-12-10 (author: CLI grids 'Freeze unchanged and start')",
-   "status": "submitted 2026-12-10 21:15 UTC"
+   "status": "submitted 2026-12-10 21:15 UTC",
+   "outcome": "DELETED 2026-12-11 ~13:55 CET after ~8 h (halmir17): batch 0's work pass done (18,000 rows), its untimed warm pass of the all-budget timed pass still running; projected past 24 h (A13 E-9). No state written (first window). Output kept as a record, not used. Replaced by 26461714."
   },
   {
    "job": "26446623.pbs-m1.metacentrum.cz",
@@ -557,6 +558,15 @@
    "plan": "8 batches (~0.15 h each) + test evaluations at 15 (~2.5 h) and 20 (~3.3 h) + state load/save: ~8 h; last HNSW window",
    "authorised": "shepherd (author: 'go on with the jobs'); 768 GB under A13 E-7 (projection: PBS mem at 55-60M live x 100/55 > 384 GB)",
    "status": "submitted 2026-12-11 11:50 UTC"
+  },
+  {
+   "job": "26461714.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 1 of CLI, RERUN of 26446620: batches 0-4 (WINDOW=0:5), timed pass at the W@0.90 point only (E-9)",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "24:00:00",
+   "commit": "c58df413ac38 (staging in-c58df413ac38; a13.pbs sets CLI_TIMED_KNOBS=w090 for CLI and C-CLI)",
+   "authorised": "author 2026-12-11 ('Time only the W@0.90 point')",
+   "status": "submitted 2026-12-11 12:55 UTC"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
