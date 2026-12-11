@@ -58,6 +58,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **22:30 CET, author's advance decisions (A13 E-7):** IVF/5 grid may be frozen unchanged overnight only if its pilot
   brackets at batches 0 and 5 (else wait); windows may request up to 768 GB when the previous window projects >384 GB.
   GitHub push blocked: the ssh agent at ~/.ssh/agent.sock is dead (author restarts it).
+- **2026-12-11 02:30 CET:** DLI-best window 2 (26440108) FAILED at 46M live: ENOMEM in maintenance with 216 GB free
+  (PBS 236 GB, RSS 158 GB, under 384 GB). Likely an address-space or map-count limit (A13 E-8). Rerun 26450007 at
+  768 GB (E-7) on `38118b1dd` (same binary; jobs now write `limits.txt`). If it fails again: read `limits.txt`, tell
+  the author. F-PG cross-check: decision families AGREED (c87a79bbf); 2 correlated coverage questions open.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

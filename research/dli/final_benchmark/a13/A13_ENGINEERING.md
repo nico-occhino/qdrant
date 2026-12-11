@@ -111,3 +111,13 @@ A10.3 and A14). The HNSW window (26434007) and the IVF/5 pilot (26425238) were d
   failure) waits for the author.
 - **Memory (exception to E-3's 384 GB, A13 windows only):** when a window's measured peak projects the next window
   above 384 GB, that window requests up to 768 GB (halmir nodes have 1 TB). Recorded per job with the projection.
+
+## E-8 ENOMEM with memory free (2026-12-11)
+DLI-best window 2 (26440108) failed in DLI maintenance at 46M live points with "Out of memory, free: 216845631488,
+IO Error: Cannot allocate memory (os error 12)", while its PBS memory (236 GB) and process RSS (158 GB) were under
+the 384 GB request. A failing allocation with memory free points at a limit on address space or on the number of
+memory maps, not at resident memory: Qdrant memory-maps its vector and index files, so its virtual size grows with
+the collection. The jobs did not record their limits, so this is a hypothesis. Engineering response: `a13.pbs`
+(`38118b1dd`) writes `limits.txt` per job (`ulimit -a`, `vm.max_map_count`, overcommit settings, CommitLimit, the
+cgroup limit); the window is rerun from its intact state at 768 GB (A13 E-7) as 26450007. If the rerun fails the
+same way, `limits.txt` decides the next step; the author is told before any second rerun.
