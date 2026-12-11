@@ -77,6 +77,8 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **16:25 CET:** halmir is draining for a scheduled kernel upgrade (nodes flagged "pending reboot"); every queued A13
   window waits for it. IVF/5 pilot moved to `turin` (same EPYC 7543, but max clock 3.74 GHz vs halmir 2.8 GHz: fine
   for the pilot, which times nothing; windows stay on halmir).
+- **19:50 CET:** C-CLI window 1 COMPLETE (13 h 09 m, 96 GB; state after 0:5). C-CLI window 2 **5:11** submitted (26467298,
+  E-9 code, ~15 h). halmir still draining for its kernel upgrade; E1, HNSW, DLI-best, CLI windows wait.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
