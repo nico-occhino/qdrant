@@ -177,6 +177,15 @@ After the hash above was committed, PostgreSQL's `FPG.json` (job 26446733, exit 
   these rows are reported; neither changes any decision.
 One attempt, no correction.
 
+## Author decisions of 11 December 2026 (PostgreSQL Task 4.3)
+- **D-PG:** fallback applied (see `DPG_LATENCY_DIAGNOSTIC_2026-12-09.md`, "Outcome"); the rerun's latency is a
+  descriptive sensitivity analysis. Its independent check (this analyzer's `dpg` on the rerun list `700da7bf…955c`) is
+  descriptive and runs locally when the PostgreSQL side publishes its descriptive output; `dpg-rerun`'s exact
+  equality is reported as failed by design, not used as a gate.
+- **F-PG correlated rows:** include index-only ratios beside the correlated work rows and the 4 correlated latency rows
+  (descriptive). The cross-check is repeated on those rows once the PostgreSQL side adds them.
+- **A15-PG and A16-PG:** frozen by the author as drafted (PostgreSQL repo `docs/research/architecture/A15_PG_A16_PG_PROPOSAL_2026-12-11.md`).
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
 - **F-PG, attempt 1 (2026-12-10 ~23:00 CET):** job 26446734 (`t43_independent_fpg.pbs`, 4 CPUs, 48 GB, 12 h) on the list

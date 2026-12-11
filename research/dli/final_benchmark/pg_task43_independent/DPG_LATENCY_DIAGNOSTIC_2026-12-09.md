@@ -55,3 +55,15 @@ gap (all-haldan, all-adan, hildor+hildor), and it changes no code. Work counts a
 values must equal the agreed originals (a check, not a new estimate); the latency cells are taken from the rerun.
 If the rerun is not complete and cross-checked by **2 January 2027**, option 1 applies: the work cells as agreed,
 the latency cells as computed here with this note as their stated limitation.
+
+## Outcome and author decision, 11 December 2026
+The single-cluster rerun (26424103–26424127) removed the stall: median shard round-trip gap 0.65–2.81 ms on every
+shard of every part (PostgreSQL `rerun_check.json` `879efedb…ed02`). Its exact work check failed: work and recall
+equal in 6 of 20 DLI-best parts, different in 14 DLI-best and all 5 HNSW parts. **The check was mis-specified by the
+Qdrant side:** the decision of 9 December stated "work counts are deterministic", which does not hold for pgvector
+HNSW (levels from an unseeded generator: every build is a different graph, documented in the PostgreSQL rehearsal of
+7 December) nor, across nodes, for DLI-best retraining (the effect disclosed by the F-PG training-realisation note).
+**Author's decision (11 Dec):** apply the preregistered fallback now. The six confirmatory latency cells are reported
+from the original runs with the stall as a stated limitation (this note and its per-part table); the rerun's latency
+is reported beside them as a **descriptive sensitivity analysis** (same estimator on the rerun's own data, no
+decisions). No check or threshold is changed after the data. The work cells stay as agreed (5fb10dd28).
