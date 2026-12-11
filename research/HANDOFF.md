@@ -74,6 +74,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **13:55 CET:** A13 E-9 committed (`c58df413a`, staged `in-c58df413ac38`): CLI arms time only the W@0.90 point. CLI
   window 1 26446620 deleted and rerun as 26461714. **All later A13 windows use `pbs-c58df413ac38`.** C-CLI window 1
   26446623 keeps its full timing (fits 24 h).
+- **16:25 CET:** halmir is draining for a scheduled kernel upgrade (nodes flagged "pending reboot"); every queued A13
+  window waits for it. IVF/5 pilot moved to `turin` (same EPYC 7543, but max clock 3.74 GHz vs halmir 2.8 GHz: fine
+  for the pilot, which times nothing; windows stay on halmir).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

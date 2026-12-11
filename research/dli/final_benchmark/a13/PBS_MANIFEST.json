@@ -476,7 +476,8 @@
    "walltime": "60:00:00",
    "commit": "c580ae3023fa",
    "authorised": "2026-12-10 (author: 'Pin to EPYC 7543')",
-   "status": "submitted 2026-12-10 09:31 UTC"
+   "status": "submitted 2026-12-10 09:31 UTC",
+   "resource_change": "2026-12-11 16:25 CET, qalter while queued: cluster=halmir -> cluster=turin (also AMD EPYC 7543). halmir nodes are draining for a scheduled kernel upgrade (HEALTH-CHECK upgrade_kernel_trixie / pending reboot), so nothing starts there. The pilot measures no latency (validation work pass only), so turin's different boost clock (max 3.74 GHz against halmir's 2.8 GHz) does not matter for it. Timed windows stay on halmir."
   },
   {
    "job": "26439622.pbs-m1.metacentrum.cz",
