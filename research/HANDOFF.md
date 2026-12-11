@@ -62,6 +62,11 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   (PBS 236 GB, RSS 158 GB, under 384 GB). Likely an address-space or map-count limit (A13 E-8). Rerun 26450007 at
   768 GB (E-7) on `38118b1dd` (same binary; jobs now write `limits.txt`). If it fails again: read `limits.txt`, tell
   the author. F-PG cross-check: decision families AGREED (c87a79bbf); 2 correlated coverage questions open.
+- **2026-12-11 12:50 CET** (the scheduled checks did not run 05:00-12:30; the laptop likely slept): E1 window 2 and
+  HNSW window 2 COMPLETE (state after 5:11 and 5:13). Submitted at 768 GB (E-7): E1 11:16 (26457129), HNSW 13:21
+  (26457130, last HNSW window). CLI 26446620 and C-CLI 26446623 window 1 running 6-7 h with batch 0 not yet logged
+  (pilot batch 0: 2.4-2.7 h; the window adds the test panel and the single-thread timed pass): watch for a 24 h
+  timeout; if it times out, rerun as WINDOW=0:1. DLI-best rerun 26450007 and IVF/5 pilot 26437654 wait for halmir.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
