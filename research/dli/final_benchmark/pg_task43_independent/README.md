@@ -202,6 +202,16 @@ Locally (author's choice), `t43_independent.py` `13ece743…b7b7` `dpg` on the r
 sha256 `ef6ade60edcd5771c7dc2adc9075404be31026e0d6cccc13f097ab39075eb220`. Gates: all six (arm, S) pass. Labels (descriptive
 sensitivity analysis, no decisions by the author's rule of 11 Dec): worse 8, not decidable (upper bound) 4, not run 6.
 
+## D-PG descriptive rerun comparison, 11 December 2026: AGREED
+After the hash above was committed, PostgreSQL's `DPG-RERUN.json` (job 26457242, sha256 `41beee07d47c444ea936bc95b94e2f8da21f080cf8384160beef093a50c2efae`,
+equal to its `OUTPUT_SHA256SUMS`) was compared with `compare_dpg.py`: 18 comparisons, 618 values; **every R, interval,
+attained count, bound list and per-batch value equal at 1e-9**. The 12 differing entries are the decision labels only:
+this analyzer applies the §5.2 rule, the PostgreSQL side labels every row "descriptive", as the author's rule for the
+rerun requires (sensitivity analysis, no decisions). Single-cluster latency ratios (descriptive): DLI-best S = 2 / 1
+1.166 [1.161, 1.171], S = 4 / 1 1.207 [1.203, 1.211]; HNSW 1.917, 2.425 (bounds); DLI-best / HNSW 5.605 (S = 2),
+4.588 (S = 4). Every point estimate now lies inside its interval (cf. the original runs' stall). The local copy of the
+rows was deleted after the run. One attempt, no correction.
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
 - **F-PG, attempt 1 (2026-12-10 ~23:00 CET):** job 26446734 (`t43_independent_fpg.pbs`, 4 CPUs, 48 GB, 12 h) on the list
