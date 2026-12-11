@@ -186,6 +186,16 @@ One attempt, no correction.
   (descriptive). The cross-check is repeated on those rows once the PostgreSQL side adds them.
 - **A15-PG and A16-PG:** frozen by the author as drafted (PostgreSQL repo `docs/research/architecture/A15_PG_A16_PG_PROPOSAL_2026-12-11.md`).
 
+## F-PG re-check of the 9 added descriptive rows, 11 December 2026: AGREED (F-PG complete)
+PostgreSQL's new `FPG.json` (job 26457243; sha256 `4bce38a6651d18e72748f91062210c2c2f1dcfca58e6261a295fd0d534aa1664`, equal to its
+`OUTPUT_SHA256SUMS`; input list unchanged `6c67d586…9ce8`) against my unchanged output `02112576…` (`compare_fpg.py`): **91 of
+91 comparisons matched, 4,562 values**; the 77 decision comparisons unchanged and agreed; the 5 correlated index-only
+ratios and the 4 correlated latency rows now present in both and **equal at 1e-9** (R and both intervals). Remaining
+differences are representation only, as before: decision wording ("descriptive (correlated)" vs "descriptive"),
+`batches` (eligible vs attained), per-batch entries for batches where neither arm attains (listed in mine, omitted in
+theirs), HNSW bound batches at correlated 0.01 (per-batch `Y_kind` in mine, `upper_bound_y` [1, 2] in theirs), and
+`decision_before_bound_rule` (empty in mine when no bound applies). **F-PG can be released.**
+
 ## Attempts
 Every run of this analyzer on PostgreSQL primary outputs will be listed here with its job, inputs and output hash.
 - **F-PG, attempt 1 (2026-12-10 ~23:00 CET):** job 26446734 (`t43_independent_fpg.pbs`, 4 CPUs, 48 GB, 12 h) on the list
