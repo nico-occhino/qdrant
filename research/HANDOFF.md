@@ -67,6 +67,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   (26457130, last HNSW window). CLI 26446620 and C-CLI 26446623 window 1 running 6-7 h with batch 0 not yet logged
   (pilot batch 0: 2.4-2.7 h; the window adds the test panel and the single-thread timed pass): watch for a 24 h
   timeout; if it times out, rerun as WINDOW=0:1. DLI-best rerun 26450007 and IVF/5 pilot 26437654 wait for halmir.
+- **2026-12-11 afternoon:** PostgreSQL Task 4.3 integrated: `dli/final_benchmark/results/CROSS_ENGINE_TASK43.md` (new) and
+  compendium §5 (four new side-by-side tables, a filtering chart, 6 new PostgreSQL sources; rebuilt: 2,320 rows, 93
+  documents). Author's decisions 11 Dec: D-PG fallback + descriptive rerun; F-PG correlated rows included;
+  A15-PG/A16-PG frozen; CLI timed pass only at the W@0.90 point (A13 E-9, local test running).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

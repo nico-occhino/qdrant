@@ -102,6 +102,9 @@ SOURCES = [
     ("Final benchmark (Qdrant)", "C1 census check", "file", "research/dli/final_benchmark/results/C1_CENSUS_CHECK.md"),
     ("Final benchmark (Qdrant)", "Comparison with prior FI MU theses", "file", "research/dli/final_benchmark/results/COMPARISON_WITH_PRIOR_THESES.md"),
     ("Integration (both engines)", "Integration status", "file", "research/INTEGRATION_STATUS.md"),
+    ("Integration (both engines)", "Task 4.3 across engines (analysis, 11 Dec)", "file", "research/dli/final_benchmark/results/CROSS_ENGINE_TASK43.md"),
+    ("Integration (both engines)", "PostgreSQL Task 4.3 independent checks (Qdrant side)", "file", "research/dli/final_benchmark/pg_task43_independent/README.md"),
+    ("Integration (both engines)", "D-PG latency diagnostic (cross-cluster stall)", "file", "research/dli/final_benchmark/pg_task43_independent/DPG_LATENCY_DIAGNOSTIC_2026-12-09.md"),
     ("PostgreSQL", "Cross-engine synthesis (Q1–Q8)", "pg", "CROSS_ENGINE_SYNTHESIS.md"),
     ("PostgreSQL", "Static cross-engine comparability", "pg", "static/STATIC_CROSS_ENGINE_COMPARABILITY.md"),
     ("PostgreSQL", "Single-level DLI at 10.12M", "pg", "dli_10m/DLI_10M_RESULTS.md"),
@@ -120,6 +123,12 @@ SOURCES = [
     ("PostgreSQL", "CLI replication", "pg", "cli/CLI_PG_REPLICATION_RESULTS.md"),
     ("PostgreSQL", "CLI cross-engine comparison", "pg", "cli/CLI_PG_CROSS_ENGINE_COMPARISON.md"),
     ("PostgreSQL", "CLI cross-engine addendum", "pg", "cli/CLI_PG_CROSS_ENGINE_ADDENDUM.md"),
+    ("PostgreSQL Task 4.3", "F-PG filtering (77 decisions agreed 10 Dec)", "pg", "task43/fpg/FPG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "M-PG memory budget (released 9 Dec)", "pg", "task43/mpg/MPG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "D-PG distribution (work released 9 Dec; latency 11 Dec, fallback)", "pg", "task43/dpg/DPG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "Cross-engine table (PostgreSQL side)", "pg", "CROSS_ENGINE_TABLE.md"),
+    ("PostgreSQL Task 4.3", "Training non-determinism diagnosis", "pg", "task43/TRAINING_NONDETERMINISM_2026-12-10.md"),
+    ("PostgreSQL Task 4.3", "Crash, WAL and visibility engineering tests (local)", "pg", "ENGINEERING_CRASH_WAL_TESTS_2026-12-11.md"),
 ]
 
 
@@ -355,6 +364,64 @@ table(S5, "Qdrant and PostgreSQL side by side: the questions both engines answer
        ["Static router (10.12M)", "bit-identical to Qdrant's accepted router (max |Δ| = 0 on 128 probes)", "—", "paired archive came from another training", "DEVELOPMENT_JOURNAL.md Part XXI"]],
       "PostgreSQL repo docs/research/CROSS_ENGINE_SYNTHESIS.md (released results, 7 Dec)")
 
+table(S5, "Task 4.3 filtering, DLI-best / E1 total work (F-A rule): Qdrant A10.1 beside PostgreSQL F-PG-A",
+      ["Cell", "Qdrant R [95% CI]", "Qdrant", "PostgreSQL R [95% CI]", "PostgreSQL"],
+      [["W1, s = 1", "0.775 [0.767, 0.784]", "supported", "0.803 [0.795, 0.813]", "supported"],
+       ["W1, 0.3", "0.596 [0.590, 0.604]", "supported", "0.757 [0.750, 0.766]", "supported"],
+       ["W1, 0.1", "0.785 [0.761, 0.810]", "supported", "0.735 [0.727, 0.742]", "supported"],
+       ["W1, 0.03", "0.990 [0.979, 1.000]", "not supported", "0.754 [0.748, 0.760]", "supported"],
+       ["W1, 0.01", "1.002 [1.000, 1.004]", "not decidable (upper bound)", "0.792 [0.786, 0.798]", "supported"],
+       ["W1, 0.003", "1.011 [1.009, 1.012]", "not decidable (upper bound)", "0.872 [0.867, 0.878]", "supported"],
+       ["W2, s = 1", "0.638 [0.631, 0.647]", "supported", "0.686 [0.680, 0.695]", "supported"],
+       ["W2, 0.3", "0.475 [0.470, 0.481]", "supported", "0.637 [0.632, 0.644]", "supported"],
+       ["W2, 0.1", "0.822 [0.813, 0.831]", "supported", "0.635 [0.632, 0.640]", "supported"],
+       ["W2, 0.03", "0.989 [0.987, 0.990]", "not supported", "0.729 [0.724, 0.734]", "supported"],
+       ["W2, 0.01", "1.058 [1.056, 1.059]", "not decidable (upper bound)", "0.860 [0.857, 0.862]", "supported"]],
+      "RESULTS_A10_FILTERING.md §1; PG task43/fpg/FPG_RESULTS.md §1 (agreed 10 Dec); analysis CROSS_ENGINE_TASK43.md §1.1",
+      "Same filter and gold in both engines. At s ≥ 0.1 both support the claim (6 of 6 cells). Below, Qdrant switches "
+      "to an exact filtered plan whose cost does not depend on routing (arms converge), while PostgreSQL's declared "
+      "fixed raw cap L keeps routing through the learned index (DLI-best stays 13–27% cheaper): a filter-policy "
+      "difference, not an index difference. PostgreSQL E1/DLI-best cells pool several training realisations.")
+table(S5, "Task 4.3 filtering, CLI arms / DLI-best total work: Qdrant A14.4 (F-CLI) beside PostgreSQL F-PG-CLI",
+      ["Cell", "Qdrant C-CLI", "PostgreSQL C-CLI", "Qdrant CLI", "PostgreSQL CLI"],
+      [["W1, s = 1", "0.290 better", "0.310 better", "0.723 better", "0.696 better"],
+       ["W1, 0.3", "0.323 better", "0.322 better", "0.792 better", "0.763 better"],
+       ["W1, 0.1", "0.237 better", "0.386 better", "0.563 better", "0.837 better"],
+       ["W1, 0.03", "0.430 better", "0.465 better", "1.047 inconclusive", "0.982 equivalent"],
+       ["W1, 0.01", "0.982 not decidable", "0.531 better", "1.020 not decidable", "1.087 worse"],
+       ["W1, 0.003", "1.098 not decidable", "0.578 better", "1.098 not decidable", "1.092 worse"],
+       ["W2, s = 1", "0.468 better", "0.509 better", "0.781 better", "0.789 better"],
+       ["W2, 0.3", "0.508 better", "0.496 better", "0.799 better", "0.829 better"],
+       ["W2, 0.1", "0.372 better", "0.568 better", "0.970 equivalent", "0.855 better"],
+       ["W2, 0.03", "0.968 equivalent", "0.637 better", "0.997 equivalent", "0.972 equivalent"],
+       ["W2, 0.01", "1.035 not decidable", "0.701 better", "1.035 not decidable", "0.960 equivalent"]],
+      "RESULTS_A14_4_FILTERING_CLI.md §1; PG task43/fpg/FPG_RESULTS.md §4; CROSS_ENGINE_TASK43.md §1.2",
+      "At s = 1 and 0.3 the two independent CLI implementations agree closely (C-CLI 0.29–0.51, CLI 0.70–0.83). "
+      "C-CLI needs less work than CLI in 20 of 22 cells; the two Qdrant ties are cells where both take the exact plan.")
+table(S5, "Task 4.3 distribution, work ratios: Qdrant A10.3 beside PostgreSQL D-PG (1M W1, S = 1, 2, 4)",
+      ["Work ratio", "Qdrant A10.3", "PostgreSQL D-PG"],
+      [["DLI-best S = 2 / S = 1", "2.19 [2.16, 2.23] worse", "2.183 [2.152, 2.217] worse"],
+       ["DLI-best S = 4 / S = 1", "2.56 [2.53, 2.60] worse", "2.555 [2.518, 2.592] worse"],
+       ["HNSW S = 2 / S = 1", "1.958 [1.956, 1.959] not decidable (upper bound)", "1.954 [1.947, 1.959] not decidable (upper bound)"],
+       ["HNSW S = 4 / S = 1", "3.219 [3.216, 3.221] not decidable (upper bound)", "3.761 [3.746, 3.770] not decidable (upper bound)"],
+       ["DLI-best / HNSW, S = 2", "2.25 [2.22, 2.29] worse", "27.211 [26.832, 27.624] worse"],
+       ["DLI-best / HNSW, S = 4", "1.60 [1.58, 1.62] worse", "16.547 [16.355, 16.747] worse"]],
+      "RESULTS_A10_DISTRIBUTED.md §1; PG task43/dpg/DPG_RESULTS.md §1 (work released 9 Dec); CROSS_ENGINE_TASK43.md §3",
+      "DLI-best's work grows by the same factor in both engines (overlapping intervals). DLI-best/HNSW differs by an order "
+      "of magnitude because every Qdrant HNSW shard keeps an unindexed plain segment scanned in full (A10.3 §2); "
+      "pgvector's HNSW has none. Latency is not compared across engines; PostgreSQL's latency cells are under the "
+      "preregistered fallback with a cross-cluster-stall limitation.")
+table(S5, "Task 4.3 memory, warm p50 (ms) at caps B + f·F, f = 1 / ½ / ¼: Qdrant A10.2/A14.2 beside PostgreSQL M-PG (within-engine shapes only)",
+      ["Arm", "Qdrant", "Qdrant ¼ ÷ 1 (derived)", "PostgreSQL", "PostgreSQL ¼ ÷ 1"],
+      [["DLI-best", "5.85 / 731.1 / 1,120.1", "191", "27.465 / 27.512 / 50.715", "1.85"],
+       ["HNSW", "0.68 / 7.97 / 9.56", "14.1", "2.623 / 13.026 / 37.171", "14.2"],
+       ["C-CLI", "15.96 / 269.98 / 542.86", "34.0", "64.336 / 331.866 / 490.198", "7.62"],
+       ["CLI", "424.11 / 698.71 / 1,284.58 (does not fit B + F at f = 1)", "3.03", "77.256 / 828.421 / 1,287.817", "16.7"]],
+      "RESULTS_A10_MEMORY.md, RESULTS_A14_2_MEMORY_CLI.md; PG task43/mpg/MPG_RESULTS.md §2 (released 9 Dec); CROSS_ENGINE_TASK43.md §2",
+      "B and storage differ: PostgreSQL B = peak anonymous + peak shared memory at 1M, buffer manager with read(); Qdrant "
+      "B = process base at 100K, memory-mapped segments. Answers are unchanged under every cap in both engines. "
+      "DLI-best degrades at f = ½ under memory mapping (Qdrant) but not under the buffer manager (PostgreSQL).")
+
 S6 = "bellitto"
 table(S6, "Stage A and A.1: one fixed physical partition (SISAP23 LAION 300K, 512 buckets), Recall@30 at a nominal 5K candidates",
       ["Router", "Stage A (seed 42, 200 held-out queries)", "Stage A.1 (5 seeds, 1,000 untouched queries)"],
@@ -399,10 +466,10 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
-    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "A13.11 bucket sizes; gates passed; pilots running"),
-    ("PostgreSQL Task 4.3: F-PG filtering", "runs in progress (finish 13–18 Dec)"),
-    ("PostgreSQL Task 4.3: M-PG memory budget", "capped evaluations submitted"),
-    ("PostgreSQL Task 4.3: D-PG distribution", "one rerun pending admission; gate 20 Dec"),
+    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "windows running on halmir (E1 to batch 10, HNSW to batch 12, DLI-best rerun, CLI/C-CLI window 1); IVF/5 pilot queued"),
+    ("PostgreSQL Task 4.3: F-PG filtering", "77 decisions agreed (10 Dec); release after 9 added descriptive correlated rows are cross-checked"),
+    ("PostgreSQL Task 4.3: D-PG latency, single-cluster rerun", "descriptive sensitivity analysis pending (confirmatory cells released under the fallback, 11 Dec)"),
+    ("PostgreSQL A15-PG / A16-PG", "frozen by the author 11 Dec; jobs pending"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 
@@ -625,6 +692,11 @@ def build_charts():
                                       ("Q5 trigger: % of E1R gain", [(21.3, None, None), (39.4, None, None)])],
                                      ["Qdrant", "PostgreSQL"], "value (each row on its own unit; read across engines, not down)",
                                      log=True)
+    CHARTS["xf"] = lines_chart("xf", "Filtering across engines: R = W(DLI-best) / W(E1) against selectivity (A10.1 and F-PG-A)", sels,
+                               {"Qdrant W1": ser10["W1"], "Qdrant W2": ser10["W2"],
+                                "PostgreSQL W1": [0.803, 0.757, 0.735, 0.754, 0.792, 0.872],
+                                "PostgreSQL W2": [0.686, 0.637, 0.635, 0.729, 0.860, None]},
+                               "selectivity s (share of points that match)", "R (work ratio; 0.90 = support threshold)", log=False)
     CHARTS["bellE"] = bars_chart("bellE", "Bellitto Stage E: final Recall@30 at nominal 2K, redistributing arms (mean of 3 seeds)",
                                  ["insertion only", "moderate deletion", "balanced", "F.2 text queries", "F.2 image control"],
                                  {"I-R (IVF-768)": [0.7988, 0.8174, 0.8915, 0.6462, 0.8422],
@@ -760,7 +832,7 @@ def main():
         f'13.986 [13.934, 14.036] (was 14.032); no work value and no decision changed (C1_CENSUS_CHECK.md). The A8 (204 '
         f'decisions), A12 (amortized cost) and A14.1/A14.4 tables are in the appendix.</p></section>',
         f'<section id="compare"><h2>4. Comparisons across studies</h2>{render_curated("compare")}</section>',
-        f'<section id="engines"><h2>5. Qdrant and PostgreSQL side by side</h2>{render_curated("engines")}{render_chart(c["engines"])}'
+        f'<section id="engines"><h2>5. Qdrant and PostgreSQL side by side</h2>{render_curated("engines")}{render_chart(c["engines"])}{render_chart(c["xf"])}'
         f'<p class="muted">Latency is never compared across engines (different storage, planner and filters); only work '
         f'and recall on the same plans are.</p></section>',
         f'<section id="bellitto"><h2>6. Statistical routing proposal (Bellitto, 20–22 October)</h2><p>A separate sandbox '
@@ -769,7 +841,7 @@ def main():
         f'Recall@30 at a nominal candidate budget (full buckets visited), not W@0.90, and runs outside Qdrant, so its '
         f'numbers are compared with the thesis only in direction.</p>{render_curated("bellitto")}{render_chart(c["bellE"])}</section>',
         '<section id="pending"><h2>7. Pending (no values until agreed)</h2><div class="card">'
-        + html_table(["Study", "State on 9 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
+        + html_table(["Study", "State on 11 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
         f'<section id="appendix"><h2>Appendix: every table, verbatim</h2><input id="appsearch" class="search" '
         f'placeholder="Filter tables by any text (e.g. W2, HNSW, 10M, PostgreSQL)…">{"".join(appendix)}'
         + (f'<p class="muted">Not found: {esc(", ".join(missing))}</p>' if missing else "") + '</section>',
@@ -777,7 +849,7 @@ def main():
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Results Compendium</title><style>{CSS}</style></head><body><header><button id="theme" class="toggle">Theme</button>'
             f'<h1>Learned indexes in Qdrant and PostgreSQL: results compendium</h1><div class="muted">Thesis "Integration and Evaluation '
-            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 9 December 2026 by '
+            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 11 December 2026 by '
             f'<code>research/compendium/build_compendium.py</code></div><nav>{nav}</nav></header><main>{"".join(body)}</main>'
             f'<script>{JS}</script></body></html>')
     (HERE / "RESULTS_COMPENDIUM.html").write_text(page)

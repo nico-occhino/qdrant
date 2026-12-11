@@ -1467,6 +1467,23 @@ only, never across engines.
   note. Its analysis job is 26415851.
 - **A13 (100M):** not run on PostgreSQL (author, 8 Dec). PostgreSQL's scale evidence is its 10.12M studies; its role in
   A13 is the independent analysis.
+- **Outcome (9–11 Dec; Qdrant ran the independent analyzer, `pg_task43_independent/`, each output hash committed
+  before opening PostgreSQL's):**
+  - **M-PG released 9 Dec:** 859 values, 0 disagreements. Answers are unchanged under every cap; DLI-best's warm p50
+    stays at 27.5 ms at f = ½ and reaches 50.7 ms at f = ¼ (1.85×), HNSW 14.2×, CLI 16.7×, C-CLI 7.6×.
+  - **D-PG work released 9 Dec:** 618 values, 0 disagreements. DLI-best's total work grows 2.18× (S = 2) and 2.56×
+    (S = 4), nearly the same as Qdrant A10.3 (2.19, 2.56). The latency cells were confounded: parts ran across
+    clusters, and some coordinator–shard connections stalled for about 40 ms (Qdrant's diagnostic). A single-cluster
+    rerun removed the stall (round trips 0.65–2.81 ms) but its exact work check failed by design: pgvector HNSW builds
+    are random and DLI-best retraining is not bit-reproducible across nodes. The Qdrant side had specified that check
+    wrongly. **Author, 11 Dec:** the preregistered fallback applies (latency from the original runs with the stall as
+    a stated limitation); the rerun's latency is a descriptive sensitivity analysis.
+  - **F-PG: 77 decisions agreed 10 Dec** (4,454 values; every decision identical). DLI-best is cheaper than E1 in
+    all 11 cells (0.64–0.87); C-CLI in all 11 cells against DLI-best (0.31–0.70). Release waits on 9 added descriptive
+    correlated rows (author, 11 Dec).
+  - **Engineering (local, 11 Dec):** crash recovery 100/100, MVCC visibility 0 violations in 3,200 reads, WAL
+    consistency pass on the sealed build. **A15-PG and A16-PG frozen by the author (11 Dec)** for 1M jobs.
+  - Cross-engine analysis: `FB/results/CROSS_ENGINE_TASK43.md` and the compendium §5.
 
 ### XXI.9 What the PostgreSQL track teaches
 1. **Visibility belongs to the engine.** Returning heap TIDs and letting MVCC decide made the learned AMs correct under
@@ -1867,6 +1884,23 @@ only, never across engines.
 - **Results skeletons before data:** `RESULTS_A14_3_DISTRIBUTED_CLI.md` and `RESULTS_A13_SCALE_100M.md` fix each
   document's shape before any number exists; every value is filled only after agreement.
 - **The journal audit of 8 December** (§16).
+
+### 10–11 December: A13 windows, two harness fixes and the PostgreSQL cross-checks
+- **A13 one-thread finding (E-5):** MetaCentrum appends `ompthreads=1` to every job, so PBS exported `NCPUS=1` and
+  every A13 job until 9 Dec ran single-threaded (0.85–1.9 of 16 cores). Fixed (`PBS_NCPUS`, `c580ae302`); every
+  parity gate was rerun with real threads and is identical to its one-thread run (HNSW by its in-job definition).
+- **One CPU model (E-6):** timed A13 jobs are pinned to `cluster=halmir` (AMD EPYC 7543, 1 TB), after windows landed
+  on three CPU models.
+- **Grids frozen:** A13.12 (E1, DLI-best, HNSW unchanged) and A13.13 (CLI, C-CLI unchanged: a CLI search scores whole
+  buckets, so the first budget is already the arm's minimum work). IVF/5 waits for its pilot.
+- **Windows:** E1 reached batch 10 and HNSW batch 12. DLI-best's window 2 failed with ENOMEM while 216 GB were free
+  (E-8; likely an address-space or map-count limit) and was rerun at 768 GB with the limits now recorded per job.
+  The CLI arms' single-thread timed pass timed all 18 budgets (about 9 h per evaluated batch); the author approved
+  timing only the W@0.90 grid point (E-9).
+- **Window planning** uses the previous measured window, not the pilot planner, whose line fit projects 0 h for
+  spiky DLI ingest batches.
+- **PostgreSQL Task 4.3** cross-checks: Part XXI.8 "Outcome".
+- **Infrastructure:** MetaCentrum suspended interactive logins on 10 Dec (operations); jobs ran on.
 
 ---
 

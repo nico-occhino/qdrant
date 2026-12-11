@@ -68,7 +68,10 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | CLI arms under a memory cap: C-CLI degrades like DLI-best (17× and 34× at f = 0.5 and 0.25); the MLP-routed CLI does not fit B + F even at f = 1.0 | `FB/results/RESULTS_A14_2_MEMORY_CLI.md` | PR A14.2, A14.5 | D, 2A |
 | A12 for the CLI arms: C-CLI is the cheapest learned arm per query on the production path but the slowest to maintain; CLI is never cheaper than DLI-best; HNSW is cheaper than every learned arm at every QF on W1 | `FB/results/RESULTS_A14_1_A12_CLI.md` | PR A14.1 | D, 2A |
 | CLI arms on the multi-node cluster: sharding multiplies work (CLI 1.41× / 2.01×, C-CLI 1.52× / 2.47× at S = 2 / 4) but both get faster with every node (CLI 0.77× / 0.58×, C-CLI 0.82× / 0.80×); HNSW stays 3.6–7.2× faster | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` | PR A14.3, A14.6 | 2A |
-| PostgreSQL's Task 4.3 (F-PG, M-PG, D-PG) | PostgreSQL repository | its preregistration | **running** |
+| PostgreSQL M-PG (memory): answers unchanged under every cap; DLI-best 1.85× slower at f = ¼, CLI 16.7×, C-CLI 7.6× | PostgreSQL `task43/mpg/MPG_RESULTS.md` | its preregistration | 2A (released 9 Dec) |
+| PostgreSQL D-PG (distribution), work: DLI-best 2.18× (S = 2) and 2.56× (S = 4), as Qdrant A10.3; DLI-best worse than HNSW | PostgreSQL `task43/dpg/DPG_RESULTS.md` | its preregistration | 2A (work released 9 Dec; latency under the fallback with a placement limitation, 11 Dec) |
+| PostgreSQL F-PG (filtering): DLI-best cheaper than E1 in 11 of 11 cells; C-CLI cheaper than DLI-best in 11 of 11 | PostgreSQL `task43/fpg/FPG_RESULTS.md` | its preregistration | 2A for the 77 decisions (agreed 10 Dec); release after 9 descriptive rows |
+| Across engines (Task 4.3): learned routing beats E1 under moderate filters in both; sharding multiplies DLI-best's work by the same factor in both; narrow-filter and memory-pressure behaviour differ by system design | `FB/results/CROSS_ENGINE_TASK43.md`; compendium §5 | each engine's own | D (synthesis of released results) |
 
 ## 5b. Related evidence outside the benchmark
 
@@ -83,7 +86,7 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 |---|---|---|
 | A14.3 (distributed CLI) | **released 9 Dec** (see §5) | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton) after analysis and agreement |
 | A13 (100M scale; DLI-best, E1, HNSW, IVF/5, CLI, C-CLI) | A13.11 bucket sizes (9 Dec); all gates passed (CLI equality gate running); pilots running or queued | `FB/results/RESULTS_A13_SCALE_100M.md` (skeleton); stop rule: not complete by about 10 Jan → reported as not completed |
-| PostgreSQL F-PG, M-PG, D-PG | F-PG re-planned (finish 13–18 Dec); M-PG capped runs submitted; D-PG one rerun, gate 20 Dec | PostgreSQL repository |
+| PostgreSQL F-PG release; D-PG descriptive rerun; A15-PG, A16-PG | 9 descriptive F-PG rows to cross-check; rerun analysis pending; A15/A16-PG frozen 11 Dec, jobs pending | PostgreSQL repository |
 
 ## 7. Stated limits (claims the thesis must not make)
 - One corpus family carries the primary (SISAP23 LAION CLIP-768); A9 covers seven more datasets with mixed results.
