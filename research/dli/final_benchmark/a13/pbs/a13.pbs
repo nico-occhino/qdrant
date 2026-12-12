@@ -44,8 +44,13 @@ EXPECTED_COMMIT=$(cat "$IN/native.commit")
 # OMP_NUM_THREADS stays 1 (torch training as before).
 NCPUS=${PBS_NCPUS:-$(nproc)}
 LABEL="$MODE${ARM:+-$ARM}${WINDOW:+-w${WINDOW/:/-}}"
-OUT="$A13/runs/a13-$LABEL-$PBS_JOBID"
-mkdir -p "$A13/runs"; mkdir "$OUT"
+# 2026-12-12 (A13 E-10, author: move to brno2): with A13_OUT_ROOT set, run outputs and saved collection states are
+# written under that root (another storage with its own quota); the corpus, plans and binaries stay on $A13 (read only).
+# A window loads its state from $A13_OUT_ROOT/state/<arm> if present, else from the old $A13/state/<arm> (never changed
+# or deleted by the job). Unset, everything is as before.
+OUTROOT="${A13_OUT_ROOT:-$A13}"
+OUT="$OUTROOT/runs/a13-$LABEL-$PBS_JOBID"
+mkdir -p "$OUTROOT/runs"; mkdir "$OUT"
 exec > >(tee "$OUT/job.log") 2>&1
 W="$SCRATCHDIR/work"
 phase=start
@@ -184,17 +189,20 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
   esac
   printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$OUT/run-env.txt"
 
-  STATE="$A13/state/$ARM"
-  if [[ "$MODE" = window && -d "$STATE" ]]; then
+  STATE="$OUTROOT/state/$ARM"
+  LOAD="$STATE"
+  [[ ! -d "$LOAD" && -d "$A13/state/$ARM" ]] && LOAD="$A13/state/$ARM"
+  echo "state load=$LOAD save=$STATE"
+  if [[ "$MODE" = window && -d "$LOAD" ]]; then
     phase=load_state
-    /usr/bin/time -v cp -a "$STATE" "$W/coll" 2> "$OUT/load-state.time"
+    /usr/bin/time -v cp -a "$LOAD" "$W/coll" 2> "$OUT/load-state.time"
   fi
   phase=run
   env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
       "$TEST" --nocapture > "$OUT/run.log" 2>&1
   if [[ "$MODE" = window ]]; then
     phase=save_state
-    mkdir -p "$A13/state"
+    mkdir -p "$OUTROOT/state"
     /usr/bin/time -v cp -a "$W/coll" "$STATE.tmp-$PBS_JOBID" 2> "$OUT/save-state.time"
     [[ -d "$STATE" ]] && mv "$STATE" "$STATE.old-$PBS_JOBID"
     mv "$STATE.tmp-$PBS_JOBID" "$STATE"
