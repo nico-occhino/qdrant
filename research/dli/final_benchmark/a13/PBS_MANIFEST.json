@@ -545,22 +545,24 @@
   {
    "job": "26457129.pbs-m1.metacentrum.cz",
    "kind": "A13 window 3 of E1: WINDOW=11:16",
-   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "select": "1:ncpus=16:mem=512gb:scratch_ssd=800gb:cluster=halmir",
    "walltime": "24:00:00",
    "commit": "38118b1dd233",
    "plan": "5 batches (ingest up to ~1.6 h each, rising) + test evaluation at batch 15 (~2.5 h) + state load/save ~1.5 h: ~10 h",
    "authorised": "shepherd (author: 'go on with the jobs'); 768 GB under A13 E-7 (projection: PBS mem at 55-60M live x 100/55 > 384 GB)",
-   "status": "submitted 2026-12-11 11:50 UTC"
+   "status": "submitted 2026-12-11 11:50 UTC",
+   "resource_change": "2026-12-12 12:50 CET, qalter while queued: mem 768gb -> 512gb. Reason: halmir has ~20 of 31 nodes held for a kernel upgrade, and a 768 GB request fits only an almost empty 1 TB node. Projected peak from the arm's measured PBS memory scaled by live points: E1 11:16 (to 77.5M) ~380 GB, DLI-best 11:16 ~360 GB, HNSW 13:21 (to 100M) ~440 GB; 512 GB keeps 15-40% headroom, within E-7 (up to 768 GB)."
   },
   {
    "job": "26457130.pbs-m1.metacentrum.cz",
    "kind": "A13 window 3 of HNSW: WINDOW=13:21",
-   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "select": "1:ncpus=16:mem=512gb:scratch_ssd=800gb:cluster=halmir",
    "walltime": "24:00:00",
    "commit": "38118b1dd233",
    "plan": "8 batches (~0.15 h each) + test evaluations at 15 (~2.5 h) and 20 (~3.3 h) + state load/save: ~8 h; last HNSW window",
    "authorised": "shepherd (author: 'go on with the jobs'); 768 GB under A13 E-7 (projection: PBS mem at 55-60M live x 100/55 > 384 GB)",
-   "status": "submitted 2026-12-11 11:50 UTC"
+   "status": "submitted 2026-12-11 11:50 UTC",
+   "resource_change": "2026-12-12 12:50 CET, qalter while queued: mem 768gb -> 512gb. Reason: halmir has ~20 of 31 nodes held for a kernel upgrade, and a 768 GB request fits only an almost empty 1 TB node. Projected peak from the arm's measured PBS memory scaled by live points: E1 11:16 (to 77.5M) ~380 GB, DLI-best 11:16 ~360 GB, HNSW 13:21 (to 100M) ~440 GB; 512 GB keeps 15-40% headroom, within E-7 (up to 768 GB)."
   },
   {
    "job": "26461714.pbs-m1.metacentrum.cz",
@@ -595,12 +597,13 @@
   {
    "job": "26476487.pbs-m1.metacentrum.cz",
    "kind": "A13 window 3 of DLI-best: batches 11-15 (WINDOW=11:16), test panel at batch 15",
-   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "select": "1:ncpus=16:mem=512gb:scratch_ssd=800gb:cluster=halmir",
    "walltime": "24:00:00",
    "commit": "c58df413ac38",
    "plan": "5 batches (ingest up to ~1.4 h, spiky) + evaluation at batch 15 (~2.5-3 h) + state load/save ~2.5 h: ~11 h; 768 GB under E-7 (255 GB at 55M projects past 384 GB)",
    "authorised": "shepherd (author: 'go on with the jobs'); 768 GB under A13 E-7",
-   "status": "submitted 2026-12-12 11:10 UTC"
+   "status": "submitted 2026-12-12 11:10 UTC",
+   "resource_change": "2026-12-12 12:50 CET, qalter while queued: mem 768gb -> 512gb. Reason: halmir has ~20 of 31 nodes held for a kernel upgrade, and a 768 GB request fits only an almost empty 1 TB node. Projected peak from the arm's measured PBS memory scaled by live points: E1 11:16 (to 77.5M) ~380 GB, DLI-best 11:16 ~360 GB, HNSW 13:21 (to 100M) ~440 GB; 512 GB keeps 15-40% headroom, within E-7 (up to 768 GB)."
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
