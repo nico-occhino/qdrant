@@ -672,5 +672,16 @@
    "status": "submitted 2026-12-12 18:35 UTC"
   }
  ],
- "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
+ "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",
+ "deletions": [
+  {
+   "date": "2026-12-12",
+   "by": "agent, author's OK ('delete the tmp copy and conda-pkgs')",
+   "paths": [
+    "$ROOT/conda-pkgs/ (package cache; deleted 19:12 CET)",
+    "$A13/state/C-CLI.tmp-26467298.pbs-m1.metacentrum.cz (partial state copy of the failed save; first rm stopped by a 25-min timeout, restarted in the background 19:40 CET)"
+   ],
+   "reason": "budejovice1 user quota exceeded (A13 E-10)"
+  }
+ ]
 }
