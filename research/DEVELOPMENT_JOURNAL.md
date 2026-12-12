@@ -1478,11 +1478,24 @@ only, never across engines.
     are random and DLI-best retraining is not bit-reproducible across nodes. The Qdrant side had specified that check
     wrongly. **Author, 11 Dec:** the preregistered fallback applies (latency from the original runs with the stall as
     a stated limitation); the rerun's latency is a descriptive sensitivity analysis.
-  - **F-PG: 77 decisions agreed 10 Dec** (4,454 values; every decision identical). DLI-best is cheaper than E1 in
-    all 11 cells (0.64–0.87); C-CLI in all 11 cells against DLI-best (0.31–0.70). Release waits on 9 added descriptive
-    correlated rows (author, 11 Dec).
+  - **F-PG released 11 Dec:** 91 of 91 comparisons agreed (4,562 values): the 77 decisions of 10 Dec and the 9
+    descriptive correlated rows the author added (index-only and latency). DLI-best is cheaper than E1 in all 11 cells
+    (0.64–0.87); C-CLI is cheaper than DLI-best in all 11 (0.31–0.70).
+  - **D-PG single-cluster rerun agreed 11 Dec (descriptive):** without the stall, DLI-best's latency grows only 1.17×
+    (S = 2) and 1.21× (S = 4), against 3.68× and 4.16× in the stall-confounded originals; DLI-best is 5.6× (S = 2) and
+    4.6× (S = 4) slower than HNSW. Work in the rerun is close to the agreed cells (2.175 and 2.542 against 2.183 and
+    2.555) but not identical (random HNSW builds, retraining on other processors).
   - **Engineering (local, 11 Dec):** crash recovery 100/100, MVCC visibility 0 violations in 3,200 reads, WAL
     consistency pass on the sealed build. **A15-PG and A16-PG frozen by the author (11 Dec)** for 1M jobs.
+  - **A16-PG complete 12 Dec (10/10 jobs, pass/fail):** for E1, DLI-best, CLI, C-CLI and HNSW, a streaming replica with
+    `wal_consistency_checking = 'all'` replays batches 0–20 with **0 inconsistencies**, answers the 1,000 test queries
+    exactly as the primary, and ends with identical index pages; point-in-time recovery to the LSN after batch 10
+    restores 550,000 rows and the primary's answers. A logical dump keeps rows but not learned state: DLI indexes are
+    rebuilt untrained, and a CLI index is not restored by `pg_restore` (it needs a trained model in the session).
+  - **A15-PG at 1M (in progress 12 Dec):** E1 and DLI-best 80/80 trials passed with kills proven mid-statement at every
+    kill point; a driver bug in the completion step was found, fixed and the jobs rerun as recorded reruns.
+  - **A13 independent analyzer** written by the PostgreSQL side from the Qdrant protocol only, with tests and hashes
+    committed before any A13 output exists (PostgreSQL `7927255`).
   - Cross-engine analysis: `FB/results/CROSS_ENGINE_TASK43.md` and the compendium §5.
 
 ### XXI.9 What the PostgreSQL track teaches
@@ -1901,6 +1914,21 @@ only, never across engines.
   spiky DLI ingest batches.
 - **PostgreSQL Task 4.3** cross-checks: Part XXI.8 "Outcome".
 - **Infrastructure:** MetaCentrum suspended interactive logins on 10 Dec (operations); jobs ran on.
+
+### 11–12 December: halmir maintenance, E-8 resolved, windows advance
+- **MetaCentrum maintenance:** a kernel upgrade drained most halmir nodes for about a day (20 of 31 still flagged on
+  12 Dec), and Kerberos tickets expired twice; no job failed and every saved state stayed intact.
+- **E-8 resolved:** DLI-best's window 2, rerun at a 768 GB request, completed batches 5–10 (peak 255 GB), passing
+  batch 9 where the 384 GB window had failed with ENOMEM. The recorded limits rule out an address-space cap.
+- **Windows:** E1, DLI-best and C-CLI reached batch 10; HNSW batch 12; CLI's first window, on the E-9 timing code,
+  finished batches 0–4 in 6 h 42 m (its batch-0 evaluation 1.6 h instead of about 7 h). Queued windows were lowered
+  from 768 to 512 GB (projected peaks 360–440 GB) so they fit more nodes; the IVF/5 pilot moved to turin (same CPU
+  model, faster clock, times nothing).
+- **PostgreSQL:** F-PG released; D-PG rerun agreed; A16-PG complete; A15-PG running (Part XXI.8).
+- **Audit (12 Dec):** a separate read-only session audited both implementations and the evaluation. Its main points:
+  the "every result was independently verified" wording must be limited to the later campaigns; the bootstrap
+  measures conditional precision only; the PostgreSQL page leak and the D-PG latency confound are limitations; and
+  several documents have drifted. These feed the "Thesis recap" for the supervisor.
 
 ---
 

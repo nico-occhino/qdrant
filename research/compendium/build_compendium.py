@@ -129,6 +129,8 @@ SOURCES = [
     ("PostgreSQL Task 4.3", "Cross-engine table (PostgreSQL side)", "pg", "CROSS_ENGINE_TABLE.md"),
     ("PostgreSQL Task 4.3", "Training non-determinism diagnosis", "pg", "task43/TRAINING_NONDETERMINISM_2026-12-10.md"),
     ("PostgreSQL Task 4.3", "Crash, WAL and visibility engineering tests (local)", "pg", "ENGINEERING_CRASH_WAL_TESTS_2026-12-11.md"),
+    ("PostgreSQL Task 4.3", "Physical replication and restore at 1M (A16-PG, complete 12 Dec)", "pg", "engineering/A16_PG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "Crash injection at 1M (A15-PG, in progress)", "pg", "engineering/A15_PG_RESULTS.md"),
 ]
 
 
@@ -405,12 +407,26 @@ table(S5, "Task 4.3 distribution, work ratios: Qdrant A10.3 beside PostgreSQL D-
        ["HNSW S = 2 / S = 1", "1.958 [1.956, 1.959] not decidable (upper bound)", "1.954 [1.947, 1.959] not decidable (upper bound)"],
        ["HNSW S = 4 / S = 1", "3.219 [3.216, 3.221] not decidable (upper bound)", "3.761 [3.746, 3.770] not decidable (upper bound)"],
        ["DLI-best / HNSW, S = 2", "2.25 [2.22, 2.29] worse", "27.211 [26.832, 27.624] worse"],
-       ["DLI-best / HNSW, S = 4", "1.60 [1.58, 1.62] worse", "16.547 [16.355, 16.747] worse"]],
-      "RESULTS_A10_DISTRIBUTED.md §1; PG task43/dpg/DPG_RESULTS.md §1 (work released 9 Dec); CROSS_ENGINE_TASK43.md §3",
+       ["DLI-best / HNSW, S = 4", "1.60 [1.58, 1.62] worse", "16.547 [16.355, 16.747] worse"],
+       ["Latency, DLI-best S = 2 / S = 1 (within each engine)", "1.091 [1.086, 1.095] worse", "3.677 worse (original, cross-cluster stall); single-cluster rerun 1.166 [1.161, 1.171], descriptive"],
+       ["Latency, DLI-best S = 4 / S = 1 (within each engine)", "0.647 [0.644, 0.650] better", "4.163 worse (original); rerun 1.207 [1.203, 1.211], descriptive"],
+       ["Latency, DLI-best / HNSW, S = 2 / S = 4", "10.04 / 5.93 worse", "1.388 / 0.886 (original, stall-confounded); rerun 5.605 / 4.588, descriptive"]],
+      "RESULTS_A10_DISTRIBUTED.md §1; PG task43/dpg/DPG_RESULTS.md §1, §2, §2b (work released 9 Dec; latency 11 Dec under the fallback; rerun agreed 11 Dec); CROSS_ENGINE_TASK43.md §3",
       "DLI-best's work grows by the same factor in both engines (overlapping intervals). DLI-best/HNSW differs by an order "
       "of magnitude because every Qdrant HNSW shard keeps an unindexed plain segment scanned in full (A10.3 §2); "
-      "pgvector's HNSW has none. Latency is not compared across engines; PostgreSQL's latency cells are under the "
-      "preregistered fallback with a cross-cluster-stall limitation.")
+      "pgvector's HNSW has none. Latency is read within each engine only. PostgreSQL's confirmatory latency cells are the "
+      "original runs under the preregistered fallback (cross-cluster stall of 37–67 ms; several point estimates fall outside "
+      "their own intervals); the single-cluster rerun (round trips 0.65–2.81 ms) is a descriptive sensitivity analysis, "
+      "agreed by both analyzers: without the stall, sharding barely slows DLI-best (1.17× at S = 2, 1.21× at S = 4).")
+table(S5, "Robustness: crash recovery, snapshots, replication and restore in both engines",
+      ["Test", "Qdrant", "PostgreSQL"],
+      [["Abrupt kill and restart (incl. during publication / maintenance)", "A15: DLI-best 8/8, CLI 32/32, C-CLI 32/32", "A15-PG at 1M: E1 and DLI-best 80/80 passed, kills proven mid-statement at every point; CLI, C-CLI, HNSW in progress (local rehearsal 100/100)"],
+       ["Replica / snapshot consistency", "A16: collection and shard snapshots restore every answer, score and work count (also during writes)", "A16-PG at 1M: streaming replica with wal_consistency_checking, 0 replay inconsistencies, 1,000/1,000 answers equal, all index pages identical, for E1, DLI-best, CLI, C-CLI, HNSW"],
+       ["Point-in-time / shard transfer", "A16: shard transfer (snapshot and stream_records), quiet and under writes, 4/4 per learned variant", "A16-PG: PITR to the LSN after batch 10, 550,000/550,000 rows and 1,000/1,000 answers, every arm"],
+       ["Logical export", "—", "pg_dump/pg_restore keeps rows, not learned state: DLI rebuilt untrained (top-30 overlap 0.91–0.92 at the knob); a CLI index is not restored (needs a trained model in the session)"]],
+      "RESULTS_A16_SNAPSHOTS_TRANSFER.md; INTEGRATION_STATUS.md §2; PG engineering/A16_PG_RESULTS.md (complete 12 Dec); PG engineering/A15_PG_RESULTS.md (in progress)",
+      "Pass/fail engineering tests in each engine's own record (no estimator, no second analyzer). A16-PG shows that every "
+      "change the PostgreSQL learned access methods make is WAL-logged and replays to identical pages.")
 table(S5, "Task 4.3 memory, warm p50 (ms) at caps B + f·F, f = 1 / ½ / ¼: Qdrant A10.2/A14.2 beside PostgreSQL M-PG (within-engine shapes only)",
       ["Arm", "Qdrant", "Qdrant ¼ ÷ 1 (derived)", "PostgreSQL", "PostgreSQL ¼ ÷ 1"],
       [["DLI-best", "5.85 / 731.1 / 1,120.1", "191", "27.465 / 27.512 / 50.715", "1.85"],
@@ -466,10 +482,8 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
-    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "windows running on halmir (E1 to batch 10, HNSW to batch 12, DLI-best rerun, CLI/C-CLI window 1); IVF/5 pilot queued"),
-    ("PostgreSQL Task 4.3: F-PG filtering", "77 decisions agreed (10 Dec); release after 9 added descriptive correlated rows are cross-checked"),
-    ("PostgreSQL Task 4.3: D-PG latency, single-cluster rerun", "descriptive sensitivity analysis pending (confirmatory cells released under the fallback, 11 Dec)"),
-    ("PostgreSQL A15-PG / A16-PG", "frozen by the author 11 Dec; jobs pending"),
+    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "windows in progress (12 Dec): E1, DLI-best, C-CLI at batch 10; HNSW at 12; CLI at 4; IVF/5 pilot queued; no result before the grid's windows end and both analyzers agree"),
+    ("PostgreSQL A15-PG crash injection at 1M", "E1 and DLI-best complete (80/80); CLI, C-CLI, HNSW running (12 Dec)"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 
@@ -841,7 +855,7 @@ def main():
         f'Recall@30 at a nominal candidate budget (full buckets visited), not W@0.90, and runs outside Qdrant, so its '
         f'numbers are compared with the thesis only in direction.</p>{render_curated("bellitto")}{render_chart(c["bellE"])}</section>',
         '<section id="pending"><h2>7. Pending (no values until agreed)</h2><div class="card">'
-        + html_table(["Study", "State on 11 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
+        + html_table(["Study", "State on 12 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
         f'<section id="appendix"><h2>Appendix: every table, verbatim</h2><input id="appsearch" class="search" '
         f'placeholder="Filter tables by any text (e.g. W2, HNSW, 10M, PostgreSQL)…">{"".join(appendix)}'
         + (f'<p class="muted">Not found: {esc(", ".join(missing))}</p>' if missing else "") + '</section>',
@@ -849,7 +863,7 @@ def main():
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Results Compendium</title><style>{CSS}</style></head><body><header><button id="theme" class="toggle">Theme</button>'
             f'<h1>Learned indexes in Qdrant and PostgreSQL: results compendium</h1><div class="muted">Thesis "Integration and Evaluation '
-            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 11 December 2026 by '
+            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 12 December 2026 by '
             f'<code>research/compendium/build_compendium.py</code></div><nav>{nav}</nav></header><main>{"".join(body)}</main>'
             f'<script>{JS}</script></body></html>')
     (HERE / "RESULTS_COMPENDIUM.html").write_text(page)
