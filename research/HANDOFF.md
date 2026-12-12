@@ -91,6 +91,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   (batches 5–10 lost for continuation; state/C-CLI still after batch 4); E1 window 3 failed with ENOMEM at 512 GB (my
   lowering was wrong; state/E1 intact). All queued A13 jobs HELD. Needed: free space (author decides what) and/or a
   quota increase from MetaCentrum support. Then rerun C-CLI 5:11 and E1 11:16 (768 GB), release the held jobs.
+- **2026-12-12 19:35 CET — A13 outputs now on brno2** (`/storage/brno2/home/nico/a13-20261204`; author). Stage
+  `pbs-6d07cb753775` with `A13_OUT_ROOT`. Submitted: C-CLI 5:11 rerun 26483137, E1 11:16 rerun 26483138 (768 GB),
+  DLI-best 11:16 26483139, HNSW 13:21 26483140, CLI 5:10 26483141, IVF/5 pilot 26483142 (turin). Old held jobs
+  deleted. States: first brno2 save per arm, then old budejovice1 states may be deleted (author's OK).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

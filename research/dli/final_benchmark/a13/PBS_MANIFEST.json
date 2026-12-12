@@ -478,7 +478,8 @@
    "authorised": "2026-12-10 (author: 'Pin to EPYC 7543')",
    "status": "submitted 2026-12-10 09:31 UTC",
    "resource_change": "2026-12-11 16:25 CET, qalter while queued: cluster=halmir -> cluster=turin (also AMD EPYC 7543). halmir nodes are draining for a scheduled kernel upgrade (HEALTH-CHECK upgrade_kernel_trixie / pending reboot), so nothing starts there. The pilot measures no latency (validation work pass only), so turin's different boost clock (max 3.74 GHz against halmir's 2.8 GHz) does not matter for it. Timed windows stay on halmir.",
-   "hold": "qhold 2026-12-12 18:17 CET: storage quota exceeded on budejovice1; any window would fail at its state save. Release (qrls) once space is freed."
+   "hold": "qhold 2026-12-12 18:17 CET: storage quota exceeded on budejovice1; any window would fail at its state save. Release (qrls) once space is freed.",
+   "outcome": "DELETED while held 2026-12-12 ~19:30 CET (never started): staged before the A13_OUT_ROOT option, would write to the full budejovice1; replaced by 26483142 (writes to brno2)."
   },
   {
    "job": "26439622.pbs-m1.metacentrum.cz",
@@ -566,7 +567,8 @@
    "status": "submitted 2026-12-11 11:50 UTC",
    "resource_change": "2026-12-12 12:50 CET, qalter while queued: mem 768gb -> 512gb. Reason: halmir has ~20 of 31 nodes held for a kernel upgrade, and a 768 GB request fits only an almost empty 1 TB node. Projected peak from the arm's measured PBS memory scaled by live points: E1 11:16 (to 77.5M) ~380 GB, DLI-best 11:16 ~360 GB, HNSW 13:21 (to 100M) ~440 GB; 512 GB keeps 15-40% headroom, within E-7 (up to 768 GB).",
    "resource_change_2": "2026-12-12 18:20 CET, qalter while held: back to 768gb after E1's ENOMEM at 512 GB (26457129); the 12:50 lowering was wrong.",
-   "hold": "qhold 2026-12-12 18:17 CET: storage quota exceeded on budejovice1; any window would fail at its state save. Release (qrls) once space is freed."
+   "hold": "qhold 2026-12-12 18:17 CET: storage quota exceeded on budejovice1; any window would fail at its state save. Release (qrls) once space is freed.",
+   "outcome": "DELETED while held 2026-12-12 ~19:30 CET (never started): staged before the A13_OUT_ROOT option, would write to the full budejovice1; replaced by 26483140 (writes to brno2)."
   },
   {
    "job": "26461714.pbs-m1.metacentrum.cz",
@@ -598,7 +600,8 @@
    "plan": "writes ~0.9-1.0 h/batch x 5 + evaluation at batch 5 (~1.6 h at 10M x 3.25 = ~5 h) + state load/save ~1.5 h: ~12 h. 5:11 would add batch 10 (~9 h evaluation) and approach 24 h, so the window stops at 10.",
    "authorised": "shepherd (author: 'go on with the jobs')",
    "status": "submitted 2026-12-12 09:40 UTC",
-   "hold": "qhold 2026-12-12 18:17 CET: storage quota exceeded on budejovice1; any window would fail at its state save. Release (qrls) once space is freed."
+   "hold": "qhold 2026-12-12 18:17 CET: storage quota exceeded on budejovice1; any window would fail at its state save. Release (qrls) once space is freed.",
+   "outcome": "DELETED while held 2026-12-12 ~19:30 CET (never started): staged before the A13_OUT_ROOT option, would write to the full budejovice1; replaced by 26483141 (writes to brno2)."
   },
   {
    "job": "26476487.pbs-m1.metacentrum.cz",
@@ -611,7 +614,62 @@
    "status": "submitted 2026-12-12 11:10 UTC",
    "resource_change": "2026-12-12 12:50 CET, qalter while queued: mem 768gb -> 512gb. Reason: halmir has ~20 of 31 nodes held for a kernel upgrade, and a 768 GB request fits only an almost empty 1 TB node. Projected peak from the arm's measured PBS memory scaled by live points: E1 11:16 (to 77.5M) ~380 GB, DLI-best 11:16 ~360 GB, HNSW 13:21 (to 100M) ~440 GB; 512 GB keeps 15-40% headroom, within E-7 (up to 768 GB).",
    "resource_change_2": "2026-12-12 18:20 CET, qalter while held: back to 768gb after E1's ENOMEM at 512 GB (26457129); the 12:50 lowering was wrong.",
-   "hold": "qhold 2026-12-12 18:17 CET: storage quota exceeded on budejovice1; any window would fail at its state save. Release (qrls) once space is freed."
+   "hold": "qhold 2026-12-12 18:17 CET: storage quota exceeded on budejovice1; any window would fail at its state save. Release (qrls) once space is freed.",
+   "outcome": "DELETED while held 2026-12-12 ~19:30 CET (never started): staged before the A13_OUT_ROOT option, would write to the full budejovice1; replaced by 26483139 (writes to brno2)."
+  },
+  {
+   "job": "26483137.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 2 of C-CLI, RERUN of 26467298 (lost at its state save, quota): batches 5-10, loads state/C-CLI after 0:5 from budejovice1, saves to brno2",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=384gb",
+   "walltime": "24:00:00",
+   "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
+   "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
+   "status": "submitted 2026-12-12 18:35 UTC"
+  },
+  {
+   "job": "26483138.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 3 of E1, RERUN of 26457129 (ENOMEM at 512 GB): batches 11-15, loads state/E1 after 5:11 from budejovice1, saves to brno2",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
+   "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
+   "status": "submitted 2026-12-12 18:35 UTC"
+  },
+  {
+   "job": "26483139.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 3 of DLI-best: batches 11-15 (replaces 26476487), loads from budejovice1, saves to brno2",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
+   "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
+   "status": "submitted 2026-12-12 18:35 UTC"
+  },
+  {
+   "job": "26483140.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 3 of HNSW: batches 13-20 (replaces 26457130), loads from budejovice1, saves to brno2",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
+   "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
+   "status": "submitted 2026-12-12 18:35 UTC"
+  },
+  {
+   "job": "26483141.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 2 of CLI: batches 5-9 (replaces 26476066), loads from budejovice1, saves to brno2",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=384gb",
+   "walltime": "24:00:00",
+   "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
+   "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
+   "status": "submitted 2026-12-12 18:35 UTC"
+  },
+  {
+   "job": "26483142.pbs-m1.metacentrum.cz",
+   "kind": "A13.4 selection pilot, IVF/5 (replaces 26437654), outputs to brno2",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cluster=turin",
+   "walltime": "60:00:00",
+   "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
+   "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
+   "status": "submitted 2026-12-12 18:35 UTC"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."

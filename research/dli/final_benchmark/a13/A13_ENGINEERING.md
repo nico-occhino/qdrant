@@ -150,3 +150,10 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   512 GB request the agent had set at 12:50 to help scheduling. DLI-best passed the same region only at 768 GB, so the
   lowering was wrong. The held DLI-best and HNSW windows were restored to 768 GB; E1 is rerun at 768 GB. **Rule from
   now on: every A13 window above 50M live points requests 768 GB.**
+- **E-10 resolution (author, 12 Dec): outputs move to brno2.** `a13.pbs` (`6d07cb753`) takes `A13_OUT_ROOT`; every
+  A13 job from now on writes its run directory, saved state and PBS logs under `/storage/brno2/home/nico/a13-20261204`
+  (its own quota), and reads the corpus, plans and cached binaries from budejovice1. A window loads its state from the
+  brno2 root if present, else from the old budejovice1 state, which the job never changes. Old budejovice1 states
+  are deleted only with the author's OK, after each arm's first brno2 state is saved. The author deleted the failed
+  partial copy `state/C-CLI.tmp-26467298…` and `conda-pkgs/` (12 Dec). **Analyses read run directories from both roots;
+  the manifest names each.**
