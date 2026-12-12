@@ -137,3 +137,6 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   ruled out for this node class; what remains for the first failure is the map-count limit or one very large allocation
   under the overcommit heuristic. If the rerun passes batch 9 (where 26440108 failed), that is recorded; if it fails the
   same way, the map count is checked next (count of the process's mappings at failure).
+- **E-8 outcome (2026-12-12):** the rerun 26450007 completed batches 5–10 at a 768 GB request (peak 255 GB), passing
+  batch 9 where the first window failed. The ENOMEM is therefore treated as a memory-request effect at 384 GB (the
+  limits record rules out an address-space cap); every later DLI-best window requests 768 GB (E-7).

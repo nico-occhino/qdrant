@@ -539,7 +539,8 @@
    "walltime": "24:00:00",
    "commit": "38118b1dd233 (staging in-38118b1dd233; same code tree as c580ae302, so the cached binary; a13.pbs now writes limits.txt: ulimit -a, max_map_count, overcommit, cgroup limit)",
    "authorised": "rerun once under the shepherd rule; 768 GB under the author's advance decision A13 E-7 (2026-12-10)",
-   "status": "submitted 2026-12-11 01:25 UTC"
+   "status": "submitted 2026-12-11 01:25 UTC",
+   "outcome": "COMPLETED 2026-12-12 11:35 CET (exit 0, walltime 08:46:39, PBS mem 255 GB of 768, halmir23); batches 5-10 (past batch 9, where 26440108 hit ENOMEM), state/DLI-best after_window 5:11. Ingest 3402/1351/4052/1425/4879/1350 s; batch-5 evaluation ~3,733 s."
   },
   {
    "job": "26457129.pbs-m1.metacentrum.cz",
@@ -590,6 +591,16 @@
    "plan": "writes ~0.9-1.0 h/batch x 5 + evaluation at batch 5 (~1.6 h at 10M x 3.25 = ~5 h) + state load/save ~1.5 h: ~12 h. 5:11 would add batch 10 (~9 h evaluation) and approach 24 h, so the window stops at 10.",
    "authorised": "shepherd (author: 'go on with the jobs')",
    "status": "submitted 2026-12-12 09:40 UTC"
+  },
+  {
+   "job": "26476487.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 3 of DLI-best: batches 11-15 (WINDOW=11:16), test panel at batch 15",
+   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "24:00:00",
+   "commit": "c58df413ac38",
+   "plan": "5 batches (ingest up to ~1.4 h, spiky) + evaluation at batch 15 (~2.5-3 h) + state load/save ~2.5 h: ~11 h; 768 GB under E-7 (255 GB at 55M projects past 384 GB)",
+   "authorised": "shepherd (author: 'go on with the jobs'); 768 GB under A13 E-7",
+   "status": "submitted 2026-12-12 11:10 UTC"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."
