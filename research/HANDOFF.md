@@ -95,6 +95,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   `pbs-6d07cb753775` with `A13_OUT_ROOT`. Submitted: C-CLI 5:11 rerun 26483137, E1 11:16 rerun 26483138 (768 GB),
   DLI-best 11:16 26483139, HNSW 13:21 26483140, CLI 5:10 26483141, IVF/5 pilot 26483142 (turin). Old held jobs
   deleted. States: first brno2 save per arm, then old budejovice1 states may be deleted (author's OK).
+- **2026-12-12 20:20 CET:** the 30-minute shepherd (session cron) was **stopped by the author**. Jobs queued, all
+  writing to brno2: C-CLI 26483137, E1 26483138, DLI-best 26483139, HNSW 26483140, CLI 26483141, IVF/5 pilot 26483142.
+  Nothing monitors them until a session is asked to.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
