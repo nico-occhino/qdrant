@@ -8,8 +8,8 @@ client, filter strategy and, in places, definitions (column "Differs"). What can
 shape** of the same within-engine question on the same plans (SISAP23 LAION 1M, W1 insert-only and W2 constant-size,
 seed 20261201, test panel of 1,000 queries, batches 1–20, W@0.90 under C1, R = paired batch-stratified ratio).
 
-Sources. PostgreSQL repository `docs/research/task43/`: `fpg/FPG_RESULTS.md` (decision families agreed 10 Dec, Qdrant
-record `c87a79bbf`; release waits on 9 added descriptive rows), `mpg/MPG_RESULTS.md` (released 9 Dec),
+Sources. PostgreSQL repository `docs/research/task43/`: `fpg/FPG_RESULTS.md` (released 11 Dec: 91 of 91 comparisons agreed,
+Qdrant records `c87a79bbf`, `9413356f4`), `mpg/MPG_RESULTS.md` (released 9 Dec),
 `dpg/DPG_RESULTS.md` (work released 9 Dec; latency released 11 Dec under the preregistered fallback), and
 `docs/research/CROSS_ENGINE_TABLE.md`. Qdrant: `RESULTS_A10_FILTERING.md`, `RESULTS_A14_4_FILTERING_CLI.md`,
 `RESULTS_A10_MEMORY.md`, `RESULTS_A14_2_MEMORY_CLI.md`, `RESULTS_A10_DISTRIBUTED.md`,
@@ -145,6 +145,13 @@ has no tail. The PostgreSQL ratios (27.2, 16.5) are close to Qdrant's graph-only
 W1), which supports that reading. Distributed CLI (Qdrant A14.3) has no PostgreSQL counterpart: D-PG's arms are
 DLI-best and HNSW.
 
+**Latency, within each engine (update 12 Dec).** PostgreSQL's confirmatory latency cells are the original runs, which
+a cross-cluster stall confounded (preregistered fallback). Its single-cluster rerun, agreed by both analyzers as a
+descriptive sensitivity analysis, shows DLI-best's latency growing only 1.166 [1.161, 1.171] at S = 2 and
+1.207 [1.203, 1.211] at S = 4, and DLI-best 5.6 and 4.6 times slower than HNSW. Qdrant A10.3 found 1.091 and 0.647
+for DLI-best's own scaling and 10.04 and 5.93 against HNSW. These are within-engine readings: the two systems'
+clients, coordinators and networks differ, so no latency ratio is formed across engines.
+
 ## 4. What the thesis can say
 - **Two claims replicate across independent implementations:** (1) learned routing (DLI-best) reduces work against
   the static-geometry E1 under moderate filters (s ≥ 0.1) in both engines; (2) sharding multiplies DLI-best's total
@@ -156,5 +163,5 @@ DLI-best and HNSW.
 - **HNSW comparisons depend on each engine's HNSW:** Qdrant's per-segment tails inflate its work at 1M; pgvector's
   HNSW is cheaper per request. DLI-best does more work than HNSW wherever decidable, in both.
 - **Limits:** one corpus, one seed, 1M; the engines differ in client, storage and hardware; no latency is compared
-  across engines. F-PG is released after the 9 added descriptive rows are cross-checked; D-PG latency is
-  confirmatory only with its placement limitation.
+  across engines. F-PG is released (11 Dec); D-PG latency is confirmatory only with its placement limitation, the
+  single-cluster rerun being descriptive.

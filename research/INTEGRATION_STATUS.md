@@ -66,14 +66,18 @@ long-running writer contention, search during maintenance.
   not in the research build. The only 10M count is 2,039,405 unreachable pages, before the fix; a local census on the
   Task 4.3 build confirms the leak is present there (11,082 unreachable pages on a 60,000-row stream). A re-measurement
   is proposed and awaits the author.
-- **Task 4.3 (updated 11 Dec):** M-PG released (9 Dec); D-PG work released (9 Dec) and its latency released under the
-  preregistered fallback with a cross-cluster limitation (11 Dec); F-PG's 77 decisions agreed (10 Dec), release after
-  9 added descriptive rows. Every check by Qdrant's independent analyzer. Cross-engine reading:
+- **Task 4.3 (updated 12 Dec):** all three released. M-PG (9 Dec); D-PG work (9 Dec) and latency under the
+  preregistered fallback with a cross-cluster limitation, plus a descriptive single-cluster rerun (11 Dec); F-PG
+  (11 Dec, 91 of 91 comparisons). Every check by Qdrant's independent analyzer. Cross-engine reading:
   `dli/final_benchmark/results/CROSS_ENGINE_TASK43.md`.
 - **Robustness (local engineering tests on the sealed Task 4.3 build, 11 Dec; PostgreSQL
   `ENGINEERING_CRASH_WAL_TESTS_2026-12-11.md`):** crash recovery 100 of 100 trials, MVCC visibility 0 violations in
   3,200 reads under a writer and the maintainer, WAL consistency checking on a streaming standby passes. The 1M versions
-  (A15-PG, A16-PG) were frozen by the author on 11 Dec; jobs pending.
+  (A15-PG, A16-PG) were frozen by the author on 11 Dec. **A16-PG complete (12 Dec, 10/10):** streaming replicas
+  with `wal_consistency_checking` replay with 0 inconsistencies and identical pages, and replicas and point-in-time
+  recovery answer exactly as the primary, for every arm; a logical dump keeps rows but not learned state (a CLI index
+  is not restored by `pg_restore`). **A15-PG** (crash injection at 1M): E1 and DLI-best 80/80 passed, the other arms
+  running.
 - Filtered queries can underfill (costing stays conservative).
 
 *Column corrected 2026-12-07 from the PostgreSQL session's audit (PostgreSQL repository `5c343af`): two rows had

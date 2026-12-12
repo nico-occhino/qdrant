@@ -84,6 +84,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   C-CLI window 2 at batch 8. E1 and HNSW windows 3 and the IVF/5 pilot (turin) still queued. Kerberos expired 22:45–00:40.
 - **12:10 CET:** DLI-best rerun COMPLETE (8 h 47 m, 255 GB; state after 5:11; ENOMEM resolved at 768 GB). DLI-best
   11:16 submitted (26476487, 768 GB).
+- **2026-12-12 17:00 CET:** journal (XXI.8 outcome, new 11–12 Dec section), compendium (PostgreSQL latency rows,
+  robustness table, 2 new sources; 2,371 rows, 95 documents), cross-engine analysis, integration status and evidence
+  index updated with F-PG release, the D-PG rerun, A16-PG (complete) and A15-PG (in progress).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
