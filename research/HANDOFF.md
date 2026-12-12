@@ -87,6 +87,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-12 17:00 CET:** journal (XXI.8 outcome, new 11–12 Dec section), compendium (PostgreSQL latency rows,
   robustness table, 2 new sources; 2,371 rows, 95 documents), cross-engine analysis, integration status and evidence
   index updated with F-PG release, the D-PG rerun, A16-PG (complete) and A15-PG (in progress).
+- **2026-12-12 18:20 CET — STORAGE QUOTA FULL on budejovice1 (A13 E-10).** C-CLI window 2 failed at its state save
+  (batches 5–10 lost for continuation; state/C-CLI still after batch 4); E1 window 3 failed with ENOMEM at 512 GB (my
+  lowering was wrong; state/E1 intact). All queued A13 jobs HELD. Needed: free space (author decides what) and/or a
+  quota increase from MetaCentrum support. Then rerun C-CLI 5:11 and E1 11:16 (768 GB), release the held jobs.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

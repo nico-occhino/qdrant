@@ -140,3 +140,13 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
 - **E-8 outcome (2026-12-12):** the rerun 26450007 completed batches 5–10 at a 768 GB request (peak 255 GB), passing
   batch 9 where the first window failed. The ENOMEM is therefore treated as a memory-request effect at 384 GB (the
   limits record rules out an address-space cap); every later DLI-best window requests 768 GB (E-7).
+
+## E-10 Storage quota and a second ENOMEM (2026-12-12)
+- **Quota:** C-CLI's window 2 (26467298) completed batches 5–10 and then failed at its state save with "Disk quota
+  exceeded" on budejovice1. The filesystem has 469 TB free, so this is the user's quota; the quota service did not
+  answer, so its size is unknown. Every window writes a state of hundreds of GB, so all queued A13 jobs were put on
+  hold (qhold) until space is freed or the quota raised (author's decision; MetaCentrum support).
+- **ENOMEM again:** E1's window 3 (26457129) failed in maintenance at about 64M live points with the E-8 error, at the
+  512 GB request the agent had set at 12:50 to help scheduling. DLI-best passed the same region only at 768 GB, so the
+  lowering was wrong. The held DLI-best and HNSW windows were restored to 768 GB; E1 is rerun at 768 GB. **Rule from
+  now on: every A13 window above 50M live points requests 768 GB.**
