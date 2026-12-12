@@ -568,7 +568,8 @@
    "walltime": "24:00:00",
    "commit": "c58df413ac38 (staging in-c58df413ac38; a13.pbs sets CLI_TIMED_KNOBS=w090 for CLI and C-CLI)",
    "authorised": "author 2026-12-11 ('Time only the W@0.90 point')",
-   "status": "submitted 2026-12-11 12:55 UTC"
+   "status": "submitted 2026-12-11 12:55 UTC",
+   "outcome": "COMPLETED 2026-12-12 05:15 CET (exit 0, walltime 06:41:45, PBS mem 96 GB, halmir24); batches 0-4, state/CLI after_window 0:5. Writes 5230/2492/2412/2645/3102 s; batch-0 evaluation 5,613 s with the timed pass at budget 1,000 only (E-9; CLI_TIMED_BUDGETS [1000]); state save 33 min."
   },
   {
    "job": "26467298.pbs-m1.metacentrum.cz",
@@ -579,6 +580,16 @@
    "plan": "writes ~1.1 h/batch x 6 + work passes at batches 5 and 10 (~3 h, ~5 h) + timed W@0.90 point only + state load/save ~1.5 h: ~15 h",
    "authorised": "shepherd (author: 'go on with the jobs')",
    "status": "submitted 2026-12-11 18:50 UTC"
+  },
+  {
+   "job": "26476066.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 2 of CLI: batches 5-9 (WINDOW=5:10), test panel at batch 5",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "24:00:00",
+   "commit": "c58df413ac38",
+   "plan": "writes ~0.9-1.0 h/batch x 5 + evaluation at batch 5 (~1.6 h at 10M x 3.25 = ~5 h) + state load/save ~1.5 h: ~12 h. 5:11 would add batch 10 (~9 h evaluation) and approach 24 h, so the window stops at 10.",
+   "authorised": "shepherd (author: 'go on with the jobs')",
+   "status": "submitted 2026-12-12 09:40 UTC"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10)."

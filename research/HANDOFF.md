@@ -79,6 +79,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   for the pilot, which times nothing; windows stay on halmir).
 - **19:50 CET:** C-CLI window 1 COMPLETE (13 h 09 m, 96 GB; state after 0:5). C-CLI window 2 **5:11** submitted (26467298,
   E-9 code, ~15 h). halmir still draining for its kernel upgrade; E1, HNSW, DLI-best, CLI windows wait.
+- **2026-12-12 10:40 CET:** halmir back after its kernel upgrade. CLI window 1 COMPLETE (6 h 42 m with E-9 timing); CLI 5:10
+  submitted (26476066). DLI-best rerun 26450007 passed batch 9 (where the ENOMEM struck) and is saving state at 768 GB.
+  C-CLI window 2 at batch 8. E1 and HNSW windows 3 and the IVF/5 pilot (turin) still queued. Kerberos expired 22:45–00:40.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
