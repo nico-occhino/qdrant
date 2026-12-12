@@ -131,3 +131,9 @@ batch's work pass meet C1 (10·S ≥ 9·Σk_eff); the timed = work gate applies 
 budget) is unchanged for every other study. Local check (synthetic 12,000-row plan, 3 batches, C-CLI): timed rows only
 at budget 100, which is the C1 crossing at both evaluated batches; test passes. C-CLI window 1 (26446623) keeps its
 full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is replaced on the new code.
+- **E-8 update (2026-12-12 03:20 CET):** the rerun 26450007 started on halmir23 and recorded its limits
+  (`limits.txt`): virtual memory (`ulimit -v`) **unlimited**, resident-memory limit 805,306,368 kB (the 768 GB request),
+  `vm.max_map_count` 655,350, `overcommit_memory` 0 (heuristic), CommitLimit 544,654,820 kB. So an address-space cap is
+  ruled out for this node class; what remains for the first failure is the map-count limit or one very large allocation
+  under the overcommit heuristic. If the rerun passes batch 9 (where 26440108 failed), that is recorded; if it fails the
+  same way, the map count is checked next (count of the process's mappings at failure).
