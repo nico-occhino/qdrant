@@ -52,3 +52,11 @@ node whose reboot falls inside its walltime. Three `turin` nodes are down.
   as a test result.
 - **Most likely to be partial,** in order: IVF/5 (almost certain unless the pilot starts by about 16 Dec), C-CLI (the
   slowest main arm), E1 and DLI-best (ENOMEM history), CLI, HNSW.
+
+## 4. Applied (2026-12-13 ~23:30 CET, author's OK on §2)
+- Job priority set: HNSW 500, DLI-best 400, E1 300, CLI 200, C-CLI 100, IVF/5 0.
+- CLI 10:16 and C-CLI 11:16 lowered to 512 GB.
+- Walltime: HNSW, DLI-best and E1 → 20 h. The planned 12 h (HNSW) and 18 h (CLI) were refused by `qalter`
+  ("Illegal attribute or resource value"; 13, 16 and 18 h also refused, 20 h accepted), and CLI refused 20 h too, so it
+  stays at 24 h, as does C-CLI. Cause not found. New submissions (the 16:21 windows) can request shorter walltimes
+  directly at `qsub`.

@@ -629,29 +629,32 @@
   {
    "job": "26483138.pbs-m1.metacentrum.cz",
    "kind": "A13 window 3 of E1, RERUN of 26457129 (ENOMEM at 512 GB): batches 11-15, loads state/E1 after 5:11 from budejovice1, saves to brno2",
-   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
-   "walltime": "24:00:00",
+   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "20:00:00",
    "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
-   "status": "submitted 2026-12-12 18:35 UTC"
+   "status": "submitted 2026-12-12 18:35 UTC",
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 300 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
   },
   {
    "job": "26483139.pbs-m1.metacentrum.cz",
    "kind": "A13 window 3 of DLI-best: batches 11-15 (replaces 26476487), loads from budejovice1, saves to brno2",
-   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
-   "walltime": "24:00:00",
+   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "20:00:00",
    "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
-   "status": "submitted 2026-12-12 18:35 UTC"
+   "status": "submitted 2026-12-12 18:35 UTC",
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 400 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
   },
   {
    "job": "26483140.pbs-m1.metacentrum.cz",
    "kind": "A13 window 3 of HNSW: batches 13-20 (replaces 26457130), loads from budejovice1, saves to brno2",
-   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
-   "walltime": "24:00:00",
+   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "20:00:00",
    "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
-   "status": "submitted 2026-12-12 18:35 UTC"
+   "status": "submitted 2026-12-12 18:35 UTC",
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 500 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
   },
   {
    "job": "26483141.pbs-m1.metacentrum.cz",
@@ -669,25 +672,28 @@
    "walltime": "60:00:00",
    "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
-   "status": "submitted 2026-12-12 18:35 UTC"
+   "status": "submitted 2026-12-12 18:35 UTC",
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 60:00:00, mem 192gb, job priority 0 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
   },
   {
    "job": "26491154.pbs-m1.metacentrum.cz",
    "kind": "A13 window 3 of C-CLI: batches 11-15; depend=afterok:26483137 (starts only if window 2 saves its state); loads state/C-CLI from brno2, saves to brno2",
-   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "select": "1:ncpus=16:mem=512gb:scratch_ssd=800gb:cluster=halmir",
    "walltime": "24:00:00",
    "commit": "6d07cb753775 (A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204)",
    "authorised": "author 2026-12-13 11:20 CET ('yes' to submitting C-CLI's next window after the current one)",
-   "status": "submitted 2026-12-13 ~11:25 CET, held on dependency"
+   "status": "submitted 2026-12-13 ~11:25 CET, held on dependency",
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 24:00:00, mem 512gb, job priority 100 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
   },
   {
    "job": "26497238.pbs-m1.metacentrum.cz",
    "kind": "A13 window 3 of CLI: batches 10-15; depend=afterok:26483141; loads state/CLI from brno2, saves to brno2",
-   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "select": "1:ncpus=16:mem=512gb:scratch_ssd=800gb:cluster=halmir",
    "walltime": "24:00:00",
    "commit": "6d07cb753775 (A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204)",
    "authorised": "author 2026-12-13 16:20 CET ('go on' to CLI's next window after the current one)",
-   "status": "submitted 2026-12-13 ~16:20 CET, held on dependency"
+   "status": "submitted 2026-12-13 ~16:20 CET, held on dependency",
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 24:00:00, mem 512gb, job priority 200 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",
