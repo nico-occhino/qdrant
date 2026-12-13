@@ -98,6 +98,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-12 20:20 CET:** the 30-minute shepherd (session cron) was **stopped by the author**. Jobs queued, all
   writing to brno2: C-CLI 26483137, E1 26483138, DLI-best 26483139, HNSW 26483140, CLI 26483141, IVF/5 pilot 26483142.
   Nothing monitors them until a session is asked to.
+- **2026-12-13 11:25 CET:** C-CLI 5:11 (26483137) and CLI 5:10 (26483141) running on halmir, writing to brno2;
+  E1/DLI-best/HNSW (768 GB) and IVF/5 pilot queued for resources. C-CLI 11:16 submitted as 26491154 with
+  afterok on 26483137.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
