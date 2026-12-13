@@ -679,6 +679,15 @@
    "commit": "6d07cb753775 (A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204)",
    "authorised": "author 2026-12-13 11:20 CET ('yes' to submitting C-CLI's next window after the current one)",
    "status": "submitted 2026-12-13 ~11:25 CET, held on dependency"
+  },
+  {
+   "job": "26497238.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 3 of CLI: batches 10-15; depend=afterok:26483141; loads state/CLI from brno2, saves to brno2",
+   "select": "1:ncpus=16:mem=768gb:scratch_ssd=800gb:cluster=halmir",
+   "walltime": "24:00:00",
+   "commit": "6d07cb753775 (A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204)",
+   "authorised": "author 2026-12-13 16:20 CET ('go on' to CLI's next window after the current one)",
+   "status": "submitted 2026-12-13 ~16:20 CET, held on dependency"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",
