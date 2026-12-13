@@ -101,6 +101,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-13 11:25 CET:** C-CLI 5:11 (26483137) and CLI 5:10 (26483141) running on halmir, writing to brno2;
   E1/DLI-best/HNSW (768 GB) and IVF/5 pilot queued for resources. C-CLI 11:16 submitted as 26491154 with
   afterok on 26483137.
+- **2026-12-13 23:00 CET — author:** PostgreSQL primaries take priority if A13 runs into January; PostgreSQL keeps
+  off halmir and turin. A13 schedule and partial-reporting rule drafted in
+  `dli/final_benchmark/a13/A13_SCHEDULE_AND_PARTIAL_DRAFT.md` (not frozen). CLI 5:10 and C-CLI 5:11 saved on brno2; all
+  six queued windows wait for halmir's rolling reboot (planned_reboot reservations 14 Dec – 6 Jan).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
