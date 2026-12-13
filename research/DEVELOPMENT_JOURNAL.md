@@ -1930,6 +1930,36 @@ only, never across engines.
   measures conditional precision only; the PostgreSQL page leak and the D-PG latency confound are limitations; and
   several documents have drifted. These feed the "Thesis recap" for the supervisor.
 
+### 12–13 December: PostgreSQL storage, the HNSW crash control, unvacuumed W2 controls, new scope
+- **Storage (12 Dec, about 17:15 UTC).** Writes to budejovice1 failed with EDQUOT. Two A15-PG jobs had already
+  finished every trial; only their final summary write failed, and the summaries were regenerated from the complete
+  trial ledgers. A read-only `du` job measured 1.167 TiB in use. The quota table (13 Dec) shows what binds: budejovice1
+  has **970,521 of 1,000,000 files** (hard 1,100,000) but only 1.24 of 3.22 TB (the 3.22 TB recorded on 4 Dec is the
+  soft *block* quota). New PostgreSQL outputs go to brno2 (346,672 of 2,500,000 files), as A13's do (E-10).
+- **A15-PG learned arms complete (13 Dec):** E1, DLI-best, CLI and C-CLI, 160/160 attempts passed, kills proven
+  mid-statement at insert, delete, VACUUM and checkpoint. C-CLI's eight publication attempts never reached
+  publication, so C-CLI has no demonstrated recovery from a crash during publication. A summary line that counted
+  HNSW's not-applicable publication point as 8 trials was corrected; the ledger was right.
+- **A15-PG HNSW control.** The first two jobs ran about 3.7 h per trial and were cut at 24 h (5 + 1 trials, kept as
+  partial). Profiling (one trial at 1M, statements ≥ 1 s logged) showed the cause: the control controller never
+  vacuumed, so the base had 18 batches of uncleaned deletes, and the first VACUUM after the crash cleaned them all at
+  once. Dated notes (12–13 Dec): HNSW publication "not applicable"; the HNSW controller now runs VACUUM after every
+  batch, base included, like the learned arms; insert, delete, VACUUM and checkpoint keep 8 trials each. With that,
+  a trial takes about 17 minutes. Frozen rerun: 26494424 (checkpoint 8/8 proven) done, 26494423 running.
+- **The same gap in F-PG (finding, 13 Dec).** On W2, F-PG's HNSW and IVFFlat controls (`BatchApply`) were never
+  vacuumed (autovacuum off) while the learned arms were after every batch with deletes. W1 has no deletes, so W1,
+  M-PG, D-PG and A16-PG are unaffected; the 20 released W2 control rows are (DLI-best/HNSW 10, "not decidable";
+  DLI-best/IVFFlat 10, "better"). Released numbers stay; the author chose a descriptive sensitivity rerun with
+  VACUUM after each control batch (33 windows, dated note before data), running. Whether Qdrant's HNSW rows are
+  comparable depends on its optimiser settings (deleted-point vacuum) and on whether measurement waited for it.
+- **PostgreSQL ownership and new scope (author, 13 Dec).** Codex took over the PostgreSQL work from the Claude
+  session (handover in conversation); Claude continued when Codex reached its usage limit. New scope on PostgreSQL:
+  the primary's W3 (mq, ids, ood), W4 and W5 on test panels; A9 on five cosine datasets (two more await a decision on
+  native metrics); A12-PG (frozen, with a separately labelled harness-cost proxy); A14.3 with CLI and C-CLI; no A13.
+  A9-PG validation passed 7/7. Of 71 authorised feasibility jobs, three representatives passed and 66 were dispatched
+  (outputs on brno2); primary submissions are held for the author until the Qdrant side confirms second-analyzer
+  capacity.
+
 ---
 
 ## 14. Cross-cutting lessons

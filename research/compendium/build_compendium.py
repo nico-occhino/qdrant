@@ -131,6 +131,7 @@ SOURCES = [
     ("PostgreSQL Task 4.3", "Crash, WAL and visibility engineering tests (local)", "pg", "ENGINEERING_CRASH_WAL_TESTS_2026-12-11.md"),
     ("PostgreSQL Task 4.3", "Physical replication and restore at 1M (A16-PG, complete 12 Dec)", "pg", "engineering/A16_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "Crash injection at 1M (A15-PG, in progress)", "pg", "engineering/A15_PG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "F-PG W2 control cleanup limitation (13 Dec)", "pg", "task43/fpg/FPG_CONTROL_VACUUM_LIMITATION_2026-12-13.md"),
 ]
 
 
@@ -420,11 +421,11 @@ table(S5, "Task 4.3 distribution, work ratios: Qdrant A10.3 beside PostgreSQL D-
       "agreed by both analyzers: without the stall, sharding barely slows DLI-best (1.17× at S = 2, 1.21× at S = 4).")
 table(S5, "Robustness: crash recovery, snapshots, replication and restore in both engines",
       ["Test", "Qdrant", "PostgreSQL"],
-      [["Abrupt kill and restart (incl. during publication / maintenance)", "A15: DLI-best 8/8, CLI 32/32, C-CLI 32/32", "A15-PG at 1M: E1 and DLI-best 80/80 passed, kills proven mid-statement at every point; CLI, C-CLI, HNSW in progress (local rehearsal 100/100)"],
+      [["Abrupt kill and restart (incl. during publication / maintenance)", "A15: DLI-best 8/8, CLI 32/32, C-CLI 32/32", "A15-PG at 1M: learned arms E1, DLI-best, CLI, C-CLI 160/160 attempts passed, kills proven mid-statement at insert, delete, VACUUM and checkpoint (C-CLI's 8 publication attempts never reached publication: no demonstrated mid-publication recovery for C-CLI); HNSW control rerun in progress (checkpoint 8/8 proven)"],
        ["Replica / snapshot consistency", "A16: collection and shard snapshots restore every answer, score and work count (also during writes)", "A16-PG at 1M: streaming replica with wal_consistency_checking, 0 replay inconsistencies, 1,000/1,000 answers equal, all index pages identical, for E1, DLI-best, CLI, C-CLI, HNSW"],
        ["Point-in-time / shard transfer", "A16: shard transfer (snapshot and stream_records), quiet and under writes, 4/4 per learned variant", "A16-PG: PITR to the LSN after batch 10, 550,000/550,000 rows and 1,000/1,000 answers, every arm"],
        ["Logical export", "—", "pg_dump/pg_restore keeps rows, not learned state: DLI rebuilt untrained (top-30 overlap 0.91–0.92 at the knob); a CLI index is not restored (needs a trained model in the session)"]],
-      "RESULTS_A16_SNAPSHOTS_TRANSFER.md; INTEGRATION_STATUS.md §2; PG engineering/A16_PG_RESULTS.md (complete 12 Dec); PG engineering/A15_PG_RESULTS.md (in progress)",
+      "RESULTS_A16_SNAPSHOTS_TRANSFER.md; INTEGRATION_STATUS.md §2; PG engineering/A16_PG_RESULTS.md (complete 12 Dec); PG engineering/A15_PG_RESULTS.md (learned arms complete 13 Dec; HNSW in progress)",
       "Pass/fail engineering tests in each engine's own record (no estimator, no second analyzer). A16-PG shows that every "
       "change the PostgreSQL learned access methods make is WAL-logged and replays to identical pages.")
 table(S5, "Task 4.3 memory, warm p50 (ms) at caps B + f·F, f = 1 / ½ / ¼: Qdrant A10.2/A14.2 beside PostgreSQL M-PG (within-engine shapes only)",
@@ -483,7 +484,9 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
 
 PENDING = [
     ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "windows in progress (12 Dec): E1, DLI-best, C-CLI at batch 10; HNSW at 12; CLI at 4; IVF/5 pilot queued; no result before the grid's windows end and both analyzers agree"),
-    ("PostgreSQL A15-PG crash injection at 1M", "E1 and DLI-best complete (80/80); CLI, C-CLI, HNSW running (12 Dec)"),
+    ("PostgreSQL A15-PG crash injection at 1M", "learned arms complete (160/160 passed, 13 Dec); HNSW control frozen rerun running (VACUUM after every batch, dated note 13 Dec)"),
+    ("PostgreSQL F-PG W2 control cleanup sensitivity", "HNSW and IVFFlat controls were never vacuumed on W2 while the learned arms were; 20 released W2 control rows carry the limitation (numbers unchanged); descriptive rerun with VACUUM after each batch: 33 windows, running (13 Dec)"),
+    ("PostgreSQL new scope (author, 13 Dec)", "W3–W5, A9 (five cosine datasets; two more need a metric decision), A12-PG (frozen with a labelled harness proxy), A14.3-PG; feasibility running, primary held; no A13 on PostgreSQL"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 
