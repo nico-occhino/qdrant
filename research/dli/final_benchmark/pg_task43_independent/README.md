@@ -217,3 +217,18 @@ Every run of this analyzer on PostgreSQL primary outputs will be listed here wit
 - **F-PG, attempt 1 (2026-12-10 ~23:00 CET):** job 26446734 (`t43_independent_fpg.pbs`, 4 CPUs, 48 GB, 12 h) on the list
   `6c67d586…9ce8`, analyzer `13ece743…b7b7`; output in `$ROOT/a10-20261202/t43-independent-qdrant/fpg-20261210/`. Its hash is
   committed before PostgreSQL's F-PG output is opened.
+
+## A15-PG independent recount (2026-12-14)
+- **Request:** postgresql `docs/research/engineering/A15_PG_CROSS_CHECK_REQUEST.md` at `d73c607`. Inputs: the ten
+  archives listed there under `$A10`; two (`26476060`, `26476063`) have only post-hoc checksum manifests (14 Dec).
+- **Code:** `a15pg_recount.py` at `1347db751` (sha256 `8d0598b7…3b29`), written from the request and the frozen
+  protocol only. Verifies each manifest's sha256 against the request and re-hashes every listed file (118), counts
+  per (arm, kill point) from `run/trials.jsonl`, and re-derives each crash trial's class from its evidence
+  (descriptive). Run on the MetaCentrum frontend, 14 Dec.
+- **Output:** `a15pg_recount_qdrant.json`, sha256 `69181d7c605f6690bae200069187b828df838b3edfbcb7e6ba82d62fb96af249`,
+  **committed before opening** `A15_PG_RESULTS.md`, the primary recount or any `classification.json`.
+- **Superseded run:** the first run (code `921b3d9ed`) mis-parsed archive names (the job-id suffix contains a hyphen)
+  and reported false scope problems; its output (sha `7200449f…`) was never committed or compared, and is kept on
+  MetaCentrum as `superseded-run1-…`.
+- **Not blind in full:** before this check the Qdrant side had seen pass totals of the A15-PG jobs in status messages
+  (E1 and DLI-best all passing; compendium robustness table), not the per-class breakdown of the result set.

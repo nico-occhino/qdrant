@@ -1,0 +1,724 @@
+{
+ "tool": "a15pg_recount.py (Qdrant side, independent)",
+ "archives": [
+  {
+   "archive": "a15pg-e1-insert+delete+vacuum-26476056.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS",
+   "posthoc_manifest": false,
+   "manifest_sha256": "257122d5dec5ad798a083940e9ba309f62f2ca2798348d3f45b965bb082ac24e",
+   "manifest_matches_request": true,
+   "files_listed": 12,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "4885bac8e9793fbd8400ad65d4e97ba236ec30c90328a1113ecfb30d3140436f",
+   "rows": 24
+  },
+  {
+   "archive": "a15pg-e1-publication+checkpoint-26476057.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS",
+   "posthoc_manifest": false,
+   "manifest_sha256": "0e99e25b4c03901392c3a0df0367f988fe60ba80bda01c8a82db4db7722384ad",
+   "manifest_matches_request": true,
+   "files_listed": 12,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "ab194dcbe19f2bcb7fb1022adb82b20e7f915d926ac2e4b59b23429e1d4636b8",
+   "rows": 16
+  },
+  {
+   "archive": "a15pg-dli_best-insert+delete+vacuum-26476058.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS",
+   "posthoc_manifest": false,
+   "manifest_sha256": "7f8dfd1caa66b1b7e49b0d394df651b5cda92ad5d4b2710d093274b5de935d23",
+   "manifest_matches_request": true,
+   "files_listed": 12,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "0e0dff15ef14e50e567286701c5aeb6f6340910191436bf7a57efc5c4a8ee108",
+   "rows": 24
+  },
+  {
+   "archive": "a15pg-dli_best-publication+checkpoint-26476059.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS",
+   "posthoc_manifest": false,
+   "manifest_sha256": "ba043a2aaf143a3a65e5972d8f5a50d7dbd1aae73b8829641c4ca246544ac3f2",
+   "manifest_matches_request": true,
+   "files_listed": 12,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "2ef4086d771bfbe6933d64e9ad2198a5e1ee81f42ea09cf4da3f4790076d38cc",
+   "rows": 16
+  },
+  {
+   "archive": "a15pg-cli-insert+delete+vacuum-26476060.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS.POSTHOC-2026-12-14",
+   "posthoc_manifest": true,
+   "manifest_sha256": "248e71ccf2291b339851ce3d2c5d1a1be35ee4e10ecbfcc62e811b4c0828c2b2",
+   "manifest_matches_request": true,
+   "files_listed": 11,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "682871f0f21ba915da5c2d84213fcb47e46ff189f311d1b7fc77e794fd3fe189",
+   "rows": 24
+  },
+  {
+   "archive": "a15pg-cli-publication+checkpoint-26476061.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS",
+   "posthoc_manifest": false,
+   "manifest_sha256": "0eda4e372a9cad16289eb415135f87a40fb2aa7f7b57f3ed40f8df94759991c0",
+   "manifest_matches_request": true,
+   "files_listed": 12,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "a49777a4b01bb77e2324749fb8a7efcbe7ec84f89056f951c68dee906e7ed27b",
+   "rows": 16
+  },
+  {
+   "archive": "a15pg-ccli-insert+delete+vacuum-26476062.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS",
+   "posthoc_manifest": false,
+   "manifest_sha256": "cae1b49ca0dd5a6d0ed3cc6d6914f9256c19cb6d65e9a7ef8fa0b6aa6c5a8208",
+   "manifest_matches_request": true,
+   "files_listed": 12,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "dd5120a9b20f4abd905c4814f5dec23c9252bfd398a30706368bd4a453d921fa",
+   "rows": 24
+  },
+  {
+   "archive": "a15pg-ccli-publication+checkpoint-26476063.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS.POSTHOC-2026-12-14",
+   "posthoc_manifest": true,
+   "manifest_sha256": "3c343d99a2a9b67cfcf0aa595df3f61cabcc357eb17871b04e0c483fb2080973",
+   "manifest_matches_request": true,
+   "files_listed": 11,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "283eee49960f073bfc67288ad4ab8545ea79b6d86a4fe21a5eac9866712ddf05",
+   "rows": 16
+  },
+  {
+   "archive": "a15pg-hnsw-insert+delete+vacuum-26494423.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS",
+   "posthoc_manifest": false,
+   "manifest_sha256": "af6f66f67308d84d9cf4654bfd693e525ad758707c6bf244d8911239f122ef14",
+   "manifest_matches_request": true,
+   "files_listed": 12,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "1603319cd06799cf8d66dabe6f8bd39233f8935ff9b8967cd2809dabee0fe8c0",
+   "rows": 24
+  },
+  {
+   "archive": "a15pg-hnsw-publication+checkpoint-26494424.pbs-m1.metacentrum.cz",
+   "manifest": "SHA256SUMS",
+   "posthoc_manifest": false,
+   "manifest_sha256": "6f9cc09828b0f5441b33b4d6cda3998c953d915349d1f5063759124a0cf0b22e",
+   "manifest_matches_request": true,
+   "files_listed": 12,
+   "files_mismatched": [],
+   "trials_listed": true,
+   "trials_sha256": "ac59605ef131bf1eec79bddc4194513fef570a4c04ee212357a7c486da7e16e4",
+   "rows": 9
+  }
+ ],
+ "cells": {
+  "e1|insert": {
+   "arm": "e1",
+   "kill_point": "insert",
+   "archive": "a15pg-e1-insert+delete+vacuum-26476056.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 7,
+    "kill after completion": 1,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "e1|delete": {
+   "arm": "e1",
+   "kill_point": "delete",
+   "archive": "a15pg-e1-insert+delete+vacuum-26476056.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "e1|vacuum": {
+   "arm": "e1",
+   "kill_point": "vacuum",
+   "archive": "a15pg-e1-insert+delete+vacuum-26476056.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "e1|publication": {
+   "arm": "e1",
+   "kill_point": "publication",
+   "archive": "a15pg-e1-publication+checkpoint-26476057.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 3,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 5
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "e1|checkpoint": {
+   "arm": "e1",
+   "kill_point": "checkpoint",
+   "archive": "a15pg-e1-publication+checkpoint-26476057.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "dli_best|insert": {
+   "arm": "dli_best",
+   "kill_point": "insert",
+   "archive": "a15pg-dli_best-insert+delete+vacuum-26476058.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 7,
+    "kill after completion": 0,
+    "killed, not proven": 1,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "dli_best|delete": {
+   "arm": "dli_best",
+   "kill_point": "delete",
+   "archive": "a15pg-dli_best-insert+delete+vacuum-26476058.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 7,
+    "kill after completion": 0,
+    "killed, not proven": 1,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "dli_best|vacuum": {
+   "arm": "dli_best",
+   "kill_point": "vacuum",
+   "archive": "a15pg-dli_best-insert+delete+vacuum-26476058.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "dli_best|publication": {
+   "arm": "dli_best",
+   "kill_point": "publication",
+   "archive": "a15pg-dli_best-publication+checkpoint-26476059.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "dli_best|checkpoint": {
+   "arm": "dli_best",
+   "kill_point": "checkpoint",
+   "archive": "a15pg-dli_best-publication+checkpoint-26476059.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "cli|insert": {
+   "arm": "cli",
+   "kill_point": "insert",
+   "archive": "a15pg-cli-insert+delete+vacuum-26476060.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 6,
+    "kill after completion": 0,
+    "killed, not proven": 2,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "cli|delete": {
+   "arm": "cli",
+   "kill_point": "delete",
+   "archive": "a15pg-cli-insert+delete+vacuum-26476060.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "cli|vacuum": {
+   "arm": "cli",
+   "kill_point": "vacuum",
+   "archive": "a15pg-cli-insert+delete+vacuum-26476060.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "cli|publication": {
+   "arm": "cli",
+   "kill_point": "publication",
+   "archive": "a15pg-cli-publication+checkpoint-26476061.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "cli|checkpoint": {
+   "arm": "cli",
+   "kill_point": "checkpoint",
+   "archive": "a15pg-cli-publication+checkpoint-26476061.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ccli|insert": {
+   "arm": "ccli",
+   "kill_point": "insert",
+   "archive": "a15pg-ccli-insert+delete+vacuum-26476062.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 7,
+    "kill after completion": 0,
+    "killed, not proven": 1,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ccli|delete": {
+   "arm": "ccli",
+   "kill_point": "delete",
+   "archive": "a15pg-ccli-insert+delete+vacuum-26476062.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ccli|vacuum": {
+   "arm": "ccli",
+   "kill_point": "vacuum",
+   "archive": "a15pg-ccli-insert+delete+vacuum-26476062.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ccli|publication": {
+   "arm": "ccli",
+   "kill_point": "publication",
+   "archive": "a15pg-ccli-publication+checkpoint-26476063.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 0,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 8
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "ccli|checkpoint": {
+   "arm": "ccli",
+   "kill_point": "checkpoint",
+   "archive": "a15pg-ccli-publication+checkpoint-26476063.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "hnsw|insert": {
+   "arm": "hnsw",
+   "kill_point": "insert",
+   "archive": "a15pg-hnsw-insert+delete+vacuum-26494423.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 7,
+    "kill after completion": 0,
+    "killed, not proven": 1,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "hnsw|delete": {
+   "arm": "hnsw",
+   "kill_point": "delete",
+   "archive": "a15pg-hnsw-insert+delete+vacuum-26494423.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "hnsw|vacuum": {
+   "arm": "hnsw",
+   "kill_point": "vacuum",
+   "archive": "a15pg-hnsw-insert+delete+vacuum-26494423.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "hnsw|checkpoint": {
+   "arm": "hnsw",
+   "kill_point": "checkpoint",
+   "archive": "a15pg-hnsw-publication+checkpoint-26494424.pbs-m1.metacentrum.cz",
+   "trials": 8,
+   "pass_true": 8,
+   "classes": {
+    "mid-statement proven": 8,
+    "kill after completion": 0,
+    "killed, not proven": 0,
+    "not reached": 0
+   },
+   "trial_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  }
+ },
+ "not_applicable": [
+  {
+   "archive": "a15pg-hnsw-publication+checkpoint-26494424.pbs-m1.metacentrum.cz",
+   "arm": "hnsw",
+   "kill_point": "publication",
+   "trial": null,
+   "pass": true
+  }
+ ],
+ "problems": [],
+ "derivation": {
+  "agree": 191,
+  "disagree": [
+   {
+    "archive": "a15pg-e1-insert+delete+vacuum-26476056.pbs-m1.metacentrum.cz",
+    "row": 7,
+    "arm": "e1",
+    "kill_point": "insert",
+    "trial": 7,
+    "recorded": "kill after completion",
+    "derived": "mid-statement proven",
+    "reason": "wal_bytes_in_statement=30369960",
+    "evidence": {
+     "xid": 1202,
+     "lsn_detect": "5/C1C3BE0",
+     "lsn_kill": "5/DEBA488",
+     "xid_status": "committed",
+     "wal_bytes_in_statement": 30369960
+    },
+    "killed": true,
+    "mid_statement": true
+   }
+  ]
+ },
+ "totals": {
+  "cells": 24,
+  "trials": 192,
+  "pass_true": 192,
+  "classes": {
+   "mid-statement proven": 172,
+   "kill after completion": 1,
+   "killed, not proven": 6,
+   "not reached": 13
+  }
+ }
+}
