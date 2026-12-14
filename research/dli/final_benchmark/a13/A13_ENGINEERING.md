@@ -171,3 +171,12 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   carry it; whichever fails first names the limit.
 - HNSW complete through batch 20 (26483140). `qsub` accepted 16 h walltime for the CLI/C-CLI 16:21 windows
   (26509081/82), although `qalter` had refused values below 20 h.
+- **Likely cause found (14 Dec, before any instrumented run started).** The benchmark runs as a test binary, whose
+  dependencies are built with the `testing` feature. In that build `segment`'s vector `CHUNK_SIZE` is **512 KiB**
+  (`lib/segment/src/vector_storage/common.rs:24-29`; production 32 MiB), and every chunk file is a separate memory
+  mapping. DLI-best's saved state (after batch 10, 55M live) holds about 161,000 chunk files, 139,768 in its largest
+  segment (341 vectors per chunk). A level merge maps its sources and a destination of similar size at once, so the
+  process approaches the node's `max_map_count` (655,350), where `mmap` fails with ENOMEM whatever memory is free.
+  This fits all three failures (46M, ~60M and ~64M live) and why 10M studies never hit it (about 29,000 chunks).
+  To be confirmed by the instrumented runs' `maps` column. Search results and scored work do not depend on chunk size;
+  latency might, slightly. All A13 arms so far, and A10–A12, ran with 512 KiB chunks.
