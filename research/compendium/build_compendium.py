@@ -422,19 +422,20 @@ table(S5, "Task 4.3 distribution, work ratios: Qdrant A10.3 beside PostgreSQL D-
 table(S5, "PostgreSQL primary campaign, 13–14 December 2026",
       ["Stage", "Observation", "Action"],
       [["Freeze 84563d1", "W3–W5, A14.3 and A9 on build 26336463", "Dispatch under a 100-node cap"],
-       ["First 23 gates", "18 passed. Three IVFFlat builds required 4,993 MB against a 2 GB limit.", "Raise build memory to 8 GB and check reset before queries."],
+       ["First 23 gates", "18 passed. IVFFlat needed 2,942 MB on W3 and 4,993 MB on W4 and W5 against a 2 GB limit.", "Raise build memory to 8 GB and check reset before queries."],
        ["Two walltime cuts", "A14.3 CLI at S = 1 and A9 AG News HNSW", "Shorten windows using observed times. Admit C-CLI after feasibility."],
-       ["Amendment fb7d604", "100 windows outstanding", "Raise the cap to 106 nodes for six gates."]],
+       ["Amendment fb7d604", "100 windows outstanding", "Raise the cap to 106 nodes for six gates."],
+       ["14 December, 14:45 UTC", "All three IVFFlat replacements and both shorter gates passed.", "A14.3 CLI advanced to two nodes. C-CLI primary gate queued."]],
       "PG task43/primary/FREEZE_2026-12-13.md, AMENDMENT_2026-12-14.md and task43/TASK43_FEASIBILITY_MANIFEST.md",
       "Execution record only. Search grids, decision families and acceptance gates stayed fixed.")
 table(S5, "Robustness: crash recovery, snapshots, replication and restore in both engines",
       ["Test", "Qdrant", "PostgreSQL"],
-      [["Abrupt kill and restart (incl. during publication / maintenance)", "A15: DLI-best 8/8, CLI 32/32, C-CLI 32/32", "A15-PG at 1M: learned arms E1, DLI-best, CLI, C-CLI 160/160 attempts passed, kills proven mid-statement at insert, delete, VACUUM and checkpoint (C-CLI's 8 publication attempts never reached publication: no demonstrated mid-publication recovery for C-CLI); HNSW matched-VACUUM rerun 32/32 passed, one insert interruption unproven"],
+      [["Abrupt kill and restart (incl. during publication / maintenance)", "A15: DLI-best 8/8, CLI 32/32, C-CLI 32/32", "A15-PG at 1M: learned arms E1, DLI-best, CLI, C-CLI 160/160 attempts passed, kills proven mid-statement at insert, delete, VACUUM and checkpoint (C-CLI's 8 publication attempts never reached publication: no demonstrated mid-publication recovery for C-CLI); HNSW matched-VACUUM rerun 32/32 passed, one insert interruption unproven. Across all arms, 172 of 192 attempts proved interruption."],
        ["Replica / snapshot consistency", "A16: collection and shard snapshots restore every answer, score and work count (also during writes)", "A16-PG at 1M: streaming replica with wal_consistency_checking, 0 replay inconsistencies, 1,000/1,000 answers equal, all index pages identical, for E1, DLI-best, CLI, C-CLI, HNSW"],
        ["Point-in-time / shard transfer", "A16: shard transfer (snapshot and stream_records), quiet and under writes, 4/4 per learned variant", "A16-PG: PITR to the LSN after batch 10, 550,000/550,000 rows and 1,000/1,000 answers, every arm"],
        ["Logical export", "—", "pg_dump/pg_restore keeps rows, not learned state: DLI rebuilt untrained (top-30 overlap 0.91–0.92 at the knob); a CLI index is not restored (needs a trained model in the session)"]],
-      "RESULTS_A16_SNAPSHOTS_TRANSFER.md; INTEGRATION_STATUS.md §2; PG engineering/A16_PG_RESULTS.md (complete 12 Dec); PG engineering/A15_PG_RESULTS.md (execution complete 14 Dec)",
-      "Engineering checks use each engine’s fault model. A15-PG awaits independent review. A16-PG shows that every "
+      "RESULTS_A16_SNAPSHOTS_TRANSFER.md; INTEGRATION_STATUS.md §2; PG engineering/A16_PG_RESULTS.md (complete 12 Dec); PG engineering/A15_PG_RESULTS.md and A15_PG_CROSS_CHECK_REQUEST.md (agreed 14 Dec)",
+      "Engineering checks use each engine’s fault model. The A15-PG recount matched all 24 applicable cells. The reviewer had seen pass totals. A16-PG shows that every "
       "change the PostgreSQL learned access methods make is WAL-logged and replays to identical pages.")
 table(S5, "Task 4.3 memory, warm p50 (ms) at caps B + f·F, f = 1 / ½ / ¼: Qdrant A10.2/A14.2 beside PostgreSQL M-PG (within-engine shapes only)",
       ["Arm", "Qdrant", "Qdrant ¼ ÷ 1 (derived)", "PostgreSQL", "PostgreSQL ¼ ÷ 1"],
@@ -492,7 +493,6 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
 
 PENDING = [
     ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "windows in progress (12 Dec): E1, DLI-best, C-CLI at batch 10; HNSW at 12; CLI at 4; IVF/5 pilot queued; no result before the grid's windows end and both analyzers agree"),
-    ("PostgreSQL A15-PG", "All five arms complete. Independent check pending. No C-CLI kill reached publication."),
     ("PostgreSQL F-PG W2", "HNSW and IVFFlat omitted batch VACUUM. The 20 affected comparisons stand. Descriptive matched cleanup awaits agreement."),
     ("PostgreSQL M-PG", "Caps include unread pages. Used-footprint evaluations finished. Agreement pending."),
     ("PostgreSQL A12-PG", "Analysis finished. Harness-cost proxy reported separately. Agreement pending."),
