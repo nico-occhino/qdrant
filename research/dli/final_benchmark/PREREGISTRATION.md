@@ -1669,6 +1669,32 @@ three different things; fixed-budget recall depends on soft budgets).
 - **First windows:** batches 0–4 (`WINDOW=0:5`), 16 CPUs, 384 GB, 800 GB SSD, `cluster=halmir` (A13 E-6), 24 h,
   commit `c580ae302`.
 
+#### A13.15 Dated amendment, 2026-12-14 (author's decision 2026-12-14, "yes go on with 1 and 4", before any A13 test row was read): E1 and DLI-best restarted with 32 MiB chunks, and a batch-10 fallback
+- **Why (A13 E-11).** E1 and DLI-best failed five times in DLI maintenance between 46M and 64M live with ENOMEM while
+  hundreds of GB were free. The instrumented reruns (26509079, 26509080) showed the process at the kernel's mapping
+  limit (645,480 of `max_map_count` 655,350): the benchmark is a test build, whose vector storages use 512 KiB chunk
+  files, one mapping each. Production Qdrant uses 32 MiB.
+- **Restart.** E1 and DLI-best are rerun from batch 0 with every new chunked vector storage at 32 MiB
+  (`QDRANT_TEST_VECTOR_CHUNK_BYTES=33554432`, `a13.pbs` `A13_CHUNK_BYTES`, state tag `c32m`). Plan, gold, grids
+  (A13.12), bucket size (A13.11), windows and gates are unchanged. Their earlier 512 KiB windows (batches 0–10) enter
+  no family unless the fallback below says so; they are kept as evidence and reported under E-11.
+- **Gate before any restart window.** A 1M parity run per arm at 32 MiB (`MODE=parity`) must give rows identical to
+  the 512 KiB parity runs 26425233 (E1) and 26425234 (DLI-best) under `a13/compare_runs.py` (every work and recall row,
+  every maintenance record without timing and random ids). If either gate fails, neither arm is restarted and the
+  fallback applies with the 512 KiB runs.
+- **Other arms unchanged.** HNSW, CLI, C-CLI and IVF/5 keep the 512 KiB chunks they ran with. Work and recall do not
+  depend on chunk size (the gate tests this); latency may. Family B-100M latency cells therefore compare DLI-best at
+  32 MiB with HNSW and IVF/5 at 512 KiB; stated as a limitation beside every such cell.
+- **Fallback (cut-off 2026-12-31 24:00 CET, the last end of a window).**
+  - If both restarted arms have saved their state after batch 20 by the cut-off: Families A-100M and B-100M as frozen
+    (batches 5, 10, 15, 20), on the restarted runs.
+  - Otherwise, each comparison involving E1 or DLI-best uses the evaluated batches t ≥ 1 that both of its arms completed
+    on the restarted runs by the cut-off, if those include batch 10; if a restarted arm has not completed batch 10,
+    that comparison uses the 512 KiB runs over batches {5, 10} (both E1 and DLI-best completed them).
+  - Estimator, bootstrap, thresholds and decision rules are unchanged; only the set of batches is smaller. The claim
+    becomes "directions up to the largest batch used" (55M live at batch 10), not at 100M; the 100M rows of HNSW,
+    CLI and C-CLI are shown descriptively. For E1 and DLI-best this replaces A13.7's "not completed".
+
 ### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
   order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed

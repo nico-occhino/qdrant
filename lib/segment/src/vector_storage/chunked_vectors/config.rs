@@ -6,7 +6,7 @@ use common::universal_io::{
 use serde::{Deserialize, Serialize};
 
 use crate::common::operation_error::{OperationError, OperationResult};
-use crate::vector_storage::common::CHUNK_SIZE;
+use crate::vector_storage::common::new_storage_chunk_size;
 
 const CONFIG_FILE_NAME: &str = "config.json";
 const STATUS_FILE_NAME: &str = "status.dat";
@@ -141,7 +141,7 @@ fn create_config<T>(
         ));
     }
 
-    let chunk_size_bytes = CHUNK_SIZE;
+    let chunk_size_bytes = new_storage_chunk_size();
     let vector_size_bytes = dim * std::mem::size_of::<T>();
     let chunk_size_vectors = chunk_size_bytes / vector_size_bytes;
     let corrected_chunk_size_bytes = chunk_size_vectors * vector_size_bytes;

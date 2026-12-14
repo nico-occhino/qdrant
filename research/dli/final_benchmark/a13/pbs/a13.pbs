@@ -43,7 +43,17 @@ EXPECTED_COMMIT=$(cat "$IN/native.commit")
 # every A13 job before this fix ran its build and work pass on one thread. The job's CPU count is PBS_NCPUS.
 # OMP_NUM_THREADS stays 1 (torch training as before).
 NCPUS=${PBS_NCPUS:-$(nproc)}
-LABEL="$MODE${ARM:+-$ARM}${WINDOW:+-w${WINDOW/:/-}}"
+# 2026-12-14 (A13 E-11, author: restart E1 and DLI-best from batch 0 with 32 MiB chunks). Optional:
+#   A13_CHUNK_BYTES  chunk size in bytes of every chunked mmap vector storage the run creates (exported as
+#                    QDRANT_TEST_VECTOR_CHUNK_BYTES; unset = the test build's 512 KiB). An existing storage keeps the
+#                    size in its own config.json.
+#   A13_STATE_TAG    saved state is $OUTROOT/state/<arm>-<tag>, never the untagged state, and the label carries the tag.
+#                    Required with A13_CHUNK_BYTES in window mode, so a 32 MiB run never loads a 512 KiB state.
+#   A13_PARITY_REF   (parity mode) a reference run/ directory; the job fails unless a13/compare_runs.py passes.
+if [[ "${MODE:-}" == window && -n "${A13_CHUNK_BYTES:-}" && -z "${A13_STATE_TAG:-}" ]]; then
+  echo "A13_CHUNK_BYTES needs A13_STATE_TAG in window mode"; exit 2
+fi
+LABEL="$MODE${ARM:+-$ARM}${A13_STATE_TAG:+-$A13_STATE_TAG}${WINDOW:+-w${WINDOW/:/-}}"
 # 2026-12-12 (A13 E-10, author: move to brno2): with A13_OUT_ROOT set, run outputs and saved collection states are
 # written under that root (another storage with its own quota); the corpus, plans and binaries stay on $A13 (read only).
 # A window loads its state from $A13_OUT_ROOT/state/<arm> if present, else from the old $A13/state/<arm> (never changed
@@ -187,11 +197,12 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
                      DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS) ;;
     *) echo "unknown ARM $ARM"; exit 2 ;;
   esac
+  [[ -n "${A13_CHUNK_BYTES:-}" ]] && ENVS+=(QDRANT_TEST_VECTOR_CHUNK_BYTES="$A13_CHUNK_BYTES")
   printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$OUT/run-env.txt"
 
-  STATE="$OUTROOT/state/$ARM"
+  STATE="$OUTROOT/state/$ARM${A13_STATE_TAG:+-$A13_STATE_TAG}"
   LOAD="$STATE"
-  [[ ! -d "$LOAD" && -d "$A13/state/$ARM" ]] && LOAD="$A13/state/$ARM"
+  [[ -z "${A13_STATE_TAG:-}" && ! -d "$LOAD" && -d "$A13/state/$ARM" ]] && LOAD="$A13/state/$ARM"
   echo "state load=$LOAD save=$STATE"
   if [[ "$MODE" = window && -d "$LOAD" ]]; then
     phase=load_state
@@ -223,6 +234,13 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
   set +e; wait "$RUNPID"; RC=$?; set -e
   kill "$MONPID" 2>/dev/null || true; wait "$MONPID" 2>/dev/null || true
   [[ $RC -eq 0 ]] || exit "$RC"
+  # Chunk sizes of the vector storages the run left behind (count per chunk_size_bytes value).
+  grep -rho --include=config.json '"chunk_size_bytes":[0-9]*' "$W" 2>/dev/null | sort | uniq -c > "$OUT/chunk-sizes.txt" || true
+  cat "$OUT/chunk-sizes.txt"
+  if [[ "$MODE" = window && -n "${A13_CHUNK_BYTES:-}" ]]; then
+    phase=chunk_check   # every storage must use the requested size (rounded down to whole vectors), none the old one
+    awk -F: -v c="$A13_CHUNK_BYTES" '{ if ($2 > c || $2 < c/2) bad=1; n++ } END { exit (n == 0 || bad) }' "$OUT/chunk-sizes.txt"
+  fi
   if [[ "$MODE" = window ]]; then
     phase=save_state
     mkdir -p "$OUTROOT/state"
@@ -235,6 +253,10 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
   elif [[ "$MODE" = parity ]]; then
     grep -c "EVAL_PARITY" "$OUT/run.log" | tee "$OUT/parity-batches.txt"
     [[ $(cat "$OUT/parity-batches.txt") -eq 2 ]]
+    if [[ -n "${A13_PARITY_REF:-}" ]]; then
+      phase=parity_ref
+      "$PY" -I "$HERE/a13/compare_runs.py" --ref "$A13_PARITY_REF" --new "$OUT/run" --out "$OUT/compare-ref.json"
+    fi
   fi
 fi
 
