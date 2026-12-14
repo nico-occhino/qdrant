@@ -52,7 +52,7 @@ def sha256(path):
 
 def archive_scope(name):
     """(arm, kill points) the archive's name promises, e.g. a15pg-dli_best-insert+delete+vacuum-<job>."""
-    body = name[len("a15pg-"):]
+    body = name[len("a15pg-"):].split(".", 1)[0]  # drop ".pbs-m1.metacentrum.cz"
     arm, rest = body.split("-", 1)
     points = rest.rsplit("-", 1)[0].split("+")
     return arm, points
