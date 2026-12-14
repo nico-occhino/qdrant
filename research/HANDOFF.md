@@ -105,6 +105,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   off halmir and turin. A13 schedule and partial-reporting rule drafted in
   `dli/final_benchmark/a13/A13_SCHEDULE_AND_PARTIAL_DRAFT.md` (not frozen). CLI 5:10 and C-CLI 5:11 saved on brno2; all
   six queued windows wait for halmir's rolling reboot (planned_reboot reservations 14 Dec – 6 Jan).
+- **2026-12-14 10:30 CET:** HNSW complete (batch 20). DLI-best 11:16 failed again with ENOMEM at 768 GB and 559 GB
+  free (E-11: not memory; cause unknown). Instrumented reruns: DLI-best 26509079, E1 26509080 (stage 07967e898957).
+  CLI 10:16 and C-CLI 11:16 running; their last windows 26509081/82 queued with afterok.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

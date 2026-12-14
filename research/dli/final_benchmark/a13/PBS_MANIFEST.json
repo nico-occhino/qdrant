@@ -634,7 +634,8 @@
    "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
    "status": "submitted 2026-12-12 18:35 UTC",
-   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 300 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 300 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found.",
+   "outcome": "DELETED while queued 2026-12-14 ~10:25 CET (never started): replaced by 26509080, the same window with E-11 monitoring, since it would likely hit the same ENOMEM without diagnostics."
   },
   {
    "job": "26483139.pbs-m1.metacentrum.cz",
@@ -644,7 +645,8 @@
    "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
    "status": "submitted 2026-12-12 18:35 UTC",
-   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 400 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 400 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found.",
+   "outcome": "FAILED 2026-12-14 07:19 CET (exit 101, phase run, walltime 01:24:24, halmir5) after resume at batch 10 (55M live), during batch 11, in DLI maintenance: 'Out of memory, free: 559105028096, IO Error: Cannot allocate memory (os error 12)' at 768 GB. Not memory exhaustion (559 GB free; overcommit 0; ulimit -v/-l unlimited; 5 segments, so not max_map_count from segment count; destinations ChunkedMmap, not locked). Cause unknown -> E-11 monitoring. state/DLI-best intact (after 5:11, budejovice1)."
   },
   {
    "job": "26483140.pbs-m1.metacentrum.cz",
@@ -654,7 +656,8 @@
    "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
    "status": "submitted 2026-12-12 18:35 UTC",
-   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 500 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 20:00:00, mem 768gb, job priority 500 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found.",
+   "outcome": "COMPLETED 2026-12-14 05:45 CET (exit 0, walltime 06:05:57, PBS mem 474 GB of 768, halmir5); batches 13-20, state/HNSW on brno2 after_window 13:21. HNSW complete through batch 20."
   },
   {
    "job": "26483141.pbs-m1.metacentrum.cz",
@@ -694,6 +697,46 @@
    "authorised": "author 2026-12-13 16:20 CET ('go on' to CLI's next window after the current one)",
    "status": "submitted 2026-12-13 ~16:20 CET, held on dependency",
    "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 24:00:00, mem 512gb, job priority 200 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
+  },
+  {
+   "job": "26509079.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 3 of DLI-best, RERUN of 26483139 (ENOMEM at 768 GB): batches 11-15 with E-11 monitoring",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "20:00:00",
+   "priority": 400,
+   "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
+   "status": "submitted 2026-12-14 ~10:25 CET"
+  },
+  {
+   "job": "26509080.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 3 of E1 (replaces 26483138; earlier attempt 26457129 ENOMEM at 512 GB): batches 11-15 with E-11 monitoring",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "20:00:00",
+   "priority": 300,
+   "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
+   "status": "submitted 2026-12-14 ~10:25 CET"
+  },
+  {
+   "job": "26509081.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 4 (last) of CLI: batches 16-20; depend=afterok:26497238",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "16:00:00",
+   "priority": 200,
+   "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
+   "status": "submitted 2026-12-14 ~10:25 CET"
+  },
+  {
+   "job": "26509082.pbs-m1.metacentrum.cz",
+   "kind": "A13 window 4 (last) of C-CLI: batches 16-20; depend=afterok:26491154",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "16:00:00",
+   "priority": 100,
+   "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
+   "status": "submitted 2026-12-14 ~10:25 CET"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",

@@ -157,3 +157,17 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   are deleted only with the author's OK, after each arm's first brno2 state is saved. The author deleted the failed
   partial copy `state/C-CLI.tmp-26467298…` and `conda-pkgs/` (12 Dec). **Analyses read run directories from both roots;
   the manifest names each.**
+
+## E-11 ENOMEM with memory free: monitoring (2026-12-14)
+- **Observation.** DLI maintenance fails with `IO Error: Cannot allocate memory (os error 12)` while the node has
+  memory free: 26440108 (384 GB, 216 GB free, 46M live), 26457129 (512 GB, 276 GB free, ~64M), 26483139 (768 GB,
+  559 GB free, during batch 11 after resuming at 55M). DLI-best's pass at 768 GB (26450007) was therefore not evidence
+  that memory fixes it; E-8's "resolved at 768 GB" is withdrawn.
+- **Ruled out:** overcommit (mode 0), `ulimit -v`/`-l` (unlimited), mapping count from segments (DLI-best has 5 segments),
+  locked vectors (DLI destinations are `ChunkedMmap`).
+- **Action (author, 14 Dec):** `a13.pbs` (`07967e898`) sets `RUST_BACKTRACE=1` and samples every 60 s the test process's
+  virtual size, RSS, swap, threads and mapping count, the job cgroup's memory (current, max, events), MemFree and
+  Committed_AS, into `procmon.tsv`. Benchmark code unchanged. DLI-best 11:16 rerun (26509079) and E1 11:16 (26509080)
+  carry it; whichever fails first names the limit.
+- HNSW complete through batch 20 (26483140). `qsub` accepted 16 h walltime for the CLI/C-CLI 16:21 windows
+  (26509081/82), although `qalter` had refused values below 20 h.
