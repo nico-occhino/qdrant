@@ -1960,6 +1960,24 @@ only, never across engines.
   (outputs on brno2); primary submissions are held for the author until the Qdrant side confirms second-analyzer
   capacity.
 
+### 13–14 December: PostgreSQL primary campaign
+
+- **13 December.** Freeze `84563d1` covered W3–W5, A14.3 and A9 on build 26336463.
+  A9 includes five cosine datasets plus descriptive native HNSW runs for AG News and Llama.
+  Dispatch began under a 100-node cap.
+- **First 23 gates.** Eighteen passed. Three IVFFlat builds failed before queries because
+  10,000 lists at 1M required 4,993 MB and the build limit was 2 GB. A14.3 CLI at S = 1
+  and A9 AG News HNSW hit walltime.
+- **14 December.** Amendment `fb7d604` raised IVFFlat build memory to 8 GB with a reset
+  check before queries. Elapsed times justified shorter windows for A9 HNSW and A14.3 CLI
+  and C-CLI. C-CLI passed feasibility. Grids, families and gates stayed fixed.
+  With 100 windows outstanding, the author raised the cap to 106 nodes for six gates.
+- **Crash recovery.** All 160 learned-arm and 32 HNSW attempts passed recovery checks.
+  None of eight C-CLI attempts reached publication. A15-PG is ready for independent review.
+- **Memory and cleanup.** M-PG counted leaked and reusable pages in the cap, giving E1
+  and DLI-best more room per used byte. F-PG W2 omitted batch VACUUM on both controls.
+  The matched-cleanup sensitivity and A12-PG await independent agreement.
+
 ---
 
 ## 14. Cross-cutting lessons

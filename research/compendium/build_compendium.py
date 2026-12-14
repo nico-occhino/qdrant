@@ -123,14 +123,14 @@ SOURCES = [
     ("PostgreSQL", "CLI replication", "pg", "cli/CLI_PG_REPLICATION_RESULTS.md"),
     ("PostgreSQL", "CLI cross-engine comparison", "pg", "cli/CLI_PG_CROSS_ENGINE_COMPARISON.md"),
     ("PostgreSQL", "CLI cross-engine addendum", "pg", "cli/CLI_PG_CROSS_ENGINE_ADDENDUM.md"),
-    ("PostgreSQL Task 4.3", "F-PG filtering (77 decisions agreed 10 Dec)", "pg", "task43/fpg/FPG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "F-PG filtering (91 comparisons agreed 11 Dec)", "pg", "task43/fpg/FPG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "M-PG memory budget (released 9 Dec)", "pg", "task43/mpg/MPG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "D-PG distribution (work released 9 Dec; latency 11 Dec, fallback)", "pg", "task43/dpg/DPG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "Cross-engine table (PostgreSQL side)", "pg", "CROSS_ENGINE_TABLE.md"),
     ("PostgreSQL Task 4.3", "Training non-determinism diagnosis", "pg", "task43/TRAINING_NONDETERMINISM_2026-12-10.md"),
     ("PostgreSQL Task 4.3", "Crash, WAL and visibility engineering tests (local)", "pg", "ENGINEERING_CRASH_WAL_TESTS_2026-12-11.md"),
     ("PostgreSQL Task 4.3", "Physical replication and restore at 1M (A16-PG, complete 12 Dec)", "pg", "engineering/A16_PG_RESULTS.md"),
-    ("PostgreSQL Task 4.3", "Crash injection at 1M (A15-PG, in progress)", "pg", "engineering/A15_PG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "Crash injection at 1M (A15-PG, execution complete 14 Dec)", "pg", "engineering/A15_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "F-PG W2 control cleanup limitation (13 Dec)", "pg", "task43/fpg/FPG_CONTROL_VACUUM_LIMITATION_2026-12-13.md"),
 ]
 
@@ -419,14 +419,22 @@ table(S5, "Task 4.3 distribution, work ratios: Qdrant A10.3 beside PostgreSQL D-
       "original runs under the preregistered fallback (cross-cluster stall of 37–67 ms; several point estimates fall outside "
       "their own intervals); the single-cluster rerun (round trips 0.65–2.81 ms) is a descriptive sensitivity analysis, "
       "agreed by both analyzers: without the stall, sharding barely slows DLI-best (1.17× at S = 2, 1.21× at S = 4).")
+table(S5, "PostgreSQL primary campaign, 13–14 December 2026",
+      ["Stage", "Observation", "Action"],
+      [["Freeze 84563d1", "W3–W5, A14.3 and A9 on build 26336463", "Dispatch under a 100-node cap"],
+       ["First 23 gates", "18 passed. Three IVFFlat builds required 4,993 MB against a 2 GB limit.", "Raise build memory to 8 GB and check reset before queries."],
+       ["Two walltime cuts", "A14.3 CLI at S = 1 and A9 AG News HNSW", "Shorten windows using observed times. Admit C-CLI after feasibility."],
+       ["Amendment fb7d604", "100 windows outstanding", "Raise the cap to 106 nodes for six gates."]],
+      "PG task43/primary/FREEZE_2026-12-13.md, AMENDMENT_2026-12-14.md and task43/TASK43_FEASIBILITY_MANIFEST.md",
+      "Execution record only. Search grids, decision families and acceptance gates stayed fixed.")
 table(S5, "Robustness: crash recovery, snapshots, replication and restore in both engines",
       ["Test", "Qdrant", "PostgreSQL"],
-      [["Abrupt kill and restart (incl. during publication / maintenance)", "A15: DLI-best 8/8, CLI 32/32, C-CLI 32/32", "A15-PG at 1M: learned arms E1, DLI-best, CLI, C-CLI 160/160 attempts passed, kills proven mid-statement at insert, delete, VACUUM and checkpoint (C-CLI's 8 publication attempts never reached publication: no demonstrated mid-publication recovery for C-CLI); HNSW control rerun in progress (checkpoint 8/8 proven)"],
+      [["Abrupt kill and restart (incl. during publication / maintenance)", "A15: DLI-best 8/8, CLI 32/32, C-CLI 32/32", "A15-PG at 1M: learned arms E1, DLI-best, CLI, C-CLI 160/160 attempts passed, kills proven mid-statement at insert, delete, VACUUM and checkpoint (C-CLI's 8 publication attempts never reached publication: no demonstrated mid-publication recovery for C-CLI); HNSW matched-VACUUM rerun 32/32 passed, one insert interruption unproven"],
        ["Replica / snapshot consistency", "A16: collection and shard snapshots restore every answer, score and work count (also during writes)", "A16-PG at 1M: streaming replica with wal_consistency_checking, 0 replay inconsistencies, 1,000/1,000 answers equal, all index pages identical, for E1, DLI-best, CLI, C-CLI, HNSW"],
        ["Point-in-time / shard transfer", "A16: shard transfer (snapshot and stream_records), quiet and under writes, 4/4 per learned variant", "A16-PG: PITR to the LSN after batch 10, 550,000/550,000 rows and 1,000/1,000 answers, every arm"],
        ["Logical export", "—", "pg_dump/pg_restore keeps rows, not learned state: DLI rebuilt untrained (top-30 overlap 0.91–0.92 at the knob); a CLI index is not restored (needs a trained model in the session)"]],
-      "RESULTS_A16_SNAPSHOTS_TRANSFER.md; INTEGRATION_STATUS.md §2; PG engineering/A16_PG_RESULTS.md (complete 12 Dec); PG engineering/A15_PG_RESULTS.md (learned arms complete 13 Dec; HNSW in progress)",
-      "Pass/fail engineering tests in each engine's own record (no estimator, no second analyzer). A16-PG shows that every "
+      "RESULTS_A16_SNAPSHOTS_TRANSFER.md; INTEGRATION_STATUS.md §2; PG engineering/A16_PG_RESULTS.md (complete 12 Dec); PG engineering/A15_PG_RESULTS.md (execution complete 14 Dec)",
+      "Engineering checks use each engine’s fault model. A15-PG awaits independent review. A16-PG shows that every "
       "change the PostgreSQL learned access methods make is WAL-logged and replays to identical pages.")
 table(S5, "Task 4.3 memory, warm p50 (ms) at caps B + f·F, f = 1 / ½ / ¼: Qdrant A10.2/A14.2 beside PostgreSQL M-PG (within-engine shapes only)",
       ["Arm", "Qdrant", "Qdrant ¼ ÷ 1 (derived)", "PostgreSQL", "PostgreSQL ¼ ÷ 1"],
@@ -434,10 +442,10 @@ table(S5, "Task 4.3 memory, warm p50 (ms) at caps B + f·F, f = 1 / ½ / ¼: Qdr
        ["HNSW", "0.68 / 7.97 / 9.56", "14.1", "2.623 / 13.026 / 37.171", "14.2"],
        ["C-CLI", "15.96 / 269.98 / 542.86", "34.0", "64.336 / 331.866 / 490.198", "7.62"],
        ["CLI", "424.11 / 698.71 / 1,284.58 (does not fit B + F at f = 1)", "3.03", "77.256 / 828.421 / 1,287.817", "16.7"]],
-      "RESULTS_A10_MEMORY.md, RESULTS_A14_2_MEMORY_CLI.md; PG task43/mpg/MPG_RESULTS.md §2 (released 9 Dec); CROSS_ENGINE_TASK43.md §2",
+      "RESULTS_A10_MEMORY.md, RESULTS_A14_2_MEMORY_CLI.md; PG task43/mpg/MPG_RESULTS.md §2 (released 9 Dec), MPG_PAGE_LEAK_LIMITATION_2026-12-13.md; CROSS_ENGINE_TASK43.md §2",
       "B and storage differ: PostgreSQL B = peak anonymous + peak shared memory at 1M, buffer manager with read(); Qdrant "
       "B = process base at 100K, memory-mapped segments. Answers are unchanged under every cap in both engines. "
-      "DLI-best degrades at f = ½ under memory mapping (Qdrant) but not under the buffer manager (PostgreSQL).")
+      "PostgreSQL counted leaked and reusable pages in F for E1 and DLI-best. Equal nominal cap fractions therefore leave different amounts of room per used byte.")
 
 S6 = "bellitto"
 table(S6, "Stage A and A.1: one fixed physical partition (SISAP23 LAION 300K, 512 buckets), Recall@30 at a nominal 5K candidates",
@@ -484,9 +492,11 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
 
 PENDING = [
     ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "windows in progress (12 Dec): E1, DLI-best, C-CLI at batch 10; HNSW at 12; CLI at 4; IVF/5 pilot queued; no result before the grid's windows end and both analyzers agree"),
-    ("PostgreSQL A15-PG crash injection at 1M", "learned arms complete (160/160 passed, 13 Dec); HNSW control frozen rerun running (VACUUM after every batch, dated note 13 Dec)"),
-    ("PostgreSQL F-PG W2 control cleanup sensitivity", "HNSW and IVFFlat controls were never vacuumed on W2 while the learned arms were; 20 released W2 control rows carry the limitation (numbers unchanged); descriptive rerun with VACUUM after each batch: 33 windows, running (13 Dec)"),
-    ("PostgreSQL new scope (author, 13 Dec)", "W3–W5, A9 (five cosine datasets; two more need a metric decision), A12-PG (frozen with a labelled harness proxy), A14.3-PG; feasibility running, primary held; no A13 on PostgreSQL"),
+    ("PostgreSQL A15-PG", "All five arms complete. Independent check pending. No C-CLI kill reached publication."),
+    ("PostgreSQL F-PG W2", "HNSW and IVFFlat omitted batch VACUUM. The 20 affected comparisons stand. Descriptive matched cleanup awaits agreement."),
+    ("PostgreSQL M-PG", "Caps include unread pages. Used-footprint evaluations finished. Agreement pending."),
+    ("PostgreSQL A12-PG", "Analysis finished. Harness-cost proxy reported separately. Agreement pending."),
+    ("PostgreSQL W3–W5, A14.3 and A9", "In execution. Five cosine datasets have all arms. AG News and Llama have descriptive HNSW only."),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 
@@ -858,7 +868,7 @@ def main():
         f'Recall@30 at a nominal candidate budget (full buckets visited), not W@0.90, and runs outside Qdrant, so its '
         f'numbers are compared with the thesis only in direction.</p>{render_curated("bellitto")}{render_chart(c["bellE"])}</section>',
         '<section id="pending"><h2>7. Pending (no values until agreed)</h2><div class="card">'
-        + html_table(["Study", "State on 12 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
+        + html_table(["Study", "State on 14 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
         f'<section id="appendix"><h2>Appendix: every table, verbatim</h2><input id="appsearch" class="search" '
         f'placeholder="Filter tables by any text (e.g. W2, HNSW, 10M, PostgreSQL)…">{"".join(appendix)}'
         + (f'<p class="muted">Not found: {esc(", ".join(missing))}</p>' if missing else "") + '</section>',
@@ -866,7 +876,7 @@ def main():
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Results Compendium</title><style>{CSS}</style></head><body><header><button id="theme" class="toggle">Theme</button>'
             f'<h1>Learned indexes in Qdrant and PostgreSQL: results compendium</h1><div class="muted">Thesis "Integration and Evaluation '
-            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 12 December 2026 by '
+            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 14 December 2026 by '
             f'<code>research/compendium/build_compendium.py</code></div><nav>{nav}</nav></header><main>{"".join(body)}</main>'
             f'<script>{JS}</script></body></html>')
     (HERE / "RESULTS_COMPENDIUM.html").write_text(page)
