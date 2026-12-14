@@ -232,3 +232,18 @@ Every run of this analyzer on PostgreSQL primary outputs will be listed here wit
   MetaCentrum as `superseded-run1-…`.
 - **Not blind in full:** before this check the Qdrant side had seen pass totals of the A15-PG jobs in status messages
   (E1 and DLI-best all passing; compendium robustness table), not the per-class breakdown of the result set.
+- **Comparison (after the hash commit, 14 Dec):** primary recount
+  `/storage/brno2/home/nico/lmi-metacentrum/a15pg_recount_primary.json`, sha256 `1a55134c…8b95` (matches the request).
+  **AGREE:** all 24 arm × kill-point cells identical in trials (8 each, 192), trials with `pass` true (192 of 192) and
+  every class count. HNSW publication: the primary keeps it as a cell with 0 trials and one `not applicable`
+  marker; this recount lists the same marker separately (representation only).
+- **Class re-derivation (descriptive, not part of the test):** 191 of 192 rows match. The exception is E1 insert
+  trial 7 (26476056): killed, `mid_statement` true, WAL written inside the statement (30.4 MB), but `xid_status`
+  **committed**; recorded "kill after completion". This recount's rule checked WAL before the commit status and
+  derived "mid-statement proven". The recorded class is the sounder reading (a committed xid means the statement
+  finished before the kill), but the one-line rule in the request does not state the precedence. **Suggestion for the
+  PostgreSQL side:** state in the protocol's class rule that a committed xid takes precedence over WAL written, and
+  that `mid_statement` means the watcher fired while it saw the statement running, not that the kill landed inside
+  it. No count changes either way: the class is not "mid-statement proven" in the recorded counts.
+- **Integrity:** all ten manifests match the request; all 118 listed files re-hash correctly, including the two
+  post-hoc manifests (which freeze the state of 14 Dec only, as the request says).
