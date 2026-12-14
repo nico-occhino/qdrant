@@ -686,7 +686,8 @@
    "commit": "6d07cb753775 (A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204)",
    "authorised": "author 2026-12-13 11:20 CET ('yes' to submitting C-CLI's next window after the current one)",
    "status": "submitted 2026-12-13 ~11:25 CET, held on dependency",
-   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 24:00:00, mem 512gb, job priority 100 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 24:00:00, mem 512gb, job priority 100 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found.",
+   "outcome": "COMPLETED exit 0 (13 h 05 m, 391 GB used); state after batch 15 saved on brno2; 26509082 released."
   },
   {
    "job": "26497238.pbs-m1.metacentrum.cz",
@@ -706,7 +707,8 @@
    "priority": 400,
    "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
-   "status": "submitted 2026-12-14 ~10:25 CET"
+   "status": "submitted 2026-12-14 ~10:25 CET",
+   "outcome": "FAILED exit 101 at 2026-12-14 14:02 UTC (1 h 25 m): resumed at batch 10 (55M live); DLI maintenance during batch 11 failed 'Out of memory, free: 554848862208, IO Error: Cannot allocate memory (os error 12)'. procmon.tsv: maps 500,145 -> 517,203 -> 597,361 at 14:01:04Z (max_map_count 655,350), RSS 138 GB, MemFree 691 GB. State not saved; budejovice1 state after batch 10 unchanged. Confirms E-11."
   },
   {
    "job": "26509080.pbs-m1.metacentrum.cz",
@@ -716,7 +718,8 @@
    "priority": 300,
    "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
-   "status": "submitted 2026-12-14 ~10:25 CET"
+   "status": "submitted 2026-12-14 ~10:25 CET",
+   "outcome": "FAILED exit 101 at 2026-12-14 14:39 UTC (2 h 03 m): resumed at batch 10; batches 11 and 12 ingested (59.5M, 64M live); DLI maintenance after batch 12 failed 'Out of memory, free: 549525995520, IO Error: Cannot allocate memory (os error 12)'. procmon.tsv: maps 405,311 -> 489,054 -> 555,237 -> 645,480 at 14:39:01Z (max_map_count 655,350), RSS 143 GB. State not saved. Confirms E-11."
   },
   {
    "job": "26509081.pbs-m1.metacentrum.cz",

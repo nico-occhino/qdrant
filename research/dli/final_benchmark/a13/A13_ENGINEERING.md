@@ -180,3 +180,8 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   This fits all three failures (46M, ~60M and ~64M live) and why 10M studies never hit it (about 29,000 chunks).
   To be confirmed by the instrumented runs' `maps` column. Search results and scored work do not depend on chunk size;
   latency might, slightly. All A13 arms so far, and A10–A12, ran with 512 KiB chunks.
+- **Confirmed (14 Dec, instrumented runs).** Both reruns failed in DLI maintenance with ENOMEM and about 550 GB free,
+  the process's mapping count at the limit: DLI-best 26509079 (batch 11; 597,361 maps 20 s before the failure) and
+  E1 26509080 (after batch 12, 64M live; 645,480 maps 45 s before; `max_map_count` 655,350). RSS stayed at about
+  140 GB. Neither saved its state; the states after batch 10 are unchanged. The cause is the test build's 512 KiB
+  chunk size, not memory. Options for the author are listed in HANDOFF (2026-12-14 15:45); no change made.

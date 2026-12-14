@@ -108,6 +108,12 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-14 10:30 CET:** HNSW complete (batch 20). DLI-best 11:16 failed again with ENOMEM at 768 GB and 559 GB
   free (E-11: not memory; cause unknown). Instrumented reruns: DLI-best 26509079, E1 26509080 (stage 07967e898957).
   CLI 10:16 and C-CLI 11:16 running; their last windows 26509081/82 queued with afterok.
+- **2026-12-14 15:45 CET: E-11 CONFIRMED.** Both instrumented reruns failed in DLI maintenance with ENOMEM, ~550 GB
+  free, process mappings at the node limit (DLI-best 26509079: 597,361; E1 26509080 after batch 12: 645,480;
+  `max_map_count` 655,350). Cause: test build's 512 KiB vector chunks. States after batch 10 unchanged. C-CLI 11:16
+  COMPLETE (26491154); C-CLI 16:21 (26509082) released; CLI 10:16 still running. **Author decision pending:** (1)
+  restart E1 and DLI-best from batch 0 with 32 MiB chunks; (2) continue from batch 10 with mixed chunk sizes;
+  (3) ask MetaCentrum for a higher `max_map_count`; (4) freeze a batch-10 (55M) partial now; (1)+(4) combinable.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
