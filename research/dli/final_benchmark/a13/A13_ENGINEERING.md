@@ -185,3 +185,9 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   E1 26509080 (after batch 12, 64M live; 645,480 maps 45 s before; `max_map_count` 655,350). RSS stayed at about
   140 GB. Neither saved its state; the states after batch 10 are unchanged. The cause is the test build's 512 KiB
   chunk size, not memory. Options for the author are listed in HANDOFF (2026-12-14 15:45); no change made.
+- **Author's decision (14 Dec): restart with 32 MiB chunks plus a batch-10 fallback (A13.15).** Test builds read
+  `QDRANT_TEST_VECTOR_CHUNK_BYTES` for every newly created chunked mmap vector storage (`common.rs`
+  `new_storage_chunk_size`; existing storages keep the size in their `config.json`). `a13.pbs`: `A13_CHUNK_BYTES`,
+  `A13_STATE_TAG` (separate state, no fallback to the untagged one), `A13_PARITY_REF` (in-job `compare_runs.py`),
+  and `chunk-sizes.txt` with a check before every save. Gates 26516204/09; windows 26516205-08 (E1), 26516210-13
+  (DLI-best). At 100M about 4,600 chunk files per arm.

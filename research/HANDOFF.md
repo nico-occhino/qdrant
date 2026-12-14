@@ -114,6 +114,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   COMPLETE (26491154); C-CLI 16:21 (26509082) released; CLI 10:16 still running. **Author decision pending:** (1)
   restart E1 and DLI-best from batch 0 with 32 MiB chunks; (2) continue from batch 10 with mixed chunk sizes;
   (3) ask MetaCentrum for a higher `max_map_count`; (4) freeze a batch-10 (55M) partial now; (1)+(4) combinable.
+- **2026-12-14 15:53 CET: author chose (1)+(4), amendment A13.15.** Commit `7df1cdc11` (env-gated chunk size,
+  a13.pbs `A13_CHUNK_BYTES`/`A13_STATE_TAG`/`A13_PARITY_REF`), staged `in-7df1cdc11844`. Gates (1M, 32 MiB, in-job
+  compare with 26425233/34): E1 26516204, DLI-best 26516209. Chained restart windows 0:5, 5:11, 11:16, 16:21:
+  E1 26516205-08, DLI-best 26516210-13 (states `state/<arm>-c32m` on brno2; old batch-10 states untouched).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)

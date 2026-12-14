@@ -740,6 +740,106 @@
    "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
    "status": "submitted 2026-12-14 ~10:25 CET"
+  },
+  {
+   "job": "26516204.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 gate: 1M parity run of E1 at 32 MiB chunks (MODE=parity); in-job a13/compare_runs.py against the 512 KiB parity run 26425233 (must pass, else the job fails and no restart window starts)",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "walltime": "12:00:00",
+   "priority": 400,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET"
+  },
+  {
+   "job": "26516205.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of E1 at 32 MiB chunks, window 1 of 4: WINDOW=0:5; depend=afterok:26516204; chunk check (every storage at 32 MiB) before save",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "12:00:00",
+   "priority": 400,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+  },
+  {
+   "job": "26516206.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of E1 at 32 MiB chunks, window 2 of 4: WINDOW=5:11; depend=afterok:26516205; chunk check (every storage at 32 MiB) before save",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "20:00:00",
+   "priority": 400,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+  },
+  {
+   "job": "26516207.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of E1 at 32 MiB chunks, window 3 of 4: WINDOW=11:16; depend=afterok:26516206; chunk check (every storage at 32 MiB) before save",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "priority": 400,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+  },
+  {
+   "job": "26516208.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of E1 at 32 MiB chunks, window 4 of 4: WINDOW=16:21; depend=afterok:26516207; chunk check (every storage at 32 MiB) before save",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "priority": 400,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+  },
+  {
+   "job": "26516209.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 gate: 1M parity run of DLI-best at 32 MiB chunks (MODE=parity); in-job a13/compare_runs.py against the 512 KiB parity run 26425234 (must pass, else the job fails and no restart window starts)",
+   "select": "1:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+   "walltime": "12:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET"
+  },
+  {
+   "job": "26516210.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, window 1 of 4: WINDOW=0:5; depend=afterok:26516209; chunk check (every storage at 32 MiB) before save",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "12:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+  },
+  {
+   "job": "26516211.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, window 2 of 4: WINDOW=5:11; depend=afterok:26516210; chunk check (every storage at 32 MiB) before save",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "20:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+  },
+  {
+   "job": "26516212.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, window 3 of 4: WINDOW=11:16; depend=afterok:26516211; chunk check (every storage at 32 MiB) before save",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+  },
+  {
+   "job": "26516213.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, window 4 of 4: WINDOW=16:21; depend=afterok:26516212; chunk check (every storage at 32 MiB) before save",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
+   "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",
