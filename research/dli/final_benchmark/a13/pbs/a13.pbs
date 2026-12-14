@@ -198,8 +198,31 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
     /usr/bin/time -v cp -a "$LOAD" "$W/coll" 2> "$OUT/load-state.time"
   fi
   phase=run
+  # 2026-12-14 (A13 E-11): DLI maintenance fails with ENOMEM while hundreds of GB are free (26457129 at 512 GB,
+  # 26483139 at 768 GB). Monitoring only: a backtrace, and every 60 s the test process's memory, mapping and thread
+  # counts and the job cgroup's memory, written to $OUT/procmon.tsv. The benchmark itself is unchanged.
+  ENVS+=(RUST_BACKTRACE=1)
   env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
-      "$TEST" --nocapture > "$OUT/run.log" 2>&1
+      "$TEST" --nocapture > "$OUT/run.log" 2>&1 &
+  RUNPID=$!
+  ( CG=/sys/fs/cgroup$(awk -F: '$1=="0"{print $3}' /proc/self/cgroup 2>/dev/null)
+    printf 'utc\tpid\tvmsize_kb\tvmrss_kb\tvmswap_kb\tthreads\tmaps\tcg_current\tcg_max\tcg_events\tmeminfo_free_kb\tcommitted_as_kb\n' > "$OUT/procmon.tsv"
+    while kill -0 "$RUNPID" 2>/dev/null; do
+      T=$(pgrep -P "$RUNPID" -n 2>/dev/null)
+      if [[ -n "$T" && -r /proc/$T/status ]]; then
+        printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -u +%FT%TZ)" "$T" \
+          "$(awk '/^VmSize/{print $2}' /proc/$T/status)" "$(awk '/^VmRSS/{print $2}' /proc/$T/status)" \
+          "$(awk '/^VmSwap/{print $2}' /proc/$T/status)" "$(awk '/^Threads/{print $2}' /proc/$T/status)" \
+          "$(wc -l < /proc/$T/maps 2>/dev/null)" "$(cat $CG/memory.current 2>/dev/null)" "$(cat $CG/memory.max 2>/dev/null)" \
+          "$(tr '\n' ' ' < $CG/memory.events 2>/dev/null)" "$(awk '/^MemFree/{print $2}' /proc/meminfo)" \
+          "$(awk '/^Committed_AS/{print $2}' /proc/meminfo)" >> "$OUT/procmon.tsv"
+      fi
+      sleep 60
+    done ) &
+  MONPID=$!
+  set +e; wait "$RUNPID"; RC=$?; set -e
+  kill "$MONPID" 2>/dev/null || true; wait "$MONPID" 2>/dev/null || true
+  [[ $RC -eq 0 ]] || exit "$RC"
   if [[ "$MODE" = window ]]; then
     phase=save_state
     mkdir -p "$OUTROOT/state"
