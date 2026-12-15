@@ -118,6 +118,11 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   a13.pbs `A13_CHUNK_BYTES`/`A13_STATE_TAG`/`A13_PARITY_REF`), staged `in-7df1cdc11844`. Gates (1M, 32 MiB, in-job
   compare with 26425233/34): E1 26516204, DLI-best 26516209. Chained restart windows 0:5, 5:11, 11:16, 16:21:
   E1 26516205-08, DLI-best 26516210-13 (states `state/<arm>-c32m` on brno2; old batch-10 states untouched).
+- **2026-12-15 11:45 CET:** both 32 MiB gates PASSED. E1-c32m done through batch 10, 11:16 (26516207) running past
+  73M live with at most 15,910 maps. DLI-best-c32m done through batch 4; 5:11 (26516211) FAILED on the known
+  `copy_dir` harness race, 11:16 and 16:21 dropped with it: rerun pending the author's OK. CLI and C-CLI have all
+  batch-20 rows; C-CLI (26509082) was killed at walltime while saving its final state, CLI (26509081) still saving.
+  IVF/5 pilot 26483142 queued on turin, scheduler estimate 15 Dec 12:59 (turin28).
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
