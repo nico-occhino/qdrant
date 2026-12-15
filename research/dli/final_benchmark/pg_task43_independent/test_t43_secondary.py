@@ -38,7 +38,7 @@ def test_cell_target_service_and_flags():
     c = S.cell({1: good, 2: good}, [1, 2])
     assert c["batches"]["1"]["target"] == {"knob": 2, "recall": 56 / 60, "p50_ns": 30.0, "p95_ns": 30.0, "mean_ns": 20.0,
                                            "raw_candidates": 8.0}
-    assert c["service"] == {"qps": 1 / 2e-8, "search_s": 2e-8} and c["capped"]["n"] == 2 and c["at_50k"] == {"n": 0}
+    assert c["service"] == {"qps": 1 / 2e-8, "search_mean_s": 2e-8} and c["capped"]["n"] == 2 and c["at_50k"] == {"n": 0}
     bad = data([[20, 26], [20, 26]], [[1, 2], [1, 2]])
     c = S.cell({1: good, 2: bad, 3: {**good, "k": 0}}, [1, 2, 3])
     assert c["service"] is None and c["unattained"] == [2] and c["excluded"] == [3]

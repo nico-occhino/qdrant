@@ -346,3 +346,11 @@ SHA256SUMS. F-PG hits were not re-derived from the oracle here; that was done on
 - **Release condition:** the request asks for identical values and no release on disagreement, so A12-PG waits for an agreed
   definition. Suggestion: keep both numbers unchanged and rename the fields (`search_p50_mean_s` for theirs,
   `search_mean_s` = 1 / qps for this side's). No output was changed or rerun here.
+
+### A12-PG field rename (author's decision, 15 December 2026)
+`service.search_s` is renamed on both sides, with no value changed: **`search_mean_s`** here (mean over batches of the mean
+query time, 1 / `qps`) and **`search_p50_mean_s`** in the PostgreSQL output (mean over batches of the median). Each side
+can derive the other's value from its own per-batch data: 84/84 both ways.
+- Here: `t43_secondary.py` now writes `search_mean_s`. `outputs-20261215/A12_PG_independent_renamed.json`
+  `b5b002daec1b71d13cb13fa17c3bebb15e9d0c82561d4ac1a9cb941fa9de3b31` is the committed output with the 84 keys renamed, not a rerun; the original `98f3f6b5…25afa` is kept unchanged.
+- **Release:** after the PostgreSQL side publishes its renamed file with a new hash and that file is compared once here.

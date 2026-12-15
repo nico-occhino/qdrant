@@ -17,8 +17,9 @@ A12 readings where the freeze leaves room (compared with the peer output only af
 * 50,000 scored vectors: the ascending-knob scan takes the first exact knob or the first adjacent pair that straddles
   50,000, and interpolates mean G1 in mean work;
 * every latency is a property of the crossing knob: mean, s[floor(n/2)], s[floor(95n/100)]. F-PG times are server
-  times, D-PG and M-PG client times. `service` needs every non-excluded batch to attain: search_s is the mean over
-  batches of the mean query seconds, qps its reciprocal;
+  times, D-PG and M-PG client times. `service` needs every non-excluded batch to attain:
+  search_mean_s is the mean over batches of the mean query seconds, qps its reciprocal (named `search_s` until the
+  author's rename of 15 December 2026; the PostgreSQL side reports the mean of batch medians as `search_p50_mean_s`);
 * harness rates use batches 1-20; `composite_s` lists every logged batch, batch 0 (the setup) included.
 """
 import argparse
@@ -246,7 +247,7 @@ def cell(data, batches=range(1, 21)):
     service = None
     if kept and len(hit) == len(kept):
         s = float(np.mean([x["mean_ns"] for x in hit])) / 1e9
-        service = {"qps": 1 / s, "search_s": s}
+        service = {"qps": 1 / s, "search_mean_s": s}
     return {"batches": {str(t): b for t, b in bs.items()}, "service": service,
             "at_50k": summary(b["at_50k"] for b in kept.values() if b["method"] in ("exact", "interpolated")),
             "capped": summary(b["at_50k"] for b in kept.values() if b["method"] == "capped"),

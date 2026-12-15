@@ -133,7 +133,8 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   `pg_ivf_empty*.py` or `IVFFLAT_EMPTY_COUNTS_*.csv` in the PostgreSQL repository until the output hash is committed.
 - **2026-12-15, PostgreSQL second checks:** F-PG matched cleanup (20 rows + 10 cost cells) and M-PG used footprint AGREED,
   releasable as descriptive. A12-PG: all values agree except the undefined field `service.search_s` (mean of medians
-  there, mean of means here); needs an agreed definition before release. Record: `pg_task43_independent/README.md`.
+  there, mean of means here). Author, 15 Dec: renamed `search_p50_mean_s` there, `search_mean_s` here (done); release after
+  the PostgreSQL file is renamed and compared once. Record: `pg_task43_independent/README.md`.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
