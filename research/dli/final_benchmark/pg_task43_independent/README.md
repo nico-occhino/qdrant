@@ -307,3 +307,24 @@ Every run of this analyzer on PostgreSQL primary outputs will be listed here wit
   the sensitivity list re-derived from its oracle; DLI-best evidence identical to the released jobs; same plan; a VACUUM
   record for every batch 1-20; live sets equal between original and matched runs. Used footprint: U, F and both caps
   recomputed; cgroup limits; snapshot digest; answers and work equal to the build, the uncapped base and across passes.
+
+### Comparison, 15 December 2026 (after commit `5e40c0df7`): F-PG matched cleanup and M-PG used footprint AGREED
+The PostgreSQL files match their committed hashes (`FPG-SENS.json` `959232ad…`, `MATCHED-COST.json` `1268de16…`,
+`MPG-USED.json` `09b16fef…`). Compared with `compare_json.py` (numbers at 1e-9 relative, the rest exactly):
+- **FPG-SENS:** 3,237 numbers and 457 other values equal (largest relative difference 6.8e-16): all 20 rows, both intervals,
+  bounds, attainment and every per-batch value. Their `index_only` also lists batches, decision, bounds and per-batch
+  values; the 400 per-batch values and the bound lists equal this side's `per_arm`. `study` is worded differently.
+- **MATCHED-COST:** 11,000 numbers and 1,224 other values equal (3.3e-12): all ten cells, 200 paired batches, no
+  missing pair. Only the wording of `limitations` differs.
+- **MPG-USED:** 448 numbers and 68 other values equal, no difference, after mapping the layout (this side nests arm/f
+  and passes; theirs is a list of 12 original/sensitivity pairs).
+- One run each, no correction on this side. **All three can be released, as descriptive results.**
+- **To disclose with the released F-PG-IVF rows on W2 (not a change of them):** the ten released "better" verdicts were
+  measured against an IVFFlat control that was never vacuumed. With matched cleanup the work ratio DLI-best / IVFFlat is
+  above 1 at every selectivity (1.31 to 1.62, every 95% interval above 1.05); the latency ratio is below 1 at
+  selectivity 1, 0.1 and 0.03 and above 1 at 0.3 and 0.01.
+
+### A12-PG (2026-12-15): own output, before opening the PostgreSQL one
+`A12_PG_independent.json` `98f3f6b5…25afa`, same code commit and method: 342 archives (the F-PG independent-selectivity
+windows, D-PG, the D-PG rerun, six M-PG builds) plus 18 capped evaluations. Every row and batch file read matches its
+SHA256SUMS. F-PG hits were not re-derived from the oracle here; that was done on the same archives in the F-PG check.
