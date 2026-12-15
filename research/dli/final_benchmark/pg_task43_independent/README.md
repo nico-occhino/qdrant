@@ -328,3 +328,18 @@ The PostgreSQL files match their committed hashes (`FPG-SENS.json` `959232ad…`
 `A12_PG_independent.json` `98f3f6b5…25afa`, same code commit and method: 342 archives (the F-PG independent-selectivity
 windows, D-PG, the D-PG rerun, six M-PG builds) plus 18 capped evaluations. Every row and batch file read matches its
 SHA256SUMS. F-PG hits were not re-derived from the oracle here; that was done on the same archives in the F-PG check.
+
+### A12-PG comparison, 15 December 2026 (after commit `bfcc9a1b5`): values agree, ONE FIELD DEFINITION TO SETTLE
+`A12-PG.json` matches its committed hash (`afac786b…`). 84 cells, six proxies, 18 capped evaluations.
+- **Open: `service.search_s`.** As compared, it differs in all 84 cells. Theirs is the mean over batches of the **median**
+  query time; this side's is the mean over batches of the **mean** query time, so that `qps` = 1 / `search_s`. Both follow
+  from the two sides' own per-batch values: 84/84 in each direction. DEC16 names the field without defining it. `qps` itself
+  is equal in all 84 cells and follows the frozen definition ("reciprocal mean query seconds"). In their file
+  `search_s` is therefore not 1 / `qps`. No other published value depends on it: the proxies use the median, as frozen, on
+  both sides.
+- **After mapping that field and the layout, 14,971 numbers and 1,958 other values are equal, no difference** (largest
+  relative difference 3.4e-16). Layout: cap key `1` / `1.0`; this side's `composite_s` also lists batch 0; wording of `study`,
+  `label`, `caveats` and `unknown`.
+- **Release condition:** the request asks for identical values and no release on disagreement, so A12-PG waits for an agreed
+  definition. Suggestion: keep both numbers unchanged and rename the fields (`search_p50_mean_s` for theirs,
+  `search_mean_s` = 1 / qps for this side's). No output was changed or rerun here.
