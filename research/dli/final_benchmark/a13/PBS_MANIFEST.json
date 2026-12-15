@@ -733,7 +733,7 @@
    "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
    "status": "submitted 2026-12-14 ~10:25 CET",
-   "outcome": "KILLED at its 16 h walltime 2026-12-15 ~13:52 CET (Exit_status -29), after the final state copy (finished 13:42) and while deleting the previous state. The benchmark had finished: batches 16-20 logged, batch_20 rows.jsonl 18,000 and timed_rows.jsonl 1,000. No COMPLETE.json or SHA256SUMS. state/CLI is the copy made after batch 20, but its A13_STATE.json still says after_window 10:16 (the label is written last): do not load it by that label. state/CLI.old-26509081 is a partly deleted leftover. No later window needs either. Reviewed, see `review`; acceptance is the author's, as 26509082 (A13 E-13).",
+   "outcome": "KILLED at its 16 h walltime 2026-12-15 ~13:52 CET (Exit_status -29), after the final state copy (finished 13:42) and while deleting the previous state. The benchmark had finished: batches 16-20 logged, batch_20 rows.jsonl 18,000 and timed_rows.jsonl 1,000. No COMPLETE.json or SHA256SUMS. state/CLI is the copy made after batch 20, but its A13_STATE.json still says after_window 10:16 (the label is written last): do not load it by that label. state/CLI.old-26509081 is a partly deleted leftover. No later window needs either. Reviewed and accepted, see `review` and `accepted`, as 26509082 (A13 E-13).",
    "review": {
     "date": "2026-12-15 19:24 CET",
     "tool": "a13/a13_review_window.py (commit 6f40d1978), blind: pass/fail and counts only",
@@ -745,7 +745,8 @@
      "run/batches.jsonl": "0eecd60869837694f2f08d03d4ca9c84f328e8b127e2ac4d09dc95bfd2628e13",
      "run/collection_config.json": "a56aba0a7172ca80ded598f6578c4e060ec7518097d76db31e6a1a2827af4fc4"
     }
-   }
+   },
+   "accepted": "ACCEPTED by the author, 2026-12-15 ('yes, I accept both windows'), after the blind review and before any A13 test row was read. To disclose: killed at walltime during the final state save; no COMPLETE.json or SHA256SUMS; file hashes taken post hoc."
   },
   {
    "job": "26509082.pbs-m1.metacentrum.cz",
@@ -756,7 +757,7 @@
    "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
    "status": "submitted 2026-12-14 ~10:25 CET",
-   "outcome": "KILLED at its 16 h walltime 2026-12-15 07:55 CET (Exit_status -29) during the final state save. The benchmark itself had finished (test result ok, 12 h 09 m): batches 16-20 logged, batch_20 rows.jsonl 18,000 and timed_rows.jsonl 1,000. No COMPLETE.json, SHA256SUMS or after-batch-20 state (last window, no later window loads it). The state after batch 15 is intact; partial copy state/C-CLI.tmp-26509082 left in place. Reviewed, see `review`; acceptance is the author's.",
+   "outcome": "KILLED at its 16 h walltime 2026-12-15 07:55 CET (Exit_status -29) during the final state save. The benchmark itself had finished (test result ok, 12 h 09 m): batches 16-20 logged, batch_20 rows.jsonl 18,000 and timed_rows.jsonl 1,000. No COMPLETE.json, SHA256SUMS or after-batch-20 state (last window, no later window loads it). The state after batch 15 is intact; partial copy state/C-CLI.tmp-26509082 left in place. Reviewed and accepted, see `review` and `accepted`.",
    "review": {
     "date": "2026-12-15 19:24 CET",
     "tool": "a13/a13_review_window.py (commit 6f40d1978), blind: pass/fail and counts only",
@@ -768,7 +769,8 @@
      "run/batches.jsonl": "729691d15771fa1a15589ee92b579b7d7d5965ed21c1699b2e2584b26995e806",
      "run/collection_config.json": "0afc7e84f700c9599edf3a12f974f567e7c9c42599060e907b5dc1da7eb4aa1a"
     }
-   }
+   },
+   "accepted": "ACCEPTED by the author, 2026-12-15 ('yes, I accept both windows'), after the blind review and before any A13 test row was read. To disclose: killed at walltime during the final state save; no COMPLETE.json or SHA256SUMS; file hashes taken post hoc."
   },
   {
    "job": "26516204.pbs-m1.metacentrum.cz",

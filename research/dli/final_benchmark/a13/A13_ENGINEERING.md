@@ -242,3 +242,6 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   1,000 timed rows each at batch 20, every frozen gate, same binary, settings and CPU model as the previous window, and
   no result file newer than the end of the benchmark. File hashes were taken after the fact (post hoc) and are in the
   manifest. Nothing was written into the run directories. Only the state save was lost, which no later window needs.
+- **Accepted by the author (15 Dec), before any A13 test row was read.** Both windows count as valid A13 parts. To disclose with
+  the CLI and C-CLI results: the two jobs were killed at walltime during the final state save, so they have no completion
+  record, and their checksums were taken afterwards.
