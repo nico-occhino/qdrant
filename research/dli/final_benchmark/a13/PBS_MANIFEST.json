@@ -671,12 +671,13 @@
   {
    "job": "26483142.pbs-m1.metacentrum.cz",
    "kind": "A13.4 selection pilot, IVF/5 (replaces 26437654), outputs to brno2",
-   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cluster=turin",
+   "select": "1:ncpus=16:mem=192gb:scratch_ssd=400gb:cluster=hildor",
    "walltime": "60:00:00",
    "commit": "6d07cb753775 (staging budejovice1 in-6d07cb753775; same code tree as c58df413a, cached binary); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204 (run outputs, states, PBS logs on brno2; corpus and plans read from budejovice1)",
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
    "status": "submitted 2026-12-12 18:35 UTC",
-   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 60:00:00, mem 192gb, job priority 0 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found."
+   "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 60:00:00, mem 192gb, job priority 0 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found.",
+   "qalter_2026_12_15": "2026-12-15 13:08 CET, author's OK ('yes go on': move to hildor with 48 h if not started by 13:00): still queued, start estimate slipped from 12:59 to 14:00, so cluster=turin -> cluster=hildor. Walltime 48:00:00 refused ('Job violates queue and/or server resource limits'); 60:00:00 kept. The pilot measures no latency; the IVF/5 primary stays on halmir."
   },
   {
    "job": "26491154.pbs-m1.metacentrum.cz",
@@ -784,7 +785,8 @@
    "priority": 400,
    "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
    "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
-   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency",
+   "outcome": "COMPLETED exit 0, 2026-12-15 11:30 UTC: batches 11-15 (77.5M live), at most 15,910 mappings; state saved; 26516208 started."
   },
   {
    "job": "26516208.pbs-m1.metacentrum.cz",

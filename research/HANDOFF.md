@@ -125,6 +125,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   batch-20 rows; C-CLI (26509082) was killed at walltime while saving its final state, CLI (26509081) still saving.
   IVF/5 pilot 26483142 queued on turin, scheduler estimate 15 Dec 12:59 (turin28).
   Author: if it has not started by 13:00, move it to `cluster=hildor` with 48 h.
+- **2026-12-15 13:10 CET:** IVF/5 pilot 26483142 had not started: moved to `cluster=hildor` (48 h refused, 60 h kept).
+  E1-c32m done through batch 15, last window 26516208 running. DLI-best-c32m 5:11 rerun 26532151 running and past
+  the batch-5 copy that failed before. CLI 26509081 still saving its final state (walltime ends about 13:50).
 - **2026-12-15, PostgreSQL W4/W5 second analyzer:** `pg_task43_independent/t43_w45.py` written with the 15 Dec IVFFlat
   empty-reply rule, tests pass, committed before any W4/W5 output was opened. Do not open `pg_delete_analysis.py`,
   `pg_ivf_empty*.py` or `IVFFLAT_EMPTY_COUNTS_*.csv` in the PostgreSQL repository until the output hash is committed.
