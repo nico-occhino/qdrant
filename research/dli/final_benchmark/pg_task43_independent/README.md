@@ -247,3 +247,31 @@ Every run of this analyzer on PostgreSQL primary outputs will be listed here wit
   it. No count changes either way: the class is not "mid-statement proven" in the recorded counts.
 - **Integrity:** all ten manifests match the request; all 118 listed files re-hash correctly, including the two
   post-hoc manifests (which freeze the state of 14 Dec only, as the request says).
+
+## W4/W5 analyzer with the 15 December IVFFlat rule (2026-12-15, before any W4/W5 output was opened)
+- **Code:** `t43_w45.py` (sha256 `3a855938…0b32`), tests `test_t43_w45.py` (`64efd8f5…74a4`). Estimators, bootstrap and decision rules are
+  imported unchanged from `t43_independent.py` (`13ece743…76b7`, the version used for the released analyses). Grids,
+  family sizes (A 5, B 30) and gates are the freeze's. 48/48 tests pass (35 new, all on synthetic data).
+- **Written from** PostgreSQL commit `1747905`: the freeze, the 14 December amendment, the recovery table,
+  `IVFFLAT_EMPTY_2026-12-15.md`, DEC16 and DEC20. Raw field names come from the collection runner
+  (`task43_dpg.py`, `task43_coordinator.py`, `task43_shard_query.py`, `distributed_coordinator.py` at `089e008`); the
+  runner and dispatcher diffs of that commit were read.
+- **Not opened:** `tools/pg_delete_analysis.py` and its test (`c2cd8a4`); also `tools/pg_ivf_empty.py`,
+  `tools/pg_ivf_empty_report.py` and `IVFFLAT_EMPTY_COUNTS_2026-12-15.csv`, which implement or report the same rule.
+- **Empty replies.** In the ten named windows only, `ids = []` is kept as an ordinary row (recall 0, work 0, its
+  measured server time) if one audited "measured" record proves it: both aggregates null or both [], the single
+  zero-call trace, executor count 0, the same server time. It is in every denominator and every bootstrap draw.
+  `empty_counts.json` must list every (batch, probes) cell and equal the audited records, warm-up and measured apart.
+- **Rejected (the whole input, nothing is analysed):** any other empty reply; ids with zero work; an empty reply with
+  work or hits; a measured empty at 10,000 probes; a missing, repeated or malformed audit record; audit files outside
+  the ten windows; missing or repeated rows; an input list that admits one of the ten original jobs, or that does not
+  lead from each original to its replacement.
+- **Disclosure:** the rule was changed after ten failures were seen. It goes beside every IVFFlat result of W4 and W5.
+- **To settle with the PostgreSQL side before outputs are compared** (conventions the documents do not fix):
+  1. In the bootstrap, when a batch of a resample misses 0.90 the resample is rejected and **no further batch is drawn
+     for it** (Qdrant `analyze_final.ratio`). Drawing the remaining batches anyway gives other random streams, so the
+     intervals would differ beyond 1e-9 whenever a resample is rejected.
+  2. W4/W5 are descriptive. This output keeps the frozen rule's label in `decision` and adds `"descriptive": true`.
+  3. `grid_point` is the knob value, not its index.
+- **Limits:** IVFFlat's own-measure check at 10,000 probes is taken from the runner's `gates.json`; here only a full
+  30 ids is required. W3 and A9 are not covered by this file.
