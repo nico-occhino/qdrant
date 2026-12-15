@@ -191,3 +191,33 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   `A13_STATE_TAG` (separate state, no fallback to the untagged one), `A13_PARITY_REF` (in-job `compare_runs.py`),
   and `chunk-sizes.txt` with a check before every save. Gates 26516204/09; windows 26516205-08 (E1), 26516210-13
   (DLI-best). At 100M about 4,600 chunk files per arm.
+- **Fix holding (15 Dec 11:45 CET).** Both 1M gates passed (26516204, 26516209: every compared row and record equal
+  to the 512 KiB runs). E1 at 32 MiB has run past 73M live, beyond its 64M failure point, with at most 15,910 mappings
+  so far (645,480 before). CLI and C-CLI, still at 512 KiB, reached about 591,000 mappings in their last windows and
+  finished their batches below the limit.
+
+## E-12 A file vanished during the evaluation copy: DLI-best 5:11 (2026-12-14)
+- **What failed.** 26516211 (DLI-best, 32 MiB, batches 5-10, halmir23) exited 101 at 20:58 UTC after 52 min of the
+  test. It resumed correctly after batch 4 (28M live), then panicked at batch 5 before writing that batch's record:
+  `copy_dir` (`dli_sisap_scaling_benchmark.rs:2745`), `Os { code: 2, kind: NotFound }`. No evaluation row was written.
+- **Not E-11.** At the last sample the process had 12,919 mappings and the node 661 GB free.
+- **Mechanism.** For each evaluated batch the harness flushes the live collection and copies its directory to a frozen
+  copy that is then searched. `copy_dir` lists a directory and then copies each entry; a file removed in between makes
+  the copy fail. The harness waits for DLI maintenance to settle first, but does not exclude a later removal by the
+  collection. Which file vanished, and what removed it, is unknown: the panic does not name the path. (Inferred from
+  the code and the backtrace, not reproduced.)
+- **Precedent.** Job 25888671 failed the same way at batch 18 and passed when rerun unchanged (25908996; see
+  DEVELOPMENT_JOURNAL).
+- **Effect on results.** The error stops the job, so it cannot silently change a row. The state after batch 4
+  (26516210) is unchanged. The dependent windows 26516212 and 26516213 never ran.
+- **Action (author, 15 Dec).** Rerun unchanged, same stage `7df1cdc11844`: 26532151 (5:11), 26532152 (11:16),
+  26532153 (16:21), chained with afterok. No code change. The race can recur at any evaluated batch (5, 10, 15, 20).
+  If it does, the next step to propose is a harness change that names the missing path and retries the whole copy.
+
+## E-13 C-CLI killed during its final state save (2026-12-15)
+- 26509082 (C-CLI, batches 16-20) reached its 16 h walltime at 07:55 CET while saving the state after batch 20. Loading
+  the state had taken 2 h 17 min and the test 12 h 09 min; the save had run for about 1 h 35 min.
+- The test had already passed, and batch 20 has 18,000 work rows and 1,000 timed rows. The job has no `COMPLETE.json`
+  and no `SHA256SUMS`, so its output needs a review before it is accepted. No later window needs the missing state; the
+  state after batch 15 is intact. The partial copy `state/C-CLI.tmp-26509082...` is left in place.
+- **Cause:** the walltime was too short for copying a state made of 512 KiB files.

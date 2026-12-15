@@ -827,7 +827,7 @@
    "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
    "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
    "status": "submitted 2026-12-14 15:53 CET, held on dependency",
-   "outcome": "FAILED exit 101, 2026-12-14 20:58 UTC, at batch 5, before its record was written: copy_dir (dli_sisap_scaling_benchmark.rs:2745) met a file that no longer existed while copying the live collection for evaluation. Not ENOMEM (12,919 maps, 661 GB free). Same error as the harness race of 25888671 (DEVELOPMENT_JOURNAL). State after batch 4 intact. Rerun needs the author's OK."
+   "outcome": "FAILED exit 101, 2026-12-14 20:58 UTC, at batch 5, before its record was written: copy_dir (dli_sisap_scaling_benchmark.rs:2745) met a file that no longer existed while copying the live collection for evaluation. Not ENOMEM (12,919 maps, 661 GB free). Same error as the harness race of 25888671 (DEVELOPMENT_JOURNAL). State after batch 4 intact. Documented as A13 E-12; rerun unchanged as 26532151."
   },
   {
    "job": "26516212.pbs-m1.metacentrum.cz",
@@ -850,6 +850,36 @@
    "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
    "status": "submitted 2026-12-14 15:53 CET, held on dependency",
    "outcome": "NOT RUN: left the queue after its dependency chain (26516211) failed."
+  },
+  {
+   "job": "26532151.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, WINDOW=5:11; unchanged RERUN of 26516211 (A13 E-12); loads state/DLI-best-c32m after batch 4",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "20:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
+   "authorised": "author 2026-12-15 ('yes go on and document the previous failure')",
+   "status": "submitted 2026-12-15 11:48 CET"
+  },
+  {
+   "job": "26532152.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, WINDOW=11:16; unchanged RERUN of 26516212 (A13 E-12); depend=afterok:26532151",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
+   "authorised": "author 2026-12-15 ('yes go on and document the previous failure')",
+   "status": "submitted 2026-12-15 11:48 CET"
+  },
+  {
+   "job": "26532153.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, WINDOW=16:21; unchanged RERUN of 26516213 (A13 E-12); depend=afterok:26532152",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
+   "authorised": "author 2026-12-15 ('yes go on and document the previous failure')",
+   "status": "submitted 2026-12-15 11:48 CET"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",

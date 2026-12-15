@@ -120,9 +120,11 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   E1 26516205-08, DLI-best 26516210-13 (states `state/<arm>-c32m` on brno2; old batch-10 states untouched).
 - **2026-12-15 11:45 CET:** both 32 MiB gates PASSED. E1-c32m done through batch 10, 11:16 (26516207) running past
   73M live with at most 15,910 maps. DLI-best-c32m done through batch 4; 5:11 (26516211) FAILED on the known
-  `copy_dir` harness race, 11:16 and 16:21 dropped with it: rerun pending the author's OK. CLI and C-CLI have all
+  `copy_dir` harness race (A13 E-12), 11:16 and 16:21 dropped with it; rerun unchanged 11:48 CET as
+  26532151/52/53. CLI and C-CLI have all
   batch-20 rows; C-CLI (26509082) was killed at walltime while saving its final state, CLI (26509081) still saving.
   IVF/5 pilot 26483142 queued on turin, scheduler estimate 15 Dec 12:59 (turin28).
+  Author: if it has not started by 13:00, move it to `cluster=hildor` with 48 h.
 - **Results compendium:** `research/compendium/` (regenerate with `python3 build_compendium.py`).
 
 ## Current state (2026-12-09, ~08:30 CET; kept as written)
