@@ -292,3 +292,18 @@ Every run of this analyzer on PostgreSQL primary outputs will be listed here wit
   for it; `grid_point` is the knob value; diagnostics also list measured empties per batch and probes
   (`empty_replies`, not in the note).
 - **Frozen family sizes are kept** where rows are unavailable: A9-A has 10 rows at size 14, A9-B 40 at size 56.
+
+## A12-PG, F-PG matched cleanup and M-PG used footprint (2026-12-15): own outputs, before opening the PostgreSQL ones
+- **Requests:** postgresql `A12_PG_AGREEMENT_REQUEST.md`, `fpg/SENSITIVITY_AGREEMENT_REQUEST.md`,
+  `mpg/MPG_USED_CROSS_CHECK_REQUEST_2026-12-15.md`.
+- **Code** (commit `d70a4e5c2`, written from the frozen protocols, DEC16 and the raw schemas): `t43_secondary.py`,
+  `t43_mpg_used.py`; estimators `t43_independent.py` unchanged. 24 tests.
+- **Run:** here, on 15 December. Raw rows were streamed over ssh, hashed against each archive's SHA256SUMS on the way and
+  reduced in memory; no raw file was stored locally and no job was submitted.
+- **Outputs** (`outputs-20261215/`, hashes in its `SHA256SUMS`): `FPG_SENS_independent.json` `f63f755d…9900`,
+  `MATCHED_COST_independent.json` `7e3f5364…93ef`, `MPG_USED_independent.json` `aabee8ba…dff0`. A12-PG follows in its own
+  commit, also before its PostgreSQL output is opened.
+- **Gates passed:** list hashes pinned in the requests; 43 sensitivity and 23 original W2 control archives; every hit count of
+  the sensitivity list re-derived from its oracle; DLI-best evidence identical to the released jobs; same plan; a VACUUM
+  record for every batch 1-20; live sets equal between original and matched runs. Used footprint: U, F and both caps
+  recomputed; cgroup limits; snapshot digest; answers and work equal to the build, the uncapped base and across passes.

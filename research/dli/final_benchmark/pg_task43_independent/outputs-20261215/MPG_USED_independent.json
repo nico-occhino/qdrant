@@ -1,0 +1,581 @@
+{
+ "cells": {
+  "dli_best/0.25": {
+   "F_bytes": 6278718778,
+   "U_bytes": 3344696634,
+   "knob": 20000,
+   "original": {
+    "budget_mib": 1901,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "job": "26399727.pbs-m1.metacentrum.cz",
+    "limit": 1993342976,
+    "passes": {
+     "1": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403795968,
+       "anonymous": 113373184,
+       "charged": 1993342976,
+       "page_cache": 1534795776,
+       "samples": 753,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 1,
+      "p50_ms": 61.336082,
+      "p95_ms": 161.281317,
+      "queries": 1000,
+      "read_bytes": 5295075328,
+      "recall": 0.9237666666666666
+     },
+     "2": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403996672,
+       "anonymous": 113537024,
+       "charged": 1993342976,
+       "page_cache": 1532862464,
+       "samples": 573,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 51.275736,
+      "p95_ms": 109.795371,
+      "queries": 1000,
+      "read_bytes": 3349733376,
+      "read_bytes_over_U": 1.0015058890390236,
+      "recall": 0.9237666666666666
+     },
+     "3": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404164608,
+       "anonymous": 113704960,
+       "charged": 1993342976,
+       "page_cache": 1532973056,
+       "samples": 569,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 50.715293,
+      "p95_ms": 108.748297,
+      "queries": 1000,
+      "read_bytes": 3327565824,
+      "read_bytes_over_U": 0.9948782171076864,
+      "recall": 0.9237666666666666
+     }
+    }
+   },
+   "ratios": {
+    "1": {
+     "p50": 3.405006077825447,
+     "p95": 2.116204767846731
+    },
+    "2": {
+     "p50": 3.995977298112308,
+     "p95": 3.0236356321433626
+    },
+    "3": {
+     "p50": 4.043331643573468,
+     "p95": 2.9995199005277295
+    }
+   },
+   "unread_bytes": 2934022144,
+   "used": {
+    "budget_mib": 1201,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "job": "26505460.pbs-m1.metacentrum.cz",
+    "limit": 1259339776,
+    "passes": {
+     "1": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 402644992,
+       "anonymous": 112185344,
+       "charged": 1259339776,
+       "page_cache": 808001536,
+       "samples": 2133,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 1,
+      "p50_ms": 208.849732,
+      "p95_ms": 341.304292,
+      "queries": 1000,
+      "read_bytes": 20201611264,
+      "recall": 0.9237666666666666
+     },
+     "2": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403824640,
+       "anonymous": 113364992,
+       "charged": 1259339776,
+       "page_cache": 802213888,
+       "samples": 2075,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 204.896677,
+      "p95_ms": 331.981196,
+      "queries": 1000,
+      "read_bytes": 19667259392,
+      "read_bytes_over_U": 5.880132503520796,
+      "recall": 0.9237666666666666
+     },
+     "3": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403816448,
+       "anonymous": 113356800,
+       "charged": 1259339776,
+       "page_cache": 801021952,
+       "samples": 2075,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 205.058749,
+      "p95_ms": 326.192681,
+      "queries": 1000,
+      "read_bytes": 19665543168,
+      "read_bytes_over_U": 5.879619385534982,
+      "recall": 0.9237666666666666
+     }
+    }
+   }
+  },
+  "dli_best/0.5": {
+   "F_bytes": 6278718778,
+   "U_bytes": 3344696634,
+   "knob": 20000,
+   "original": {
+    "budget_mib": 3398,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "job": "26399726.pbs-m1.metacentrum.cz",
+    "limit": 3563061248,
+    "passes": {
+     "1": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 405811200,
+       "anonymous": 115388416,
+       "charged": 2471665664,
+       "page_cache": 2005999616,
+       "samples": 456,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 1,
+      "p50_ms": 30.491136,
+      "p95_ms": 128.19359,
+      "queries": 1000,
+      "read_bytes": 1885872128,
+      "recall": 0.9237666666666666
+     },
+     "2": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 406048768,
+       "anonymous": 115589120,
+       "charged": 2472919040,
+       "page_cache": 2008330240,
+       "samples": 285,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 27.552285,
+      "p95_ms": 31.643589,
+      "queries": 1000,
+      "read_bytes": 0,
+      "read_bytes_over_U": 0.0,
+      "recall": 0.9237666666666666
+     },
+     "3": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 406122496,
+       "anonymous": 115662848,
+       "charged": 2473656320,
+       "page_cache": 2008514560,
+       "samples": 282,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 27.512254,
+      "p95_ms": 31.479541,
+      "queries": 1000,
+      "read_bytes": 0,
+      "read_bytes_over_U": 0.0,
+      "recall": 0.9237666666666666
+     }
+    }
+   },
+   "ratios": {
+    "1": {
+     "p50": 1.3620768343954124,
+     "p95": 1.0713167561654213
+    },
+    "2": {
+     "p50": 1.2211766465104434,
+     "p95": 2.2255282420714035
+    },
+    "3": {
+     "p50": 1.2250211487579319,
+     "p95": 2.2447745982064986
+    }
+   },
+   "unread_bytes": 2934022144,
+   "used": {
+    "budget_mib": 1999,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "job": "26505457.pbs-m1.metacentrum.cz",
+    "limit": 2096103424,
+    "passes": {
+     "1": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403865600,
+       "anonymous": 113414144,
+       "charged": 2096103424,
+       "page_cache": 1636245504,
+       "samples": 584,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 1,
+      "p50_ms": 41.53127,
+      "p95_ms": 137.335941,
+      "queries": 1000,
+      "read_bytes": 3312238592,
+      "recall": 0.9237666666666666
+     },
+     "2": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404017152,
+       "anonymous": 113557504,
+       "charged": 2096103424,
+       "page_cache": 1634521088,
+       "samples": 406,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 33.646207,
+      "p95_ms": 70.423701,
+      "queries": 1000,
+      "read_bytes": 1308786688,
+      "read_bytes_over_U": 0.3913020615070826,
+      "recall": 0.9237666666666666
+     },
+     "3": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404123648,
+       "anonymous": 113664000,
+       "charged": 2096103424,
+       "page_cache": 1634435072,
+       "samples": 407,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 33.703093,
+      "p95_ms": 70.664474,
+      "queries": 1000,
+      "read_bytes": 1308520448,
+      "read_bytes_over_U": 0.3912224608648917,
+      "recall": 0.9237666666666666
+     }
+    }
+   }
+  },
+  "e1/0.25": {
+   "F_bytes": 5684077882,
+   "U_bytes": 3344565562,
+   "knob": 28000,
+   "original": {
+    "budget_mib": 1759,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "job": "26399724.pbs-m1.metacentrum.cz",
+    "limit": 1844445184,
+    "passes": {
+     "1": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403857408,
+       "anonymous": 113397760,
+       "charged": 1844445184,
+       "page_cache": 1393254400,
+       "samples": 998,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 1,
+      "p50_ms": 79.940112,
+      "p95_ms": 233.413448,
+      "queries": 1000,
+      "read_bytes": 7949381632,
+      "recall": 0.9111666666666667
+     },
+     "2": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403750912,
+       "anonymous": 113291264,
+       "charged": 1844445184,
+       "page_cache": 1390686208,
+       "samples": 879,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 72.186273,
+      "p95_ms": 201.497345,
+      "queries": 1000,
+      "read_bytes": 6633107456,
+      "read_bytes_over_U": 1.9832493437603602,
+      "recall": 0.9111666666666667
+     },
+     "3": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404951040,
+       "anonymous": 114491392,
+       "charged": 1844445184,
+       "page_cache": 1389711360,
+       "samples": 879,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 72.279564,
+      "p95_ms": 199.192365,
+      "queries": 1000,
+      "read_bytes": 6630215680,
+      "read_bytes_over_U": 1.9823847244409318,
+      "recall": 0.9111666666666667
+     }
+    }
+   },
+   "ratios": {
+    "1": {
+     "p50": 2.747944536279859,
+     "p95": 1.7129755694282018
+    },
+    "2": {
+     "p50": 2.9211600382804086,
+     "p95": 1.9191137233098532
+    },
+    "3": {
+     "p50": 2.9147164750468058,
+     "p95": 1.9345257083523257
+    }
+   },
+   "unread_bytes": 2339512320,
+   "used": {
+    "budget_mib": 1201,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "job": "26505459.pbs-m1.metacentrum.cz",
+    "limit": 1259339776,
+    "passes": {
+     "1": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404865024,
+       "anonymous": 114405376,
+       "charged": 1259339776,
+       "page_cache": 809910272,
+       "samples": 2259,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 2,
+      "p50_ms": 219.670994,
+      "p95_ms": 399.831534,
+      "queries": 1000,
+      "read_bytes": 20931035136,
+      "recall": 0.9111666666666667
+     },
+     "2": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 405905408,
+       "anonymous": 115445760,
+       "charged": 1259339776,
+       "page_cache": 804823040,
+       "samples": 2191,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 5,
+      "p50_ms": 210.867656,
+      "p95_ms": 386.69632,
+      "queries": 1000,
+      "read_bytes": 20101588992,
+      "read_bytes_over_U": 6.010224233720672,
+      "recall": 0.9111666666666667
+     },
+     "3": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 406855680,
+       "anonymous": 116396032,
+       "charged": 1259339776,
+       "page_cache": 803557376,
+       "samples": 2177,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 210.674436,
+      "p95_ms": 385.342751,
+      "queries": 1000,
+      "read_bytes": 20114386944,
+      "read_bytes_over_U": 6.014050725312108,
+      "recall": 0.9111666666666667
+     }
+    }
+   }
+  },
+  "e1/0.5": {
+   "F_bytes": 5684077882,
+   "U_bytes": 3344565562,
+   "knob": 28000,
+   "original": {
+    "budget_mib": 3114,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "job": "26399723.pbs-m1.metacentrum.cz",
+    "limit": 3265265664,
+    "passes": {
+     "1": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403320832,
+       "anonymous": 112861184,
+       "charged": 2512834560,
+       "page_cache": 2054860800,
+       "samples": 484,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 1,
+      "p50_ms": 33.615146,
+      "p95_ms": 129.36098,
+      "queries": 1000,
+      "read_bytes": 1891078144,
+      "recall": 0.9111666666666667
+     },
+     "2": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 403398656,
+       "anonymous": 112939008,
+       "charged": 2514309120,
+       "page_cache": 2055368704,
+       "samples": 314,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 30.763693,
+      "p95_ms": 35.784459,
+      "queries": 1000,
+      "read_bytes": 0,
+      "read_bytes_over_U": 0.0,
+      "recall": 0.9111666666666667
+     },
+     "3": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404275200,
+       "anonymous": 113815552,
+       "charged": 2514812928,
+       "page_cache": 2055544832,
+       "samples": 315,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 30.928352,
+      "p95_ms": 35.975688,
+      "queries": 1000,
+      "read_bytes": 0,
+      "read_bytes_over_U": 0.0,
+      "recall": 0.9111666666666667
+     }
+    }
+   },
+   "ratios": {
+    "1": {
+     "p50": 1.3710611579673042,
+     "p95": 1.1094186670509143
+    },
+    "2": {
+     "p50": 1.3286357395388129,
+     "p95": 2.133834774475702
+    },
+    "3": {
+     "p50": 1.3346334457134994,
+     "p95": 2.110942367523312
+    }
+   },
+   "unread_bytes": 2339512320,
+   "used": {
+    "budget_mib": 1999,
+    "cpu": "AMD EPYC 9474F 48-Core Processor",
+    "job": "26505456.pbs-m1.metacentrum.cz",
+    "limit": 2096103424,
+    "passes": {
+     "1": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404320256,
+       "anonymous": 113864704,
+       "charged": 2096103424,
+       "page_cache": 1644814336,
+       "samples": 621,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 1,
+      "p50_ms": 46.088421,
+      "p95_ms": 143.515486,
+      "queries": 1000,
+      "read_bytes": 3214794752,
+      "recall": 0.9111666666666667
+     },
+     "2": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404430848,
+       "anonymous": 113971200,
+       "charged": 2096103424,
+       "page_cache": 1644765184,
+       "samples": 453,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 40.873742,
+      "p95_ms": 76.358123,
+      "queries": 1000,
+      "read_bytes": 1354379264,
+      "read_bytes_over_U": 0.40494923447997877,
+      "recall": 0.9111666666666667
+     },
+     "3": {
+      "cgroup_peak": {
+       "anon_plus_shmem": 404357120,
+       "anonymous": 113897472,
+       "charged": 2096103424,
+       "page_cache": 1644257280,
+       "samples": 459,
+       "shared": 290459648
+      },
+      "consistent": true,
+      "major_faults": 0,
+      "p50_ms": 41.278013,
+      "p95_ms": 75.942604,
+      "queries": 1000,
+      "read_bytes": 1347358720,
+      "read_bytes_over_U": 0.4028501445175139,
+      "recall": 0.9111666666666667
+     }
+    }
+   }
+  }
+ },
+ "descriptive": true,
+ "inputs_sha256": "4136f6a5f58e75683869f7174e5da40e1399701916dd80ed64437532c2fde8df",
+ "limitations": [
+  "One snapshot per arm; hardware may differ from the original runs.",
+  "U is a proxy for the bytes a search can reach; the leak's file layout is unchanged.",
+  "Read counters do not identify blocks, so readahead cannot be separated."
+ ],
+ "released_sha256": "510f7f946b2a4e7d5d1cecbd2e61df6b4078c6a1d2537c7708184feb7468e3c5",
+ "study": "mpg-used"
+}
