@@ -57,6 +57,74 @@ def quiet(*_, **__):
     pass
 
 
+def test_review_window():
+    """The blind review passes on a killed-but-finished window, fails on each planted fault, and prints no value."""
+    import a13_review_window as V
+
+    def job(root, name, label, lo, hi, complete):
+        d = Path(root) / name
+        write(d, "run", "CLI", 1, lo, hi)
+        files = {"run.log": f"RESUME_OK after_batch={lo - 1} live=1\ntest result: ok. 1 passed; 0 failed; 0 ignored\n"
+                            "\tExit status: 0\n", "job.log": "START x commit=abc\n", "unit-tests.log": "test result: ok. 2 passed",
+                 "binary.sha256": "aa  bin\n", "run-env.txt": f"A=1\nDLI_P3_BATCH_WINDOW={lo}:{hi}\n", "plan-check.txt": "ok\n",
+                 "hardware.txt": "Model name:   AMD EPYC 7543\n", "save-state.time": ""}
+        if complete:
+            files["COMPLETE.json"] = json.dumps({"label": label})
+        for f, text in files.items():
+            (d / f).write_text(text)
+        return d
+
+    def result(fault=None):
+        with tempfile.TemporaryDirectory() as t:
+            prev = job(t, "prev", "window-CLI-w11-16", 11, 16, True)
+            d = job(t, "last", None, 16, 21, False)
+            if fault:
+                fault(d, prev)
+            return V.review(d, "CLI", "16:21", prev, plan())
+    out = result()
+    assert out["pass"], [k for k, v in out["checks"].items() if not v]
+    assert all(isinstance(v, bool) for v in out["checks"].values()) and out["rows"]["run/batch_20/rows.jsonl"] == NQ * 4
+    rows = "run/batch_20/rows.jsonl"
+    cut = lambda d, _: (d / rows).write_text((d / rows).read_text() + '{"set": "val", "bro')
+    sub = lambda f, a, b: lambda d, _: (d / f).write_text((d / f).read_text().replace(a, b))
+    for name, fault in {"panic": sub("run.log", "test result: ok. 1", "test result: FAILED. 0"),
+                        "exit": sub("run.log", "Exit status: 0", "Exit status: 101"), "env": sub("run-env.txt", "A=1", "A=2"),
+                        "binary": sub("binary.sha256", "aa", "bb"), "cpu": sub("hardware.txt", "7543", "7351"),
+                        "reopen": sub("run.log", "after_batch=15", "after_batch=14"),
+                        "ledger": sub("run/batches.jsonl", "sha20", "shaXX")}.items():
+        assert not result(fault)["pass"], name
+    for fault in (cut,):
+        try:
+            assert not result(fault)["pass"]
+        except ValueError:
+            pass                                         # the frozen loader refuses a half-written row outright
+
+
+def test_w090_only_timing_gate():
+    """E-9: CLI and C-CLI may time only the W@0.90 grid point (budget 4 here); every other arm must time every knob."""
+    def run(arm, keep, change=None, hits=HITS):
+        with tempfile.TemporaryDirectory() as t:
+            d = write(t, "w", arm, 1, 16, 21, hits=hits)
+            (Path(t) / "run.log").write_text("RESUME_OK after_batch=15 live=115\n")
+            f = d / "batch_20" / "timed_rows.jsonl"
+            rows = [r for r in map(json.loads, open(f)) if r["budget"] in keep]
+            if change:
+                rows[0].update(change)
+            f.write_text("".join(json.dumps(r) + "\n" for r in rows))
+            return Z.gates({"arm": arm, "path": str(d), "batches": "16:21", "log": str(Path(t) / "run.log")}, plan())
+    for arm in ("CLI", "C-CLI"):
+        assert run(arm, [4])["pass"] and run(arm, BUDGETS)["pass"]
+        for keep in ([2], [8], [4, 8], [1, 2, 4]):
+            g = run(arm, keep)
+            assert not g["pass"] and not g["timed_matches_work"], (arm, keep)
+        assert not run(arm, [4], {"recall30_g1": 27})["timed_matches_work"]
+        assert not run(arm, [])["completeness"]                                  # 0.90 is reached but nothing was timed
+        g = run(arm, [], hits=[21, 22, 23, 26])                                  # no knob reaches 0.90: nothing to time
+        assert g["completeness"] and g["timed_matches_work"] and not g["known_answer"]
+    for arm in ("E1", "DLI-best", "IVF5"):
+        assert run(arm, BUDGETS)["pass"] and not run(arm, [4])["timed_matches_work"]
+
+
 def test_families():
     scales = {"E1": 2, "DLI-best": 1, "HNSW": 2, "IVF5": 1, "CLI": 4, "C-CLI": 2}
     with tempfile.TemporaryDirectory() as t:
@@ -147,7 +215,8 @@ def test_pilot():
 
 
 if __name__ == "__main__":
-    tests = [test_families, test_missing_arm_and_gap, test_gates, test_monotone_and_widening, test_pilot]
+    tests = [test_families, test_missing_arm_and_gap, test_gates, test_monotone_and_widening, test_pilot,
+             test_w090_only_timing_gate, test_review_window]
     for f in tests:
         f()
     print(f"ok {len(tests)}")

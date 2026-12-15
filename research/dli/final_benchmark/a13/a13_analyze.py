@@ -14,6 +14,8 @@ gates (A13.6, §6 per job, plus E-2's reopen): for one window part {"arm", "path
   * ledger: batches.jsonl lists exactly batches lo..hi-1, with the plan's live count and live-set sha256;
   * reopen: a part with lo > 0 printed `RESUME_OK after_batch=<lo-1>` in its job log (the harness asserts the digest);
   * completeness: every evaluated batch of the window has a work row and a timed row for every test query at every knob;
+    CLI and C-CLI may time only the W@0.90 grid point (E-9, 2026-12-11; gate code updated 2026-12-15, before any test
+    row was read);
   * monotone work (A3.3: IVF/5's widening restart allowed, `analyze_final.widening_restart`);
   * known answer: per evaluated batch mean G1 recall >= 0.999 at the exhaustive knob (HNSW: Qdrant exact search).
   Timed answers equal to the work rows are asserted in the harness (and re-checked here on recall).
@@ -48,6 +50,7 @@ PILOT_BATCHES = (0, 5)
 POLICY = {"E1": "mdn_code", "DLI-best": "proportional_native", "IVF5": "static_nprobe", "HNSW": "hnsw_ef",
           "CLI": "cli_budget", "C-CLI": "cli_budget"}
 EXACT_POLICY = {"HNSW": "hnsw_exact"}   # the others: the policy's exhaustive (last) knob
+W090_TIMED = ("CLI", "C-CLI")   # E-9: these arms may time only the W@0.90 grid point
 ADMISSION = "A13 gates passed"
 FAMILIES = {"A-100M": 1, "B-100M": 4, "CLI-100M": 4}
 
@@ -89,6 +92,25 @@ def batch_range(s):
     return lo, hi
 
 
+def w090_knob(work):
+    """Position of the first grid point whose full-panel mean G1 reaches 0.90 (C1), or None."""
+    hit = np.flatnonzero(A.reaches(work["recall"].mean(axis=0)))
+    return int(hit[0]) if hit.size else None
+
+
+def timed_ok(arm, work, timed):
+    """Timed answers equal the work rows. Every knob must be timed, except that CLI and C-CLI may time only the W@0.90
+    grid point (A13 E-9, 2026-12-11: "the timed = work gate applies to that budget"); if no knob reaches 0.90 there is
+    then no timed row."""
+    if timed is None:
+        return arm in W090_TIMED and w090_knob(work) is None
+    if timed["budgets"] == work["budgets"]:
+        return np.array_equal(timed["recall"], work["recall"])
+    j = w090_knob(work)
+    return (arm in W090_TIMED and j is not None and timed["budgets"] == [work["budgets"][j]]
+            and np.array_equal(timed["recall"][:, 0], work["recall"][:, j]))
+
+
 def gates(part, plan):
     run, arm = Path(part["path"]), part["arm"]
     lo, hi = batch_range(part["batches"])
@@ -107,10 +129,11 @@ def gates(part, plan):
         n = metas[t]["sets"]["test"]["n"]
         work = A.load_rows(run, "rows.jsonl", policy, "test").get(t)
         timed = A.load_rows(run, "timed_rows.jsonl", policy, "test").get(t)
-        if work is None or timed is None or work["recall"].shape[0] != n or timed["recall"].shape[0] != n:
+        untimed = timed is None and arm in W090_TIMED and work is not None and w090_knob(work) is None
+        if work is None or work["recall"].shape[0] != n or not (untimed or (timed and timed["recall"].shape[0] == n)):
             missing.append(t)
             continue
-        if timed["budgets"] != work["budgets"] or not np.array_equal(timed["recall"], work["recall"]):
+        if not timed_ok(arm, work, timed):
             timed_bad += 1
         mean_w = work["work"].mean(axis=0)
         for i in np.flatnonzero(np.diff(mean_w) < -1e-9):

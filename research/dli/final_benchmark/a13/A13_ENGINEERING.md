@@ -225,3 +225,16 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   finished and while the previous state was being deleted. Same standing: all batch-20 rows written, no `COMPLETE.json`.
   **`state/CLI` is mislabelled:** it is the copy made after batch 20, but `A13_STATE.json` still says `10:16`, because the
   label is written after the deletion. No later window loads it.
+
+## E-14 The window gate did not know about E-9; blind review of killed windows (2026-12-15)
+- **Gate code, not the rule.** `a13_analyze.py gates` (8 December) required timed rows at every knob. Since E-9 (author, 11
+  December) CLI and C-CLI time only the W@0.90 grid point, and "the timed = work gate applies to that budget". The code
+  would have failed every such window. It now accepts, for CLI and C-CLI only, either the full grid or exactly the first
+  budget that reaches 0.90 (C1), with equal answers; no timed row only if no budget reaches it. Every other arm still
+  needs every knob. No threshold, family or estimator changed; `analyze_final.latency_at` already looks the budget up by
+  value. Found and fixed before any A13 test row was read; the new test fails on the old code.
+- **The second analyzer of A13** (PostgreSQL `7927255`) may hold the same assumption; its side should check.
+- **Blind review** (`a13_review_window.py`, author's OK 15 December): for the two E-13 windows. It checks what
+  `COMPLETE.json` and `SHA256SUMS` would have attested (benchmark and process exit, binary, settings, CPU and plan equal to the
+  previous accepted window, whole JSON lines, no result written after the save started, only the window's batches) and the frozen gates. It
+  prints pass/fail, row counts and file hashes, never a recall, work or latency value, because A13.15 must be final first.
