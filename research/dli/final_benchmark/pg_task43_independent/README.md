@@ -288,8 +288,11 @@ Every run of this analyzer on PostgreSQL primary outputs will be listed here wit
   ten-window IVFFlat rule is unchanged; every other empty reply rejects the input.
 - **Now fixed by the note** (were open this morning): W4/W5 `decision = "descriptive"`; output and family names; W3
   batches 0-19; replication; `recall_50k` averages `exact` and `interpolated` only.
-- **Still open, to settle before outputs are compared:** after a rejected bootstrap resample no further batch is drawn
-  for it; `grid_point` is the knob value; diagnostics also list measured empties per batch and probes
+- **Settled 15 December, before outputs are compared (the author, for the PostgreSQL side): bootstrap draws.** Both sides
+  draw one query sample per batch, shared by both arms, batches in ascending order; a resample stops as soon as either
+  arm misses 0.90 in a batch, is rejected and counted, and the next resample continues from the same generator. This
+  is what `t43_independent.ratio` does; no code change.
+- **Still open, layout only:** `grid_point` is the knob value; diagnostics also list measured empties per batch and probes
   (`empty_replies`, not in the note).
 - **Frozen family sizes are kept** where rows are unavailable: A9-A has 10 rows at size 14, A9-B 40 at size 56.
 
