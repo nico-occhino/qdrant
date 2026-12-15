@@ -221,3 +221,7 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   and no `SHA256SUMS`, so its output needs a review before it is accepted. No later window needs the missing state; the
   state after batch 15 is intact. The partial copy `state/C-CLI.tmp-26509082...` is left in place.
 - **Cause:** the walltime was too short for copying a state made of 512 KiB files.
+- **CLI too (15 Dec, 13:52 CET).** 26509081 (CLI, batches 16-20) was killed at 16 h, ten minutes after its state copy
+  finished and while the previous state was being deleted. Same standing: all batch-20 rows written, no `COMPLETE.json`.
+  **`state/CLI` is mislabelled:** it is the copy made after batch 20, but `A13_STATE.json` still says `10:16`, because the
+  label is written after the deletion. No later window loads it.

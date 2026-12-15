@@ -131,6 +131,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-15, PostgreSQL W4/W5 second analyzer:** `pg_task43_independent/t43_primary.py` (W3-W5, A9, A14.3) written with the 15 Dec IVFFlat and S-LMI
   empty-reply rule, tests pass, committed before any W4/W5 output was opened. Do not open `pg_delete_analysis.py`,
   `pg_ivf_empty*.py` or `IVFFLAT_EMPTY_COUNTS_*.csv` in the PostgreSQL repository until the output hash is committed.
+- **2026-12-15 16:25 CET:** E1-c32m past batch 19 (95.5M live, at most 17,592 maps), batch 20 running (26516208).
+  DLI-best-c32m past batch 8 (46M), batch-5 evaluation complete (26532151). CLI 26509081 killed at walltime after its
+  state copy (E-13; `state/CLI` label is stale). IVF/5 pilot still queued on hildor, estimate 15 Dec 17:59.
 - **2026-12-15, PostgreSQL second checks:** F-PG matched cleanup (20 rows + 10 cost cells), M-PG used footprint and A12-PG
   all AGREED, releasable as descriptive. A12-PG's `search_s` was renamed by the author's decision (`search_p50_mean_s`
   there, `search_mean_s` here) and compared again (PostgreSQL `83399cb`). Record: `pg_task43_independent/README.md`.
