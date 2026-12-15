@@ -275,3 +275,20 @@ Every run of this analyzer on PostgreSQL primary outputs will be listed here wit
   3. `grid_point` is the knob value, not its index.
 - **Limits:** IVFFlat's own-measure check at 10,000 probes is taken from the runner's `gates.json`; here only a full
   30 ids is required. W3 and A9 are not covered by this file.
+
+## W3-W5, A9 and A14.3 analyzer (2026-12-15, before any of their outputs was opened): supersedes `t43_w45.py`
+- **Code:** `t43_primary.py` (`62a6f93e…`), tests `test_t43_primary.py` (`766eb913…`). `t43_w45.py` (commit `9488c96dc`) was renamed and
+  extended; it never ran on PostgreSQL data. Estimators are still `t43_independent.py` unchanged.
+- **Written from** PostgreSQL `ANALYSIS_NOTE_2026-12-15.md` (`3fe9297`) on top of the documents listed above, plus the static
+  driver `tools/pg_primary_static.py` for raw field names. **Not opened:** `pg_primary_analysis.py`,
+  `pg_primary_inputs.py`, `pg_delete_analysis.py`, their tests, `pg_ivf_empty*.py`, the empty-counts CSV.
+- **S-LMI and S-LMI/4 empty replies** (author decision after the rows were seen; disclose): `ids = []` is an ordinary row
+  (recall 0, work 0, measured time) when index, executor, delta and total work are all zero, below 10,000 probes. No
+  audit file exists for them. A nonempty reply needs positive total work; S-LMI/4 may answer from its delta alone. The
+  ten-window IVFFlat rule is unchanged; every other empty reply rejects the input.
+- **Now fixed by the note** (were open this morning): W4/W5 `decision = "descriptive"`; output and family names; W3
+  batches 0-19; replication; `recall_50k` averages `exact` and `interpolated` only.
+- **Still open, to settle before outputs are compared:** after a rejected bootstrap resample no further batch is drawn
+  for it; `grid_point` is the knob value; diagnostics also list measured empties per batch and probes
+  (`empty_replies`, not in the note).
+- **Frozen family sizes are kept** where rows are unavailable: A9-A has 10 rows at size 14, A9-B 40 at size 56.
