@@ -134,6 +134,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-15 16:25 CET:** E1-c32m past batch 19 (95.5M live, at most 17,592 maps), batch 20 running (26516208).
   DLI-best-c32m past batch 8 (46M), batch-5 evaluation complete (26532151). CLI 26509081 killed at walltime after its
   state copy (E-13; `state/CLI` label is stale). IVF/5 pilot still queued on hildor, estimate 15 Dec 17:59.
+- **2026-12-15 19:24 CET:** CLI and C-CLI final windows reviewed blind, both PASS (A13 E-14, manifest `review`); acceptance is
+  the author's. DLI-best-c32m done through batch 10, 11:16 (26532152) queued. E1-c32m evaluating batch 20. IVF/5 pilot
+  running on hildor3 since 16:44, in batch 5. The PostgreSQL A13 analyzer must also accept one timed budget for CLI arms (E-9).
 - **2026-12-15, PostgreSQL second checks:** F-PG matched cleanup (20 rows + 10 cost cells), M-PG used footprint and A12-PG
   all AGREED, releasable as descriptive. A12-PG's `search_s` was renamed by the author's decision (`search_p50_mean_s`
   there, `search_mean_s` here) and compared again (PostgreSQL `83399cb`). Record: `pg_task43_independent/README.md`.

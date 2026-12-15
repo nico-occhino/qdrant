@@ -677,7 +677,8 @@
    "authorised": "author 2026-12-12 ('brno2' for A13 outputs; reruns under the shepherd rule)",
    "status": "submitted 2026-12-12 18:35 UTC",
    "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 60:00:00, mem 192gb, job priority 0 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found.",
-   "qalter_2026_12_15": "2026-12-15 13:08 CET, author's OK ('yes go on': move to hildor with 48 h if not started by 13:00): still queued, start estimate slipped from 12:59 to 14:00, so cluster=turin -> cluster=hildor. Walltime 48:00:00 refused ('Job violates queue and/or server resource limits'); 60:00:00 kept. The pilot measures no latency; the IVF/5 primary stays on halmir."
+   "qalter_2026_12_15": "2026-12-15 13:08 CET, author's OK ('yes go on': move to hildor with 48 h if not started by 13:00): still queued, start estimate slipped from 12:59 to 14:00, so cluster=turin -> cluster=hildor. Walltime 48:00:00 refused ('Job violates queue and/or server resource limits'); 60:00:00 kept. The pilot measures no latency; the IVF/5 primary stays on halmir.",
+   "status_2026_12_15": "started 2026-12-15 16:44 CET on hildor3; at 19:24 CET batches 0-4 logged, batch 5 (32.5M) running."
   },
   {
    "job": "26491154.pbs-m1.metacentrum.cz",
@@ -732,7 +733,19 @@
    "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
    "status": "submitted 2026-12-14 ~10:25 CET",
-   "outcome": "KILLED at its 16 h walltime 2026-12-15 ~13:52 CET (Exit_status -29), after the final state copy (finished 13:42) and while deleting the previous state. The benchmark had finished: batches 16-20 logged, batch_20 rows.jsonl 18,000 and timed_rows.jsonl 1,000. No COMPLETE.json or SHA256SUMS. state/CLI is the copy made after batch 20, but its A13_STATE.json still says after_window 10:16 (the label is written last): do not load it by that label. state/CLI.old-26509081 is a partly deleted leftover. No later window needs either. Acceptance pending review, as 26509082 (A13 E-13)."
+   "outcome": "KILLED at its 16 h walltime 2026-12-15 ~13:52 CET (Exit_status -29), after the final state copy (finished 13:42) and while deleting the previous state. The benchmark had finished: batches 16-20 logged, batch_20 rows.jsonl 18,000 and timed_rows.jsonl 1,000. No COMPLETE.json or SHA256SUMS. state/CLI is the copy made after batch 20, but its A13_STATE.json still says after_window 10:16 (the label is written last): do not load it by that label. state/CLI.old-26509081 is a partly deleted leftover. No later window needs either. Reviewed, see `review`; acceptance is the author's, as 26509082 (A13 E-13).",
+   "review": {
+    "date": "2026-12-15 19:24 CET",
+    "tool": "a13/a13_review_window.py (commit 6f40d1978), blind: pass/fail and counts only",
+    "result": "PASS, 19 of 19 checks, including every frozen gate",
+    "extra": "newest result file older than the end of run.log, so nothing was written after the benchmark ended",
+    "sha256_posthoc": {
+     "run/batch_20/rows.jsonl": "c8efa0744d3136176c0bfa26500902c270b68555aae547fb76e2438b44a07558",
+     "run/batch_20/timed_rows.jsonl": "f48e8f6cb3f15acc0f321c627bb6acc0d4ed2f284d4bf4ccc079b1a0b2734004",
+     "run/batches.jsonl": "0eecd60869837694f2f08d03d4ca9c84f328e8b127e2ac4d09dc95bfd2628e13",
+     "run/collection_config.json": "a56aba0a7172ca80ded598f6578c4e060ec7518097d76db31e6a1a2827af4fc4"
+    }
+   }
   },
   {
    "job": "26509082.pbs-m1.metacentrum.cz",
@@ -743,7 +756,19 @@
    "commit": "07967e898957 (E-11 monitoring; benchmark code identical to 6d07cb753); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-14 ('yes go on' to the E-11 diagnostics, DLI-best rerun, E1 replacement, CLI/C-CLI 16:21)",
    "status": "submitted 2026-12-14 ~10:25 CET",
-   "outcome": "KILLED at its 16 h walltime 2026-12-15 07:55 CET (Exit_status -29) during the final state save. The benchmark itself had finished (test result ok, 12 h 09 m): batches 16-20 logged, batch_20 rows.jsonl 18,000 and timed_rows.jsonl 1,000. No COMPLETE.json, SHA256SUMS or after-batch-20 state (last window, no later window loads it). The state after batch 15 is intact; partial copy state/C-CLI.tmp-26509082 left in place. Acceptance pending review."
+   "outcome": "KILLED at its 16 h walltime 2026-12-15 07:55 CET (Exit_status -29) during the final state save. The benchmark itself had finished (test result ok, 12 h 09 m): batches 16-20 logged, batch_20 rows.jsonl 18,000 and timed_rows.jsonl 1,000. No COMPLETE.json, SHA256SUMS or after-batch-20 state (last window, no later window loads it). The state after batch 15 is intact; partial copy state/C-CLI.tmp-26509082 left in place. Reviewed, see `review`; acceptance is the author's.",
+   "review": {
+    "date": "2026-12-15 19:24 CET",
+    "tool": "a13/a13_review_window.py (commit 6f40d1978), blind: pass/fail and counts only",
+    "result": "PASS, 19 of 19 checks, including every frozen gate",
+    "extra": "newest result file older than the end of run.log, so nothing was written after the benchmark ended",
+    "sha256_posthoc": {
+     "run/batch_20/rows.jsonl": "0f90cc27740f1f33e4d2200f1b12df29b60e95f8e4143e47f2a33f8fec3df9ff",
+     "run/batch_20/timed_rows.jsonl": "5f4b14ed124cd22895425a1f43ea5d9eeca388e401fe0367bd6fca8540b9a2d0",
+     "run/batches.jsonl": "729691d15771fa1a15589ee92b579b7d7d5965ed21c1699b2e2584b26995e806",
+     "run/collection_config.json": "0afc7e84f700c9599edf3a12f974f567e7c9c42599060e907b5dc1da7eb4aa1a"
+    }
+   }
   },
   {
    "job": "26516204.pbs-m1.metacentrum.cz",
@@ -862,7 +887,8 @@
    "priority": 450,
    "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
    "authorised": "author 2026-12-15 ('yes go on and document the previous failure')",
-   "status": "submitted 2026-12-15 11:48 CET"
+   "status": "submitted 2026-12-15 11:48 CET",
+   "outcome": "COMPLETED exit 0, 2026-12-15 18:16 UTC: batches 5-10 (55M live), evaluations at 5 and 10 complete (the E-12 copy race did not recur); at most 18,922 mappings; state saved."
   },
   {
    "job": "26532152.pbs-m1.metacentrum.cz",

@@ -238,3 +238,7 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   `COMPLETE.json` and `SHA256SUMS` would have attested (benchmark and process exit, binary, settings, CPU and plan equal to the
   previous accepted window, whole JSON lines, no result written after the save started, only the window's batches) and the frozen gates. It
   prints pass/fail, row counts and file hashes, never a recall, work or latency value, because A13.15 must be final first.
+- **Result (15 Dec, 19:24 CET): both windows pass, 19 of 19 checks** (C-CLI 26509082, CLI 26509081): 18,000 work rows and
+  1,000 timed rows each at batch 20, every frozen gate, same binary, settings and CPU model as the previous window, and
+  no result file newer than the end of the benchmark. File hashes were taken after the fact (post hoc) and are in the
+  manifest. Nothing was written into the run directories. Only the state save was lost, which no later window needs.
