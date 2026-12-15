@@ -1982,6 +1982,18 @@ only, never across engines.
   and DLI-best more room per used byte. F-PG W2 omitted batch VACUUM on both controls.
   The matched-cleanup sensitivity and A12-PG await independent agreement.
 
+### 15 December: PostgreSQL IVFFlat admission change for independent analyzers
+
+After seeing empty-reply failures, the author relaxed both the nonempty-result
+and positive-work checks for the named W4/W5 IVFFlat attempt-2 windows only
+(PostgreSQL amendment `1747905`, `docs/research/task43/primary/IVFFLAT_EMPTY_2026-12-15.md`).
+Accept `ids=[]` only with matching measured evidence in `ivfflat/empty_replies.jsonl`,
+paired NULL or paired empty raw arrays, one IVFFlat candidate-distance trace of zero,
+zero executor and total work, zero hits and k_eff 30. Include the query and its time.
+Check `empty_counts.json` by batch and probes, keeping warm-ups separate. Exclude
+the original attempts. The full-probe oracle, grids, estimators and families stand.
+Other empty or inconsistent replies still fail.
+
 ---
 
 ## 14. Cross-cutting lessons
