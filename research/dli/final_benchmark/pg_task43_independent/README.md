@@ -354,3 +354,14 @@ can derive the other's value from its own per-batch data: 84/84 both ways.
 - Here: `t43_secondary.py` now writes `search_mean_s`. `outputs-20261215/A12_PG_independent_renamed.json`
   `b5b002daec1b71d13cb13fa17c3bebb15e9d0c82561d4ac1a9cb941fa9de3b31` is the committed output with the 84 keys renamed, not a rerun; the original `98f3f6b5…25afa` is kept unchanged.
 - **Release:** after the PostgreSQL side publishes its renamed file with a new hash and that file is compared once here.
+
+### A12-PG final comparison, 15 December 2026: AGREED
+PostgreSQL's `A12-PG-renamed.json` (commit `83399cb`) has the announced hash
+`606929aae0d97b86ba2c38a19f8328e1aa9d40f306f1338f96be7f7fada1f56a`. It equals the earlier `A12-PG.json` (`afac786b…`) with only
+the 84 `search_s` keys renamed. Against `A12_PG_independent_renamed.json` (`b5b002da…3b31`):
+- **14,887 numbers and 1,958 other values equal, no difference** (largest relative difference 3.4e-16).
+- **The two search-time fields** hold different quantities by decision. Each was recomputed from the other side's
+  per-batch values: `search_p50_mean_s` 84/84, `search_mean_s` 84/84.
+- Layout mapped as recorded above: cap key `1` / `1.0`, batch 0 in this side's `composite_s` (no counterpart to compare),
+  and the wording of `study`, `label`, `caveats` and `unknown` (read, consistent).
+- **A12-PG can be released, as a descriptive result.** With it all three requests of 15 December are closed.
