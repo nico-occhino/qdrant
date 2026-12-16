@@ -1,0 +1,112 @@
+{
+ "DLI-best-0": {
+  "policy": "proportional_native",
+  "batch": 0,
+  "rows": 18000,
+  "rows_short_of_30": 12012,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 78,
+  "queries_with_all_source_gold_searched": 966,
+  "of_these_recall_30_of_30": 966,
+  "pass": true
+ },
+ "DLI-best-10": {
+  "policy": "proportional_native",
+  "batch": 10,
+  "rows": 18000,
+  "rows_short_of_30": 13079,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 83,
+  "queries_with_all_source_gold_searched": 902,
+  "of_these_recall_30_of_30": 902,
+  "pass": true
+ },
+ "DLI-best-15": {
+  "policy": "proportional_native",
+  "batch": 15,
+  "rows": 18000,
+  "rows_short_of_30": 13151,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 96,
+  "queries_with_all_source_gold_searched": 882,
+  "of_these_recall_30_of_30": 882,
+  "pass": true
+ },
+ "DLI-best-20": {
+  "policy": "proportional_native",
+  "batch": 20,
+  "rows": 18000,
+  "rows_short_of_30": 13241,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 101,
+  "queries_with_all_source_gold_searched": 864,
+  "of_these_recall_30_of_30": 863,
+  "pass": true
+ },
+ "DLI-best-5": {
+  "policy": "proportional_native",
+  "batch": 5,
+  "rows": 18000,
+  "rows_short_of_30": 11885,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 78,
+  "queries_with_all_source_gold_searched": 948,
+  "of_these_recall_30_of_30": 947,
+  "pass": true
+ },
+ "E1-0": {
+  "policy": "mdn_code",
+  "batch": 0,
+  "rows": 18000,
+  "rows_short_of_30": 11629,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 78,
+  "queries_with_all_source_gold_searched": 977,
+  "of_these_recall_30_of_30": 977,
+  "pass": true
+ },
+ "E1-10": {
+  "policy": "mdn_code",
+  "batch": 10,
+  "rows": 18000,
+  "rows_short_of_30": 11613,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 83,
+  "queries_with_all_source_gold_searched": 933,
+  "of_these_recall_30_of_30": 933,
+  "pass": true
+ },
+ "E1-15": {
+  "policy": "mdn_code",
+  "batch": 15,
+  "rows": 18000,
+  "rows_short_of_30": 12516,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 96,
+  "queries_with_all_source_gold_searched": 898,
+  "of_these_recall_30_of_30": 898,
+  "pass": true
+ },
+ "E1-20": {
+  "policy": "mdn_code",
+  "batch": 20,
+  "rows": 18000,
+  "rows_short_of_30": 12971,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 101,
+  "queries_with_all_source_gold_searched": 888,
+  "of_these_recall_30_of_30": 888,
+  "pass": true
+ },
+ "E1-5": {
+  "policy": "mdn_code",
+  "batch": 5,
+  "rows": 18000,
+  "rows_short_of_30": 13526,
+  "unexplained": [],
+  "source_gold_ids_outside_ties": 78,
+  "queries_with_all_source_gold_searched": 916,
+  "of_these_recall_30_of_30": 916,
+  "pass": true
+ }
+}

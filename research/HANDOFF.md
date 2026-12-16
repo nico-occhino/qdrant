@@ -156,6 +156,7 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   gates for E1-c32m, DLI-best-c32m and IVF/5 have not been run.
 - **2026-12-16, A13 acceptance of E1-c32m and DLI-best-c32m: NOT ACCEPTED** (A13 E-17). The known-answer gate fails in 7 of 8
   windows, because budget 2,000,000 is not a full search at 10M-100M. Every other gate passes. Author decision pending.
+  Draft A13.16 and the full-search job are prepared (A13 E-18, `a13/A13_16_KNOWN_ANSWER_DRAFT.md`); nothing submitted or frozen.
 - **2026-12-16, A9-PG AGREED and released:** own output `ee7e09790`, PostgreSQL `32c1e68`; 17,725 numbers, 120 of 120
   decisions. Journal, compendium §5 and evidence index updated. Next second checks: W3–W5 and A14.3 on PostgreSQL, when
   their frozen input lists arrive. Commit the own output hash before opening theirs.

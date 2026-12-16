@@ -1,0 +1,131 @@
+#!/bin/bash
+#PBS -N a13-full
+#PBS -l select=1:ncpus=16:mem=384gb:scratch_ssd=800gb:cluster=halmir
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#
+# A13 E-18 (DRAFT amendment A13.16): full search on a saved A13 state, for the known-answer gate that budget 2,000,000 did not
+# test at 10M-100M (E-17). Submit only after the author has frozen A13.16.
+#   qsub -v ARM=<E1|DLI-best>,REF=<window 16:21 run dir name>,IN=<staged dir> a13_fullcheck.pbs
+# Reads $A13_OUT_ROOT/state/<arm>-c32m (after batch 20) and never writes there: the frozen shard is copied to scratch and
+# replayed by `dli_65k_selection_frontier`. No insert, no maintenance, no timed pass, no W@0.90.
+#   full     policy of the arm, budgets 2,000,000 (must reproduce the window's rows) and 200,000,000 (twice the live count)
+#   control  DLI-best only, section 6 gate 5: the window's grid with the offline `proportional` control beside the native policy
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?scratch_ssd required}" "${ARM:?}" "${REF:?}" "${IN:?}" "${A13_OUT_ROOT:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+A13="$ROOT/a13-20261204"
+BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
+EXPECTED_COMMIT=$(cat "$IN/native.commit")
+NCPUS=${PBS_NCPUS:-$(nproc)}
+case "$ARM" in E1) POLICY=mdn_code ;; DLI-best) POLICY=proportional_native ;; *) echo "unknown ARM $ARM"; exit 2 ;; esac
+STATE="$A13_OUT_ROOT/state/$ARM-c32m"
+REFRUN="$A13_OUT_ROOT/runs/$REF"
+OUT="$A13_OUT_ROOT/runs/a13-fullcheck-$ARM-c32m-$PBS_JOBID"
+mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+W="$SCRATCHDIR/work"
+phase=start
+finish() {
+  rc=$?
+  [[ $rc -ne 0 ]] && printf '{"job":"%s","arm":"%s","phase":"%s","exit":%d,"utc":"%s"}\n' \
+    "$PBS_JOBID" "$ARM" "$phase" "$rc" "$(date -u +%FT%TZ)" > "$OUT/FAILED.json"
+  rm -rf "${W:?}"
+  exit $rc
+}
+trap finish EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) job=$PBS_JOBID arm=$ARM commit=$EXPECTED_COMMIT threads=$NCPUS"
+{ lscpu; free -g; df -h "$SCRATCHDIR"; } > "$OUT/hardware.txt"
+grep -qw avx /proc/cpuinfo && grep -qw fma /proc/cpuinfo || { echo "node lacks AVX/FMA"; exit 3; }
+
+phase=verify_inputs
+( cd "$IN" && sha256sum -c inputs.sha256 )
+cp "$STATE/A13_STATE.json" "$OUT/state.json"
+grep -q '"after_window":"16:21"' "$OUT/state.json"
+grep -q "\"job\":\"${REF#*-w16-21-}\"" "$OUT/state.json"        # the state saved by exactly the reference window
+[[ "$REF" == "a13-window-$ARM-c32m-w16-21-"* ]]
+( cd "$REFRUN" && sha256sum -c --quiet SHA256SUMS )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+sisap23_load_build_modules
+sisap23_check_build_environment > "$OUT/toolchain.txt"
+PY="$SISAP23_PYTHON_ENV/bin/python"
+
+phase=stage
+git() { command git -c filter.lfs.smudge= -c filter.lfs.clean= -c filter.lfs.process= -c filter.lfs.required=false "$@"; }
+export GIT_LFS_SKIP_SMUDGE=1
+mkdir -p "$W"
+git clone --quiet --no-checkout "$IN/source.bundle" "$W/qdrant"
+git -C "$W/qdrant" checkout --quiet --detach "$EXPECTED_COMMIT"
+test -z "$(git -C "$W/qdrant" status --porcelain)"
+HERE="$W/qdrant/research/dli/final_benchmark"
+"$PY" -I "$HERE/a13/test_a13_fullcheck.py" | tee "$OUT/python-tests.log"
+
+phase=build
+cd "$W/qdrant"
+SRC_KEY=$(git rev-parse HEAD:lib HEAD:src HEAD:Cargo.toml HEAD:Cargo.lock | sha256sum | cut -c1-24)
+CACHE="$BINCACHE/$SRC_KEY"
+echo "source key $SRC_KEY" | tee "$OUT/source-key.txt"
+if ! { [[ -f "$CACHE/collection.sha256" ]] && ( cd "$CACHE" && sha256sum -c --quiet collection.sha256 ); }; then
+  tar -C "$W" -xf "$IN/vendor.tar"
+  mkdir -p "$W/qdrant/.cargo"
+  sed "s|__VENDOR_DIR__|$W/vendor|" "$IN/cargo-config.toml" > "$W/qdrant/.cargo/config.toml"
+  export CARGO_TARGET_DIR="$W/target" CARGO_BUILD_JOBS=$NCPUS
+  /usr/bin/time -v cargo test --locked --offline --profile perf -p collection --lib \
+      --features testing,lmi-training,dli-research --no-run > "$OUT/build.stdout" 2> "$OUT/build.stderr"
+  B=$(ls -t "$W/target/perf/deps"/collection-* | grep -v '\.d$' | head -1)
+  mkdir -p "$CACHE.tmp-$PBS_JOBID"; cp "$B" "$CACHE.tmp-$PBS_JOBID/collection"
+  ( cd "$CACHE.tmp-$PBS_JOBID" && sha256sum collection > collection.sha256 )
+  [[ -e "$CACHE" ]] || mv "$CACHE.tmp-$PBS_JOBID" "$CACHE"; rm -rf "$CACHE.tmp-$PBS_JOBID" "$W/vendor" "$W/target"
+fi
+( cd "$CACHE" && sha256sum -c --quiet collection.sha256 )
+BIN="$CACHE/collection"
+sha256sum "$BIN" | tee "$OUT/binary.sha256"
+cd "$W"
+"$BIN" --exact tests::lmi_lifecycle::dli_selection_frontier::g1_recall_counts_tied_copies_and_caps_at_top \
+    tests::hw_metrics::test_vectors_scored_equals_guarded_segment_search > "$OUT/unit-tests.log" 2>&1
+grep -q "test result: ok. 2 passed" "$OUT/unit-tests.log"
+
+phase=load
+PLAN="$A13/plans/W1-100M"
+"$PY" -I -c "
+import json,sys,hashlib,pathlib
+d=pathlib.Path(sys.argv[1]); m=json.load(open(d/'plan.json'))
+bad=[f for f,h in m['files'].items() if hashlib.sha256((d/f).read_bytes()).hexdigest()!=h]
+assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$PLAN" | tee "$OUT/plan-check.txt"
+mkdir "$W/shard"
+/usr/bin/time -v cp -a "$STATE/storage/0/dli_hierarchy.json" "$STATE/storage/0/segments" "$W/shard/" 2> "$OUT/load-state.time"
+Q="$PLAN/test.queries.f32"; B20="$PLAN/batch_20"
+SETS="test:$Q:$B20/test.gold.u64:$B20/test.tie.u64:$B20/test.tie_off.u64"
+
+replay() {   # replay NAME BUDGETS POLICIES
+  phase="replay_$1"
+  local e=(DLI_FRONTIER_SEGMENTS="$W/shard" DLI_FRONTIER_SETS="$SETS" DLI_FRONTIER_OUTPUT="$OUT/$1" DLI_FRONTIER_BUDGETS="$2"
+           DLI_FRONTIER_POLICIES="$3" DLI_EVAL_THREADS="$NCPUS" RUST_BACKTRACE=1)
+  printf '%s\n' "${e[@]}" | sed "s|$W|\$W|g" > "$OUT/$1-env.txt"
+  env "${e[@]}" /usr/bin/time -v "$BIN" --ignored --exact \
+      tests::lmi_lifecycle::dli_selection_frontier::dli_65k_selection_frontier --nocapture > "$OUT/$1.log" 2>&1
+  grep -q "test result: ok. 1 passed" "$OUT/$1.log"
+}
+CONTROL=()
+if [[ "$ARM" == DLI-best ]]; then   # the short replay first
+  replay control 1000,2000,3500,5000,7000,10000,14000,20000,28000,40000,50000,56000,80000,113000,160000,226000,320000,2000000 \
+      proportional_native,proportional
+  CONTROL=(--control "$OUT/control")
+fi
+replay full 2000000,200000000 "$POLICY"
+
+phase=check   # a failed check is a result, not a job failure: it is recorded and never rerun silently
+set +e
+"$PY" -I "$HERE/a13/a13_fullcheck.py" full --run "$OUT/full" --ref "$REFRUN/run/batch_20" --plan "$PLAN/plan.json" --batch 20 \
+    --policy "$POLICY" "${CONTROL[@]}" --out "$OUT/fullcheck.json"
+echo "fullcheck exit $?"
+set -e
+test -s "$OUT/fullcheck.json"
+
+phase=persist
+( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
+printf '{"job":"%s","arm":"%s","commit":"%s","utc":"%s","status":"COMPLETED (verdict in fullcheck.json)"}\n' \
+  "$PBS_JOBID" "$ARM" "$EXPECTED_COMMIT" "$(date -u +%FT%TZ)" > "$OUT/COMPLETE.json"
+phase=done
+echo "COMPLETE $(date -u +%FT%TZ)"

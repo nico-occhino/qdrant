@@ -546,13 +546,19 @@ fn dli_65k_selection_frontier() {
     let _scope = common::ambient::test_guard();
     let segments_dir = PathBuf::from(std::env::var("DLI_FRONTIER_SEGMENTS").unwrap());
     let output = PathBuf::from(std::env::var("DLI_FRONTIER_OUTPUT").unwrap());
-    // label:queries.f32:gold_ids.u64 entries separated by ';'
+    // label:queries.f32:gold_ids.u64[:tie.u64:tie_off.u64] entries separated by ';'. With the two tie files the
+    // rows carry G1 recall (`recall30_g1`), as in the batch driver (A13 E-18, full search on a saved state).
     let sets: Vec<QuerySet> = std::env::var("DLI_FRONTIER_SETS")
         .unwrap()
         .split(';')
         .map(|spec| {
             let parts: Vec<&str> = spec.split(':').collect();
-            read_set(parts[0], Path::new(parts[1]), Path::new(parts[2]))
+            let set = read_set(parts[0], Path::new(parts[1]), Path::new(parts[2]));
+            match parts.len() {
+                3 => set,
+                5 => set.with_ties(Path::new(parts[3]), Path::new(parts[4])),
+                n => panic!("DLI_FRONTIER_SETS entry has {n} fields, expected 3 or 5: {spec}"),
+            }
         })
         .collect();
     let budgets: Vec<usize> = std::env::var("DLI_FRONTIER_BUDGETS")

@@ -291,11 +291,25 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   where it is false. The error was in the grid note from 10 December; no check caught it. The gate therefore did not test
   what it was written to test, for E1 and DLI-best.
 - **Evidence that the index is complete (post hoc, not a replacement for the gate).**
-  - The harness locates every plan-gold neighbour in the index and stops if one is missing or present twice: all 30 for all
-    1,000 test queries, at every evaluated batch, for both arms.
+  - The harness locates every *source-gold* neighbour in the index and stops if one is missing or present twice: all 30 for all
+    1,000 test queries, at every evaluated batch, for both arms. (Corrected the same day: first written "plan-gold". The gate uses the
+    stored gold, which differs in about 80-100 of 30,000 neighbours per batch; those are not located one by one.)
   - With the same binary, the 1M parity runs (26516204, 26516209) score every live point at this budget and reach recall 1.0.
 - **Not shown:** that a real full search on the 100M collection returns the exact answer. The states after batch 20 are saved
   for both arms, so it can be run for batch 20. The states of earlier batches were overwritten.
 - **Section 6 gate 5** (native equals control) was not evaluated: A13 ran no control policy.
 - **Status.** Both arms stay NOT ACCEPTED. The author decides between a full-search run and a dated amendment. Any amendment must
   say that these recall values had been seen.
+
+## E-18 Prepared, not submitted: a real full search on the saved 100M states, and draft A13.16 (2026-12-16)
+- **Draft amendment:** `A13_16_KNOWN_ANSWER_DRAFT.md`. Not in force; E1 and DLI-best stay NOT ACCEPTED.
+- **Code.** `dli_65k_selection_frontier` (test code) takes the G1 tie files, so a replay of a saved shard reports G1 recall. No engine,
+  routing or scoring change. `pbs/a13_fullcheck.pbs` copies the state after batch 20 to scratch and replays it; it never writes to
+  the saved state. `a13_fullcheck.py` gives the verdict; `test_a13_fullcheck.py` passes.
+- **Local end-to-end check** (synthetic plan, 11,410 live points, 16 queries, buffer 500, both arms): the full search scores every
+  point, recall 1.0, the window's rows are reproduced, and DLI-best native equals the control in 48 of 48 rows. A replay at a partial budget is
+  rejected. `a13_fullcheck.pbs` itself has only been syntax-checked.
+- **Miss attribution on the finished windows** (`../derived/a13_attribution.json`, `16636035...`): passes at all 10 evaluated batches.
+  125,623 of 180,000 rows miss at least one G1 neighbour; every loss is covered by unsearched buckets or a source/stored gold
+  difference.
+- **CLI and C-CLI:** 0.9997-1.0000 at budget 2,000,000 in every window, also without a full search.
