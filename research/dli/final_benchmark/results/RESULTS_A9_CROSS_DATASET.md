@@ -275,6 +275,9 @@ tail after any scheduled rebuild. llama W2 (not shown) is unindexed in every bat
 - **Checked in the raw runs.** arxiv W1 batch 2 holds one HNSW segment (180,000 rows) and one plain segment (10,000). The
   same 1,000 queries score on average 10,007 more vectors than in batch 1. On coco W1, batch 3 adds a 12,706-row plain
   segment, and every query scores exactly 12,706 more.
+- **Direct counter, all 14 primary HNSW runs.** The harness counts plain-segment scoring separately (`plain_scored`). At ef 30,
+  for all 280,000 test queries of batches 1–20, it equals the number of plain rows in that batch's `topology.json`, and
+  graph plus plain equals the total. The subtraction above is therefore exact at ef 30, not an estimate.
 - **Limits.** This is not a measurement of a fully indexed Qdrant: the tail's rows also contribute to recall, and on coco
   they are up to 31% of the live set. HNSW's W on arxiv and agnews is an upper bound in every batch (A2), in both engines.
 - **For the thesis.** The preregistered decisions describe Qdrant as configured. Quote the ratio without the tail beside
