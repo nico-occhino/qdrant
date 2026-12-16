@@ -142,6 +142,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   pilot COMPLETE, brackets; grid frozen as A13.14. DLI-best 11:16 (26532152) FAILED after 7 s: halmir25 had no access to
   brno2 (E-15); state after batch 10 intact; 16:21 dropped. Awaiting the author's OK: the unchanged DLI-best rerun and
   the IVF/5 primary windows (projection in E-15).
+- **2026-12-16 03:13 CET:** submitted on the author's OK, all on halmir: DLI-best-c32m 11:16 and 16:21 (26547431/32,
+  768 GB, 24 h, unchanged rerun) and the IVF/5 primary chain 0:5, 5:10, 10:15, 15:20, 20:21 (26547433-37; 12, 24, 44, 56,
+  60 h). Each chain is afterok. Cut-off for both: 31 Dec 24:00 CET (A13.15).
 - **2026-12-15, PostgreSQL second checks:** F-PG matched cleanup (20 rows + 10 cost cells), M-PG used footprint and A12-PG
   all AGREED, releasable as descriptive. A12-PG's `search_s` was renamed by the author's decision (`search_p50_mean_s`
   there, `search_mean_s` here) and compared again (PostgreSQL `83399cb`). Record: `pg_task43_independent/README.md`.

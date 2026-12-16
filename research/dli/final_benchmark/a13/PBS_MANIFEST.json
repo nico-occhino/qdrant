@@ -915,6 +915,76 @@
    "authorised": "author 2026-12-15 ('yes go on and document the previous failure')",
    "status": "submitted 2026-12-15 11:48 CET",
    "outcome": "NOT RUN: left the queue after its dependency 26532152 failed."
+  },
+  {
+   "job": "26547431.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, WINDOW=11:16; unchanged RERUN of 26532152 (A13 E-15); loads state/DLI-best-c32m after batch 10",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
+   "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
+   "status": "submitted 2026-12-16 03:13 CET, queued"
+  },
+  {
+   "job": "26547432.pbs-m1.metacentrum.cz",
+   "kind": "A13.15 restart of DLI-best at 32 MiB chunks, WINDOW=16:21; unchanged RERUN of 26532153 (A13 E-15); depend=afterok:26547431",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=768gb",
+   "walltime": "24:00:00",
+   "priority": 450,
+   "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
+   "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
+   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
+  },
+  {
+   "job": "26547433.pbs-m1.metacentrum.cz",
+   "kind": "A13 primary window of IVF/5, WINDOW=0:5, grid A13.14, at most one rebuild per window; walltime under the IVF/5 exception of A13.10 (<= 60 h)",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=384gb",
+   "walltime": "12:00:00",
+   "priority": 100,
+   "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
+   "status": "submitted 2026-12-16 03:13 CET, queued"
+  },
+  {
+   "job": "26547434.pbs-m1.metacentrum.cz",
+   "kind": "A13 primary window of IVF/5, WINDOW=5:10, grid A13.14, at most one rebuild per window; walltime under the IVF/5 exception of A13.10 (<= 60 h); depend=afterok:26547433",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=384gb",
+   "walltime": "24:00:00",
+   "priority": 100,
+   "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
+   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
+  },
+  {
+   "job": "26547435.pbs-m1.metacentrum.cz",
+   "kind": "A13 primary window of IVF/5, WINDOW=10:15, grid A13.14, at most one rebuild per window; walltime under the IVF/5 exception of A13.10 (<= 60 h); depend=afterok:26547434",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=384gb",
+   "walltime": "44:00:00",
+   "priority": 100,
+   "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
+   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
+  },
+  {
+   "job": "26547436.pbs-m1.metacentrum.cz",
+   "kind": "A13 primary window of IVF/5, WINDOW=15:20, grid A13.14, at most one rebuild per window; walltime under the IVF/5 exception of A13.10 (<= 60 h); depend=afterok:26547435",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "56:00:00",
+   "priority": 100,
+   "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
+   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
+  },
+  {
+   "job": "26547437.pbs-m1.metacentrum.cz",
+   "kind": "A13 primary window of IVF/5, WINDOW=20:21, grid A13.14, at most one rebuild per window; walltime under the IVF/5 exception of A13.10 (<= 60 h); depend=afterok:26547436",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "60:00:00",
+   "priority": 100,
+   "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
+   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",
