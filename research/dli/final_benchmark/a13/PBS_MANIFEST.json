@@ -945,7 +945,7 @@
    "priority": 100,
    "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
-   "status": "submitted 2026-12-16 03:13 CET, queued"
+   "status": "submitted 2026-12-16 03:13 CET, queued; COMPLETE 2026-12-16 12:25 CET, exit 0, 8.65 h, SHA256SUMS OK, state/IVF5 saved"
   },
   {
    "job": "26547434.pbs-m1.metacentrum.cz",
@@ -966,7 +966,7 @@
    "priority": 100,
    "commit": "6d07cb753775 (as 26547434)",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both': limits above the projections, at most 60 h)",
-   "status": "submitted 2026-12-16 12:07 CET, held on dependency"
+   "status": "submitted 2026-12-16 12:07 CET, held on dependency; released and running (57 min elapsed at 2026-12-16 14:27 CET)"
   },
   {
    "job": "26547435.pbs-m1.metacentrum.cz",

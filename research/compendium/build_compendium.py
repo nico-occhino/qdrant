@@ -132,6 +132,10 @@ SOURCES = [
     ("PostgreSQL Task 4.3", "Physical replication and restore at 1M (A16-PG, complete 12 Dec)", "pg", "engineering/A16_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "Crash injection at 1M (A15-PG, execution complete 14 Dec)", "pg", "engineering/A15_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "F-PG W2 control cleanup limitation (13 Dec)", "pg", "task43/fpg/FPG_CONTROL_VACUUM_LIMITATION_2026-12-13.md"),
+    ("PostgreSQL Task 4.3", "F-PG W2 matched cleanup (descriptive, released 15 Dec)", "pg", "task43/fpg/FPG_MATCHED_CLEANUP_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "M-PG used footprint (descriptive, released 15 Dec)", "pg", "task43/mpg/MPG_USED_FOOTPRINT_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "A12-PG secondary measures (descriptive, released 15 Dec)", "pg", "task43/A12_PG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "A9-PG other datasets (120 comparisons agreed, released 16 Dec)", "pg", "task43/A9_PG_RESULTS.md"),
 ]
 
 
@@ -419,6 +423,55 @@ table(S5, "Task 4.3 distribution, work ratios: Qdrant A10.3 beside PostgreSQL D-
       "original runs under the preregistered fallback (cross-cluster stall of 37–67 ms; several point estimates fall outside "
       "their own intervals); the single-cluster rerun (round trips 0.65–2.81 ms) is a descriptive sensitivity analysis, "
       "agreed by both analyzers: without the stall, sharding barely slows DLI-best (1.17× at S = 2, 1.21× at S = 4).")
+def a9_engines():
+    """A9 (Qdrant) beside A9-PG: rows read from the two released analysis outputs, the five cosine datasets."""
+    q = json.loads((FB / "derived/primary_A9.json").read_text())["comparisons"]
+    p = json.loads((FB / "pg_task43_independent/outputs-20261216/A9_PG_independent.json").read_text())["comparisons"]
+    arm = {"DLI-best": "dli_best", "E1": "e1", "HNSW": "hnsw", "S-LMI4": "slmi4", "CLI": "cli", "C-CLI": "ccli"}
+    out = {}
+    for c in q:
+        if c.get("variant") == "primary" and c["X"] in arm and c["Y"] in arm:
+            out[("Q", c["dataset"].split("-")[0], c["workload"], c["X"], c["Y"], c["metric"])] = c
+    back = {v: k for k, v in arm.items()}
+    for c in p:
+        out[("P", c["dataset"].split("-")[0], c["workload"], back[c["X"]], back[c["Y"]], c["metric"])] = c
+    return out
+
+
+A9X = a9_engines()
+A9_CELLS = [(lab, ds, wl) for wl in ("W1", "W2") for lab, ds in (("ArXiv", "arxiv"), ("COCO", "coco"), ("DreaMS", "dreams"),
+                                                                 ("ImageNet", "imagenet"), ("Landmark", "landmark"))]
+
+
+def a9_cell(engine, ds, wl, x, y, metric="work", ci=False):
+    c = A9X[(engine, ds, wl, x, y, metric)]
+    s = f'{c["R"]:.3f}' + (f' [{c["ci95"][0]:.3f}, {c["ci95"][1]:.3f}]' if ci else "")
+    return f'{s} {c["decision"] or "descriptive (A7.5)"}'
+
+
+A9_SRC = ("RESULTS_A9_CROSS_DATASET.md (derived/primary_A9.json); PG task43/A9_PG_RESULTS.md (released 16 Dec; "
+          "pg_task43_independent/outputs-20261216/A9_PG_independent.json, agreed with PostgreSQL's a9.json)")
+table(S5, "Other datasets, DLI-best / E1 total work (A9-A rule): Qdrant A9 beside PostgreSQL A9-PG",
+      ["Cell", "Qdrant R [95% CI]", "PostgreSQL R [95% CI]"],
+      [[f"{lab} {wl}"] + [a9_cell(e, ds, wl, "DLI-best", "E1", ci=True) for e in "QP"] for lab, ds, wl in A9_CELLS], A9_SRC,
+      "Same plans and queries. The decisions agree in 9 of 10 cells; COCO W1 differs. AG News and Llama are missing because "
+      "the PostgreSQL build has no learned index for their distances.")
+table(S5, "Other datasets, DLI-best against HNSW and S-LMI/4, total work: Qdrant A9 beside PostgreSQL A9-PG",
+      ["Cell", "/ HNSW, Qdrant", "/ HNSW, PostgreSQL", "/ S-LMI/4, Qdrant", "/ S-LMI/4, PostgreSQL"],
+      [[f"{lab} {wl}"] + [a9_cell(e, ds, wl, "DLI-best", y) for y in ("HNSW", "S-LMI4") for e in "QP"]
+       for lab, ds, wl in A9_CELLS], A9_SRC,
+      "DLI-best's own mean work is within about 12% across engines. The HNSW ratios differ because Qdrant's HNSW scores 7–9 "
+      "times more vectors than pgvector's on ArXiv and COCO (COCO has a labelled unindexed tail; the ArXiv cause has not been "
+      "examined). In PostgreSQL, HNSW reaches 0.90 at its smallest setting in some batches of every cell except COCO W1 and "
+      "ImageNet, so those ratios may be too small. Counting index work only, S-LMI/4 does less work than DLI-best in "
+      "every PostgreSQL cell. Empty S-LMI/4 replies count as recall 0 (author decision after the rows existed).")
+table(S5, "Other datasets, CLI arms, total work: Qdrant A9 beside PostgreSQL A9-PG",
+      ["Cell", "CLI / DLI-best, Qdrant", "CLI / DLI-best, PostgreSQL", "C-CLI / DLI-best, Qdrant", "C-CLI / DLI-best, PostgreSQL",
+       "C-CLI / HNSW, Qdrant", "C-CLI / HNSW, PostgreSQL"],
+      [[f"{lab} {wl}"] + [a9_cell(e, ds, wl, x, y) for x, y in (("CLI", "DLI-best"), ("C-CLI", "DLI-best"), ("C-CLI", "HNSW"))
+                          for e in "QP"] for lab, ds, wl in A9_CELLS], A9_SRC,
+      "C-CLI is exploratory. Its Qdrant win over HNSW on COCO W1 is not reproduced: that Qdrant index was partially unindexed, "
+      "and in PostgreSQL C-CLI needs 3.9 times HNSW's work.")
 table(S5, "PostgreSQL primary campaign, 13–14 December 2026",
       ["Stage", "Observation", "Action"],
       [["Freeze 84563d1", "W3–W5, A14.3 and A9 on build 26336463", "Dispatch under a 100-node cap"],
@@ -492,11 +545,8 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
-    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "windows in progress (12 Dec): E1, DLI-best, C-CLI at batch 10; HNSW at 12; CLI at 4; IVF/5 pilot queued; no result before the grid's windows end and both analyzers agree"),
-    ("PostgreSQL F-PG W2", "HNSW and IVFFlat omitted batch VACUUM. The 20 affected comparisons stand. Descriptive matched cleanup awaits agreement."),
-    ("PostgreSQL M-PG", "Caps include unread pages. Used-footprint evaluations finished. Agreement pending."),
-    ("PostgreSQL A12-PG", "Analysis finished. Harness-cost proxy reported separately. Agreement pending."),
-    ("PostgreSQL W3–W5, A14.3 and A9", "In execution. Five cosine datasets have all arms. AG News and Llama have descriptive HNSW only."),
+    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "16 Dec: E1, HNSW, CLI and C-CLI have all batch-20 rows; DLI-best through batch 15, last window running; IVF/5 through batch 4, next window running. No result before both analyzers agree"),
+    ("PostgreSQL W3–W5 and A14.3", "In execution (16 Dec)."),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 
@@ -724,6 +774,11 @@ def build_charts():
                                 "PostgreSQL W1": [0.803, 0.757, 0.735, 0.754, 0.792, 0.872],
                                 "PostgreSQL W2": [0.686, 0.637, 0.635, 0.729, 0.860, None]},
                                "selectivity s (share of points that match)", "R (work ratio; 0.90 = support threshold)", log=False)
+    tri = lambda c: (c["R"], c["ci95"][0], c["ci95"][1])
+    CHARTS["a9x"] = dot_ci_chart("a9x", "Other datasets across engines: R = W(DLI-best) / W(E1), 95% CI (A9 and A9-PG)",
+                                 [(f"{lab} {wl}", [tri(A9X[(e, ds, wl, "DLI-best", "E1", "work")]) for e in "QP"])
+                                  for lab, ds, wl in A9_CELLS], ["Qdrant", "PostgreSQL"],
+                                 "R (supported if ≤ 0.90 with CI < 1)", ref=0.90)
     CHARTS["bellE"] = bars_chart("bellE", "Bellitto Stage E: final Recall@30 at nominal 2K, redistributing arms (mean of 3 seeds)",
                                  ["insertion only", "moderate deletion", "balanced", "F.2 text queries", "F.2 image control"],
                                  {"I-R (IVF-768)": [0.7988, 0.8174, 0.8915, 0.6462, 0.8422],
@@ -839,12 +894,12 @@ def main():
     nav = "".join(f'<a href="#{k}">{esc(v)}</a>' for k, v in sections)
     c = CHARTS
     body = [
-        f'<section id="overview"><h2>Overview</h2><p>Every result of the project from September to 9 December 2026, in '
+        f'<section id="overview"><h2>Overview</h2><p>Every result of the project from September to 16 December 2026, in '
         f'one place: curated tables with exact values and their sources, charts drawn from the analysis outputs, and an '
         f'appendix with every table of every results document ({len(all_rows):,} rows from {len(SOURCES) - len(missing)} '
         f'documents, also in <code>all_tables.csv</code>). Numbers are copied, never recomputed; the curated ones are '
         f'also in <code>key_numbers.csv</code>. Confidence intervals are 95% paired query bootstraps unless stated. '
-        f'Released results passed the two-analyzer check where the protocol requires it; pending ones are listed in §6 '
+        f'Released results passed the two-analyzer check where the protocol requires it; pending ones are listed in §7 '
         f'without values.</p><p class="muted">Arms: E1 = Sommerová-faithful DLI; DLI-best = E1 + vacuum + '
         f'consolidation + proportional allocation; S-LMI = Qdrant static LMI rebuilt per batch (S-LMI4: every 4); IVF = '
         f'centroid routing, 10,000 lists; HNSW m = 16; CLI = collection-level CLI (MLP routing), C-CLI = centroid-routed '
@@ -859,7 +914,7 @@ def main():
         f'13.986 [13.934, 14.036] (was 14.032); no work value and no decision changed (C1_CENSUS_CHECK.md). The A8 (204 '
         f'decisions), A12 (amortized cost) and A14.1/A14.4 tables are in the appendix.</p></section>',
         f'<section id="compare"><h2>4. Comparisons across studies</h2>{render_curated("compare")}</section>',
-        f'<section id="engines"><h2>5. Qdrant and PostgreSQL side by side</h2>{render_curated("engines")}{render_chart(c["engines"])}{render_chart(c["xf"])}'
+        f'<section id="engines"><h2>5. Qdrant and PostgreSQL side by side</h2>{render_curated("engines")}{render_chart(c["engines"])}{render_chart(c["xf"])}{render_chart(c["a9x"])}'
         f'<p class="muted">Latency is never compared across engines (different storage, planner and filters); only work '
         f'and recall on the same plans are.</p></section>',
         f'<section id="bellitto"><h2>6. Statistical routing proposal (Bellitto, 20–22 October)</h2><p>A separate sandbox '
@@ -868,7 +923,7 @@ def main():
         f'Recall@30 at a nominal candidate budget (full buckets visited), not W@0.90, and runs outside Qdrant, so its '
         f'numbers are compared with the thesis only in direction.</p>{render_curated("bellitto")}{render_chart(c["bellE"])}</section>',
         '<section id="pending"><h2>7. Pending (no values until agreed)</h2><div class="card">'
-        + html_table(["Study", "State on 14 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
+        + html_table(["Study", "State on 16 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
         f'<section id="appendix"><h2>Appendix: every table, verbatim</h2><input id="appsearch" class="search" '
         f'placeholder="Filter tables by any text (e.g. W2, HNSW, 10M, PostgreSQL)…">{"".join(appendix)}'
         + (f'<p class="muted">Not found: {esc(", ".join(missing))}</p>' if missing else "") + '</section>',
@@ -876,7 +931,7 @@ def main():
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Results Compendium</title><style>{CSS}</style></head><body><header><button id="theme" class="toggle">Theme</button>'
             f'<h1>Learned indexes in Qdrant and PostgreSQL: results compendium</h1><div class="muted">Thesis "Integration and Evaluation '
-            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 14 December 2026 by '
+            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 16 December 2026 by '
             f'<code>research/compendium/build_compendium.py</code></div><nav>{nav}</nav></header><main>{"".join(body)}</main>'
             f'<script>{JS}</script></body></html>')
     (HERE / "RESULTS_COMPENDIUM.html").write_text(page)

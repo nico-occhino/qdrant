@@ -149,6 +149,11 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   (26547433) has all batches and is saving its state. IVF/5 rebuilds are 2.1 times slower on halmir (E-16): 5:10 resubmitted at
   36 h (26552587; the old 26547434 is on a user hold, never to run), 10:15 at 48 h, 15:20 at 60 h. 20:21 (26547437)
   projects to about 66 h: raised to 96 h on the author's OK.
+- **2026-12-16 14:29 CET:** IVF/5 0:5 COMPLETE (26547433, exit 0, 8.65 h, SHA256SUMS OK, state saved); 5:10 (26552587)
+  running. DLI-best-c32m 16:21 (26547432) running, 3 h in.
+- **2026-12-16, A9-PG AGREED and released:** own output `ee7e09790`, PostgreSQL `32c1e68`; 17,725 numbers, 120 of 120
+  decisions. Journal, compendium §5 and evidence index updated. Next second checks: W3–W5 and A14.3 on PostgreSQL, when
+  their frozen input lists arrive. Commit the own output hash before opening theirs.
 - **2026-12-15, PostgreSQL second checks:** F-PG matched cleanup (20 rows + 10 cost cells), M-PG used footprint and A12-PG
   all AGREED, releasable as descriptive. A12-PG's `search_s` was renamed by the author's decision (`search_p50_mean_s`
   there, `search_mean_s` here) and compared again (PostgreSQL `83399cb`). Record: `pg_task43_independent/README.md`.

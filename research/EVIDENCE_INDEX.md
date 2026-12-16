@@ -44,6 +44,7 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | The DLI-best policy choices (vacuum, consolidation, proportional allocation) | `dli/policy_replay/RESULTS_POLICY_REPLAY.md`; `dli/allocation_tiebreak/RESULTS_TIEBREAK.md`; `dli/dli_best/RESULTS_INTEGRATION_PILOT.md` | their PREREGISTRATION files | P |
 | **DLI-best needs 7–35% less work than E1 at matched recall** (11 of 12 decisions supported; replicated on W2 and W3; W3 mq split by seed) | `FB/results/RESULTS_PRIMARY.md` §2 | PR §1–§13, A1–A7 | 2A via the C1 census (`FB/results/C1_CENSUS_CHECK.md`: independent recount, ≤ 2.1e-15) |
 | …but on other datasets only in 6 of 14 cells | `FB/results/RESULTS_A9_CROSS_DATASET.md` | PR A9 | 2A |
+| In PostgreSQL, DLI-best needs at least 10% less work than E1 in 5 of 10 cells on other datasets; Qdrant decides the same in 9 of the 10 | PostgreSQL `task43/A9_PG_RESULTS.md`; compendium §5 | its freeze of 13 Dec | 2A (released 16 Dec, 120 of 120 decisions) |
 | The CLI arms beat both DLI variants everywhere; centroid-routed C-CLI beats MLP-routed CLI in every cell | `FB/results/RESULTS_A8_CLI.md` | PR A8 | 2A via the C1 census (`FB/results/C1_CENSUS_CHECK.md`: independent recount, ≤ 4.4e-15) |
 
 ## 4. Learned versus classical indexes at matched recall

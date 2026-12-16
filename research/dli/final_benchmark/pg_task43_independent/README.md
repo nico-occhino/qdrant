@@ -380,3 +380,21 @@ the 84 `search_s` keys renamed. Against `A12_PG_independent_renamed.json` (`b5b0
   `8439974e9347bfa6e10b93f4b1decec61a31bacc010fec42135fb5fb3ccadc3e`.
 - **Not opened:** the PostgreSQL A9 output, `pg_primary_analysis.py`, `pg_primary_inputs.py`, `pg_delete_analysis.py` and their tests.
 - No A9-PG result is stated until the two outputs are compared.
+
+### A9-PG comparison, 16 December 2026: AGREED
+PostgreSQL output `a9.json` `2386125da4e77b905fa828238274f18b2d9efb8932364c53600b9beabf0fa1a2` (job 26552772). Its hash was
+committed at 14:12 CET (`4c4bd50`), after this side's at 13:13 (`ee7e09790`); the file was opened here only after the
+release commit `32c1e68`. Both files hash to their committed values.
+- **17,725 numbers agree** (largest relative difference 4.85e-15), and 2,697 other values and **all 120 decisions** are
+  identical. This is a separate run of `compare_json.py` here, not a copy of the PostgreSQL record; the counts match it.
+- **Layout mapped, no value changed:** `baseline` nested under `"0"` here (63); batches missing in one arm listed with null
+  here (24); batch 0 in their `unattained_batches` (3 series); wording of the descriptive decision (4). Their per-batch index
+  work (3,964) equals the `per_arm` values, and `decision_before_bound_rule` equals the final decision except in the four
+  descriptive rows.
+- **One difference their list omits:** `index_only` also carries `batches`, `decision` and the two upper-bound lists
+  there (4 fields in 100 rows). They repeat the row's own batches and bounds, and the decision is always descriptive.
+- **Results document** `docs/research/task43/A9_PG_RESULTS.md` (`32c1e68`): all 390 printed numbers, the decisions and the
+  upper-bound marks (†) match this side's output.
+- **Empty S-LMI/4 replies** (published only here, so not cross-checked): 341 measured queries in 8 of 10 series, all at 1, 2 or
+  4 probes. S-LMI/4 reaches 0.90 at 8 probes or more in every batch, and at 16 or more in those 8 series, so they enter no reported work or latency.
+- **A9-PG is released.**

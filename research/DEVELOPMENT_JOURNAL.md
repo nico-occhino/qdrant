@@ -136,6 +136,9 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
   - **PostgreSQL:** the cross-engine replication (R3) agrees with Qdrant on the algorithmic questions (multi-level
     penalty 2.35 against 2.40; retraining under drift +10.3 against +11.4 pp); its Task 4.3 runs are in progress
     (F-PG re-planned to finish 13–18 Dec; all 18 M-PG capped runs completed and passed; D-PG gate passed 7 Dec). Part XXI tells the whole track.
+- **Status, 16 Dec** (added): the cross-dataset study now exists in both engines (A9-PG). DLI-best needs at least 10% less
+  work than E1 in 5 of 10 PostgreSQL cells, and Qdrant decides the same in 9 of those 10. HNSW needs less work than
+  DLI-best, CLI and C-CLI in all nine decided PostgreSQL cells (Part XXIV, 16 December).
 
 **Timeline.**
 
@@ -171,6 +174,7 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 8–9 Dec | A13.11 | 100M bucket sizes from the prior theses (b 10K, b_max 10,240); CLI placement batched, bit-identical, 5–20× faster | All gates passed; pilots under way |
 | 9 Dec | A14.3 | Resumed part complete; input list frozen; analysis 26412201 (41/41 admitted) | Held for the independent check |
 | 2 Nov – 8 Dec | PostgreSQL | Native `lmi`, `dli` (temporal) and CLI access methods; R3 replication of Phase 3; second analyzer for Qdrant; Task 4.3 (F-PG, M-PG, D-PG) | Algorithmic findings reproduce; Task 4.3 running (Part XXI) |
+| 16 Dec | A9-PG | Cross-dataset study on PostgreSQL, five cosine datasets, two-analyzer agreement | DLI-best > E1 in 5 of 10 cells; same decision as Qdrant in 9 of 10 |
 
 ---
 
@@ -1994,6 +1998,37 @@ Check `empty_counts.json` by batch and probes, keeping warm-ups separate. Exclud
 the original attempts. The full-probe oracle, grids, estimators and families stand.
 Other empty or inconsistent replies still fail.
 
+### 16 December: A9-PG released, the cross-dataset study in PostgreSQL
+
+*Sources: PostgreSQL `docs/research/task43/A9_PG_RESULTS.md` (`32c1e68`) and `primary/A9_ANALYSIS_2026-12-16.md`; Qdrant
+`RESULTS_A9_CROSS_DATASET.md`; `pg_task43_independent/README.md`.*
+
+- **Agreement.** 375 runs, 120 comparisons. Both sides committed their output hash before opening the other's. 17,725
+  numbers agree within 4.85e-15 relative, and all 120 decisions are identical.
+- **Same plans as Qdrant's A9** (W1 and W2, seed 20261206, test panels). The five cosine datasets have every arm. AG News
+  and Llama have only HNSW, because the PostgreSQL build has no learned index for their distances.
+- **DLI-best against E1:** at least 10% less work in 5 of 10 cells (ArXiv W1 and W2, COCO W1, DreaMS W2, Landmark W2).
+  Qdrant decided the same in 9 of these 10 cells. The exception is COCO W1: 0.880 [0.871, 0.890] here, supported; 0.942
+  [0.933, 0.950] in Qdrant, not supported.
+- **DLI-best against HNSW:** worse in all nine decided cells, with 9–45 times the work. ImageNet W1 is descriptive, because
+  HNSW reaches 0.90 in only 14 of 20 batches.
+- **DLI-best against S-LMI/4:** less work in 8 of 10 cells and more on ImageNet. Qdrant's ratios
+  point the same way, though three of them are not decidable and one is descriptive. The gain comes
+  from the delta that S-LMI/4 scans between rebuilds: counting index work only, S-LMI/4 does less in every cell.
+- **CLI:** less work than DLI-best in 9 of 10 cells; ImageNet W1 is worse (1.475), where Qdrant was inconclusive (1.036).
+  **C-CLI** (exploratory) needs less work than CLI and DLI-best in 10 of 10 cells in both engines.
+- **The HNSW ratios differ between engines because HNSW differs, not DLI-best.** Mean work of DLI-best per cell is within
+  about 12% across engines. HNSW scores 7–9 times more vectors in Qdrant than in PostgreSQL on ArXiv and COCO (5,670
+  against 733 on ArXiv W1). On COCO, Qdrant has a labelled unindexed tail; the cause on ArXiv has not been examined.
+- **One conclusion reverses:** C-CLI needs less work than HNSW on COCO W1 in Qdrant (0.587, partially unindexed) and 3.9 times
+  more in PostgreSQL. The Qdrant cell must not be quoted as C-CLI beating HNSW.
+- **Latency stays within each engine.** Against S-LMI/4, DLI-best is faster in 9 of 10 PostgreSQL cells. In Qdrant it is
+  slower on ArXiv W1, DreaMS W1 and both ImageNet workloads.
+- **Disclosure.** Empty S-LMI/4 replies count as recall 0, an author decision taken after the rows existed. They occur only
+  at 1–4 probes and S-LMI/4 reaches 0.90 at 8 or more, so they enter no reported work or latency.
+- **Also released, 15 December (descriptive, agreed):** F-PG matched cleanup, M-PG used footprint and A12-PG, listed above as
+  awaiting agreement. W3–W5 and A14.3 on PostgreSQL are still running.
+
 ---
 
 ## 14. Cross-cutting lessons
@@ -2119,6 +2154,7 @@ Other empty or inconsistent replies still fail.
 | 8 Dec | CLI at b_max 500 at 100M | Insert cost grows with the bucket count; the MLP left 86% of 40,000 buckets empty at 10M | A13.11: the prior theses' 100M bucket sizes; batched placement |
 | 9 Dec | IVF/5 pilot with a 4 h rebuild wait | Failed at the batch-5 rebuild (32.5M points) | Wait limit configurable (50 h for IVF/5) |
 | 9 Dec | E-2 resume checked on rows only | WAL replay on reopen shifted the CLI drift signal unseen | Flush and acknowledge at window end; compare every recorded field |
+| 16 Dec | DLI-best ≥ 10% cheaper than E1 on other datasets, PostgreSQL (A9-PG) | Supported in 5 of 10 cells | The limit seen in Qdrant holds in the second engine |
 
 ---
 
