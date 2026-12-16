@@ -935,7 +935,7 @@
    "priority": 450,
    "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
-   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
+   "status": "COMPLETE 2026-12-16 19:54 CET, exit 0, 8.43 h; SHA256SUMS 21 of 21 OK; state saved after 16:21; window gates not run yet"
   },
   {
    "job": "26547433.pbs-m1.metacentrum.cz",
