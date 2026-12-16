@@ -313,3 +313,5 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   125,623 of 180,000 rows miss at least one G1 neighbour; every loss is covered by unsearched buckets or a source/stored gold
   difference.
 - **CLI and C-CLI:** 0.9997-1.0000 at budget 2,000,000 in every window, also without a full search.
+- **Frozen and submitted (21:38 CET).** The author froze A13.16 (commit `4ac52ae93`) and approved both jobs: E1 26570653, DLI-best
+  26570654, from that commit.

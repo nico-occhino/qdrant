@@ -1000,6 +1000,24 @@
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
    "status": "submitted 2026-12-16 03:13 CET, held on dependency",
    "qalter_2026_12_16": "2026-12-16 12:16 CET, author's OK ('yes, I approve, raise it to 96 h'): walltime 60:00:00 -> 96:00:00; exception to the 60 h of A13.10 for this window only (E-16 projects about 66 h)."
+  },
+  {
+   "job": "26570653.pbs-m1.metacentrum.cz",
+   "kind": "A13.16 full search on the state of E1-c32m after batch 20 (reference window 26516208): budgets 2,000,000 and 200,000,000, 1,000 test queries; no write to the saved state, no timed pass",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=384gb",
+   "walltime": "12:00:00",
+   "commit": "4ac52ae938bf (staging in-4ac52ae938bf, script pbs-4ac52ae938bf/a13_fullcheck.pbs sha256 036cd789...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-16 ('yes, I approve, freeze A13.16 and submit both')",
+   "status": "submitted 2026-12-16 21:38 CET, queued"
+  },
+  {
+   "job": "26570654.pbs-m1.metacentrum.cz",
+   "kind": "A13.16 full search on the state of DLI-best-c32m after batch 20 (reference window 26547432): budgets 2,000,000 and 200,000,000, 1,000 test queries; section 6 gate 5 control replay on the window's grid; no write to the saved state, no timed pass",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=384gb",
+   "walltime": "12:00:00",
+   "commit": "4ac52ae938bf (staging in-4ac52ae938bf, script pbs-4ac52ae938bf/a13_fullcheck.pbs sha256 036cd789...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
+   "authorised": "author 2026-12-16 ('yes, I approve, freeze A13.16 and submit both')",
+   "status": "submitted 2026-12-16 21:38 CET, queued"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",
