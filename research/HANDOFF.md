@@ -137,6 +137,11 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-15 19:24 CET:** CLI and C-CLI final windows reviewed blind, both PASS (A13 E-14, manifest `review`) and
   ACCEPTED by the author; A13.15's wording still needs the author's confirmation before any test row is read. DLI-best-c32m done through batch 10, 11:16 (26532152) queued. E1-c32m evaluating batch 20. IVF/5 pilot
   running on hildor3 since 16:44, in batch 5. The PostgreSQL A13 analyzer must also accept one timed budget for CLI arms (E-9).
+- **2026-12-16 03:10 CET:** A13.15 CONFIRMED by the author with two corrections (completed = rows written and gates or blind
+  review passed; IVF/5 partial over common batches including 10). E1-c32m COMPLETE through batch 20 (26516208). IVF/5
+  pilot COMPLETE, brackets; grid frozen as A13.14. DLI-best 11:16 (26532152) FAILED after 7 s: halmir25 had no access to
+  brno2 (E-15); state after batch 10 intact; 16:21 dropped. Awaiting the author's OK: the unchanged DLI-best rerun and
+  the IVF/5 primary windows (projection in E-15).
 - **2026-12-15, PostgreSQL second checks:** F-PG matched cleanup (20 rows + 10 cost cells), M-PG used footprint and A12-PG
   all AGREED, releasable as descriptive. A12-PG's `search_s` was renamed by the author's decision (`search_p50_mean_s`
   there, `search_mean_s` here) and compared again (PostgreSQL `83399cb`). Record: `pg_task43_independent/README.md`.

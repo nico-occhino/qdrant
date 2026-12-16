@@ -245,3 +245,17 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
 - **Accepted by the author (15 Dec), before any A13 test row was read.** Both windows count as valid A13 parts. To disclose with
   the CLI and C-CLI results: the two jobs were killed at walltime during the final state save, so they have no completion
   record, and their checksums were taken afterwards.
+
+## E-15 DLI-best 11:16 could not reach brno2; E1 complete; IVF/5 pilot brackets (2026-12-16)
+- **Failure.** DLI-best 11:16 (26532152) ended 7 s after it started on halmir25 (15 Dec 22:17 CET) with "mkdir: cannot
+  create directory '/storage/brno2': Permission denied". The node had no access to the brno2 storage at that moment. PBS
+  could not return the log there either; it was read from the node's undelivered spool. The benchmark never started and
+  the state after batch 10 is intact. 16:21 (26532153) was dropped with it. On 16 Dec 03:07 CET the same paths were readable
+  from halmir25, so the fault was temporary; why access was missing is not known. Not a DLI, memory or harness failure.
+- **E1 restart complete** (26516208): all 20 batches at 32 MiB chunks, at most 19,855 mappings. E-11's fix held to 100M for E1.
+- **IVF/5 pilot complete** (26483142): brackets 0.90 at batches 0 and 5; grid frozen unchanged as A13.14 (E-7).
+- **IVF/5 primary, projection (not a measurement).** Rebuilds took 2.0 h at 10M and 4.7 h at 32.5M (hildor). At the
+  32.5M rate: about 8, 11 and 15 h at 55M, 77.5M and 100M. The timed pass runs every nprobe twice on one thread (warm,
+  then timed); from the pilot's summed search times (1.6 h at 10M, 5.1 h at 32.5M) that is about 3, 10, 17, 24 and 31 h
+  per evaluated batch. Windows with at most one rebuild each: 0:5 about 6 h, 5:10 16 h, 10:15 27 h, 15:20 37 h, 20:21 48 h;
+  about 134 h in all, every window under A13.10's 60 h. halmir may be faster or slower than hildor.

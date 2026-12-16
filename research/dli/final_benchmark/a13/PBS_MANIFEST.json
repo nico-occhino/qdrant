@@ -678,7 +678,8 @@
    "status": "submitted 2026-12-12 18:35 UTC",
    "qalter_2026_12_13": "2026-12-13 ~23:30 CET, author's OK on A13_SCHEDULE_AND_PARTIAL_DRAFT.md §2: walltime 60:00:00, mem 192gb, job priority 0 (order HNSW, DLI-best, E1, CLI, C-CLI, IVF/5). Planned walltimes 12/18 h were refused by qalter ('Illegal attribute or resource value'; 13, 16 and 18 h refused too, 20 h accepted except on the CLI job, which stays at 24 h); cause not found.",
    "qalter_2026_12_15": "2026-12-15 13:08 CET, author's OK ('yes go on': move to hildor with 48 h if not started by 13:00): still queued, start estimate slipped from 12:59 to 14:00, so cluster=turin -> cluster=hildor. Walltime 48:00:00 refused ('Job violates queue and/or server resource limits'); 60:00:00 kept. The pilot measures no latency; the IVF/5 primary stays on halmir.",
-   "status_2026_12_15": "started 2026-12-15 16:44 CET on hildor3; at 19:24 CET batches 0-4 logged, batch 5 (32.5M) running."
+   "status_2026_12_15": "started 2026-12-15 16:44 CET on hildor3; at 19:24 CET batches 0-4 logged, batch 5 (32.5M) running.",
+   "outcome": "COMPLETED exit 0, 2026-12-15 23:00 UTC, 7.3 h on hildor3; SHA256SUMS verified 2026-12-16. a13_analyze.py pilot: brackets 0.90 at batch 0 (nprobe 8-16) and batch 5 (nprobe 4-8); $A13/pilot-check/pilot-IVF5.json sha256 112c200de2062615e378c815812f644b9a8746634324291fb3cb24ddf84a6097. Grid frozen as A13.14. Rebuilds: 7,128 s at 10M, 16,937 s at 32.5M."
   },
   {
    "job": "26491154.pbs-m1.metacentrum.cz",
@@ -824,7 +825,8 @@
    "priority": 400,
    "commit": "7df1cdc11844 (staging in-7df1cdc11844, script pbs-7df1cdc11844/a13.pbs sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m (state/<arm>-c32m on brno2)",
    "authorised": "author 2026-12-14 ('yes go on with 1 and 4': restart E1 and DLI-best from batch 0 with 32 MiB chunks; batch-10 fallback, A13.15)",
-   "status": "submitted 2026-12-14 15:53 CET, held on dependency"
+   "status": "submitted 2026-12-14 15:53 CET, held on dependency",
+   "outcome": "COMPLETED exit 0, 2026-12-15 20:08 UTC, 8.5 h: batches 16-20 (100M live), batch-20 evaluation written, state saved; all 4 storages at 33,553,920-byte chunks; at most 19,855 mappings; SHA256SUMS verified 2026-12-16. Window gates not run yet; no test row read."
   },
   {
    "job": "26516209.pbs-m1.metacentrum.cz",
@@ -900,7 +902,8 @@
    "priority": 450,
    "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
    "authorised": "author 2026-12-15 ('yes go on and document the previous failure')",
-   "status": "submitted 2026-12-15 11:48 CET"
+   "status": "submitted 2026-12-15 11:48 CET",
+   "outcome": "FAILED exit 1 after 7 s, 2026-12-15 22:17 CET on halmir25, before any input was read: \"mkdir: cannot create directory '/storage/brno2': Permission denied\" (A13 E-15). No run directory, no benchmark process, state after batch 10 intact. PBS could not deliver the log either; read from the node's undelivered spool."
   },
   {
    "job": "26532153.pbs-m1.metacentrum.cz",
@@ -910,7 +913,8 @@
    "priority": 450,
    "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
    "authorised": "author 2026-12-15 ('yes go on and document the previous failure')",
-   "status": "submitted 2026-12-15 11:48 CET"
+   "status": "submitted 2026-12-15 11:48 CET",
+   "outcome": "NOT RUN: left the queue after its dependency 26532152 failed."
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",

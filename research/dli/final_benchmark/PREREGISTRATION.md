@@ -1694,6 +1694,22 @@ three different things; fixed-budget recall depends on soft budgets).
   - Estimator, bootstrap, thresholds and decision rules are unchanged; only the set of batches is smaller. The claim
     becomes "directions up to the largest batch used" (55M live at batch 10), not at 100M; the 100M rows of HNSW,
     CLI and C-CLI are shown descriptively. For E1 and DLI-best this replaces A13.7's "not completed".
+- **Dated correction, 2026-12-16 (author: "yes, I approve both corrections and confirm A13.15"; before any A13 test row
+  was read).** A13.15 is final with the two points below. The text above is kept as first written; where they differ,
+  these points apply. No threshold, estimator, family, grid or cut-off date changes.
+  1. **What "completed" means.** An arm has completed a batch when all evaluation rows of that batch are written and the
+     window that holds it passes the frozen gates, or, if the job was killed afterwards, the blind review (A13 E-14).
+     Saving the collection state is not part of it: "have saved their state after batch 20" in the first fallback point
+     reads "have completed batch 20". Reason: CLI and C-CLI finished every batch-20 row and lost only the state save (E-13).
+  2. **IVF/5 partial.** DLI-best and CLI are each compared with IVF/5 over the evaluated batches t >= 1 that both arms
+     completed by the cut-off, if those include batch 10. Otherwise IVF/5 is reported as "not run at 100M (capacity)".
+
+#### A13.14 Grid note, 2026-12-16 (FROZEN under the author's advance approval of 2026-12-10, A13 E-7; before any IVF/5 test row): IVF/5
+- **Evidence:** the A13.4 selection pilot (26483142, which replaced 26437654; validation panel, batches 0 and 5;
+  `$A13/pilot-check/pilot-IVF5.json`, sha256 `112c200d...6097`): IVF/5 brackets 0.90 between nprobe 8 and 16 (batch 0)
+  and between nprobe 4 and 8 (batch 5). This is the outcome for which E-7 allows the grid to be frozen unchanged.
+- **Frozen grid:** nprobe 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1,024, 2,048, 4,096, 8,192 and 10,000 (exhaustive),
+  with 10,000 lists and a rebuild every 5 batches, as staged.
 
 ### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
