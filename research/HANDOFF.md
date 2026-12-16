@@ -154,6 +154,8 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-16 21:12 CET:** DLI-best-c32m 16:21 COMPLETE (26547432, exit 0, 8.43 h, SHA256SUMS OK, state saved): DLI-best is
   complete to 100M. IVF/5 5:10 (26552587) still in the batch-5 rebuild, 7.7 h in. IVF/5 is the only A13 arm left. Window
   gates for E1-c32m, DLI-best-c32m and IVF/5 have not been run.
+- **2026-12-16, A13 acceptance of E1-c32m and DLI-best-c32m: NOT ACCEPTED** (A13 E-17). The known-answer gate fails in 7 of 8
+  windows, because budget 2,000,000 is not a full search at 10M-100M. Every other gate passes. Author decision pending.
 - **2026-12-16, A9-PG AGREED and released:** own output `ee7e09790`, PostgreSQL `32c1e68`; 17,725 numbers, 120 of 120
   decisions. Journal, compendium §5 and evidence index updated. Next second checks: W3–W5 and A14.3 on PostgreSQL, when
   their frozen input lists arrive. Commit the own output hash before opening theirs.

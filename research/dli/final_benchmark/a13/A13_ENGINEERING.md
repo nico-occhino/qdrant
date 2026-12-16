@@ -268,3 +268,34 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
 - **Walltimes raised within the approved terms (at most 60 h):** 5:10 24 -> 36 h (resubmitted as 26552587, because PBS
   refuses a change of queue), 10:15 44 -> 48 h, 15:20 56 -> 60 h. 20:21 does not fit 60 h: raised to 96 h
   on the author's OK (16 Dec), an exception for this window only.
+
+## E-17 Acceptance of the E1 and DLI-best 100M windows: the known-answer gate fails, NOT accepted (2026-12-16)
+*Script `a13_accept.py` (commit `e69a64175`, before its first run); outputs `../derived/a13_accept_E1.json` (`fbdb068e...`) and
+`../derived/a13_accept_DLI-best.json` (`4541dbe9...`). No W@0.90, latency or ratio between arms was computed or read.*
+
+- **Result.** Seven of eight windows fail one frozen gate: mean G1 recall >= 0.999 at the last budget, 2,000,000.
+
+| Batch (live) | E1 | DLI-best | Share of live points scored at budget 2,000,000 |
+|---|---:|---:|---:|
+| 0 (10M) | 0.9990 (pass) | 0.9984 | about 20% |
+| 5 (32.5M) | 0.9959 | 0.9974 | about 6% |
+| 10 (55M) | 0.9955 | 0.9939 | about 4% |
+| 15 (77.5M) | 0.9931 | 0.9920 | about 3% |
+| 20 (100M) | 0.9920 | 0.9902 | about 2% |
+
+- **Everything else passes** in all eight windows: ledger, reopen, completeness, monotone work, timed = work, checksums, same
+  binary, settings, CPU model and plan, and batches 0-20 covered once. The stored-vector read-back (section 6 gate 3), which
+  `a13.pbs` never ran, passes: 2,000 of 2,000 sampled vectors per arm bit-identical (batches 0 and 20).
+- **Cause: the last budget is not a full search at this scale.** Section 6 asks for the known answer "at full search". Budget
+  2,000,000 was a full search at 1M. The grid note A13.12 (and the code) carried the word "exhaustive" over to 10M-100M,
+  where it is false. The error was in the grid note from 10 December; no check caught it. The gate therefore did not test
+  what it was written to test, for E1 and DLI-best.
+- **Evidence that the index is complete (post hoc, not a replacement for the gate).**
+  - The harness locates every plan-gold neighbour in the index and stops if one is missing or present twice: all 30 for all
+    1,000 test queries, at every evaluated batch, for both arms.
+  - With the same binary, the 1M parity runs (26516204, 26516209) score every live point at this budget and reach recall 1.0.
+- **Not shown:** that a real full search on the 100M collection returns the exact answer. The states after batch 20 are saved
+  for both arms, so it can be run for batch 20. The states of earlier batches were overwritten.
+- **Section 6 gate 5** (native equals control) was not evaluated: A13 ran no control policy.
+- **Status.** Both arms stay NOT ACCEPTED. The author decides between a full-search run and a dated amendment. Any amendment must
+  say that these recall values had been seen.
