@@ -259,3 +259,11 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   then timed); from the pilot's summed search times (1.6 h at 10M, 5.1 h at 32.5M) that is about 3, 10, 17, 24 and 31 h
   per evaluated batch. Windows with at most one rebuild each: 0:5 about 6 h, 5:10 16 h, 10:15 27 h, 15:20 37 h, 20:21 48 h;
   about 134 h in all, every window under A13.10's 60 h. halmir may be faster or slower than hildor.
+
+## E-16 IVF/5 is slower on halmir; new projection and longer walltimes (2026-12-16)
+- **Measured** in window 0:5 (26547433, halmir15): the 10M rebuild took 14,990 s against 7,128 s in the pilot on hildor
+  (2.10 times); the timed stage at batch 0 took 12,220 s (3.4 h; E-15 projected 3.1 h).
+- **Projection from these two factors (not a measurement),** rebuild plus timed pass plus about 1.5 h of other work:
+  5:10 about 22 h, 10:15 37 h, 15:20 52 h, 20:21 66 h. E-15's table is superseded.
+- **Walltimes raised within the approved terms (at most 60 h):** 5:10 24 -> 36 h (resubmitted as 26552587, because PBS
+  refuses a change of queue), 10:15 44 -> 48 h, 15:20 56 -> 60 h. **20:21 does not fit 60 h:** waits for the author.

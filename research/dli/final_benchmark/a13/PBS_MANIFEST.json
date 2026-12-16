@@ -924,7 +924,8 @@
    "priority": 450,
    "commit": "7df1cdc11844 (staging in-7df1cdc11844, script sha256 d3977351...); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204, A13_CHUNK_BYTES=33554432, A13_STATE_TAG=c32m",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
-   "status": "submitted 2026-12-16 03:13 CET, queued"
+   "status": "submitted 2026-12-16 03:13 CET, queued",
+   "outcome": "COMPLETED exit 0, 2026-12-16 10:26 UTC, 6.7 h on halmir25: batches 11-15 (77.5M live), batch-15 evaluation written; all 5 storages at 33,553,920-byte chunks; at most 16,840 mappings; state saved; SHA256SUMS verified. Window gates not run yet; no test row read."
   },
   {
    "job": "26547432.pbs-m1.metacentrum.cz",
@@ -954,7 +955,18 @@
    "priority": 100,
    "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
-   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
+   "status": "submitted 2026-12-16 03:13 CET, held on dependency",
+   "superseded": "2026-12-16 12:07 CET: replaced before it started by 26552587 (same window and settings, 36 h); qalter to 36 h was refused across queues. Put on a user hold so it cannot run; not deleted yet, because it still carries a dependency link to 26547435."
+  },
+  {
+   "job": "26552587.pbs-m1.metacentrum.cz",
+   "kind": "A13 primary window of IVF/5, WINDOW=5:10; replaces 26547434 with a longer walltime (E-16), otherwise identical; depend=afterok:26547433",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=384gb",
+   "walltime": "36:00:00",
+   "priority": 100,
+   "commit": "6d07cb753775 (as 26547434)",
+   "authorised": "author 2026-12-16 ('yes, I approve, submit both': limits above the projections, at most 60 h)",
+   "status": "submitted 2026-12-16 12:07 CET, held on dependency"
   },
   {
    "job": "26547435.pbs-m1.metacentrum.cz",
@@ -964,7 +976,8 @@
    "priority": 100,
    "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
-   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
+   "status": "submitted 2026-12-16 03:13 CET, held on dependency",
+   "qalter_2026_12_16": "2026-12-16 12:07 CET, within the approved terms (limits above the projections, at most 60 h; E-16): walltime 44:00:00 -> 48:00:00; dependency moved from 26547434 to 26552587."
   },
   {
    "job": "26547436.pbs-m1.metacentrum.cz",
@@ -974,7 +987,8 @@
    "priority": 100,
    "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
-   "status": "submitted 2026-12-16 03:13 CET, held on dependency"
+   "status": "submitted 2026-12-16 03:13 CET, held on dependency",
+   "qalter_2026_12_16": "2026-12-16 12:07 CET, within the approved terms (limits above the projections, at most 60 h; E-16): walltime 56:00:00 -> 60:00:00."
   },
   {
    "job": "26547437.pbs-m1.metacentrum.cz",

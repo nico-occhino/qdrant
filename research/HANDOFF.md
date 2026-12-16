@@ -145,6 +145,10 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
 - **2026-12-16 03:13 CET:** submitted on the author's OK, all on halmir: DLI-best-c32m 11:16 and 16:21 (26547431/32,
   768 GB, 24 h, unchanged rerun) and the IVF/5 primary chain 0:5, 5:10, 10:15, 15:20, 20:21 (26547433-37; 12, 24, 44, 56,
   60 h). Each chain is afterok. Cut-off for both: 31 Dec 24:00 CET (A13.15).
+- **2026-12-16 12:08 CET:** DLI-best-c32m 11:16 COMPLETE (26547431); 16:21 (26547432) running on halmir25. IVF/5 0:5
+  (26547433) has all batches and is saving its state. IVF/5 rebuilds are 2.1 times slower on halmir (E-16): 5:10 resubmitted at
+  36 h (26552587; the old 26547434 is on a user hold, never to run), 10:15 at 48 h, 15:20 at 60 h. 20:21 (26547437)
+  projects to about 66 h and needs the author's OK for more than 60 h.
 - **2026-12-15, PostgreSQL second checks:** F-PG matched cleanup (20 rows + 10 cost cells), M-PG used footprint and A12-PG
   all AGREED, releasable as descriptive. A12-PG's `search_s` was renamed by the author's decision (`search_p50_mean_s`
   there, `search_mean_s` here) and compared again (PostgreSQL `83399cb`). Record: `pg_task43_independent/README.md`.
