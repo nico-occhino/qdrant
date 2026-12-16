@@ -2019,7 +2019,7 @@ Other empty or inconsistent replies still fail.
   **C-CLI** (exploratory) needs less work than CLI and DLI-best in 10 of 10 cells in both engines.
 - **The HNSW ratios differ between engines because HNSW differs, not DLI-best.** Mean work of DLI-best per cell is within
   about 12% across engines. HNSW scores 7–9 times more vectors in Qdrant than in PostgreSQL on ArXiv and COCO (5,670
-  against 733 on ArXiv W1). On COCO, Qdrant has a labelled unindexed tail; the cause on ArXiv has not been examined.
+  against 733 on ArXiv W1). The cause on both is Qdrant's unindexed tail (next entry).
 - **One conclusion reverses:** C-CLI needs less work than HNSW on COCO W1 in Qdrant (0.587, partially unindexed) and 3.9 times
   more in PostgreSQL. The Qdrant cell must not be quoted as C-CLI beating HNSW.
 - **Latency stays within each engine.** Against S-LMI/4, DLI-best is faster in 9 of 10 PostgreSQL cells. In Qdrant it is
@@ -2028,6 +2028,19 @@ Other empty or inconsistent replies still fail.
   at 1–4 probes and S-LMI/4 reaches 0.90 at 8 or more, so they enter no reported work or latency.
 - **Also released, 15 December (descriptive, agreed):** F-PG matched cleanup, M-PG used footprint and A12-PG, listed above as
   awaiting agreement. W3–W5 and A14.3 on PostgreSQL are still running.
+
+### 16 December: why Qdrant's HNSW did more work on ArXiv (descriptive, post hoc)
+
+*Source: `RESULTS_A9_CROSS_DATASET.md` §5a; `derived/a9_hnsw_tail.json`.*
+
+- **Cause: the unindexed tail of Part XVI, not the graph.** The newest rows, up to 10,000 on ArXiv, stay in a plain segment
+  below `indexing_threshold`, and every query scans them all. W1 work alternates between about 650 and 10,650.
+- **Without the tail the engines agree:** 670 against pgvector's 733 on ArXiv W1, 622 against 701 on W2. COCO and AG News
+  behave the same. Landmark and DreaMS have no tail, and their HNSW work was already close.
+- **The ratios follow.** DLI-best / HNSW on ArXiv W1 goes from 3.04 to 25.7 (PostgreSQL 24.0). C-CLI / HNSW on COCO W1 goes
+  from 0.587 to 4.5 (PostgreSQL 3.9), which explains the reversal above.
+- **Missed on 2 December:** the A9.6b check looked at S-LMI/4's rebuilds, so HNSW on ArXiv and AG News got no label. The
+  preregistered decisions stand, for Qdrant as configured.
 
 ---
 

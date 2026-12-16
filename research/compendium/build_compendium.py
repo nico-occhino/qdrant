@@ -461,10 +461,20 @@ table(S5, "Other datasets, DLI-best against HNSW and S-LMI/4, total work: Qdrant
       [[f"{lab} {wl}"] + [a9_cell(e, ds, wl, "DLI-best", y) for y in ("HNSW", "S-LMI4") for e in "QP"]
        for lab, ds, wl in A9_CELLS], A9_SRC,
       "DLI-best's own mean work is within about 12% across engines. The HNSW ratios differ because Qdrant's HNSW scores 7–9 "
-      "times more vectors than pgvector's on ArXiv and COCO (COCO has a labelled unindexed tail; the ArXiv cause has not been "
-      "examined). In PostgreSQL, HNSW reaches 0.90 at its smallest setting in some batches of every cell except COCO W1 and "
+      "times more vectors than pgvector's on ArXiv and COCO. The cause is Qdrant's unindexed tail, which every query scans; "
+      "without it the two engines' HNSW work is close (next table). In PostgreSQL, HNSW reaches 0.90 at its smallest setting in some batches of every cell except COCO W1 and "
       "ImageNet, so those ratios may be too small. Counting index work only, S-LMI/4 does less work than DLI-best in "
       "every PostgreSQL cell. Empty S-LMI/4 replies count as recall 0 (author decision after the rows existed).")
+A9T = [r for r in json.loads((FB / "derived/a9_hnsw_tail.json").read_text())["rows"] if r["metric"] == "work" and r["X"] == "DLI-best"]
+table(S5, "Other datasets, Qdrant HNSW work with and without its unindexed tail (descriptive, post hoc, 16 Dec)",
+      ["Cell", "Batches with a tail (max rows)", "Qdrant HNSW, mean W", "W minus tail", "pgvector HNSW, mean W",
+       "DLI-best / HNSW, Qdrant", "… without tail", "DLI-best / HNSW, PostgreSQL"],
+      [[f'{r["dataset"].split("-")[0]} {r["workload"]}', f'{r["batches_with_tail"]} of {r["batches"]} ({r["tail_rows_max"]:,})',
+        f'{r["HNSW_mean"]:,.0f}', f'{r["graph_mean"]:,.0f}', f'{r["postgresql_HNSW_mean"]:,.0f}', f'{r["R_qdrant"]:.2f}',
+        f'{r["R_graph"]:.2f}', f'{r["R_postgresql"]:.2f}' if r["R_postgresql"] else "—"] for r in A9T],
+      "RESULTS_A9_CROSS_DATASET.md §5a (derived/a9_hnsw_tail.json)",
+      "Not a measurement of a fully indexed Qdrant: the tail's rows also contribute to recall. The preregistered decisions are "
+      "unchanged and describe Qdrant as configured. Llama is left out because its HNSW is mostly unindexed.")
 table(S5, "Other datasets, CLI arms, total work: Qdrant A9 beside PostgreSQL A9-PG",
       ["Cell", "CLI / DLI-best, Qdrant", "CLI / DLI-best, PostgreSQL", "C-CLI / DLI-best, Qdrant", "C-CLI / DLI-best, PostgreSQL",
        "C-CLI / HNSW, Qdrant", "C-CLI / HNSW, PostgreSQL"],

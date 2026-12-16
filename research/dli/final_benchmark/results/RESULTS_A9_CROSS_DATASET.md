@@ -237,6 +237,49 @@ tail after any scheduled rebuild. llama W2 (not shown) is unindexed in every bat
 | primary llama W1 HNSW | 1.00 | 1.00 | 1.00 | 1.00 | 0.02 | 0.14 | 0.23 | 0.31 | 0.37 | 0.42 | 0.46 | 0.00 | 0.07 | 0.12 | 0.17 | 0.22 | 0.26 | 0.30 | 0.00 | 0.05 | 0.357 |
 | primary llama W1 S-LMI4 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 1.00 | 0.10 | 0.18 | 0.25 | 0.30 | 0.35 | 0.39 | 0.43 | 0.46 | 0.00 | 0.05 | 0.10 | 0.14 | 0.18 | 0.497 |
 
+## 5a. HNSW's unindexed tail on arxiv and agnews (descriptive, post hoc, found 2026-12-16)
+*Source: `../derived/a9_hnsw_tail.json`, by [`../a9/a9_hnsw_tail.py`](../a9/a9_hnsw_tail.py), from frozen outputs only.*
+
+- **What prompted it.** The comparison with A9-PG: Qdrant's HNSW scored 7–9 times more vectors than pgvector's on arxiv.
+- **Cause.** The same as in RESULTS_PRIMARY.md §3a: the newest rows stay in a plain segment while it is below
+  `indexing_threshold` (20,000 KB, about 13,300 rows at 768 × Float16), and every query scans all of them.
+- **Correction to the labels.** A9.6b's statement that the other 5 datasets leave no plain tail is about S-LMI/4's
+  rebuilds. For **HNSW** it does not hold on arxiv and agnews. Those cells should be read as *partially unindexed* too,
+  although Appendix A does not print the label. No decision changes.
+
+| Cell | Batches with a tail (max rows) | Qdrant HNSW, mean W | W − tail | pgvector HNSW, mean W |
+|---|---|---:|---:|---:|
+| arxiv W1 | 10 of 20 (10,000) | 5,670 | 670 | 733 |
+| arxiv W2 | 19 of 20 (6,948) | 5,273 | 622 | 701 |
+| coco W1 | 10 of 20 (12,706) | 7,010 | 907 | 1,024 |
+| coco W2 | 10 of 20 (8,850) | 4,646 | 438 | 524 |
+| agnews W1 | 11 of 20 (9,626) | 4,659 | 617 | 665 |
+| agnews W2 | 19 of 20 (6,747) | 6,756 | 608 | 672 |
+| landmark W1 / W2 | 0 | 477 / 421 | 477 / 421 | 585 / 535 |
+| DreaMS W1 / W2 | 0 | 403 / 449 | 403 / 449 | 435 / 471 |
+
+(imagenet has no tail in the batches compared either.)
+
+- **Work ratios against HNSW, with the tail removed:**
+
+| Cell | DLI-best: Qdrant → without tail (PostgreSQL) | CLI | C-CLI (exploratory) |
+|---|---|---|---|
+| arxiv W1 | 3.04 → 25.7 (24.0) | 2.32 → 19.6 (18.0) | 1.05 → 8.9 (8.3) |
+| arxiv W2 | 1.14 → 9.6 (8.6) | 0.88 → 7.5 (6.4) | 0.59 → 5.0 (4.5) |
+| coco W1 | 2.65 → 20.5 (20.3) | 2.14 → 16.5 (13.3) | 0.59 → 4.5 (3.9) |
+| coco W2 | 1.91 → 20.3 (18.2) | 0.85 → 9.1 (7.7) | 0.37 → 4.0 (3.1) |
+| agnews W1 | 4.25 → 32.1 (—) | — | — |
+| agnews W2 | 1.32 → 14.7 (—) | — | — |
+
+- **Latency** shows the tail too. arxiv W1 HNSW p50 is 0.85 ms in batches with a tail and 0.28 ms in those without.
+- **Checked in the raw runs.** arxiv W1 batch 2 holds one HNSW segment (180,000 rows) and one plain segment (10,000). The
+  same 1,000 queries score on average 10,007 more vectors than in batch 1. On coco W1, batch 3 adds a 12,706-row plain
+  segment, and every query scores exactly 12,706 more.
+- **Limits.** This is not a measurement of a fully indexed Qdrant: the tail's rows also contribute to recall, and on coco
+  they are up to 31% of the live set. HNSW's W on arxiv and agnews is an upper bound in every batch (A2), in both engines.
+- **For the thesis.** The preregistered decisions describe Qdrant as configured. Quote the ratio without the tail beside
+  them, and do not present C-CLI or CLI as doing less work than HNSW's graph on any dataset.
+
 ## Appendix A. Every comparison
 Generated from `../derived/primary_A9.json`. Decisions in bold are *supported*, *better* or *worse*. Notes:
 **PU** partially unindexed (plain-tail mean, max over batches 1–20); **UX** static arm unindexed (exact scan);

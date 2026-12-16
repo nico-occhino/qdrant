@@ -54,6 +54,7 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | DLI-best needs 4–17× the work of a static LMI rebuilt per batch, 9–35× IVF's and about 27× HNSW's graph on insert-only data | `FB/results/RESULTS_PRIMARY.md` §2 | PR | 2A |
 | What it buys: maintenance 55–200× cheaper than rebuilding (55–470× with W4's rebuilds), and an index of 5–8 B per point against HNSW's about 140 B | `FB/results/RESULTS_PRIMARY.md` §4 (descriptive); `FB/results/RESULTS_A12_SECONDARIES.md` | PR §4; A12 | D (A12 agreed) |
 | Under deletes, Qdrant HNSW's system-level work rises only through an unindexed tail; the graph's work stays flat | `FB/results/RESULTS_PRIMARY.md` §3a | PR (decomposition descriptive) | D |
+| The same tail explains Qdrant HNSW's extra work on ArXiv, COCO and AG News; without it, HNSW's work is close to pgvector's | `FB/results/RESULTS_A9_CROSS_DATASET.md` §5a | post hoc | D |
 | On the production search path HNSW is 12–46× faster than every learned arm; less work does not mean less time (CLI scores fewer vectors than DLI-best but is slower) | `FB/results/RESULTS_A11_LATENCY.md` | PR A11 | D, 2A |
 | Amortized cost: DLI-best is cheaper per query than per-batch rebuilds only below about 2–34 queries per inserted point, and than Qdrant's HNSW only below 0.03–0.10 (never on W3–W5) | `FB/results/RESULTS_A12_SECONDARIES.md` | PR A12 (A12.2–A12.3 post hoc) | 2A (post hoc parts labelled) |
 | How these results relate to Sommerová's and Plhák's | `FB/results/COMPARISON_WITH_PRIOR_THESES.md` (numbers re-checked 2026-12-07) | — | D |
