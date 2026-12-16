@@ -266,4 +266,5 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
 - **Projection from these two factors (not a measurement),** rebuild plus timed pass plus about 1.5 h of other work:
   5:10 about 22 h, 10:15 37 h, 15:20 52 h, 20:21 66 h. E-15's table is superseded.
 - **Walltimes raised within the approved terms (at most 60 h):** 5:10 24 -> 36 h (resubmitted as 26552587, because PBS
-  refuses a change of queue), 10:15 44 -> 48 h, 15:20 56 -> 60 h. **20:21 does not fit 60 h:** waits for the author.
+  refuses a change of queue), 10:15 44 -> 48 h, 15:20 56 -> 60 h. 20:21 does not fit 60 h: raised to 96 h
+  on the author's OK (16 Dec), an exception for this window only.
