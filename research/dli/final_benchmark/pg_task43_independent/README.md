@@ -365,3 +365,18 @@ the 84 `search_s` keys renamed. Against `A12_PG_independent_renamed.json` (`b5b0
 - Layout mapped as recorded above: cap key `1` / `1.0`, batch 0 in this side's `composite_s` (no counterpart to compare),
   and the wording of `study`, `label`, `caveats` and `unknown` (read, consistent).
 - **A12-PG can be released, as a descriptive result.** With it all three requests of 15 December are closed.
+
+## A9-PG (2026-12-16): own output, before opening the PostgreSQL one
+- **Request:** input list `a9-inputs.json` `158bcf143d1f38dc9a28e2f3252e413e4dcbf1bc46c74fd50d74361c092d1539` (375 runs, 63
+  series, 120 comparisons), window plan `windows-v5.json` `a5633442…6eed`, rules at PostgreSQL commit `129d6b4`
+  (`ANALYSIS_NOTE_2026-12-15.md`, unchanged since `3fe9297`; `A9_ANALYSIS_2026-12-16.md`). Both hashes verified.
+- **Code:** `t43_primary.py` `62a6f93e…`, committed on 15 December (`533df7154`) before any output existed; unchanged.
+  76 of 76 tests pass.
+- **Run:** once, 16 December 12:17-13:12 CET, 10,000 resamples, seed 20261204. Raw rows were streamed over ssh, hashed
+  against each archive's SHA256SUMS and reduced in memory; no raw file was stored locally and no job was submitted.
+- **Admission:** all 375 archives passed (checksums, gates, hits re-derived from the oracle, every batch and query
+  exactly once, live sets equal between arms). No correction, no exclusion.
+- **Output:** `outputs-20261216/A9_PG_independent.json`
+  `8439974e9347bfa6e10b93f4b1decec61a31bacc010fec42135fb5fb3ccadc3e`.
+- **Not opened:** the PostgreSQL A9 output, `pg_primary_analysis.py`, `pg_primary_inputs.py`, `pg_delete_analysis.py` and their tests.
+- No A9-PG result is stated until the two outputs are compared.
