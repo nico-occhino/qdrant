@@ -1711,6 +1711,55 @@ three different things; fixed-budget recall depends on soft budgets).
 - **Frozen grid:** nprobe 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1,024, 2,048, 4,096, 8,192 and 10,000 (exhaustive),
   with 10,000 lists and a rebuild every 5 batches, as staged.
 
+#### A13.16 Dated amendment, 2026-12-16 (FROZEN by the author 2026-12-16, "yes, I approve, freeze A13.16 and submit both"; after the known-answer recall of E1 and DLI-best had been read, before any W@0.90, latency or ratio of A13): the known-answer gate at 100M
+**Why (A13 E-17).** Section 6, gate 4 asks for mean G1 Recall@30 >= 0.999 "at full search". The gate code uses the last grid budget,
+2,000,000, which A13.12 calls "(exhaustive)". That was true at 1M. At 10M-100M it scores about 20% to 2% of the live points. E1 and
+DLI-best fail the gate as coded in 7 of 8 windows (0.9902-0.9984; E1 batch 0 passes at 0.9990).
+
+**What had been seen when this was frozen** (disclosed with any A13 result):
+- For both arms, at every evaluated batch, on the test panel: mean G1 recall and vectors scored at budgets 320,000 and 2,000,000;
+  the cost of reaching the gold neighbours; and, over all budgets, why gold neighbours were missed.
+- For CLI and C-CLI: mean G1 recall and vectors scored at budget 2,000,000.
+- **Not computed or read:** W@0.90 of any arm, any latency, any ratio or decision between arms.
+
+**Rule.**
+1. **Correction of fact.** In A13.12, "2,000,000 (exhaustive)" is wrong for A13. The budget stays in the grid. No grid, family,
+   threshold, estimator, eligible batch or cut-off date changes.
+2. **Batch 20: gate 4 as first written, by a real full search.** For each arm, the collection state saved after batch 20 is
+   replayed at budget 200,000,000 (twice the live count). The arm meets gate 4 at batch 20 if `a13_fullcheck.py full` passes:
+   - the topology and live count equal those of the window that was measured;
+   - every test query scored all 100,000,000 live points;
+   - mean G1 recall is >= 0.999 (the threshold of section 6, unchanged);
+   - the replay at budget 2,000,000 reproduces the window's 1,000 rows in every field but the time.
+3. **Batches 0, 5, 10 and 15: a deviation.** Gate 4 cannot be run there, because those states were overwritten by later windows.
+   They are accepted without it, and reported as such, only if all of these hold:
+   - the arm passes point 2;
+   - every other frozen gate and check of `a13_accept.py` passes in all its windows;
+   - `a13_fullcheck.py attribution` passes at every evaluated batch: no lost neighbour is left unexplained;
+   - the 1M parity run of the same binary scored every live point and reached recall 1.0.
+4. **If point 2 fails for an arm,** the arm is not accepted. It is reported as a failed gate, its comparisons get no
+   decision, and nothing is rerun without a new dated decision of the author.
+5. **Section 6, gate 5 (native equals control), DLI-best only.** A13 never ran it. It is evaluated at batch 20 in the same job: native and
+   offline control must score the same number of vectors in every row of the window's grid. If it fails, point 4 applies. For
+   batches 0-15 it is reported as not run.
+6. **Other arms.** HNSW is checked by Qdrant's exact search and IVF/5 with all 10,000 lists, so both are real full
+   searches. CLI and C-CLI have the same wrong label, but reach 0.9997-1.0000 at that budget in every window, so they meet
+   the threshold with less than a full search. Their gate result stands; the thesis says what it tested.
+7. **The second analyzer** (PostgreSQL side) applies the same rule. It is told before it runs its A13 gates.
+
+**Evidence when frozen.**
+
+| Check | Result |
+|---|---|
+| 1M parity runs, same binary, budget 2,000,000 (full there) | every live point scored, recall 1.0 (both arms, batches 5 and 10) |
+| Source-gold neighbours located in the index, all 1,000 test queries | 30 of 30, every evaluated batch, both arms |
+| Lost G1 neighbours explained by unsearched buckets or a source/stored gold difference | all 125,623 rows with a loss, of 180,000 (both arms, 5 batches, 18 budgets); none unexplained |
+| Queries whose whole source gold was searched at some budget | 9,172 of 9,174 query-batch pairs reach 30 of 30; the other 2 miss one neighbour, within the source/stored difference |
+| Stored-vector read-back (gate 3) | 2,000 of 2,000 bit-identical per arm |
+
+**What this does not prove.** The harness locates the *source* gold (original vectors), while the gate uses the *stored* gold (Float16).
+They differ in about 80-100 of 30,000 neighbours per batch. Only a full search tests the stored gold completely.
+
 ### A14 Dated amendment, 2026-12-06 (FROZEN by the author 2026-12-06, before any A14 data): the CLI arms in A12 and Task 4.3
 - **Why.** Requested by the author on 2026-12-06 ("prepare and start jobs ... for cli and c-cli ... consistently, in
   order to be comparable with the other results"). The CLI arms entered the benchmark after the A10 arms were fixed

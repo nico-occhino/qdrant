@@ -1,7 +1,7 @@
 # DRAFT A13.16: the known-answer gate of E1 and DLI-best at 100M (2026-12-16)
 
-**Status: draft for the author. Not frozen, not in force.** Nothing has been submitted. `PREREGISTRATION.md` and
-`a13_analyze.py` are unchanged. Both arms stay NOT ACCEPTED (A13 E-17) until the author decides.
+**Status: FROZEN by the author on 2026-12-16 as `PREREGISTRATION.md` A13.16 (option A).** The text in force is there; this draft is
+kept as written. Both arms stay NOT ACCEPTED until the rule is met.
 
 ## Why
 - Section 6, gate 4: every DLI arm "at full search" has mean G1 Recall@30 >= 0.999 in every batch.
