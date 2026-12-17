@@ -105,7 +105,7 @@ def test_b2_order_statistics_and_released(tmp_path):
     F, limit = 4252149050, 4459 * R.MIB
     rows = [{"arm": "e1", "pass": p, "query": q, "knob": 28000, "recall30_g1": 27, "build_recall30_g1": 27, "consistent": True,
              "scored": 100, "client_ns": (q * 7 % 1000 + 1) * 10**6} for p in (1, 2, 3) for q in range(1000)]
-    passes = [{"pass": p, "mean_recall": 0.9, "p50_client_ms": 501.0, "p95_client_ms": 951.0, "server_read_bytes": 1,
+    passes = [{"pass": p, "mean_recall": 0.9, "p50_client_ms": 500.5, "p95_client_ms": 951.0, "server_read_bytes": 1,
                "server_major_faults": 2, "cgroup_peak": {"charged": 3}} for p in (1, 2, 3)]
     host = {"limit_verified": True, "requested_bytes": limit, "observation": {
         "memory_limit_bytes": limit, "memory_plus_swap_limit_bytes": limit, "peak_charged_bytes": 5}}

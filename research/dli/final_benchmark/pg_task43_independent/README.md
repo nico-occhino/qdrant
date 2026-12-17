@@ -449,3 +449,12 @@ the protocol names and requires all other index options to be equal in both sett
 |---|---|
 | `t43_reuse.py` | `5a3d5f012b0024556f2caf620f4508527493f0d89be99c2143cc8ad857ef0446` |
 | `test_t43_reuse.py` | `83a14253ed7c1420dbdfe5eb7ac0315f6526868deb7c4a82ab1c18a2619592b7` |
+
+**Second correction, same day, before any result.** The second run (11:28 CET) passed every B1 archive check and stopped in B2, again with no
+output: the check of the driver's own summary assumed p50 = s[500], while the driver records the averaged median (`run_memory_eval.py`).
+Only that check changed. The reported p50 is still s[500], as the note says.
+
+| File | sha256 |
+|---|---|
+| `t43_reuse.py` | `6713da5dc14d42b5ca56ec84381cbac96ca1c4de98849175411895b4d678b028` |
+| `test_t43_reuse.py` | `ff51fbc8515f6da2b8ba59bc3318000dcf7bd5439759b0d7a0acb1956ce30e3a` |

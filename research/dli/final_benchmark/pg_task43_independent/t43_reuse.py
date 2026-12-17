@@ -170,7 +170,8 @@ def evaluation(e, path, host, released):
              "p50_ms": ns[500] / 1e6, "p95_ms": ns[950] / 1e6, "mean_scored": float(np.mean([r["scored"] for r in x.values()])),
              "server_read_bytes": rec["server_read_bytes"], "server_major_faults": rec["server_major_faults"],
              "cgroup_peak": rec["cgroup_peak"], "F": e["F"], "cap": limit}
-        need(abs(v["mean_recall"] - rec["mean_recall"]) < 1e-12 and abs(v["p50_ms"] - rec["p50_client_ms"]) < 1e-9
+        # the driver records the averaged median; the note reports s[500]
+        need(abs(v["mean_recall"] - rec["mean_recall"]) < 1e-12 and abs((ns[499] + ns[500]) / 2e6 - rec["p50_client_ms"]) < 1e-9
              and abs(v["p95_ms"] - rec["p95_client_ms"]) < 1e-9, "recorded pass differs from its rows", path, rec["pass"])
         v["released"] = released[arm, FRACTION[e["f"]], rec["pass"]]
         out.append(v)
