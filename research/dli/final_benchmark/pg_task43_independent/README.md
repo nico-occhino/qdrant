@@ -458,3 +458,8 @@ Only that check changed. The reported p50 is still s[500], as the note says.
 |---|---|
 | `t43_reuse.py` | `6713da5dc14d42b5ca56ec84381cbac96ca1c4de98849175411895b4d678b028` |
 | `test_t43_reuse.py` | `ff51fbc8515f6da2b8ba59bc3318000dcf7bd5439759b0d7a0acb1956ce30e3a` |
+
+**Run:** third start, 17 December 11:30 CET, complete. Input list `8670c4ad…e0a4` verified; all 14 archives passed. Output
+`outputs-20261217/REUSE_PG_independent.json` `825dd918ec0521d7a11bb11594b42406a9a99402962815cf840342fc48122829`, committed before the PostgreSQL output (`a6dbb50e…17b0`) was
+opened. Separately checked: F recomputed from both snapshot archives' file sizes without `pg_wal` equals the list, and all six cap runs
+restored those snapshots.
