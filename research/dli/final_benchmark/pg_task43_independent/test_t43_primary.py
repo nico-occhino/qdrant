@@ -451,6 +451,13 @@ def test_distributed_row_sums_shards_and_uses_client_time():
         W.check_row({**r, "index_scored": [0, 12], "shard_scored": [30, 42]}, "cli", 2, None)
 
 
+def test_a14_3_uses_the_client_time_at_one_shard_and_other_studies_the_server_time():
+    r = {"batch": 1, "budget": 1000, "query": 0, "k_eff": 30, "index_scored": [5], "executor_scored": [30], "shard_scored": [35],
+         "scored_total": 35, "shard_server_ns": [4], "ids": list(range(30)), "recall30_g1": 1}
+    assert W.check_row(r, "cli", 1, None)[4] == 4
+    assert W.check_row(dict(r, _client=20), "cli", 1, None)[4] == 20
+
+
 def test_original_attempts_are_refused(study):
     e = entry(study, *NAMED_WINDOW)
     old = e["job"]

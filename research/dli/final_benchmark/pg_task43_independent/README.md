@@ -489,3 +489,21 @@ Qdrant values and decisions match `derived/primary_W3W4W5.json` and `primary_W3r
 - **Run:** once, 17 December 11:25-11:32 CET, 10,000 resamples, seed 20261204. All 71 archives passed; no correction, no exclusion.
 - **Output:** `outputs-20261217/A14_3_PG_independent.json` `a1b763430aa89bff9e9a82ee9873dd5694c4a777c322d1eb6be25ca108a12d3b`.
 - **Not opened:** the PostgreSQL A14.3 output, its analyzer sources and tests.
+
+### A14.3 first comparison, 17 December 2026: work agrees, four latency rows do not; error on this side
+PostgreSQL `a14.3.json` `396e6a496d6d7b6bc65fed08021cb6bf74d1d66f432a4789642640276b057a3e` (hash from their `0e3f95b`), opened after this side's
+output was committed (`c8d3b89c1`).
+- **Agree:** every work value, all 16 decisions, and the latency rows against HNSW.
+- **Differ:** the four latency ratios with S = 1 as denominator (CLI and C-CLI at S = 2 and 4) and the 40 per-batch S = 1 latencies behind them. The
+  decisions are the same on both sides ("better").
+- **Cause.** The frozen note (`ANALYSIS_NOTE_2026-12-15.md`, `3fe9297`, before any A14.3 result) says "A14.3: client time". This analyzer
+  took the client time only for S > 1 and the server time at S = 1, as in the single-server studies. **The PostgreSQL output follows the note.**
+- **Correction:** `t43_primary.py` uses the client time at every S, for A14.3 only; W3-W5 and A9 keep the server time, so their agreed outputs
+  are not affected. One test added (87 pass). No estimator, rule or gate changed.
+- **Disclosure:** the correction was made after the PostgreSQL values had been seen, and a diagnostic run in memory had shown that this one
+  change removes every difference. The first output `a1b76343…2d3b` is kept as `A14_3_PG_independent_first.json`.
+
+| File | sha256 |
+|---|---|
+| `t43_primary.py` | `10f1d00e3d150e39d384b6150332e2a509c146134d1277a1557efeaa2ef30fcc` |
+| `test_t43_primary.py` | `933bbd24f1d7d12dda233f17bca7c137e84696551e8015ae0a4a1f65b2f76977` |

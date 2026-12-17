@@ -228,7 +228,7 @@ def read_audit(records, counts, lo, hi, qlo, qhi, grid):
 
 def check_row(r, arm, S, audited):
     """Normalise one raw row: (hits, total, index, rerank, ns). `audited` maps (batch, budget, query) to the audited
-    time in a named IVFFlat window and is None everywhere else. Time: server for S = 1, client when distributed."""
+    time in a named IVFFlat window and is None everywhere else. Time: the client time if load_window set it, else server."""
     key = (r["batch"], r["budget"], r["query"])
     need(r["k_eff"] == K, "k_eff is not 30", key)
     for f in ("index_scored", "executor_scored", "shard_server_ns") + (() if arm in STATIC else ("shard_scored",)):
@@ -252,12 +252,12 @@ def check_row(r, arm, S, audited):
         # S-LMI/4 may return rows from the delta alone, so only its total has to be positive.
         need(total > 0 and (arm in STATIC or all(x > 0 for x in r["index_scored"])), "ids returned with zero work", key)
         need(audited is None or key not in audited, "audited as empty but ids returned", key)
-    return hits, total, index, rerank, r["_client"] if S > 1 else r["shard_server_ns"][0]
+    return hits, total, index, rerank, r["_client"] if S > 1 or "_client" in r else r["shard_server_ns"][0]
 
 
 def load_window(task):
     """One archive -> {"series", "q", "rows": {batch: int64[queries, grid, FIELDS]}, "live", "maintenance", "empty"}."""
-    e, series, path, host = task
+    e, series, path, host, *client = task        # client: A14.3 uses the client time at every S, S = 1 included
     _, wl, _, panel, S, arm = series
     grid = GRID[arm]
     pos = {g: i for i, g in enumerate(grid)}
@@ -280,7 +280,7 @@ def load_window(task):
         t, q, b = r["batch"], r["query"], r["budget"]
         need(r["arm"] == arm and r["S"] == S and r["set"] == panel and lo <= t < hi and qlo <= q < qhi and b in pos,
              "row outside its window", path, t, q, b)
-        if S > 1:
+        if S > 1 or client == [True]:
             r["_client"] = r["client_elapsed_ns"]
             need(count(r["_client"]) and r["_client"] > 0, "invalid client time", path, t, q, b)
         v = check_row(r, arm, S, audited)
@@ -412,7 +412,7 @@ def analyze(inputs, places, host=None, resamples=T.RESAMPLES, workers=1):
         return d
     with Pool(workers) as pool:
         windows = defaultdict(list)
-        for w in pool.imap_unordered(load_window, [(e, s, path(e["dir"]), host) for s, es in entries.items() for e in es],
+        for w in pool.imap_unordered(load_window, [(e, s, path(e["dir"]), host, study == "a14.3") for s, es in entries.items() for e in es],
                                      chunksize=1):
             windows[w["series"]].append(w)
         live, data, maintenance, empty = {}, {}, {}, {}
