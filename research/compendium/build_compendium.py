@@ -137,6 +137,8 @@ SOURCES = [
     ("PostgreSQL Task 4.3", "A12-PG secondary measures (descriptive, released 15 Dec)", "pg", "task43/A12_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "A9-PG other datasets (120 comparisons agreed, released 16 Dec)", "pg", "task43/A9_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "W3–W5-PG shift and heavy deletes (56 comparisons agreed, released 17 Dec)", "pg", "task43/W3_W5_PG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "A14.3-PG distributed CLI and C-CLI (16 comparisons agreed, released 17 Dec)", "pg", "task43/A14_3_PG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "Page reuse in E1 and DLI-best (agreed, released 17 Dec)", "pg", "task43/PAGE_REUSE_RESULTS.md"),
 ]
 
 
@@ -424,6 +426,37 @@ table(S5, "Task 4.3 distribution, work ratios: Qdrant A10.3 beside PostgreSQL D-
       "original runs under the preregistered fallback (cross-cluster stall of 37–67 ms; several point estimates fall outside "
       "their own intervals); the single-cluster rerun (round trips 0.65–2.81 ms) is a descriptive sensitivity analysis, "
       "agreed by both analyzers: without the stall, sharding barely slows DLI-best (1.17× at S = 2, 1.21× at S = 4).")
+def a143(c):
+    d = c["decision"]
+    return f'{c["R"]:.3f} [{c["ci95"][0]:.3f}, {c["ci95"][1]:.3f}] ' + {"undecidable": "not decidable"}.get(d, d)
+
+
+A143_ARM = {"CLI": "cli", "C-CLI": "ccli", "HNSW": "hnsw"}
+A143P = {(c["X"], c["S_X"], c["Y"], c["S_Y"], c["metric"]): c for c in json.loads(
+    (FB / "pg_task43_independent/outputs-20261217/A14_3_PG_independent.json").read_text())["comparisons"]}
+A143Q = {(c["X"], c["Y"], c["metric"]): c for c in json.loads((FB / "derived/a14_3.json").read_text())["comparisons"]}
+table(S5, "Distributed CLI arms (1M W1, Family D-CLI): Qdrant A14.3 beside PostgreSQL A14.3-PG",
+      ["Comparison", "Work, Qdrant", "Work, PostgreSQL", "Latency, Qdrant", "Latency, PostgreSQL"],
+      [[f"{x} S={s} / {y} S={t}"] + [f(m) for m in ("work", "latency") for f in (
+          lambda m: a143(A143Q[f"{x} S={s}", f"{y} S={t}", m]), lambda m: a143(A143P[A143_ARM[x], s, A143_ARM[y], t, m]))]
+       for x, y, s, t in [(a, a, s, 1) for a in ("CLI", "C-CLI") for s in (2, 4)] + [(a, "HNSW", s, s) for a in ("CLI", "C-CLI") for s in (2, 4)]],
+      "RESULTS_A14_3_DISTRIBUTED_CLI.md §1 (derived/a14_3.json); PG task43/A14_3_PG_RESULTS.md (released 17 Dec; "
+      "pg_task43_independent/outputs-20261217/A14_3_PG_independent.json, agreed with PostgreSQL's a14.3.json)",
+      "Read latency within each engine only. All eight scaling decisions match. Against HNSW, Qdrant's work rows are not decidable "
+      "because its HNSW work is an upper bound and includes an unindexed tail. C-CLI is exploratory. The second analyzer's first PostgreSQL "
+      "output used server time at S = 1 and was corrected after the comparison (four latency ratios, no decision).")
+REUSE = json.loads((FB / "pg_task43_independent/outputs-20261217/REUSE_PG_independent.json").read_text())
+table(S5, "Page reuse in PostgreSQL (ArXiv 1M): index size and latency with reuse on against off",
+      ["Cell", "Index off → on, GB", "Latency on / off [95% CI]", "Reuse second / first", "Rule"],
+      [[f'{c["workload"]} {"E1" if c["arm"] == "e1" else "DLI-best"}',
+        f'{c["orders"]["off-on"]["index_bytes"]["off"] / 1e9:.2f} → {c["orders"]["off-on"]["index_bytes"]["on"] / 1e9:.2f}',
+        f'{c["latency_ratio"]:.3f} [{c["ci95"][0]:.3f}, {c["ci95"][1]:.3f}]',
+        f'{c["orders"]["off-on"]["latency_ratio"]:.3f} / {c["orders"]["on-off"]["latency_ratio"]:.3f}', c["decision"]] for c in REUSE["b1"]],
+      "PG task43/PAGE_REUSE_RESULTS.md (released 17 Dec; pg_task43_independent/outputs-20261217/REUSE_PG_independent.json, agreed with reuse.json)",
+      "Answers, recall and work are identical in all 48,000 row pairs. The interval resamples queries only; on W2 DLI-best the two run "
+      "orders differ by more than it shows. W2 DLI-best ran on a fixed build.")
+
+
 def a9_engines():
     """A9 (Qdrant) beside A9-PG: rows read from the two released analysis outputs, the five cosine datasets."""
     q = json.loads((FB / "derived/primary_A9.json").read_text())["comparisons"]
@@ -584,8 +617,6 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
 
 PENDING = [
     ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "17 Dec: every arm but IVF/5 has all batch-20 rows; E1 and DLI-best accepted under A13.16 after a real full search at batch 20; IVF/5 in its second of five windows. No result before both analyzers agree"),
-    ("PostgreSQL A14.3 (distributed CLI)", "both analyzers finished (17 Dec); not yet released by the PostgreSQL side"),
-    ("PostgreSQL page reuse (metric follow-up, part B)", "both analyzers agree (17 Dec); not yet released by the PostgreSQL side"),
     ("PostgreSQL Euclidean and inner-product runs (AG News, Llama; follow-up, part A)", "in execution (17 Dec)"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]

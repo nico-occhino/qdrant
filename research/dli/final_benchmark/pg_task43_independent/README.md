@@ -517,3 +517,8 @@ output was committed (`c8d3b89c1`).
   decision in all 16 rows); here the empty `fixed_work`, `replication` and `empty_replies`.
 - **HNSW upper bounds:** HNSW reaches 0.90 at its smallest setting in all 20 batches at S = 2 and S = 4, so the ratios against HNSW may be too small.
 - **Releasable.** State with it that the second analyzer's first output differed in four latency ratios and was corrected after comparison.
+
+### A14.3-PG and page-reuse results documents checked, 17 December 2026
+PostgreSQL `7b3cba9`: `A14_3_PG_RESULTS.md` (124 checks, including the Qdrant columns against `RESULTS_A14_3_DISTRIBUTED_CLI.md`) and
+`PAGE_REUSE_RESULTS.md` (100 checks). Every printed table value, decision and dagger mark matches this side's outputs. All requested disclosures are there.
+The PostgreSQL side's own repeat of both comparisons was still open when its documents were released.

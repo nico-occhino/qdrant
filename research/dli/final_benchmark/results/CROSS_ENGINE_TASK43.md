@@ -152,6 +152,14 @@ descriptive sensitivity analysis, shows DLI-best's latency growing only 1.166 [1
 for DLI-best's own scaling and 10.04 and 5.93 against HNSW. These are within-engine readings: the two systems'
 clients, coordinators and networks differ, so no latency ratio is formed across engines.
 
+**Added 17 December 2026 (supersedes "no PostgreSQL counterpart" above).** A14.3-PG is released (PostgreSQL `task43/A14_3_PG_RESULTS.md`). Work at
+S = 2 and 4 over S = 1: CLI 1.374 and 2.022 (Qdrant 1.405 and 2.015), C-CLI 1.565 and 2.525 (Qdrant 1.523 and 2.466). All eight scaling
+decisions, work and latency, are the same in both engines. Against HNSW, PostgreSQL decides "worse" in all eight rows; Qdrant's four work
+rows are not decidable.
+
+**Memory, same date.** With page reuse on, PostgreSQL's E1 and DLI-best slow down more at the same cap fraction: warm p50 at f = 1/4 against f = 1 is
+5.9 and 4.3 times, against 2.4 and 1.8 in the released M-PG, whose F counted unread pages (PostgreSQL `task43/PAGE_REUSE_RESULTS.md`).
+
 ## 4. What the thesis can say
 - **Two claims replicate across independent implementations:** (1) learned routing (DLI-best) reduces work against
   the static-geometry E1 under moderate filters (s ≥ 0.1) in both engines; (2) sharding multiplies DLI-best's total

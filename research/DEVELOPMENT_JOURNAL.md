@@ -179,6 +179,8 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 16 Dec | A9-PG | Cross-dataset study on PostgreSQL, five cosine datasets, two-analyzer agreement | DLI-best > E1 in 5 of 10 cells; same decision as Qdrant in 9 of 10 |
 | 17 Dec | W3–W5-PG | Shift (two seeds) and heavy deletes on PostgreSQL, two-analyzer agreement | 10% claim over E1 replicates on W3 `ids` only; 5 of 6 W3 decisions match Qdrant |
 | 17 Dec | A13.16 | Real full search on the saved 100M states of E1 and DLI-best | Both pass at batch 20; both arms accepted, batches 0–15 as a recorded deviation |
+| 17 Dec | A14.3-PG | CLI and C-CLI on 1, 2 and 4 PostgreSQL servers, two-analyzer agreement after one correction | Work grows as in Qdrant, latency falls; all eight scaling decisions match |
+| 17 Dec | Page reuse (PostgreSQL) | Paired runs with page reuse off and on, and rebuilt M-PG snapshots | Index 11–36% smaller, same answers and work, latency within tolerance; no rerun needed |
 
 ---
 
@@ -1380,7 +1382,9 @@ The contrast with Qdrant (Part II, Part VIII) shapes everything below:
 - **The 22 November engineering audit** (`architecture/AUDIT_2026-11-22.md`):
   - CI never ran the native suite (fixed).
   - **Page leak:** drained mutable-buffer pages are never reused: about 15.6 GiB, 40% of the 10M index (later counted
-    as 2,039,405 unreachable pages). It wastes space; it does not corrupt answers. The fix exists only on the unmerged
+    as 2,039,405 unreachable pages). It wastes space; it does not corrupt answers. **(Corrected 17 December: the Task 4.3 build
+    does contain the fix, but no run switched it on, and for DLI-best with deletes it was incomplete. See the page-reuse entry of 17
+    December.)** As written on 8–9 December: the fix exists only on the unmerged
     engineering branches (`engineering/dli-best-20261127`, `engineering/dli-planner-20261124`), so every Task 4.3 run
     uses the leaking build. A re-measurement job (26399688) failed at start on 8 Dec (an unbound shell variable); the
     fixed re-measurement then passed at 10M (reported by the PostgreSQL side, 9 Dec): 0 unreachable pages, 1,002
@@ -2075,6 +2079,37 @@ Other empty or inconsistent replies still fail.
   checks and reported as such.
 - No A13 work, latency or ratio has been computed yet.
 
+### 17 December: A14.3-PG released, the CLI arms on several PostgreSQL servers
+
+*Sources: PostgreSQL `docs/research/task43/A14_3_PG_RESULTS.md` (`7b3cba9`); Qdrant `RESULTS_A14_3_DISTRIBUTED_CLI.md`;
+`pg_task43_independent/README.md`.*
+
+- **Agreement.** 71 runs, 16 comparisons; 2,338 numbers and all 16 decisions agree. **One correction was needed on the Qdrant side:** its first output
+  took server time at S = 1 where the frozen note says client time. Four latency ratios differed, no decision did. It was
+  corrected after the comparison, and the first output is kept.
+- **Sharding costs the same work in both engines.** CLI 1.37 and 2.02 times one server's work on 2 and 4 servers (Qdrant 1.41 and 2.02);
+  C-CLI 1.57 and 2.53 (Qdrant 1.52 and 2.47). All eight scaling decisions match: more work, lower latency.
+- **Latency, within PostgreSQL:** CLI falls to 0.58 on two servers and stays there on four (0.60); C-CLI falls to 0.64 and 0.55.
+- **C-CLI does less work than CLI but is not faster here** (32.4 against 28.9 ms on one server, descriptive). On Qdrant's cluster it was
+  faster (16.3 against 33.4 ms). Not examined.
+- **Against HNSW: worse in all eight rows** (4.5–12 times the work, 4.6–7.5 times the latency). Qdrant could not decide the work rows,
+  because its HNSW shards also scan an unindexed tail.
+
+### 17 December: page reuse in PostgreSQL released
+
+*Source: PostgreSQL `docs/research/task43/PAGE_REUSE_RESULTS.md` (`7b3cba9`).*
+
+- **Question.** The Task 4.3 build can reuse the pages that publications leave behind, but no run switched this on. Must anything be rerun?
+- **Answer: no.** On ArXiv (1M, W1 and W2, E1 and DLI-best) the index is 32–36% smaller on W1 and 11–15% on W2, with no unreachable page.
+  Answers, recall, work and models are identical in 48,000 of 48,000 row pairs. Latency is within the fixed 0.95–1.05 in all four cells.
+- **Read with care:** for DLI-best on W2 the two run orders give 0.943 and 1.015, far outside the pooled interval [0.977, 0.979], which resamples
+  queries only.
+- **Memory caps.** At f = ¼ the warm p50 is 174.6 ms for E1 (released 72.3) and 116.3 ms for DLI-best (released 50.7). F fell by about a
+  quarter, so the same f gives a smaller cap. Within each series, f = ¼ against f = 1 is now 5.9 times for E1 and 4.3 for
+  DLI-best (released 2.4 and 1.8). The released M-PG ratios were milder because F counted pages that no query reads.
+- **Defect found.** With deletes, page reuse stopped DLI-best with an error after a vacuum publication. No page was reused wrongly. Fixed on the
+  separate branch; released results are unaffected, since page reuse was off.
+
 ---
 
 ## 14. Cross-cutting lessons
@@ -2203,6 +2238,8 @@ Other empty or inconsistent replies still fail.
 | 16 Dec | DLI-best ≥ 10% cheaper than E1 on other datasets, PostgreSQL (A9-PG) | Supported in 5 of 10 cells | The limit seen in Qdrant holds in the second engine |
 | 16–17 Dec | Known-answer gate at 100M with budget 2,000,000 called "exhaustive" (A13) | Failed in 7 of 8 windows: the budget scored 2–20% of the points | Real full search of the saved index; label budgets by the share actually scored |
 | 17 Dec | DLI-best ≥ 10% cheaper than E1 under shift, PostgreSQL (W3–W5-PG) | Replicates on 1 of 3 panels (Qdrant: 2 of 3) | Under shift the gain depends on the seed |
+| 17 Dec | Qdrant-side A14.3-PG analyzer, first output | Four latency ratios differed: server time at S = 1 instead of client time | Two analyzers and a frozen definition caught it; check each study's clock before the run |
+| 16–17 Dec | Page reuse with deletes, DLI-best (PostgreSQL) | Publication aborted after a vacuum generation; earlier tests were insert-only | Fixed and retested with deletes and kills; test maintenance features with deletes |
 
 ---
 
