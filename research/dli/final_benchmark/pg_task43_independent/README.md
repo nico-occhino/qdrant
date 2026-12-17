@@ -459,7 +459,33 @@ Only that check changed. The reported p50 is still s[500], as the note says.
 | `t43_reuse.py` | `6713da5dc14d42b5ca56ec84381cbac96ca1c4de98849175411895b4d678b028` |
 | `test_t43_reuse.py` | `ff51fbc8515f6da2b8ba59bc3318000dcf7bd5439759b0d7a0acb1956ce30e3a` |
 
-**Run:** third start, 17 December 11:30 CET, complete. Input list `8670c4ad…e0a4` verified; all 14 archives passed. Output
+**Run:** third start, 17 December 11:29 CET, complete. Input list `8670c4ad…e0a4` verified; all 14 archives passed. Output
 `outputs-20261217/REUSE_PG_independent.json` `825dd918ec0521d7a11bb11594b42406a9a99402962815cf840342fc48122829`, committed before the PostgreSQL output (`a6dbb50e…17b0`) was
 opened. Separately checked: F recomputed from both snapshot archives' file sizes without `pg_wal` equals the list, and all six cap runs
 restored those snapshots.
+
+### Page-reuse comparison, 17 December 2026: AGREED
+PostgreSQL `reuse.json` `a6dbb50e67e4b39a15846d82129fc305e31c1a2b1756d56699dc0cef683c17b0` (job 26572388), opened after this side's output was
+committed (`10666224d`). `compare_reuse.py` maps both layouts: **1,138 numbers agree** (largest relative difference 2.9e-16), with 6 other values
+including all four decisions. Nothing is left unmatched. Only in theirs: hosts, processors, page totals, vacuum counts, `same_publications`.
+Only here: equality of answers as sets, the positions of differing models, the released values beside B2.
+- **To disclose with B1, DLI-best W2:** the two orders differ more than the interval suggests: 0.943 with page reuse second and 1.015 with it
+  first. The pooled 0.978 [0.977, 0.979] passes the rule as frozen, but the interval resamples queries only, not order or machine.
+- **To disclose with B2:** recall and scored work equal the released runs, so new models are not a cause of difference. At f = 1/4 the warm p50
+  is about 2.3 times the released value (E1 174 against 72 ms, DLI-best 116 against 51 ms). The cap is `B + f*F`, and F shrank by about
+  a quarter, so the same f now means a smaller cap (1,418 against 1,759 MiB; 1,552 against 1,901). Both runs need about 1.8 GB of reads
+  when the cap does not bind. It is a tighter cap, not evidence that page reuse slows searches.
+- **Releasable** by the PostgreSQL side.
+
+### W3-W5 results document checked, 17 December 2026
+PostgreSQL `W3_W5_PG_RESULTS.md` (`8ab1364`): 249 printed values, decisions, replication marks and dagger marks match this side's output; the eight
+Qdrant values and decisions match `derived/primary_W3W4W5.json` and `primary_W3r_W4.json`. One rounding slip in the summary (also in
+`CROSS_ENGINE_SYNTHESIS.md`): "by 7-33%" should be 7-32%, as the smallest ratio is 0.67542.
+
+## A14.3 PostgreSQL, distributed CLI (2026-12-17): own output, before opening the PostgreSQL one
+- **Input list** `a14.3-inputs.json` `6c49194f2f02195d52533c4e40e346ddd3f3332bd1680aefebf43673cdca9b94` (71 runs), rules as frozen at PostgreSQL commit
+  `53d7f9f` (`A14_3_ANALYSIS_2026-12-17.md`). Hash verified.
+- **Code:** `t43_primary.py` `62a6f93e…`, unchanged since 15 December.
+- **Run:** once, 17 December 11:25-11:32 CET, 10,000 resamples, seed 20261204. All 71 archives passed; no correction, no exclusion.
+- **Output:** `outputs-20261217/A14_3_PG_independent.json` `a1b763430aa89bff9e9a82ee9873dd5694c4a777c322d1eb6be25ca108a12d3b`.
+- **Not opened:** the PostgreSQL A14.3 output, its analyzer sources and tests.
