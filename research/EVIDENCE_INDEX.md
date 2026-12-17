@@ -45,6 +45,7 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | **DLI-best needs 7–35% less work than E1 at matched recall** (11 of 12 decisions supported; replicated on W2 and W3; W3 mq split by seed) | `FB/results/RESULTS_PRIMARY.md` §2 | PR §1–§13, A1–A7 | 2A via the C1 census (`FB/results/C1_CENSUS_CHECK.md`: independent recount, ≤ 2.1e-15) |
 | …but on other datasets only in 6 of 14 cells | `FB/results/RESULTS_A9_CROSS_DATASET.md` | PR A9 | 2A |
 | In PostgreSQL, DLI-best needs at least 10% less work than E1 in 5 of 10 cells on other datasets; Qdrant decides the same in 9 of the 10 | PostgreSQL `task43/A9_PG_RESULTS.md`; compendium §5 | its freeze of 13 Dec | 2A (released 16 Dec, 120 of 120 decisions) |
+| In PostgreSQL, DLI-best needs less work than E1 under shift in all six W3 cells, but the 10% claim replicates on `ids` only; 5 of 6 W3 decisions match Qdrant | PostgreSQL `task43/W3_W5_PG_RESULTS.md`; compendium §5 | its freeze of 13 Dec | 2A (released 17 Dec, 56 of 56 decisions) |
 | The CLI arms beat both DLI variants everywhere; centroid-routed C-CLI beats MLP-routed CLI in every cell | `FB/results/RESULTS_A8_CLI.md` | PR A8 | 2A via the C1 census (`FB/results/C1_CENSUS_CHECK.md`: independent recount, ≤ 4.4e-15) |
 
 ## 4. Learned versus classical indexes at matched recall
@@ -53,6 +54,7 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 |---|---|---|---|
 | DLI-best needs 4–17× the work of a static LMI rebuilt per batch, 9–35× IVF's and about 27× HNSW's graph on insert-only data | `FB/results/RESULTS_PRIMARY.md` §2 | PR | 2A |
 | What it buys: maintenance 55–200× cheaper than rebuilding (55–470× with W4's rebuilds), and an index of 5–8 B per point against HNSW's about 140 B | `FB/results/RESULTS_PRIMARY.md` §4 (descriptive); `FB/results/RESULTS_A12_SECONDARIES.md` | PR §4; A12 | D (A12 agreed) |
+| In PostgreSQL under shift, DLI-best needs 36–83× HNSW's work, and less work and latency than a static LMI built once (except work on `ood`); against IVFFlat the result depends on panel and seed | PostgreSQL `task43/W3_W5_PG_RESULTS.md`; compendium §5 | its freeze of 13 Dec | 2A (released 17 Dec) |
 | Under deletes, Qdrant HNSW's system-level work rises only through an unindexed tail; the graph's work stays flat | `FB/results/RESULTS_PRIMARY.md` §3a | PR (decomposition descriptive) | D |
 | The same tail explains Qdrant HNSW's extra work on ArXiv, COCO and AG News; without it, HNSW's work is close to pgvector's | `FB/results/RESULTS_A9_CROSS_DATASET.md` §5a | post hoc | D |
 | On the production search path HNSW is 12–46× faster than every learned arm; less work does not mean less time (CLI scores fewer vectors than DLI-best but is slower) | `FB/results/RESULTS_A11_LATENCY.md` | PR A11 | D, 2A |

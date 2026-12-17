@@ -139,6 +139,8 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 - **Status, 16 Dec** (added): the cross-dataset study now exists in both engines (A9-PG). DLI-best needs at least 10% less
   work than E1 in 5 of 10 PostgreSQL cells, and Qdrant decides the same in 9 of those 10. HNSW needs less work than
   DLI-best, CLI and C-CLI in all nine decided PostgreSQL cells (Part XXIV, 16 December).
+- **Status, 17 Dec** (added): the shift and heavy-delete streams now exist in both engines (W3–W5-PG). Five of six W3 decisions
+  on DLI-best against E1 match. In PostgreSQL the 10% claim replicates on `ids` only; in Qdrant on `ids` and `ood`.
 
 **Timeline.**
 
@@ -175,6 +177,8 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 9 Dec | A14.3 | Resumed part complete; input list frozen; analysis 26412201 (41/41 admitted) | Held for the independent check |
 | 2 Nov – 8 Dec | PostgreSQL | Native `lmi`, `dli` (temporal) and CLI access methods; R3 replication of Phase 3; second analyzer for Qdrant; Task 4.3 (F-PG, M-PG, D-PG) | Algorithmic findings reproduce; Task 4.3 running (Part XXI) |
 | 16 Dec | A9-PG | Cross-dataset study on PostgreSQL, five cosine datasets, two-analyzer agreement | DLI-best > E1 in 5 of 10 cells; same decision as Qdrant in 9 of 10 |
+| 17 Dec | W3–W5-PG | Shift (two seeds) and heavy deletes on PostgreSQL, two-analyzer agreement | 10% claim over E1 replicates on W3 `ids` only; 5 of 6 W3 decisions match Qdrant |
+| 17 Dec | A13.16 | Real full search on the saved 100M states of E1 and DLI-best | Both pass at batch 20; both arms accepted, batches 0–15 as a recorded deviation |
 
 ---
 
@@ -2042,6 +2046,35 @@ Other empty or inconsistent replies still fail.
 - **Missed on 2 December:** the A9.6b check looked at S-LMI/4's rebuilds, so HNSW on ArXiv and AG News got no label. The
   preregistered decisions stand, for Qdrant as configured.
 
+### 17 December: W3–W5-PG released, shift and heavy deletes in PostgreSQL
+
+*Sources: PostgreSQL `docs/research/task43/W3_W5_PG_RESULTS.md` (`8ab1364`); Qdrant `RESULTS_PRIMARY.md` §2;
+`pg_task43_independent/README.md`.*
+
+- **Agreement.** 226 runs, 56 comparisons. Both hashes were committed before either side opened the other's output. 9,338 numbers agree
+  within 2.8e-15 relative, with all 56 decisions and 21 replication rows.
+- **DLI-best against E1 on W3:** less work in all six cells (R 0.675–0.933). The 10% claim replicates on `ids` only. Qdrant splits on
+  `mq` in the same way, but there `ood` also replicates (0.843 and 0.653, against 0.930 and 0.675 here). W4 0.806 and W5 0.821
+  (descriptive) are close to Qdrant's 0.796 and 0.826.
+- **Against HNSW on W3:** worse in every cell, 36–83 times the work and 69–152 times the latency.
+- **Against IVFFlat on W3:** more work on `ids` and `ood` on both seeds; the seeds disagree on `mq`.
+- **Against S-LMI on W3:** better on both seeds, in work and latency, except work on `ood`. On W4 and W5 DLI-best does 3–4 times
+  S-LMI's work at less than half its latency; the cause has not been examined.
+- **Not a reversal of Qdrant.** In Qdrant, DLI-best needs 4–17 times the work of S-LMI, but that S-LMI is rebuilt at every batch. The
+  PostgreSQL one is built once at batch 0 and then takes inserts. The two ratios answer different questions.
+- **Disclosure.** Empty S-LMI and IVFFlat replies count as recall 0, at 1 probe only; they enter no reported ratio.
+
+### 17 December: E1 and DLI-best accepted at 100M (A13.16)
+
+*Source: `a13/A13_ENGINEERING.md` E-17 to E-19; `derived/a13_fullcheck_*.json`.*
+
+- **Problem.** The known-answer gate used the last grid budget, 2,000,000, which is not exhaustive at 10M–100M. Both arms failed it.
+- **Test.** Each saved batch-20 index was searched completely: every one of 1,000 queries scored all 100,000,000 points and found its 30
+  neighbours. The window's rows at 2,000,000 were reproduced in every field but the time.
+- **Deviation.** Batches 0, 5, 10 and 15 could not be tested, because their indexes were overwritten. They are accepted on the other
+  checks and reported as such.
+- No A13 work, latency or ratio has been computed yet.
+
 ---
 
 ## 14. Cross-cutting lessons
@@ -2168,6 +2201,8 @@ Other empty or inconsistent replies still fail.
 | 9 Dec | IVF/5 pilot with a 4 h rebuild wait | Failed at the batch-5 rebuild (32.5M points) | Wait limit configurable (50 h for IVF/5) |
 | 9 Dec | E-2 resume checked on rows only | WAL replay on reopen shifted the CLI drift signal unseen | Flush and acknowledge at window end; compare every recorded field |
 | 16 Dec | DLI-best ≥ 10% cheaper than E1 on other datasets, PostgreSQL (A9-PG) | Supported in 5 of 10 cells | The limit seen in Qdrant holds in the second engine |
+| 16–17 Dec | Known-answer gate at 100M with budget 2,000,000 called "exhaustive" (A13) | Failed in 7 of 8 windows: the budget scored 2–20% of the points | Real full search of the saved index; label budgets by the share actually scored |
+| 17 Dec | DLI-best ≥ 10% cheaper than E1 under shift, PostgreSQL (W3–W5-PG) | Replicates on 1 of 3 panels (Qdrant: 2 of 3) | Under shift the gain depends on the seed |
 
 ---
 

@@ -333,3 +333,8 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
 - **Verdict: E1 and DLI-best ACCEPTED.** Report with them: at batches 0, 5, 10 and 15 the known-answer gate was not run (deviation, A13.16
   point 3); gate 5 was run at batch 20 only; the known-answer recall had been read before A13.16 was frozen.
 - **Not computed or read:** W@0.90, latency, any ratio between A13 arms. The elapsed times of the replays are not a measurement.
+- **Disclose with A13: two binaries.** The full-search jobs ran binary `e24cfdd6...` (commit `4ac52ae93`); the windows and the 1M parity runs ran
+  `1d350e12...` (commit `7df1cdc11`). The only source difference is 10 lines in one test file (`dli_selection_frontier.rs`), which let the replay
+  read the G1 tie files; no engine, routing or scoring code differs. The full-search binary reproduced the window's 1,000 rows at budget
+  2,000,000 in every field but the time, for both arms. (Asked for by the PostgreSQL side, 17 December.)
+- **Input list.** The `runs` entries will use the same `$ROOT` as the `a13_16` section: the A13 output folder that holds `runs/` and `state/`.

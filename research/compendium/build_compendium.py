@@ -136,6 +136,7 @@ SOURCES = [
     ("PostgreSQL Task 4.3", "M-PG used footprint (descriptive, released 15 Dec)", "pg", "task43/mpg/MPG_USED_FOOTPRINT_RESULTS.md"),
     ("PostgreSQL Task 4.3", "A12-PG secondary measures (descriptive, released 15 Dec)", "pg", "task43/A12_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "A9-PG other datasets (120 comparisons agreed, released 16 Dec)", "pg", "task43/A9_PG_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "W3–W5-PG shift and heavy deletes (56 comparisons agreed, released 17 Dec)", "pg", "task43/W3_W5_PG_RESULTS.md"),
 ]
 
 
@@ -482,6 +483,33 @@ table(S5, "Other datasets, CLI arms, total work: Qdrant A9 beside PostgreSQL A9-
                           for e in "QP"] for lab, ds, wl in A9_CELLS], A9_SRC,
       "C-CLI is exploratory. Its Qdrant win over HNSW on COCO W1 is not reproduced: that Qdrant index was partially unindexed, "
       "and in PostgreSQL C-CLI needs 3.9 times HNSW's work.")
+W35P = {(c["workload"], c["seed"], c["panel"], c["Y"], c["metric"]): c for c in json.loads(
+    (FB / "pg_task43_independent/outputs-20261217/W3_W5_PG_independent.json").read_text())["comparisons"]}
+W35Q = {k: v for f in ("primary_W3W4W5.json", "primary_W3r_W4.json") for k, v in json.loads((FB / "derived" / f).read_text())["family_A"].items()}
+W35_CELLS = [("W3", s, p) for p in ("mq", "ids", "ood") for s in (20261201, 20261205)] + [(w, 20261201, "test") for w in ("W4", "W5")]
+W35_SRC = ("RESULTS_PRIMARY.md §2 (derived/primary_W3W4W5.json, primary_W3r_W4.json); PG task43/W3_W5_PG_RESULTS.md (released 17 Dec; "
+           "pg_task43_independent/outputs-20261217/W3_W5_PG_independent.json, agreed with PostgreSQL's w3-w5.json)")
+
+
+def w35(c, digits=3):
+    return f'{c["R"]:.{digits}f} [{c["ci95"][0]:.{digits}f}, {c["ci95"][1]:.{digits}f}] {c["decision"]}'
+
+
+table(S5, "Shift and heavy deletes (W3–W5), DLI-best / E1 total work: Qdrant primary beside PostgreSQL W3–W5-PG",
+      ["Cell", "Qdrant R [95% CI]", "PostgreSQL R [95% CI]"],
+      [[f"{w} {p}, seed {s}", w35(W35Q[f"{w}/{s}/{p}"]), w35(W35P[w, s, p, "e1", "work"])] for w, s, p in W35_CELLS], W35_SRC,
+      "Same streams and rule; each engine trains its own models and no test compares the engines. Five of six W3 decisions match. "
+      "mq splits between seeds in both engines; ood on seed 20261201 is supported in Qdrant only. In PostgreSQL, W4 and W5 are "
+      "descriptive by design.")
+table(S5, "Shift and heavy deletes in PostgreSQL: DLI-best against S-LMI, IVFFlat and HNSW (W3–W5-PG)",
+      ["Cell", "/ S-LMI, work", "/ S-LMI, latency", "/ IVFFlat, work", "/ IVFFlat, latency", "/ HNSW, work", "/ HNSW, latency"],
+      [[f"{w} {p}, seed {s}"] + [f'{W35P[w, s, p, y, m]["R"]:.3f} {W35P[w, s, p, y, m]["decision"]}' if y != "hnsw" else
+                                 f'{W35P[w, s, p, y, m]["R"]:.1f} {W35P[w, s, p, y, m]["decision"]}'
+                                 for y in ("slmi", "ivfflat", "hnsw") for m in ("work", "latency")] for w, s, p in W35_CELLS], W35_SRC,
+      "Do not set these beside Qdrant's S-LMI and IVF ratios: PostgreSQL builds S-LMI and IVFFlat once at batch 0 and then inserts into "
+      "them, while Qdrant rebuilds S-LMI per batch and keeps IVF in optimizer-built segments. HNSW reaches 0.90 at its smallest "
+      "setting in all batches of W4 and W5, 15 and 20 of W3 ids and 2 and 3 of W3 mq, so those ratios may be too small. 15 of 21 W3 comparisons "
+      "replicate across seeds.")
 table(S5, "PostgreSQL primary campaign, 13–14 December 2026",
       ["Stage", "Observation", "Action"],
       [["Freeze 84563d1", "W3–W5, A14.3 and A9 on build 26336463", "Dispatch under a 100-node cap"],
@@ -555,8 +583,10 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
-    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "16 Dec: E1, HNSW, CLI and C-CLI have all batch-20 rows; DLI-best through batch 15, last window running; IVF/5 through batch 4, next window running. No result before both analyzers agree"),
-    ("PostgreSQL W3–W5 and A14.3", "In execution (16 Dec)."),
+    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "17 Dec: every arm but IVF/5 has all batch-20 rows; E1 and DLI-best accepted under A13.16 after a real full search at batch 20; IVF/5 in its second of five windows. No result before both analyzers agree"),
+    ("PostgreSQL A14.3 (distributed CLI)", "both analyzers finished (17 Dec); not yet released by the PostgreSQL side"),
+    ("PostgreSQL page reuse (metric follow-up, part B)", "both analyzers agree (17 Dec); not yet released by the PostgreSQL side"),
+    ("PostgreSQL Euclidean and inner-product runs (AG News, Llama; follow-up, part A)", "in execution (17 Dec)"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 
@@ -904,7 +934,7 @@ def main():
     nav = "".join(f'<a href="#{k}">{esc(v)}</a>' for k, v in sections)
     c = CHARTS
     body = [
-        f'<section id="overview"><h2>Overview</h2><p>Every result of the project from September to 16 December 2026, in '
+        f'<section id="overview"><h2>Overview</h2><p>Every result of the project from September to 17 December 2026, in '
         f'one place: curated tables with exact values and their sources, charts drawn from the analysis outputs, and an '
         f'appendix with every table of every results document ({len(all_rows):,} rows from {len(SOURCES) - len(missing)} '
         f'documents, also in <code>all_tables.csv</code>). Numbers are copied, never recomputed; the curated ones are '
@@ -933,7 +963,7 @@ def main():
         f'Recall@30 at a nominal candidate budget (full buckets visited), not W@0.90, and runs outside Qdrant, so its '
         f'numbers are compared with the thesis only in direction.</p>{render_curated("bellitto")}{render_chart(c["bellE"])}</section>',
         '<section id="pending"><h2>7. Pending (no values until agreed)</h2><div class="card">'
-        + html_table(["Study", "State on 16 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
+        + html_table(["Study", "State on 17 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
         f'<section id="appendix"><h2>Appendix: every table, verbatim</h2><input id="appsearch" class="search" '
         f'placeholder="Filter tables by any text (e.g. W2, HNSW, 10M, PostgreSQL)…">{"".join(appendix)}'
         + (f'<p class="muted">Not found: {esc(", ".join(missing))}</p>' if missing else "") + '</section>',
@@ -941,7 +971,7 @@ def main():
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Results Compendium</title><style>{CSS}</style></head><body><header><button id="theme" class="toggle">Theme</button>'
             f'<h1>Learned indexes in Qdrant and PostgreSQL: results compendium</h1><div class="muted">Thesis "Integration and Evaluation '
-            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 16 December 2026 by '
+            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 17 December 2026 by '
             f'<code>research/compendium/build_compendium.py</code></div><nav>{nav}</nav></header><main>{"".join(body)}</main>'
             f'<script>{JS}</script></body></html>')
     (HERE / "RESULTS_COMPENDIUM.html").write_text(page)
