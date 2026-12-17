@@ -427,3 +427,16 @@ in their `2b5eab1`. Opened here only after this side's output was committed (`e1
 - **Empty replies** (counts published only here, so not cross-checked): 18 S-LMI in W3, 50 S-LMI and 18 IVFFlat in W4 and W5, all at
   1 probe. Where they occur, 0.90 is first reached at 32 probes or more, so they enter no reported work or latency.
 - **Releasable.** Release and the results document are the PostgreSQL side's.
+
+## Page-reuse check, PostgreSQL metric follow-up parts B1 and B2 (2026-12-17): analyzer, before its first run
+- **Code:** `t43_reuse.py`, `test_t43_reuse.py` (10 tests pass).
+- **Written from** the PostgreSQL branch `engineering/metrics-leak-20261216` at `92ffc2d`: `PROTOCOL_2026-12-16.md`, `ANALYSIS_B_2026-12-17.md`,
+  `REUSE_FAILURE_2026-12-16.md`, `JOBS_2026-12-16.md`, and the collection drivers `pg_metrics.py` and `pg_metrics_mpg.py`. File schemas were
+  listed from one archive of each kind as field names and types, without values.
+- **Not opened:** `pg_reuse_analysis.py`, its test, its job script, its output and log.
+- **Readings where the note leaves room** are listed at the top of the script.
+
+| File | sha256 |
+|---|---|
+| `t43_reuse.py` | `61bde0cff906f172982ff0d4ca43a686533a8002408da7760ae145409c7981a6` |
+| `test_t43_reuse.py` | `78aef176636bed8dbd0e1320eefae5d1e483f3a16885667bd0c94eaa646f91a3` |
