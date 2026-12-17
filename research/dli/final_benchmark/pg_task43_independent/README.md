@@ -398,3 +398,16 @@ release commit `32c1e68`. Both files hash to their committed values.
 - **Empty S-LMI/4 replies** (published only here, so not cross-checked): 341 measured queries in 8 of 10 series, all at 1, 2 or
   4 probes. S-LMI/4 reaches 0.90 at 8 probes or more in every batch, and at 16 or more in those 8 series, so they enter no reported work or latency.
 - **A9-PG is released.**
+
+## W3-W5 PostgreSQL (2026-12-17): own output, before opening the PostgreSQL one
+- **Request:** input list `w3-w5-inputs.json` `ef9f35c080f8ceb9479925f6a75464abaab02637825d8f49637b3123da7d2f58` (226 runs, 40
+  series, 56 comparisons, 21 replication rows), rules as frozen at PostgreSQL commit `68b421c`
+  (`W3_W5_ANALYSIS_2026-12-16.md`). Hash verified. PostgreSQL output announced with hash `3817608b…a03a` (their `2b5eab1`).
+- **Code:** `t43_primary.py` `62a6f93e…`, committed on 15 December (`533df7154`), unchanged. 76 of 76 tests pass.
+- **Run:** once, 17 December 01:19-01:45 CET, 10,000 resamples, seed 20261204. Rows streamed over ssh, hashed against each
+  archive's SHA256SUMS and reduced in memory; no raw file stored locally, no job submitted.
+- **Admission:** all 226 archives passed. No correction, no exclusion.
+- **Output:** `outputs-20261217/W3_W5_PG_independent.json`
+  `651a7601cfb2ac7ccd0d11f2d02ced11ec53842f24a2f845342f4c86ec808ba8`.
+- **Not opened:** the PostgreSQL W3-W5 output, `pg_primary_analysis.py`, `pg_primary_inputs.py`, `pg_delete_analysis.py` and their tests.
+- No W3-W5 result is stated until the two outputs are compared.
