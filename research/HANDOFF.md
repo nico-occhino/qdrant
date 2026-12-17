@@ -163,8 +163,8 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   COMPLETE and PASSED; **E1 and DLI-best ACCEPTED under A13.16** (A13 E-19). IVF/5 5:10 (26552587) at 11:17 CET: batch 5 timed pass 74%
   done, projected end about 14:00, limit 01:29 on 18 Dec. pg-dpg 26557171 ended, exit 0.
 - **2026-12-17, PostgreSQL second checks.** W3-W5: agreed and RELEASED (`8ab1364`); their document checked (one rounding slip, 7-33% should be 7-32%);
-  journal, compendium and evidence index updated. Page reuse (B1, B2): AGREED, 1,138 numbers, 4 of 4 decisions, not yet released. A14.3: see the end of
-  `pg_task43_independent/README.md` (first comparison differed in four latency rows through an error here, corrected). When page reuse and A14.3 are
+  journal, compendium and evidence index updated. Page reuse (B1, B2): AGREED, 1,138 numbers, 4 of 4 decisions, not yet released. A14.3: AGREED,
+  2,338 numbers, 16 of 16 decisions, after one correction here (S = 1 latency must be client time; first output kept). When page reuse and A14.3 are
   released: check the documents, then update journal, compendium (PENDING list) and evidence index. Next from that side: part A (AG News, Llama).
 - **A13 to disclose:** the full searches ran another binary than the windows (A13 E-19). The final input list uses one `$ROOT` throughout.
 - **2026-12-16, A9-PG AGREED and released:** own output `ee7e09790`, PostgreSQL `32c1e68`; 17,725 numbers, 120 of 120

@@ -507,3 +507,13 @@ output was committed (`c8d3b89c1`).
 |---|---|
 | `t43_primary.py` | `10f1d00e3d150e39d384b6150332e2a509c146134d1277a1557efeaa2ef30fcc` |
 | `test_t43_primary.py` | `933bbd24f1d7d12dda233f17bca7c137e84696551e8015ae0a4a1f65b2f76977` |
+
+### A14.3 final comparison, 17 December 2026: AGREED after one correction on this side
+- **Corrected run:** once, 11:40-11:47 CET. Output `outputs-20261217/A14_3_PG_independent.json`
+  `6bfda366325ea3f19a9dd332083b2b21196f89bb8de0dfa691cf52f8923a4de8`. Against the first output only latency values with S = 1 changed.
+- **2,338 numbers agree** with PostgreSQL's `a14.3.json` (`396e6a49…`), largest relative difference 5.9e-16, with 314 other values and **all 16
+  decisions**.
+- **Fields on one side only:** `index_only` per-batch values and bounds (320 values, equal to `per_arm`), `decision_before_bound_rule` (equal to the
+  decision in all 16 rows); here the empty `fixed_work`, `replication` and `empty_replies`.
+- **HNSW upper bounds:** HNSW reaches 0.90 at its smallest setting in all 20 batches at S = 2 and S = 4, so the ratios against HNSW may be too small.
+- **Releasable.** State with it that the second analyzer's first output differed in four latency ratios and was corrected after comparison.
