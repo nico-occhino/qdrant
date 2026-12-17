@@ -25,6 +25,7 @@ import numpy as np
 from t43_secondary import Archive, need
 
 BATCHES, BUDGETS, EXHAUSTIVE = (5, 10, 15, 20), (5000, 10000, 20000, 40000, 80000), 2000000
+SWITCHED = {"recycle_drained_buffer", "recycle_buffer_anchors", "recycle_metadata"}     # what page reuse turns on (protocol, B)
 ORDERS, SETTINGS = ("off-on", "on-off"), ("off", "on")
 K, NQ, SEED, RESAMPLES = 30, 250, 20261204, 10_000
 BASE, MIB = 423_067_648, 1 << 20
@@ -75,10 +76,10 @@ def load_setting(a, arm, setting):
             models.append(p.get("model_sha256"))
     need([t for t, _ in live] == list(range(21)), "batches missing", a.path, setting)
     c = json.loads(a.text(f"{setting}/census.json"))
-    on = {o.split("=")[0] for o in c["options"] if o.startswith("recycle_") and o.endswith("=true")}
-    need(on == ({"recycle_drained_buffer", "recycle_buffer_anchors", "recycle_metadata"} if setting == "on" else set()),
-         "page-reuse options differ from the setting", a.path, setting, sorted(on))
-    return {"rows": rows, "live": live, "models": models, "index_bytes": c["index_bytes"],
+    on = {o.split("=")[0] for o in c["options"] if o.endswith("=true")} & SWITCHED
+    need(on == (SWITCHED if setting == "on" else set()), "page-reuse options differ from the setting", a.path, setting, sorted(on))
+    other = sorted(o for o in c["options"] if o.split("=")[0] not in SWITCHED)
+    return {"rows": rows, "live": live, "models": models, "other_options": other, "index_bytes": c["index_bytes"],
             "unreachable_pages": c["census"]["unclassified_unreachable_pages"], "reusable_pages": c["census"]["reusable_pages"]}
 
 
@@ -88,6 +89,7 @@ def load_pair(task):
     need(not a.has("FAILED.json") and json.loads(a.text("driver_complete.json"))["complete"] is True, "run incomplete", path)
     d = {s: load_setting(a, e["arm"], s) for s in SETTINGS}
     need(d["off"]["live"] == d["on"]["live"], "live sets differ between settings", path)
+    need(d["off"]["other_options"] == d["on"]["other_options"], "another index option differs between settings", path)
     return (e["workload"], e["arm"], e["order"]), d
 
 

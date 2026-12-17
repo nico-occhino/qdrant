@@ -35,7 +35,8 @@ def pair_files(factor=1.0, damage=None):
         if damage and s == "on":
             damage(rows)
         models = [{"model_sha256": f"m{i}" if s == "off" or i != 3 else "x"} for i in range(21 if s == "off" else 22)]
-        opts = [f"{o}=true" for o in ("recycle_drained_buffer", "recycle_buffer_anchors", "recycle_metadata")] if s == "on" else ["a=b"]
+        opts = [f"{o}=true" for o in ("recycle_drained_buffer", "recycle_buffer_anchors", "recycle_metadata")] if s == "on" else []
+        opts += ["recycle_postings=true"]
         out |= {f"config-{s}.json": json.dumps({"arm": "e1", "metric": "cosine", "set": "test", "threads": 1, "last_batch": 20,
                                                 "eval_batches": list(R.BATCHES), "query_start": 0, "query_end": R.NQ, "grid": grid,
                                                 "page_reuse": s == "on"}),

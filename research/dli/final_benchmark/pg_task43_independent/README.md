@@ -440,3 +440,12 @@ in their `2b5eab1`. Opened here only after this side's output was committed (`e1
 |---|---|
 | `t43_reuse.py` | `61bde0cff906f172982ff0d4ca43a686533a8002408da7760ae145409c7981a6` |
 | `test_t43_reuse.py` | `78aef176636bed8dbd0e1320eefae5d1e483f3a16885667bd0c94eaa646f91a3` |
+
+**Correction, same day, before any result.** The first run (11:27 CET) stopped at the first archive's option check, with no output.
+The check wrongly took every `recycle_*` option as part of page reuse; `recycle_postings` is on in both settings. It now tests the three options
+the protocol names and requires all other index options to be equal in both settings. No estimator, threshold or other check changed.
+
+| File | sha256 |
+|---|---|
+| `t43_reuse.py` | `5a3d5f012b0024556f2caf620f4508527493f0d89be99c2143cc8ad857ef0446` |
+| `test_t43_reuse.py` | `83a14253ed7c1420dbdfe5eb7ac0315f6526868deb7c4a82ab1c18a2619592b7` |
