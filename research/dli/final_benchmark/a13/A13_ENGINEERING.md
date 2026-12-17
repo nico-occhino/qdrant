@@ -315,3 +315,6 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
 - **CLI and C-CLI:** 0.9997-1.0000 at budget 2,000,000 in every window, also without a full search.
 - **Frozen and submitted (21:38 CET).** The author froze A13.16 (commit `4ac52ae93`) and approved both jobs: E1 26570653, DLI-best
   26570654, from that commit.
+- **Second analyzer (17 December).** The PostgreSQL side applied A13.16 (its commit `6b31d5f`) before opening any A13 output and asked for an
+  `a13_16` section in the input list: `a13_16_inputs_pending.json`. The two acceptance records are staged read-only in
+  `accept-7e935124f/` beside `runs/`, hashes equal to `../derived/`. Parity runs and all windows of both arms used one binary.

@@ -1,0 +1,19 @@
+{
+ "status": "PENDING: part of the future A13 input list. The two full-search jobs had not started on 2026-12-17 01:17 CET; the list is frozen only after IVF/5 and these jobs end.",
+ "root": "$ROOT here is A13_OUT_ROOT on brno2 (the folder that holds runs/ and state/), not the project root on budejovice1",
+ "layout": "full: full/rows.jsonl and full/topology.json; DLI-best also control/rows.jsonl and control/topology.json; verdict of the Qdrant side in fullcheck.json. Windows and parity: run/batch_NN/, run/batches.jsonl, binary.sha256",
+ "a13_16": {
+  "E1": {
+   "full": "$ROOT/runs/a13-fullcheck-E1-c32m-26570653.pbs-m1.metacentrum.cz",
+   "parity": "$ROOT/runs/a13-parity-E1-c32m-26516204.pbs-m1.metacentrum.cz",
+   "accept": "$ROOT/accept-7e935124f/a13_accept_E1.json",
+   "accept_sha256": "fbdb068e1eae4d2f01608455abf198fbcf6742fd02aad028c02ded47e1a024df"
+  },
+  "DLI-best": {
+   "full": "$ROOT/runs/a13-fullcheck-DLI-best-c32m-26570654.pbs-m1.metacentrum.cz",
+   "parity": "$ROOT/runs/a13-parity-DLI-best-c32m-26516209.pbs-m1.metacentrum.cz",
+   "accept": "$ROOT/accept-7e935124f/a13_accept_DLI-best.json",
+   "accept_sha256": "4541dbe94127b3b78122a25690070c3024f82cc3beaebb8093dc00e85ffb97df"
+  }
+ }
+}

@@ -158,7 +158,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   windows, because budget 2,000,000 is not a full search at 10M-100M. Every other gate passes. Author decision pending.
   Draft A13.16 and the full-search job are prepared (A13 E-18, `a13/A13_16_KNOWN_ANSWER_DRAFT.md`); then FROZEN by the author on
   16 Dec (`4ac52ae93`). Full-search jobs submitted 21:38 CET: E1 26570653, DLI-best 26570654. The verdict is in `fullcheck.json`. Tell the
-  PostgreSQL side about A13.16 before its A13 gates.
+  PostgreSQL side about A13.16 before its A13 gates: done, applied there in `6b31d5f` (17 Dec). Its extra input section is prepared in
+  `a13/a13_16_inputs_pending.json`; put it into the A13 input list when that is written. 17 Dec 01:17 CET: both jobs still queued (halmir
+  full).
 - **2026-12-16, A9-PG AGREED and released:** own output `ee7e09790`, PostgreSQL `32c1e68`; 17,725 numbers, 120 of 120
   decisions. Journal, compendium §5 and evidence index updated. Next second checks: W3–W5 and A14.3 on PostgreSQL, when
   their frozen input lists arrive. Commit the own output hash before opening theirs.
