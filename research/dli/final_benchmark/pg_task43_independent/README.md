@@ -411,3 +411,19 @@ release commit `32c1e68`. Both files hash to their committed values.
   `651a7601cfb2ac7ccd0d11f2d02ced11ec53842f24a2f845342f4c86ec808ba8`.
 - **Not opened:** the PostgreSQL W3-W5 output, `pg_primary_analysis.py`, `pg_primary_inputs.py`, `pg_delete_analysis.py` and their tests.
 - No W3-W5 result is stated until the two outputs are compared.
+
+### W3-W5 comparison, 17 December 2026: AGREED
+PostgreSQL output `w3-w5.json` `3817608ba1a66985eb79d085796987f3bf1c0ae778688816078f1c051a16c03a` (job 26570671), equal to the hash
+in their `2b5eab1`. Opened here only after this side's output was committed (`e16e28ba3`, 01:46 CET).
+- **9,338 numbers agree** (largest relative difference 2.80e-15), with 1,526 other values, **all 56 decisions** (42 confirmatory,
+  14 descriptive) and all 21 replication rows identical. One run, no correction.
+- **Layout mapped, no value changed:** `baseline` nested under `"0"` here (10); `empty_replies` published only here (40).
+- **Fields only in theirs:** `index_only` per-batch values (1,280, equal to this side's `per_arm`), batches and bound lists (equal to
+  the row's own), the label "descriptive"; `decision_before_bound_rule` in the 42 W3 rows, equal to the decision in each.
+- **Replication on W3:** 15 of 21 comparisons give the same decidable decision with both seeds. The six that do not: mq against
+  E1; mq against IVFFlat, work and latency; ids against IVFFlat, latency; ood against E1; ood against S-LMI, work.
+- **HNSW upper bounds:** HNSW already reaches 0.90 at its smallest setting in all 20 batches of W4 and W5, in 15 and 20 batches of
+  W3 ids, and in 2 and 3 of W3 mq. Those HNSW ratios may be too small.
+- **Empty replies** (counts published only here, so not cross-checked): 18 S-LMI in W3, 50 S-LMI and 18 IVFFlat in W4 and W5, all at
+  1 probe. Where they occur, 0.90 is first reached at 32 probes or more, so they enter no reported work or latency.
+- **Releasable.** Release and the results document are the PostgreSQL side's.
