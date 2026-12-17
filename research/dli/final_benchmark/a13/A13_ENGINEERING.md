@@ -318,3 +318,18 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
 - **Second analyzer (17 December).** The PostgreSQL side applied A13.16 (its commit `6b31d5f`) before opening any A13 output and asked for an
   `a13_16` section in the input list: `a13_16_inputs_pending.json`. The two acceptance records are staged read-only in
   `accept-7e935124f/` beside `runs/`, hashes equal to `../derived/`. Parity runs and all windows of both arms used one binary.
+
+## E-19 Full search at 100M passed; E1 and DLI-best accepted under A13.16 (2026-12-17)
+- **Jobs.** E1 26570653 (halmir15, 05:14 CET, 50 min) and DLI-best 26570654 (halmir24, 05:22 CET, 55 min), both exit 0, one attempt each.
+  SHA256SUMS verified (files `59635bb3...` for DLI-best). Verdicts: `../derived/a13_fullcheck_E1.json` (`d7b7c23f...`) and
+  `../derived/a13_fullcheck_DLI-best.json` (`d7ba2795...`).
+- **Point 2 (batch 20), both arms PASS.** At budget 200,000,000 each of the 1,000 test queries scored 100,000,000 distinct live points and
+  found 30 of 30 G1 neighbours (mean 1.0). The replay at 2,000,000 reproduces the window's 1,000 rows in every field but the time; topology
+  and live count equal the window's. Recomputed from the raw rows outside `a13_fullcheck.py`, same result.
+- **Point 5 (gate 5, DLI-best) PASS.** Native and control score the same number of vectors in all 18,000 pairs, and their G1 recall is
+  equal too. 122 pairs differ in plain recall@10 or @30 only (tied copies, the effect G1 removes).
+- **Point 3, both arms PASS.** Every other gate and check of `a13_accept.py` passes in all eight windows, attribution passes at all ten
+  evaluated points, and the 1M parity runs (batches 5 and 10) scored every live point with 30 of 30 in every query.
+- **Verdict: E1 and DLI-best ACCEPTED.** Report with them: at batches 0, 5, 10 and 15 the known-answer gate was not run (deviation, A13.16
+  point 3); gate 5 was run at batch 20 only; the known-answer recall had been read before A13.16 was frozen.
+- **Not computed or read:** W@0.90, latency, any ratio between A13 arms. The elapsed times of the replays are not a measurement.

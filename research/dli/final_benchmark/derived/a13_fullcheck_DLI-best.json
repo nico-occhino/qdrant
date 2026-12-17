@@ -1,0 +1,22 @@
+{
+ "policy": "proportional_native",
+ "batch": 20,
+ "live": 100000000,
+ "full_budget": 200000000,
+ "window_last_budget": 2000000,
+ "recall30_g1_full": 1.0,
+ "queries_below_30": 0,
+ "rows_reproduced": 1000,
+ "control_rows": 18000,
+ "control_differences": 0,
+ "checks": {
+  "topology equals the window's": true,
+  "live count is the plan's": true,
+  "budget at least twice the live count": true,
+  "every query scored every live point": true,
+  "known answer >= 0.999 at full search": true,
+  "window's last-budget rows reproduced": true,
+  "native equals control in every row (gate 5)": true
+ },
+ "pass": true
+}

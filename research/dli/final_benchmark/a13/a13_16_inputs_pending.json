@@ -1,5 +1,5 @@
 {
- "status": "PENDING: part of the future A13 input list. The two full-search jobs had not started on 2026-12-17 01:17 CET; the list is frozen only after IVF/5 and these jobs end.",
+ "status": "PENDING: part of the future A13 input list, frozen only after IVF/5 ends. Both full-search jobs completed and passed on 2026-12-17 (A13 E-19).",
  "root": "$ROOT here is A13_OUT_ROOT on brno2 (the folder that holds runs/ and state/), not the project root on budejovice1",
  "layout": "full: full/rows.jsonl and full/topology.json; DLI-best also control/rows.jsonl and control/topology.json; verdict of the Qdrant side in fullcheck.json. Windows and parity: run/batch_NN/, run/batches.jsonl, binary.sha256",
  "a13_16": {

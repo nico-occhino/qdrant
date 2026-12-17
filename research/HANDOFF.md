@@ -159,8 +159,9 @@ logs in again. Current ticket: valid until 2026-12-07 20:46 CET.
   Draft A13.16 and the full-search job are prepared (A13 E-18, `a13/A13_16_KNOWN_ANSWER_DRAFT.md`); then FROZEN by the author on
   16 Dec (`4ac52ae93`). Full-search jobs submitted 21:38 CET: E1 26570653, DLI-best 26570654. The verdict is in `fullcheck.json`. Tell the
   PostgreSQL side about A13.16 before its A13 gates: done, applied there in `6b31d5f` (17 Dec). Its extra input section is prepared in
-  `a13/a13_16_inputs_pending.json`; put it into the A13 input list when that is written. 17 Dec 01:17 CET: both jobs still queued (halmir
-  full).
+  `a13/a13_16_inputs_pending.json`; put it into the A13 input list when that is written. 17 Dec: both jobs
+  COMPLETE and PASSED; **E1 and DLI-best ACCEPTED under A13.16** (A13 E-19). IVF/5 5:10 (26552587) at 11:17 CET: batch 5 timed pass 74%
+  done, projected end about 14:00, limit 01:29 on 18 Dec. pg-dpg 26557171 ended, exit 0.
 - **2026-12-17, PostgreSQL W3-W5 AGREED, not yet released there:** own output `e16e28ba3` (`651a7601…`), theirs `3817608b…`; 9,338 numbers, 56
   of 56 decisions; 15 of 21 W3 comparisons replicate. When their results document is released: check its numbers, then update
   journal, compendium and evidence index. Only A14.3 is left among the PostgreSQL second checks.
