@@ -533,3 +533,19 @@ The PostgreSQL side's own repeat of both comparisons was still open when its doc
 - **Output:** `outputs-20261218/METRICS_PG_independent.json` `f785e813bd02e68faefae22722e9d187524bb3d6d852ba8cbe3505495a6e2562`.
 - **Not opened:** the PostgreSQL output, `tools/pg_metrics_analysis.py` and its test.
 - **Limit:** hits are recomputed from the recorded tie sets; the tie width itself was not recomputed from the vectors here.
+
+### AG News and Llama comparison, 18 December 2026: AGREED
+PostgreSQL `metrics.json` `315eb575334298374a8a417c28f96ca446373c8790c34b51ccc27813df2ad53c` (job 26587853), opened after this side's output was
+committed (`0a1ce414c`). `compare_metrics.py`: **3,156 numbers agree** (largest relative difference 4.7e-16) and **all 20 decisions**.
+- **Two listed differences, no estimate affected:** for Llama HNSW their `unattained_batches` includes batch 0, this side lists batches 1-20 only.
+  Both record batch 0 as unattained in the baseline.
+- **One side only:** theirs has index-only bounds, decisions and per-batch values (the per-batch values equal `per_arm` here) and
+  `decision_before_bound_rule`; here the empty-reply counts, tie-set check and unavailable list.
+- **Tie sets:** the recorded sets are the same in all four arms for all 84,000 (dataset, workload, batch, query) combinations.
+- **To disclose, Llama HNSW:** it never reaches 0.90, so there is no ratio. At ef 1,000, the largest setting, mean recall is 0.57-0.69 on W2 and
+  falls from 0.55 to 0.38 over batches 1-20 on W1.
+- **To disclose, Llama DLI:** at recall 0.90 DLI-best scores about 232,000 of 256,921 live rows at W1 batch 20 (E1 240,000, S-LMI/4 94,000) and
+  17,700 of 25,692 at W2 batch 20. These are near-scans. On W2 the E1 and DLI-best work is identical, so R is exactly 1.
+- **To disclose, AG News HNSW:** its smallest setting reaches 0.90 in all 20 batches, so the true ratios are larger than shown.
+- **To disclose, S-LMI/4 on Llama W2:** 3 empty replies (batch 8, 1 probe), counted as recall 0 under the existing rule.
+- **Releasable** by the PostgreSQL side.
