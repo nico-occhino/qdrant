@@ -499,3 +499,37 @@ def test_list_and_coverage_gates(study):
     rejects(study, "grid differs")
     inputs["complete"] = False
     rejects(study, "not complete")
+
+
+def test_metric_follow_up_lists_the_frozen_comparisons():
+    c = list(W.contrasts("a9-metrics", None))
+    assert len(c) == 20 and all(conf for *_, conf in c)
+    assert [sum(f == fam and n == size for f, n, *_ in c) for fam, size in (("A9-A", 14), ("A9-B", 56))] == [4, 16]
+    assert {m for f, _, _, _, m, _ in c if f == "A9-A"} == {"work"} and {x[5] for _, _, x, *_ in c} == {"dli_best"}
+    want = W.expected("a9-metrics", None)
+    assert len(want) == 16 and all(x in want and y in want for _, _, x, y, *_ in c)
+
+
+def metric_list():
+    runs = [{"dataset": s[0], "workload": s[1], "seed": s[2], "panel": s[3], "S": s[4], "arm": s[5], "job": str(i), "build": "1",
+             "grid": W.GRID[s[5]], "plan_sha256": s[0] + s[1], "batches": "0:21", "queries": "0:1000",
+             "metric": W.METRIC[s[0]][0], "dimension": W.METRIC[s[0]][1]}
+            for i, s in enumerate(W.expected("a9-metrics", None))]
+    return {"study": "a9-metrics", "complete": True, "not_admitted": [], "runs": runs}
+
+
+def test_metric_follow_up_input_list():
+    assert len(W.check_list(metric_list())) == 16
+    for change, why in ((lambda x: x["runs"][0].update(metric="cosine"), "metric"), (lambda x: x["runs"].pop(), "missing"),
+                        (lambda x: x["runs"][3].update(build="2"), "one build"),
+                        (lambda x: x["not_admitted"].append({"job": "99"}), "failed window")):
+        x = metric_list()
+        change(x)
+        with pytest.raises(W.Rejected, match=why):
+            W.check_list(x)
+
+
+def test_tie_sets_are_compared_between_arms():
+    w = lambda *h: [{"ties": {(0, i): x for i, x in enumerate(h)}}]
+    got = W.tie_sets({("d", "W1", 1, "test", 1, "e1"): w(b"a", b"b"), ("d", "W1", 1, "test", 1, "hnsw"): w(b"a", b"c")})
+    assert got == {"d/W1": {"pairs": 2, "differ": 1}}

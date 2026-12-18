@@ -22,6 +22,10 @@ Empty replies. Both rules are author decisions taken after the rows were seen; d
 * Any other empty reply, zero work with ids, or work without ids rejects the input. Rows of the ten original IVFFlat
   attempts are never read: an input list that admits one of those jobs is refused.
 
+A9 metric follow-up (study "a9-metrics"): AG News (Euclidean) and Llama (inner product), from `metrics/PROTOCOL_2026-12-16.md`
+part A and `metrics/ANALYSIS_A_2026-12-17.md`. Not opened: `tools/pg_metrics_analysis.py` and its test. The tie sets are the
+recorded ones; `tie_sets` counts the (batch, query) pairs whose recorded tie set differs between arms (reported, no gate).
+
 Estimators, bootstrap and decision rules are `t43_independent.py`, unchanged. The 50,000-vector scan is A12's.
 """
 import argparse
@@ -59,6 +63,8 @@ COSINE = ("imagenet-align-640-normalized", "arxiv-nomic-768-normalized", "landma
           "coco-nomic-768-normalized", "dreams")
 NATIVE = ("agnews-mxbai-1024-euclidean", "llama-128-ip")
 A9_ARMS = ("e1", "dli_best", "hnsw", "slmi4", "cli", "ccli")
+METRIC_ARMS = ("e1", "dli_best", "slmi4", "hnsw")
+METRIC = {"agnews-mxbai-1024-euclidean": ("euclid", 1024), "llama-128-ip": ("dot", 128)}
 REPLICABLE = ("supported", "not supported", "better", "worse", "equivalent")
 UNSUPPORTED = "metric not supported by the measured build"
 LLAMA_GAP = "incomplete: window b10-20 failed the mutual tie containment gate"
@@ -108,6 +114,11 @@ def expected(study, anchor):
             for ds in NATIVE:
                 if (ds, wl) != ("llama-128-ip", "W1"):
                     out[(ds, wl, 20261206, "test", 1, "hnsw")] = range(0, 21)
+    elif study == "a9-metrics":
+        for ds in NATIVE:
+            for wl in ("W1", "W2"):
+                for arm in METRIC_ARMS:
+                    out[(ds, wl, 20261206, "test", 1, arm)] = range(0, 21)
     elif study == "a14.3":
         for arm, shards in (("cli", (1, 2, 4)), ("ccli", (1, 2, 4)), ("hnsw", (2, 4))):
             for S in shards:
@@ -128,14 +139,16 @@ def contrasts(study, anchor):
             for y in ("slmi", "ivfflat", "hnsw"):
                 for m in both:
                     yield "W3-W5-B", 30, s + ("dli_best",), s + (y,), m, s[1] == "W3"
-    elif study == "a9":
-        for ds in COSINE:
+    elif study in ("a9", "a9-metrics"):
+        for ds in COSINE if study == "a9" else NATIVE:
             for wl in ("W1", "W2"):
                 s = (ds, wl, 20261206, "test", 1)
                 yield "A9-A", 14, s + ("dli_best",), s + ("e1",), "work", True
                 for y in ("hnsw", "slmi4"):
                     for m in both:
                         yield "A9-B", 56, s + ("dli_best",), s + (y,), m, True
+                if study == "a9-metrics":
+                    continue                        # no CLI or C-CLI here; the family sizes stay 14 and 56
                 for x in ("cli", "ccli"):
                     for y in ("dli_best", "hnsw", "slmi4"):
                         yield "A9-C", 70, s + (x,), s + (y,), "work", True
@@ -174,9 +187,13 @@ def check_list(inputs):
     need(not set(jobs) & originals, "original failed attempt admitted", sorted(set(jobs) & originals))
     need(not set(jobs) & set(rejected), "job both admitted and rejected", sorted(set(jobs) & set(rejected)))
     anchors = {e["dataset"] for e in inputs["runs"]}
-    need(study == "a9" or len(anchors) == 1, "more than one dataset", sorted(anchors))
+    need(study in ("a9", "a9-metrics") or len(anchors) == 1, "more than one dataset", sorted(anchors))
     want = expected(study, next(iter(anchors)))
     out, plans, named = defaultdict(list), {}, {}
+    if study == "a9-metrics":
+        need(not rejected and len({e["build"] for e in inputs["runs"]}) == 1, "a failed window, or more than one build")
+        for e in inputs["runs"]:
+            need((e["metric"], e["dimension"]) == METRIC.get(e["dataset"]), "wrong metric or dimension", e["job"])
     for e in inputs["runs"]:
         s = (e["dataset"], e["workload"], int(e["seed"]), e["panel"], int(e["S"]), e["arm"])
         need(s in want, "run outside the study", e["job"], name(s))
@@ -270,10 +287,11 @@ def load_window(task):
     need(json.loads(a.text(f"{arm}/gates.json"))["pass"] is True, "window gates failed", path)
     json.loads(a.text(f"{arm}/driver_complete.json"))
     audited = read_audit(a.records(audit[0]), json.loads(a.text(audit[1])), lo, hi, qlo, qhi, grid) if named else None
-    ties = {}
+    ties, tie_hash = {}, {}
     for o in a.records(f"{arm}/oracle.jsonl"):
         need(o["independent_agrees"] is True, "oracle disagreement", path, o["batch"], o["query"])
         ties[(o["batch"], o["query"])] = set(o["ties"])
+        tie_hash[(o["batch"], o["query"])] = hashlib.sha256(json.dumps(sorted(o["ties"])).encode()).digest()[:8]
     rows = {t: np.full((qhi - qlo, len(grid), len(FIELDS)), -1, dtype=np.int64) for t in range(lo, hi)}
     empty = defaultdict(int)
     for r in a.records(f"{arm}/rows.jsonl"):
@@ -302,7 +320,8 @@ def load_window(task):
         if lo <= t < hi and qlo == 0:
             maintenance[t] = b["maintenance_seconds"]
     need(qlo > 0 or set(maintenance) == set(range(lo, hi)), "maintenance record missing", path)
-    return {"series": series, "q": (qlo, qhi), "rows": rows, "live": live, "maintenance": maintenance, "empty": dict(empty)}
+    return {"series": series, "q": (qlo, qhi), "rows": rows, "live": live, "maintenance": maintenance, "empty": dict(empty),
+            "ties": tie_hash}
 
 
 def merge(windows, batches, arm):
@@ -387,6 +406,16 @@ def compare(task):
     return out
 
 
+def tie_sets(windows):
+    """Per dataset/workload: (batch, query) pairs, and how many of them have different recorded tie sets between arms."""
+    seen = defaultdict(lambda: defaultdict(set))
+    for s, ws in windows.items():
+        for w in ws:
+            for key, h in w["ties"].items():
+                seen[f"{s[0]}/{s[1]}"][key].add(h)
+    return {k: {"pairs": len(v), "differ": sum(len(h) > 1 for h in v.values())} for k, v in sorted(seen.items())}
+
+
 def replication(comps):
     cells = defaultdict(dict)
     for c in comps:
@@ -423,7 +452,8 @@ def analyze(inputs, places, host=None, resamples=T.RESAMPLES, workers=1):
             data[s], maintenance[s], empty[s] = merge(windows[s], batches, s[5])
         comps = pool.map(compare, [(fam, size, x, y, m, conf, data[x], data[y], int(x[1] == "W3"), resamples)
                                    for fam, size, x, y, m, conf in contrasts(study, anchor)], chunksize=1)
-    return {"study": study, "seed": T.SEED, "resamples": resamples, "excluded_k0": {}, "unavailable": unavailable(study),
+    extra = {"tie_sets": tie_sets(windows)} if study == "a9-metrics" else {}
+    return {**extra, "study": study, "seed": T.SEED, "resamples": resamples, "excluded_k0": {}, "unavailable": unavailable(study),
             "per_arm": {name(s): {str(t): arm_batch(d[t]) for t in estimator_batches(s[1])} for s, d in data.items()},
             "baseline": {name(s): {"0": arm_batch(d[0])} for s, d in data.items() if s[1] != "W3" and study != "a14.3"},
             "diagnostics": {name(s): diagnostics(d, maintenance[s], empty[s], estimator_batches(s[1]))
