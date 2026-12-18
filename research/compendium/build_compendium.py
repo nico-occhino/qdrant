@@ -570,7 +570,9 @@ table(S5, "Task 4.3 memory, warm p50 (ms) at caps B + f·F, f = 1 / ½ / ¼: Qdr
       "RESULTS_A10_MEMORY.md, RESULTS_A14_2_MEMORY_CLI.md; PG task43/mpg/MPG_RESULTS.md §2 (released 9 Dec), MPG_PAGE_LEAK_LIMITATION_2026-12-13.md; CROSS_ENGINE_TASK43.md §2",
       "B and storage differ: PostgreSQL B = peak anonymous + peak shared memory at 1M, buffer manager with read(); Qdrant "
       "B = process base at 100K, memory-mapped segments. Answers are unchanged under every cap in both engines. "
-      "PostgreSQL counted leaked and reusable pages in F for E1 and DLI-best. Equal nominal cap fractions therefore leave different amounts of room per used byte.")
+      "PostgreSQL counted leaked and reusable pages in F for E1 and DLI-best. Equal nominal cap fractions therefore leave different amounts of room per used byte. "
+      "With page reuse on (one run per cell, no test), ¼ ÷ 1 is 5.9 for E1 (released 2.39) and 4.3 for DLI-best (released 1.85): the cap is tighter "
+      "because F is smaller, which does not show that page reuse slows searches. Quote both (PG task43/PAGE_REUSE_RESULTS.md; MPG_RESULTS.md §2, 18 Dec).")
 
 S6 = "bellitto"
 table(S6, "Stage A and A.1: one fixed physical partition (SISAP23 LAION 300K, 512 buckets), Recall@30 at a nominal 5K candidates",
@@ -616,8 +618,8 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
-    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "17 Dec: every arm but IVF/5 has all batch-20 rows; E1 and DLI-best accepted under A13.16 after a real full search at batch 20; IVF/5 in its second of five windows. No result before both analyzers agree"),
-    ("PostgreSQL Euclidean and inner-product runs (AG News, Llama; follow-up, part A)", "in execution (17 Dec)"),
+    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "18 Dec: every arm but IVF/5 has all batch-20 rows; E1 and DLI-best accepted under A13.16 after a real full search at batch 20; IVF/5 in its third of five windows. No result before both analyzers agree"),
+    ("PostgreSQL Euclidean and inner-product runs (AG News, Llama; follow-up, part A)", "both analyzers agree (18 Dec); not yet released by the PostgreSQL side"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 

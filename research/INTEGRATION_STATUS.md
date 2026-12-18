@@ -62,10 +62,11 @@ The PostgreSQL column summarises the PostgreSQL repository (`postgresql-cli-2026
 
 Untested there (stated in `native/dli/README.md`): posting/directory corruption and mixed-generation fault injection,
 long-running writer contention, search during maintenance.
-- **Page leak:** the drained-buffer leak fix (`b658474`, `c97983c`, `9400b52`) is only on the engineering branches,
-  not in the research build. The only 10M count is 2,039,405 unreachable pages, before the fix; a local census on the
-  Task 4.3 build confirms the leak is present there (11,082 unreachable pages on a 60,000-row stream). A re-measurement
-  is proposed and awaits the author.
+- **Page leak (corrected 18 December):** the Task 4.3 build contains the drained-buffer fix (`b658474`, `c97983c`, `9400b52`), but no Task 4.3
+  run switched it on, so E1 and DLI-best keep unreachable pages (2,039,405 at 10M before the fix; 11,082 on a local 60,000-row stream).
+  An earlier version of this line said that the fix was only on the engineering branches. With reuse on (ArXiv, 1M) the index is 11–36%
+  smaller, answers and work are identical and latency stays within 5%, so no rerun is needed. For DLI-best with deletes the build's fix was
+  incomplete; the repair is on a separate PostgreSQL branch (`task43/PAGE_REUSE_RESULTS.md`).
 - **Task 4.3 (updated 12 Dec):** all three released. M-PG (9 Dec); D-PG work (9 Dec) and latency under the
   preregistered fallback with a cross-cluster limitation, plus a descriptive single-cluster rerun (11 Dec); F-PG
   (11 Dec, 91 of 91 comparisons). Every check by Qdrant's independent analyzer. Cross-engine reading:
