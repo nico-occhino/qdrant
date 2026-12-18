@@ -9,6 +9,8 @@ Writes, next to this script:
 * key_numbers.csv          - every number of the curated tables, one per row, with its source document;
 * all_tables.csv           - every row of every table of every source document, verbatim.
 
+Local home directories in the copied documents are replaced by $HOME and $WINHOME; the build stops if one is left.
+
 Rules: numbers are copied from a results document or read from an analysis output (derived/*.json); nothing is
 recomputed except the plotting itself. Results still waiting for the two-analyzer check are listed without values.
 Sources outside this repository: the PostgreSQL repository (sibling checkout `postgresql-cli-20261128`), the branch
@@ -27,7 +29,7 @@ REPO = HERE.parent.parent                     # ~/work/qdrant
 FB = REPO / "research/dli/final_benchmark"
 PG = REPO.parent / "postgresql-cli-20261128"  # ~/work/postgresql-cli-20261128
 PG_DOCS = PG / "docs/research"
-WIN = Path("/mnt/c/Users/nicoo/Workspace")              # Windows workspace (read only)
+WIN = next(iter(Path("/mnt/c/Users").glob("*/Workspace")), Path("/nonexistent"))  # Windows workspace (read only)
 SANDBOX = WIN / "Sandbox/cli-stat-router"               # Bellitto's statistical-router proposal (20-22 Oct)
 JOURNAL = "research/DEVELOPMENT_JOURNAL.md"
 
@@ -142,7 +144,22 @@ SOURCES = [
 ]
 
 
+LOCAL = [(re.compile(r"/mnt/c/Users/[^/\s`]+|[A-Z]:\\Users\\[^\\\s`]+"), "$WINHOME"),
+         (re.compile(r"(?<![\w/])/home/[^/\s`]+"), "$HOME")]     # not /storage/<site>/home, which is the cluster
+
+
+def without_local_paths(text):
+    for pattern, placeholder in LOCAL:
+        text = pattern.sub(lambda m: placeholder, text)
+    return text
+
+
 def read_source(kind, loc):
+    text = read_verbatim(kind, loc)
+    return None if text is None else without_local_paths(text)
+
+
+def read_verbatim(kind, loc):
     if kind == "file":
         p = REPO / loc
         return p.read_text() if p.exists() else None
@@ -1004,10 +1021,14 @@ def main():
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Results Compendium</title><style>{CSS}</style></head><body><header><button id="theme" class="toggle">Theme</button>'
             f'<h1>Learned indexes in Qdrant and PostgreSQL: results compendium</h1><div class="muted">Thesis "Integration and Evaluation '
-            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 17 December 2026 by '
+            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 18 December 2026 by '
             f'<code>research/compendium/build_compendium.py</code></div><nav>{nav}</nav></header><main>{"".join(body)}</main>'
             f'<script>{JS}</script></body></html>')
     (HERE / "RESULTS_COMPENDIUM.html").write_text(page)
+    for f in ("RESULTS_COMPENDIUM.html", "all_tables.csv", "key_numbers.csv"):
+        text = (HERE / f).read_text()
+        if without_local_paths(text) != text or Path.home().name in text:
+            raise SystemExit(f"{f} contains a local path or the user name")
     print(f"{len(all_rows)} table rows from {len(SOURCES) - len(missing)} documents; missing: {missing}")
 
 

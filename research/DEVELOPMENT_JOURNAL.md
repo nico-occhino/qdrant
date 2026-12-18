@@ -516,7 +516,7 @@ attack routing quality, because routing quality sets the candidate volume.
 
 ## Part VIb: the statistical-routing proposal (Bellitto, 20–22 October)
 
-*Added 9 December 2026. Source: the sandbox campaign `C:\Users\nicoo\Workspace\Sandbox\cli-stat-router` (Windows,
+*Added 9 December 2026. Source: the sandbox campaign `$WINHOME\Workspace\Sandbox\cli-stat-router` (Windows,
 outside the repositories): `results/FINAL_RESEARCH_REPORT.md`, `results/FINAL_ARTIFACT_INDEX.md`, the stage findings
 under `results/stage_*`, and `results/communication/` (briefs for Bellitto and David). Numbers below are copied from
 the final report.*
