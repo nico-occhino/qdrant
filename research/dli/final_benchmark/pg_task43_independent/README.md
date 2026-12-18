@@ -522,3 +522,14 @@ output was committed (`c8d3b89c1`).
 PostgreSQL `7b3cba9`: `A14_3_PG_RESULTS.md` (124 checks, including the Qdrant columns against `RESULTS_A14_3_DISTRIBUTED_CLI.md`) and
 `PAGE_REUSE_RESULTS.md` (100 checks). Every printed table value, decision and dagger mark matches this side's outputs. All requested disclosures are there.
 The PostgreSQL side's own repeat of both comparisons was still open when its documents were released.
+
+## AG News and Llama on PostgreSQL (2026-12-18): own output, before opening the PostgreSQL one
+- **Input list** `metrics-inputs.json` `41b126382d0be319b4b12d0bcd08f60e22df16489dcc5ec87706450e86247013` (46 runs), `windows.json` `c4194483…6b77`
+  (the 46 windows plus 8 page-reuse jobs, not used here). Both hashes verified. Rules: `metrics/PROTOCOL_2026-12-16.md` part A and
+  `metrics/ANALYSIS_A_2026-12-17.md` (PostgreSQL branch `engineering/metrics-leak-20261216`, `c1b7a27`).
+- **Code:** `t43_primary.py` `326c563c677e4e0afc4e555c20a6d96afac165f6e82863d7d7503b5a11b34719`, committed before the run (`c7ba1636c`); 90 tests pass.
+  Estimators and decision rules unchanged.
+- **Run:** once, 18 December 16:30-16:36 CET, 10,000 resamples, seed 20261204. All 46 archives passed; no correction, no exclusion.
+- **Output:** `outputs-20261218/METRICS_PG_independent.json` `f785e813bd02e68faefae22722e9d187524bb3d6d852ba8cbe3505495a6e2562`.
+- **Not opened:** the PostgreSQL output, `tools/pg_metrics_analysis.py` and its test.
+- **Limit:** hits are recomputed from the recorded tie sets; the tie width itself was not recomputed from the vectors here.
