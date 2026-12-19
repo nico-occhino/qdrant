@@ -956,7 +956,8 @@
    "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
    "status": "submitted 2026-12-16 03:13 CET, held on dependency",
-   "superseded": "2026-12-16 12:07 CET: replaced before it started by 26552587 (same window and settings, 36 h); qalter to 36 h was refused across queues. Put on a user hold so it cannot run; not deleted yet, because it still carries a dependency link to 26547435."
+   "superseded": "2026-12-16 12:07 CET: replaced before it started by 26552587 (same window and settings, 36 h); qalter to 36 h was refused across queues. Put on a user hold so it cannot run; not deleted yet, because it still carries a dependency link to 26547435.",
+   "outcome": "Never ran; user hold since 2026-12-16, replaced by 26552587. Removed from the queue 2026-12-19 09:21 CET, author's OK (E-20)."
   },
   {
    "job": "26552587.pbs-m1.metacentrum.cz",
@@ -966,7 +967,8 @@
    "priority": 100,
    "commit": "6d07cb753775 (as 26547434)",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both': limits above the projections, at most 60 h)",
-   "status": "submitted 2026-12-16 12:07 CET, held on dependency; released and running (57 min elapsed at 2026-12-16 14:27 CET)"
+   "status": "submitted 2026-12-16 12:07 CET, held on dependency; released and running (57 min elapsed at 2026-12-16 14:27 CET)",
+   "outcome": "COMPLETED exit 0, 2026-12-17 13:42 CET; state after batch 9 saved."
   },
   {
    "job": "26547435.pbs-m1.metacentrum.cz",
@@ -977,7 +979,8 @@
    "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
    "status": "submitted 2026-12-16 03:13 CET, held on dependency",
-   "qalter_2026_12_16": "2026-12-16 12:07 CET, within the approved terms (limits above the projections, at most 60 h; E-16): walltime 44:00:00 -> 48:00:00; dependency moved from 26547434 to 26552587."
+   "qalter_2026_12_16": "2026-12-16 12:07 CET, within the approved terms (limits above the projections, at most 60 h; E-16): walltime 44:00:00 -> 48:00:00; dependency moved from 26547434 to 26552587.",
+   "outcome": "COMPLETED exit 0, 2026-12-17 13:49 to 2026-12-18 19:26 CET, halmir14, 29.6 h; state after batch 14 saved. Not yet accepted."
   },
   {
    "job": "26547436.pbs-m1.metacentrum.cz",
@@ -988,7 +991,8 @@
    "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
    "status": "submitted 2026-12-16 03:13 CET, held on dependency",
-   "qalter_2026_12_16": "2026-12-16 12:07 CET, within the approved terms (limits above the projections, at most 60 h; E-16): walltime 56:00:00 -> 60:00:00."
+   "qalter_2026_12_16": "2026-12-16 12:07 CET, within the approved terms (limits above the projections, at most 60 h; E-16): walltime 56:00:00 -> 60:00:00.",
+   "outcome": "FAILED exit 127, 2026-12-19 00:52-01:35 CET, halmir21: benchmark binary not found at the start of phase run, no batch ingested, no row written (E-20). Replaced by 26630172."
   },
   {
    "job": "26547437.pbs-m1.metacentrum.cz",
@@ -999,7 +1003,8 @@
    "commit": "6d07cb753775 (staging in-6d07cb753775, script sha256 7974524f...; the pilot's binary, 512 KiB chunks per A13.15); A13_OUT_ROOT=/storage/brno2/home/nico/a13-20261204",
    "authorised": "author 2026-12-16 ('yes, I approve, submit both')",
    "status": "submitted 2026-12-16 03:13 CET, held on dependency",
-   "qalter_2026_12_16": "2026-12-16 12:16 CET, author's OK ('yes, I approve, raise it to 96 h'): walltime 60:00:00 -> 96:00:00; exception to the 60 h of A13.10 for this window only (E-16 projects about 66 h)."
+   "qalter_2026_12_16": "2026-12-16 12:16 CET, author's OK ('yes, I approve, raise it to 96 h'): walltime 60:00:00 -> 96:00:00; exception to the 60 h of A13.10 for this window only (E-16 projects about 66 h).",
+   "outcome": "Never started: cancelled by PBS when 26547436 failed (E-20). Replaced by 26630173."
   },
   {
    "job": "26570653.pbs-m1.metacentrum.cz",
@@ -1020,6 +1025,26 @@
    "authorised": "author 2026-12-16 ('yes, I approve, freeze A13.16 and submit both')",
    "status": "submitted 2026-12-16 21:38 CET",
    "outcome": "COMPLETED exit 0, 2026-12-17 05:22-06:18 CET, halmir24, 55 min: fullcheck.json pass=true, gate 5 equal in 18,000 of 18,000 pairs (E-19)."
+  },
+  {
+   "job": "26630172.pbs-m1.metacentrum.cz",
+   "kind": "A13 primary window of IVF/5, WINDOW=15:20; rerun of 26547436 after E-20, same binary, script, inputs and settings",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "60:00:00",
+   "priority": 100,
+   "commit": "6d07cb753775 (as 26547436)",
+   "authorised": "author 2026-12-19 ('yes submit')",
+   "status": "submitted 2026-12-19 09:21 CET"
+  },
+  {
+   "job": "26630173.pbs-m1.metacentrum.cz",
+   "kind": "A13 primary window of IVF/5, WINDOW=20:21; rerun of 26547437 after E-20, same binary, script, inputs and settings; depend=afterok:26630172",
+   "select": "1:ncpus=16:scratch_ssd=800gb:cluster=halmir:mem=512gb",
+   "walltime": "60:00:00",
+   "priority": 100,
+   "commit": "6d07cb753775 (as 26547437)",
+   "authorised": "author 2026-12-19 ('yes submit', batch 20 below 96 h: set to 60 h, the limit of A13.10)",
+   "status": "submitted 2026-12-19 09:21 CET, held on dependency"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",

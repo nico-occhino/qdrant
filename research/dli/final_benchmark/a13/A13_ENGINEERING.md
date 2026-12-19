@@ -338,3 +338,13 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   read the G1 tie files; no engine, routing or scoring code differs. The full-search binary reproduced the window's 1,000 rows at budget
   2,000,000 in every field but the time, for both arms. (Asked for by the PostgreSQL side, 17 December.)
 - **Input list.** The `runs` entries will use the same `$ROOT` as the `a13_16` section: the A13 output folder that holds `runs/` and `state/`.
+
+## E-20 IVF/5 window 15:20 lost its binary before the run; resubmitted unchanged (2026-12-19)
+- **Failure.** 26547436 started on halmir21 at 00:52 CET, verified and ran the unit tests of the cached binary at 00:53, copied the saved state
+  (42 min) and stopped at 01:35 with exit 127: `/usr/bin/time` could not find that same binary on budejovice1. PBS then cancelled 26547437.
+- **Cause, probable but not proven:** a temporary loss of budejovice1 on that node. At 09:03 the binary was in place, sha256 `8e36a29c...`, unchanged
+  since 13 December.
+- **Effect.** No batch was ingested and no row written, so no measurement is discarded. The state after batch 14 (26547435, exit 0) is intact.
+- **Rerun.** 26630172 (15:20) and 26630173 (20:21, after it), submitted 09:21 CET with the same script (`7974524f...`), inputs and settings, both with a
+  60 h limit. The 96 h exception for batch 20 is no longer used (author): from the times of batches 5 and 10, expect about 36 h and 45 h.
+- **Removed from the queue, author's OK:** the held job 26547434 (5:10, never run), which could have overwritten the saved state.
