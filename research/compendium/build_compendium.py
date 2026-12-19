@@ -141,6 +141,7 @@ SOURCES = [
     ("PostgreSQL Task 4.3", "W3–W5-PG shift and heavy deletes (56 comparisons agreed, released 17 Dec)", "pg", "task43/W3_W5_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "A14.3-PG distributed CLI and C-CLI (16 comparisons agreed, released 17 Dec)", "pg", "task43/A14_3_PG_RESULTS.md"),
     ("PostgreSQL Task 4.3", "Page reuse in E1 and DLI-best (agreed, released 17 Dec)", "pg", "task43/PAGE_REUSE_RESULTS.md"),
+    ("PostgreSQL Task 4.3", "AG News and Llama follow-up (20 comparisons agreed, released 19 Dec)", "pg", "task43/METRICS_PG_RESULTS.md"),
 ]
 
 
@@ -506,7 +507,30 @@ table(S5, "Other datasets, DLI-best / E1 total work (A9-A rule): Qdrant A9 besid
       ["Cell", "Qdrant R [95% CI]", "PostgreSQL R [95% CI]"],
       [[f"{lab} {wl}"] + [a9_cell(e, ds, wl, "DLI-best", "E1", ci=True) for e in "QP"] for lab, ds, wl in A9_CELLS], A9_SRC,
       "Same plans and queries. The decisions agree in 9 of 10 cells; COCO W1 differs. AG News and Llama are missing because "
-      "the PostgreSQL build has no learned index for their distances.")
+      "that PostgreSQL build has no learned index for their distances; a later build ran them as a follow-up (next table).")
+METP = {(c["dataset"].split("-")[0], c["workload"], c["Y"], c["metric"]): c for c in json.loads(
+    (FB / "pg_task43_independent/outputs-20261218/METRICS_PG_independent.json").read_text())["comparisons"]}
+
+
+def met_cell(ds, wl, y, metric):
+    c = METP[ds, wl, y, metric]
+    if c["R"] is None:
+        return "no ratio: 0.90 not attained"
+    return f'{c["R"]:.3f} [{c["ci95"][0]:.3f}, {c["ci95"][1]:.3f}] {c["decision"]}'
+
+
+table(S5, "AG News (Euclidean) and Llama (inner product), DLI-best against E1, HNSW and S-LMI/4: Qdrant A9 beside the PostgreSQL follow-up",
+      ["Comparison", "Qdrant R [95% CI]", "PostgreSQL R [95% CI]"],
+      [[f"{lab} {wl}, / {y}, {m}", a9_cell("Q", ds, wl, "DLI-best", y, m, ci=True), met_cell(ds, wl, yp, m)]
+       for lab, ds in (("AG News", "agnews"), ("Llama", "llama")) for wl in ("W1", "W2")
+       for y, yp, m in (("E1", "e1", "work"), ("HNSW", "hnsw", "work"), ("HNSW", "hnsw", "latency"), ("S-LMI4", "slmi4", "work"),
+                        ("S-LMI4", "slmi4", "latency"))],
+      "RESULTS_A9_CROSS_DATASET.md (derived/primary_A9.json); PG task43/METRICS_PG_RESULTS.md (released 19 Dec; "
+      "pg_task43_independent/outputs-20261218/METRICS_PG_independent.json, agreed with PostgreSQL's metrics.json)",
+      "A follow-up frozen after the A9 results were known, not an original A9 confirmation. Compare latency within one engine only. On AG News "
+      "pgvector's HNSW reaches 0.90 at its smallest setting in every batch, so those ratios may be too small. On Llama it never reaches 0.90 "
+      "(mean recall at ef 1,000: 0.55 falling to 0.38 on W1, 0.57–0.69 on W2), which does not make DLI-best better than HNSW. DLI-best "
+      "and E1 score about 90% (W1) and 69% (W2) of Llama's live rows at batch 20. In Qdrant, Llama's HNSW is mostly unindexed.")
 table(S5, "Other datasets, DLI-best against HNSW and S-LMI/4, total work: Qdrant A9 beside PostgreSQL A9-PG",
       ["Cell", "/ HNSW, Qdrant", "/ HNSW, PostgreSQL", "/ S-LMI/4, Qdrant", "/ S-LMI/4, PostgreSQL"],
       [[f"{lab} {wl}"] + [a9_cell(e, ds, wl, "DLI-best", y) for y in ("HNSW", "S-LMI4") for e in "QP"]
@@ -635,8 +659,7 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
-    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "18 Dec: every arm but IVF/5 has all batch-20 rows; E1 and DLI-best accepted under A13.16 after a real full search at batch 20; IVF/5 in its third of five windows. No result before both analyzers agree"),
-    ("PostgreSQL Euclidean and inner-product runs (AG News, Llama; follow-up, part A)", "both analyzers agree (18 Dec); not yet released by the PostgreSQL side"),
+    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "19 Dec: every arm but IVF/5 has all batch-20 rows; E1 and DLI-best accepted under A13.16 after a real full search at batch 20; IVF/5 has three of its five windows; the last two were resubmitted on 19 Dec. No result before both analyzers agree"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 
@@ -1021,7 +1044,7 @@ def main():
     page = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>Results Compendium</title><style>{CSS}</style></head><body><header><button id="theme" class="toggle">Theme</button>'
             f'<h1>Learned indexes in Qdrant and PostgreSQL: results compendium</h1><div class="muted">Thesis "Integration and Evaluation '
-            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 18 December 2026 by '
+            f'of Learned Indexes in Vector Database Systems" · built from the repositories on 19 December 2026 by '
             f'<code>research/compendium/build_compendium.py</code></div><nav>{nav}</nav></header><main>{"".join(body)}</main>'
             f'<script>{JS}</script></body></html>')
     (HERE / "RESULTS_COMPENDIUM.html").write_text(page)

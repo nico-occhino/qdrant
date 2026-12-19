@@ -549,3 +549,8 @@ committed (`0a1ce414c`). `compare_metrics.py`: **3,156 numbers agree** (largest 
 - **To disclose, AG News HNSW:** its smallest setting reaches 0.90 in all 20 batches, so the true ratios are larger than shown.
 - **To disclose, S-LMI/4 on Llama W2:** 3 empty replies (batch 8, 1 probe), counted as recall 0 under the existing rule.
 - **Releasable** by the PostgreSQL side.
+
+### AG News and Llama results document checked, 19 December 2026
+PostgreSQL `METRICS_PG_RESULTS.md` (`bce1e07`): 130 checks of its tables (ratios, intervals, decisions, dagger marks, per-arm means, the Qdrant column), 0 errors.
+The statements on upper bounds, index-only work, Llama recall and scan shares match too. All requested disclosures are there. The PostgreSQL side's own repeat
+of the comparison was still open.

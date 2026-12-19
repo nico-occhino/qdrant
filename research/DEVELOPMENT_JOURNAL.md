@@ -141,6 +141,8 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
   DLI-best, CLI and C-CLI in all nine decided PostgreSQL cells (Part XXIV, 16 December).
 - **Status, 17 Dec** (added): the shift and heavy-delete streams now exist in both engines (W3–W5-PG). Five of six W3 decisions
   on DLI-best against E1 match. In PostgreSQL the 10% claim replicates on `ids` only; in Qdrant on `ids` and `ood`.
+- **Status, 19 Dec** (added): PostgreSQL now also has AG News and Llama, as a follow-up. The 10% claim holds on AG News in both
+  engines. On Llama it fails in PostgreSQL and cannot be decided in Qdrant.
 
 **Timeline.**
 
@@ -181,6 +183,7 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 17 Dec | A13.16 | Real full search on the saved 100M states of E1 and DLI-best | Both pass at batch 20; both arms accepted, batches 0–15 as a recorded deviation |
 | 17 Dec | A14.3-PG | CLI and C-CLI on 1, 2 and 4 PostgreSQL servers, two-analyzer agreement after one correction | Work grows as in Qdrant, latency falls; all eight scaling decisions match |
 | 17 Dec | Page reuse (PostgreSQL) | Paired runs with page reuse off and on, and rebuilt M-PG snapshots | Index 11–36% smaller, same answers and work, latency within tolerance; no rerun needed |
+| 19 Dec | AG News and Llama (PostgreSQL) | All arms with Euclidean and inner-product distance, follow-up to A9-PG, two-analyzer agreement | 10% claim over E1 holds on AG News, fails on Llama, where HNSW never reaches 0.90 |
 
 ---
 
@@ -2110,6 +2113,24 @@ Other empty or inconsistent replies still fail.
 - **Defect found.** With deletes, page reuse stopped DLI-best with an error after a vacuum publication. No page was reused wrongly. Fixed on the
   separate branch; released results are unaffected, since page reuse was off.
 
+### 19 December: AG News and Llama released in PostgreSQL, a follow-up to A9-PG
+
+*Sources: PostgreSQL `docs/research/task43/METRICS_PG_RESULTS.md` (`bce1e07`); Qdrant `RESULTS_A9_CROSS_DATASET.md`;
+`pg_task43_independent/README.md`.*
+
+- **Status of the evidence.** A new build added Euclidean and inner-product distance to E1, DLI-best and S-LMI/4. The protocol was frozen on
+  16 December, after the A9 results were known, so this is a follow-up and not an original A9 confirmation.
+- **Agreement.** 46 runs, 20 comparisons. Both hashes were committed before either side opened the other's output; 3,156 numbers and all 20
+  decisions agree.
+- **AG News, DLI-best against E1: supported on both workloads** (0.829 and 0.698; Qdrant 0.841 and 0.756).
+- **AG News against HNSW: worse** (11–26 times the work, 13–32 times the latency). HNSW passes 0.90 at its smallest setting, so the true ratios
+  may be larger.
+- **AG News against S-LMI/4: better** in work (0.322, 0.250) and latency (0.092, 0.068). Work agrees with Qdrant; latency on W1 does not (Qdrant
+  1.349, worse). Not examined.
+- **Llama: no gain over E1** (1.002 and 1.000). Both score about 90% of the live rows at batch 20 of W1 and 69% on W2, close to a full scan.
+- **Llama, HNSW never reaches 0.90:** at `ef_search` 1,000 mean recall falls from 0.55 to 0.38 on W1 and is 0.57–0.69 on W2. No ratio exists,
+  and this is not a win for DLI-best. S-LMI/4 needs half of DLI-best's work on W1; the other three rows are not decidable.
+
 ---
 
 ## 14. Cross-cutting lessons
@@ -2238,6 +2259,7 @@ Other empty or inconsistent replies still fail.
 | 16 Dec | DLI-best ≥ 10% cheaper than E1 on other datasets, PostgreSQL (A9-PG) | Supported in 5 of 10 cells | The limit seen in Qdrant holds in the second engine |
 | 16–17 Dec | Known-answer gate at 100M with budget 2,000,000 called "exhaustive" (A13) | Failed in 7 of 8 windows: the budget scored 2–20% of the points | Real full search of the saved index; label budgets by the share actually scored |
 | 17 Dec | DLI-best ≥ 10% cheaper than E1 under shift, PostgreSQL (W3–W5-PG) | Replicates on 1 of 3 panels (Qdrant: 2 of 3) | Under shift the gain depends on the seed |
+| 18–19 Dec | DLI-best ≥ 10% cheaper than E1 on Llama (inner product), PostgreSQL | Not supported (1.002, 1.000); both arms scan most of the data | Learned partitions save little on this dataset; state it as a limit |
 | 17 Dec | Qdrant-side A14.3-PG analyzer, first output | Four latency ratios differed: server time at S = 1 instead of client time | Two analyzers and a frozen definition caught it; check each study's clock before the run |
 | 16–17 Dec | Page reuse with deletes, DLI-best (PostgreSQL) | Publication aborted after a vacuum generation; earlier tests were insert-only | Fixed and retested with deletes and kills; test maintenance features with deletes |
 
