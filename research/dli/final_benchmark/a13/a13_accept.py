@@ -73,7 +73,7 @@ for name in a.windows:
                 "binary": head(d), "killed_in_state_save_reviewed_and_accepted": killed,
                 "env_diff": sorted(set(V.env(d).items()) ^ set(V.env(first).items())),
                 "rows": {str(f.relative_to(d)): sum(1 for _ in open(f, "rb")) for f in files if f.name.endswith("rows.jsonl")},
-                "sha256sums_sha256": hashlib.sha256((d / "SHA256SUMS").read_bytes()).hexdigest()})
+                "sha256sums_sha256": None if killed else hashlib.sha256((d / "SHA256SUMS").read_bytes()).hexdigest()})
 arm = {"windows tile batches 0..20": tiled == list(range(21)),
        "oracle read-back (section 6 gate 3)": {q["batch"] for q in oracle} >= {"batch_00", "batch_20"}
        and all(q["identical"] == q["sampled"] > 0 for q in oracle)}
