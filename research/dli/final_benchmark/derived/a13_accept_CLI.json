@@ -1,0 +1,195 @@
+{
+ "arm": "CLI",
+ "windows": [
+  {
+   "window": "a13-window-CLI-w0-5-26461714.pbs-m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "gates": {
+    "arm": "CLI",
+    "batches": "0:5",
+    "ledger": true,
+    "evaluated": [
+     0
+    ],
+    "completeness": true,
+    "missing_batches": [],
+    "monotone_work": true,
+    "non_monotone_points": [],
+    "widening_restart_points": [],
+    "known_answer_per_batch": {
+     "0": 0.9997
+    },
+    "known_answer": true,
+    "timed_matches_work": true,
+    "pass": true
+   },
+   "checks": {
+    "COMPLETE.json names this window and no FAILED.json": true,
+    "benchmark passed, exit 0, no panic": true,
+    "unit tests passed": true,
+    "SHA256SUMS clean and covers every result file": true,
+    "same binary in every window": true,
+    "same settings in every window": true,
+    "same CPU model in every window": true,
+    "same plan check in every window": true,
+    "every result line is whole JSON": true,
+    "only the window's batches are present": true
+   },
+   "pass": true,
+   "binary": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "killed_in_state_save_reviewed_and_accepted": false,
+   "env_diff": [],
+   "rows": {
+    "run/batch_00/rows.jsonl": 18000,
+    "run/batch_00/timed_rows.jsonl": 1000
+   },
+   "sha256sums_sha256": "001db6b338c994d2b10961f59fce51a753d0434209576d1e894f3ab6ac25c3ac"
+  },
+  {
+   "window": "a13-window-CLI-w5-10-26483141.pbs-m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "gates": {
+    "arm": "CLI",
+    "batches": "5:10",
+    "ledger": true,
+    "reopen": true,
+    "evaluated": [
+     5
+    ],
+    "completeness": true,
+    "missing_batches": [],
+    "monotone_work": true,
+    "non_monotone_points": [],
+    "widening_restart_points": [],
+    "known_answer_per_batch": {
+     "5": 0.9998
+    },
+    "known_answer": true,
+    "timed_matches_work": true,
+    "pass": true
+   },
+   "checks": {
+    "COMPLETE.json names this window and no FAILED.json": true,
+    "benchmark passed, exit 0, no panic": true,
+    "unit tests passed": true,
+    "SHA256SUMS clean and covers every result file": true,
+    "same binary in every window": true,
+    "same settings in every window": true,
+    "same CPU model in every window": true,
+    "same plan check in every window": true,
+    "every result line is whole JSON": true,
+    "only the window's batches are present": true
+   },
+   "pass": true,
+   "binary": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "killed_in_state_save_reviewed_and_accepted": false,
+   "env_diff": [],
+   "rows": {
+    "run/batch_05/rows.jsonl": 18000,
+    "run/batch_05/timed_rows.jsonl": 1000
+   },
+   "sha256sums_sha256": "0e19bf19118ab6fc75e6780b5d439db07521ac1eafb4c5a497607dd858ad4f22"
+  },
+  {
+   "window": "a13-window-CLI-w10-16-26497238.pbs-m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "gates": {
+    "arm": "CLI",
+    "batches": "10:16",
+    "ledger": true,
+    "reopen": true,
+    "evaluated": [
+     10,
+     15
+    ],
+    "completeness": true,
+    "missing_batches": [],
+    "monotone_work": true,
+    "non_monotone_points": [],
+    "widening_restart_points": [],
+    "known_answer_per_batch": {
+     "10": 0.9997666666666667,
+     "15": 1.0
+    },
+    "known_answer": true,
+    "timed_matches_work": true,
+    "pass": true
+   },
+   "checks": {
+    "COMPLETE.json names this window and no FAILED.json": true,
+    "benchmark passed, exit 0, no panic": true,
+    "unit tests passed": true,
+    "SHA256SUMS clean and covers every result file": true,
+    "same binary in every window": true,
+    "same settings in every window": true,
+    "same CPU model in every window": true,
+    "same plan check in every window": true,
+    "every result line is whole JSON": true,
+    "only the window's batches are present": true
+   },
+   "pass": true,
+   "binary": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "killed_in_state_save_reviewed_and_accepted": false,
+   "env_diff": [],
+   "rows": {
+    "run/batch_10/rows.jsonl": 18000,
+    "run/batch_10/timed_rows.jsonl": 1000,
+    "run/batch_15/rows.jsonl": 18000,
+    "run/batch_15/timed_rows.jsonl": 1000
+   },
+   "sha256sums_sha256": "7a44dfcb5c5de63d8b12a714b19b3f625e9694f11432110dc9fe6dca80a92cc8"
+  },
+  {
+   "window": "a13-window-CLI-w16-21-26509081.pbs-m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "gates": {
+    "arm": "CLI",
+    "batches": "16:21",
+    "ledger": true,
+    "reopen": true,
+    "evaluated": [
+     20
+    ],
+    "completeness": true,
+    "missing_batches": [],
+    "monotone_work": true,
+    "non_monotone_points": [],
+    "widening_restart_points": [],
+    "known_answer_per_batch": {
+     "20": 0.9998666666666667
+    },
+    "known_answer": true,
+    "timed_matches_work": true,
+    "pass": true
+   },
+   "checks": {
+    "COMPLETE.json names this window and no FAILED.json": true,
+    "benchmark passed, exit 0, no panic": true,
+    "unit tests passed": true,
+    "SHA256SUMS clean and covers every result file": true,
+    "same binary in every window": true,
+    "same settings in every window": true,
+    "same CPU model in every window": true,
+    "same plan check in every window": true,
+    "every result line is whole JSON": true,
+    "only the window's batches are present": true
+   },
+   "pass": true,
+   "binary": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "killed_in_state_save_reviewed_and_accepted": true,
+   "env_diff": [],
+   "rows": {
+    "run/batch_20/rows.jsonl": 18000,
+    "run/batch_20/timed_rows.jsonl": 1000
+   },
+   "sha256sums_sha256": null
+  }
+ ],
+ "oracle": [],
+ "arm_checks": {
+  "windows tile batches 0..20": true,
+  "oracle read-back (section 6 gate 3)": false
+ },
+ "not_evaluated": "section 6 gate 5 (no control policy in A13)",
+ "pass": false
+}

@@ -361,3 +361,37 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
   They are reported as failed; whether the arms are accepted with them is the author's decision.
 - **Two storage roots.** HNSW 0:5 and 5:13, CLI 0:5 and C-CLI 0:5 are on budejovice1 (`$ROOT/a13-20261204/runs`); every other window is on brno2.
   E-19's "one `$ROOT`" therefore does not reach all windows. To be solved before the input list is frozen.
+
+### Result (2026-12-20, about 18:58 CET)
+Outputs `../derived/a13_accept_HNSW.json` (`979f8a33...`), `a13_accept_CLI.json` (`6ef57d4c...`), `a13_accept_C-CLI.json` (`0c05f6f8...`). The repeat of E1
+equals the stored `a13_accept_E1.json` in every value except the two new fields. A first run of CLI and C-CLI stopped with an error of the changed
+script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The HNSW and E1 outputs come from `47d8dfab7`.
+
+| Arm | Frozen window gates | Batches 0-20 covered | Stored-vector read-back (section 6 gate 3) | Provenance checks failed |
+|---|---|---|---|---|
+| HNSW | pass, 3 of 3 windows | yes | pass, 2,000 of 2,000 identical | same binary (window 3) |
+| CLI | pass, 4 of 4 | yes | **not run: no sample exists** | none |
+| C-CLI | pass, 4 of 4 | yes | **not run: no sample exists** | same binary, same settings (windows 2-4) |
+
+- **The script prints FAIL for all three arms.** HNSW and C-CLI fail on the provenance checks foreseen above. CLI and C-CLI also fail on gate 3.
+- **Gate 3 was never run for the CLI arms.** `dump_stored_sample` is called only by the DLI/IVF/HNSW driver. `cli_collection_workload` never writes
+  `stored_sample.bin`, in A13 or in any other study that used this harness. Not found earlier because the A13 windows of the CLI arms had
+  been checked with the per-window gates only, which do not include gate 3.
+- **What is known without it.** The known answer uses the stored (Float16) gold and reaches 0.9997-1.0000 in every window. That is evidence about the
+  stored vectors, not a replacement for a bit-for-bit read-back.
+- **Possible check, not started.** The states on brno2 hold CLI after batch 20 and C-CLI after batch 15 (its batch-20 state was lost, E-13). A small job could read
+  1,000 stored vectors from each. Needs test code and the author's decision.
+- **Status: HNSW, CLI and C-CLI NOT YET ACCEPTED;** author's decision on the points above.
+
+## E-22 IVF/5 batch 20 may not fit 60 h (2026-12-20, 18:55 CET)
+*From file times and row counts only; no search time or recall was read.*
+
+| Batch (live) | Settle | Warm pass | Timed pass | Both passes |
+|---|---:|---:|---:|---:|
+| 10 (55M) | 9.9 h | 8.7 h | 8.5 h | 17.2 h |
+| 15 (77.5M) | 11.0 h | 14.8 h | about 12.5 h (406 of 1,000 queries after 5.1 h) | about 27.3 h |
+
+- Batch 5 took 11.9 h for both passes. The time grows faster than the collection: +5.3 h, then +10.1 h.
+- **26630172 (15:20)** should end about 03:30 CET on 21 December, 41.5 h of its 60 h.
+- **26630173 (batch 20): about 52 h if the passes grow by another 10 h, about 58 h if they grow in the same proportion.** This replaces E-20's 45 h.
+  Batch 20 is a single batch, so a cut job saves nothing and has to start again.
