@@ -348,3 +348,16 @@ full timed pass (it fits); CLI window 1 (26446620, on course to exceed 24 h) is 
 - **Rerun.** 26630172 (15:20) and 26630173 (20:21, after it), submitted 09:21 CET with the same script (`7974524f...`), inputs and settings, both with a
   60 h limit. The 96 h exception for batch 20 is no longer used (author): from the times of batches 5 and 10, expect about 36 h and 45 h.
 - **Removed from the queue, author's OK:** the held job 26547434 (5:10, never run), which could have overwritten the saved state.
+
+## E-21 Acceptance of HNSW, CLI and C-CLI: what will be run, written before the run (2026-12-20)
+- **Why now.** `a13_accept.py` was run only for E1 and DLI-best (E-17). The other finished arms have their own window gates (blind review of two
+  windows) but not this check. No W@0.90, latency or ratio is printed or read.
+- **Script change, no rule change.** CLI 16:21 (26509081) and C-CLI 16:21 (26509082) were killed in the final state save (E-13) and have no
+  `COMPLETE.json` or `SHA256SUMS`. With `--reviewed`, the manifest's post-hoc hashes and the author's acceptance of 15 December stand in for them.
+  Check on the old result: the E1 run must give the same gates, checks and verdict as `a13_accept_E1.json`.
+- **Known before the run:** "same binary in every window" must fail for HNSW (`c580ae302`, then `6d07cb753`) and C-CLI (`c580ae302`, then
+  `6d07cb753`), and "same settings" for C-CLI (`CLI_TIMED_KNOBS=w090` from window 2, E-9). The two commits differ outside `research/` by 21 lines in
+  one test file, `dli_sisap_scaling_benchmark.rs`; no engine file differs. These are provenance checks of the script, not frozen gates.
+  They are reported as failed; whether the arms are accepted with them is the author's decision.
+- **Two storage roots.** HNSW 0:5 and 5:13, CLI 0:5 and C-CLI 0:5 are on budejovice1 (`$ROOT/a13-20261204/runs`); every other window is on brno2.
+  E-19's "one `$ROOT`" therefore does not reach all windows. To be solved before the input list is frozen.

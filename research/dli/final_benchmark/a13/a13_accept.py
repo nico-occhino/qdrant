@@ -6,7 +6,11 @@
 Nothing here is a new rule. Per window: `a13_analyze.gates` (A13.6, the deciding frozen gates), SHA256SUMS, COMPLETE.json,
 and the provenance checks of `a13_review_window.py` (A13 E-14). Per arm: the windows tile batches 0..20, and the §6 gate 3
 read-back (`oracle_check.check`) of every stored_sample.bin; a13.pbs did not run that gate. Gate 5 of §6 (native equals
-control) needs the offline control policy, which A13 did not run: reported, not evaluated."""
+control) needs the offline control policy, which A13 did not run: reported, not evaluated.
+
+--reviewed MANIFEST (E-21, 2026-12-20): a window killed during its final state save has no COMPLETE.json or SHA256SUMS. Only if the
+manifest records its blind review as PASS and the author's acceptance (E-14) do the manifest's post-hoc hashes stand in for
+SHA256SUMS, and the review for COMPLETE.json. Any other window without those files still stops the script."""
 import argparse
 import hashlib
 import json
@@ -23,7 +27,11 @@ p = argparse.ArgumentParser()
 for x in ("arm", "runs", "plan", "corpus", "out"):
     p.add_argument("--" + x, required=True)
 p.add_argument("--windows", nargs="+", required=True)
+p.add_argument("--reviewed")
 a = p.parse_args()
+reviewed = {j["job"]: j["review"] for j in json.loads(Path(a.reviewed).read_text())["jobs"]
+            if j.get("review", {}).get("result", "").startswith("PASS") and j.get("accepted", "").startswith("ACCEPTED by the author")} \
+    if a.reviewed else {}
 plan, corpus = json.loads(Path(a.plan).read_text()), np.memmap(a.corpus, dtype="<f2", mode="r").reshape(-1, O.F.DIM)
 first, out, tiled, oracle = None, [], [], []
 for name in a.windows:
@@ -33,15 +41,20 @@ for name in a.windows:
     lo, hi = Z.batch_range(batches)
     log = (d / "run.log").read_text(errors="replace")
     files = sorted(f for f in (d / "run").rglob("*") if f.is_file())
-    sums = [ln.split(None, 1) for ln in (d / "SHA256SUMS").read_text().splitlines()]
-    listed = {f.strip().lstrip("*").removeprefix("./"): h for h, f in sums}
+    job = re.search(r"-(\d+\.pbs-m1\.metacentrum\.cz)$", name)[1]
+    killed = job in reviewed and not (d / "COMPLETE.json").exists() and not (d / "SHA256SUMS").exists()
+    if killed:
+        listed = reviewed[job]["sha256_posthoc"]
+    else:
+        sums = [ln.split(None, 1) for ln in (d / "SHA256SUMS").read_text().splitlines()]
+        listed = {f.strip().lstrip("*").removeprefix("./"): h for h, f in sums}
     g = Z.gates({"arm": a.arm, "path": str(d / "run"), "batches": batches, "log": str(d / "run.log")}, plan)
     sha = {f: hashlib.sha256((d / f).read_bytes()).hexdigest() for f in listed}
-    done = json.loads((d / "COMPLETE.json").read_text())
+    label = f"-w{lo}-{hi}" if killed else json.loads((d / "COMPLETE.json").read_text())["label"]
     first = first or d
     head = lambda q: (q / "binary.sha256").read_text().split()[0]
     checks = {
-        "COMPLETE.json names this window and no FAILED.json": done["label"].endswith(f"-w{lo}-{hi}") and not (d / "FAILED.json").exists(),
+        "COMPLETE.json names this window and no FAILED.json": label.endswith(f"-w{lo}-{hi}") and not (d / "FAILED.json").exists(),
         "benchmark passed, exit 0, no panic": len(re.findall(r"^test result: ok\. 1 passed; 0 failed", log, re.M)) == 1
         and "panicked" not in log and re.findall(r"^\s*Exit status: (\d+)", log, re.M) == ["0"],
         "unit tests passed": "test result: ok. 2 passed" in (d / "unit-tests.log").read_text(),
@@ -56,7 +69,8 @@ for name in a.windows:
     tiled += range(lo, hi)
     o = O.check(corpus, d / "run")
     oracle += o["batches"]
-    out.append({"window": name, "cpu": V.cpu(d), "gates": g, "checks": checks, "pass": g["pass"] and all(checks.values()),
+    out.append({"window": d.name, "cpu": V.cpu(d), "gates": g, "checks": checks, "pass": g["pass"] and all(checks.values()),
+                "binary": head(d), "killed_in_state_save_reviewed_and_accepted": killed,
                 "env_diff": sorted(set(V.env(d).items()) ^ set(V.env(first).items())),
                 "rows": {str(f.relative_to(d)): sum(1 for _ in open(f, "rb")) for f in files if f.name.endswith("rows.jsonl")},
                 "sha256sums_sha256": hashlib.sha256((d / "SHA256SUMS").read_bytes()).hexdigest()})
