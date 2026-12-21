@@ -415,3 +415,7 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
 - **Submitted 2026-12-21 about 11:00 CET** (author: "yes stage and submit both"): CLI 26656817, C-CLI 26656818, staged `in-9fa163dff4ac`
   (source bundle `bb12a104...`) and `pbs-9fa163dff4ac`. The state labels read at submission: CLI `10:16` (job 26497238, the known mislabel), C-CLI
   `11:16` (job 26491154).
+- **Resubmitted 2026-12-21 20:24 CET with 384 GB** (author: "yes, delete and resubmit both with 384 GB"): CLI 26670331, C-CLI 26670332. The first
+  two were deleted while still queued, after 9 h, and produced nothing: 512 GB had routed them to the crowded `large_mem` queue (minimum 500 GB).
+  Basis for 384 GB: the CLI and C-CLI windows 16:21 peaked at 207 GB resident, with inserts and searches. Script, inputs, walltime and
+  pass criteria unchanged; the memory request was given on the `qsub` command line.

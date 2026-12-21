@@ -1053,7 +1053,7 @@
    "walltime": "12:00:00",
    "commit": "9fa163dff (staged in-9fa163dff4ac; pbs-9fa163dff4ac/a13_storedsample.pbs 8f0d87c3...); A13_OUT_ROOT=$A13_OUT_ROOT",
    "authorised": "author 2026-12-21 ('yes stage and submit both')",
-   "status": "submitted 2026-12-21 ~11:00 CET"
+   "status": "DELETED while queued 2026-12-21 20:24 CET, never started, no output: 512 GB routed it to the large_mem queue. Replaced by 26670331 (384 GB, otherwise identical)"
   },
   {
    "job": "26656818.pbs-m1.metacentrum.cz",
@@ -1062,7 +1062,25 @@
    "walltime": "12:00:00",
    "commit": "9fa163dff (staged in-9fa163dff4ac; pbs-9fa163dff4ac/a13_storedsample.pbs 8f0d87c3...); A13_OUT_ROOT=$A13_OUT_ROOT",
    "authorised": "author 2026-12-21 ('yes stage and submit both')",
-   "status": "submitted 2026-12-21 ~11:00 CET"
+   "status": "DELETED while queued 2026-12-21 20:24 CET, never started, no output: 512 GB routed it to the large_mem queue. Replaced by 26670332 (384 GB, otherwise identical)"
+  },
+  {
+   "job": "26670331.pbs-m1.metacentrum.cz",
+   "kind": "A13 E-23 stored-vector read-back (section 6 gate 3) of CLI, window 21:21 (state after batch 20)",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cpu_vendor=amd",
+   "walltime": "12:00:00",
+   "commit": "9fa163dff (staged in-9fa163dff4ac; pbs-9fa163dff4ac/a13_storedsample.pbs 8f0d87c3...); A13_OUT_ROOT=$A13_OUT_ROOT",
+   "authorised": "author 2026-12-21 ('yes, delete and resubmit both with 384 GB')",
+   "status": "submitted 2026-12-21 20:24 CET, replaces 26656817; select given on the qsub command line, script unchanged"
+  },
+  {
+   "job": "26670332.pbs-m1.metacentrum.cz",
+   "kind": "A13 E-23 stored-vector read-back (section 6 gate 3) of C-CLI, window 16:16 (state after batch 15)",
+   "select": "1:ncpus=16:mem=384gb:scratch_ssd=800gb:cpu_vendor=amd",
+   "walltime": "12:00:00",
+   "commit": "9fa163dff (staged in-9fa163dff4ac; pbs-9fa163dff4ac/a13_storedsample.pbs 8f0d87c3...); A13_OUT_ROOT=$A13_OUT_ROOT",
+   "authorised": "author 2026-12-21 ('yes, delete and resubmit both with 384 GB')",
+   "status": "submitted 2026-12-21 20:24 CET, replaces 26656818; select given on the qsub command line, script unchanged"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",
