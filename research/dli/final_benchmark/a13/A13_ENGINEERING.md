@@ -412,3 +412,6 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
   a sample with one bit changed fails `oracle_check.py` (999 of 1,000). `test_oracle_check.py` passes. The job script is syntax-checked only.
 - **To disclose if run:** a third binary (this commit) for the CLI arms; the change is outside the code path the windows ran. C-CLI is checked
   after batch 15, not after batch 20.
+- **Submitted 2026-12-21 about 11:00 CET** (author: "yes stage and submit both"): CLI 26656817, C-CLI 26656818, staged `in-9fa163dff4ac`
+  (source bundle `bb12a104...`) and `pbs-9fa163dff4ac`. The state labels read at submission: CLI `10:16` (job 26497238, the known mislabel), C-CLI
+  `11:16` (job 26491154).
