@@ -395,3 +395,20 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
 - **26630172 (15:20)** should end about 03:30 CET on 21 December, 41.5 h of its 60 h.
 - **26630173 (batch 20): about 52 h if the passes grow by another 10 h, about 58 h if they grow in the same proportion.** This replaces E-20's 45 h.
   Batch 20 is a single batch, so a cut job saves nothing and has to start again.
+
+## E-23 Prepared, not submitted: the stored-vector read-back for CLI and C-CLI (2026-12-21)
+*Requested by the author on 21 December ("prepare the stored-vector check for CLI and C-CLI"). Closes the gap found in E-21 if run and passed.*
+- **Code.** `cli_collection_workload` gets one step, used only with `DLI_P3_STORED_SAMPLE=1`: on a saved state and an empty window `lo:lo`
+  nothing is inserted, maintained or searched; the existing reopen gate checks that the collection holds the plan's live set (count and SHA-256)
+  after batch `lo - 1`; after the collection stops, `dump_stored_sample` (the function every other arm uses) writes 1,000 live points
+  evenly spaced over the sorted ids. Without the variable the harness is unchanged.
+- **Why reopen instead of reading the files.** The CLI keeps operations after its last flush in the write-ahead log. Reopening applies them, and the
+  reopen gate proves which state it is. That matters for CLI: `state/CLI` is the copy after batch 20, but its label says `10:16` (E-13).
+- **Job** `pbs/a13_storedsample.pbs`: copies the state to scratch (never writes to `state/`), the windows' CLI settings, window 21:21 for CLI
+  (state after batch 20) and 16:16 for C-CLI (after batch 15; its batch-20 state was lost, E-13), then `oracle_check.py`, unchanged. 16 CPUs,
+  512 GB, 800 GB scratch, 12 h, any AMD node: nothing is timed. A failed comparison is recorded, not rerun.
+- **Local test** (synthetic plan, 12,000 rows, batches 0-2, both arms): the sample step passes the reopen gate (8,400 live) and 1,000 of 1,000 vectors
+  are bit-identical to the planner's model. Negative controls: the wrong window 2:2 is refused by the reopen gate before anything is sampled;
+  a sample with one bit changed fails `oracle_check.py` (999 of 1,000). `test_oracle_check.py` passes. The job script is syntax-checked only.
+- **To disclose if run:** a third binary (this commit) for the CLI arms; the change is outside the code path the windows ran. C-CLI is checked
+  after batch 15, not after batch 20.

@@ -4380,6 +4380,20 @@ async fn cli_collection_workload() {
         }
     }
     collection.stop_gracefully().await;
+    // A13 E-23 (2026-12-21): section 6 gate 3 (stored-vector read-back) for the CLI arms, which this harness never sampled.
+    // With DLI_P3_STORED_SAMPLE=1 on a copy of a saved state and an empty window lo:lo, nothing is inserted or maintained:
+    // the reopen gate above checks that the collection holds the plan's live set after batch lo - 1, the shard is flushed,
+    // and after the collection has stopped the shard is sampled as the other arms' driver does (`dump_stored_sample`,
+    // 1,000 points) for `oracle_check.py`.
+    if std::env::var("DLI_P3_STORED_SAMPLE").as_deref() == Ok("1") {
+        assert!(resumed && fixed_root.is_some() && window_lo == window_hi, "DLI_P3_STORED_SAMPLE needs a saved state and an empty window lo:lo");
+        super::dli_selection_frontier::dump_stored_sample(
+            &root_path.join("storage").join("0"),
+            &output.join(format!("batch_{:02}", window_lo - 1)),
+            1000,
+        );
+        println!("CLI_STORED_SAMPLE_DONE after_batch={}", window_lo - 1);
+    }
 }
 
 
