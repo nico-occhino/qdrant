@@ -419,3 +419,9 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
   two were deleted while still queued, after 9 h, and produced nothing: 512 GB had routed them to the crowded `large_mem` queue (minimum 500 GB).
   Basis for 384 GB: the CLI and C-CLI windows 16:21 peaked at 207 GB resident, with inserts and searches. Script, inputs, walltime and
   pass criteria unchanged; the memory request was given on the `qsub` command line.
+- **Result (2026-12-22): both PASS.** CLI 26670331 (halmir24, exit 0, 5 h 23 m, 5 h 13 m of it copying the state): `RESUME_OK after_batch=20
+  live=100000000`, so the mislabelled `state/CLI` is indeed the state after batch 20; `oracle.json` 1,000 of 1,000 stored vectors identical,
+  max_ulp 0. C-CLI 26670332 (alfrid5, exit 0, 7 h 39 m): `RESUME_OK after_batch=15 live=77500000`; 1,000 of 1,000 identical, max_ulp 0. Both
+  SHA256SUMS verified; binary `d4807827...` (the third CLI binary, as disclosed above). Section 6 gate 3 is therefore met for CLI (after batch 20)
+  and for C-CLI (after batch 15 only). PBS memory 346 / 266 GB was mostly page cache from the copy; the test process peaked at 7.6 / 6.2 GB RSS.
+  Acceptance of CLI and C-CLI still waits for the author's decision on the binary/settings provenance (E-21).
