@@ -2905,6 +2905,13 @@ fn p3_setup() -> (CollectionConfigInternal, bool, Option<LmiConfig>, String, usi
             }
             other => panic!("unknown DLI_P3_VARIANT {other}"),
         }
+        // Dated note 2026-12-22: `DLI_P3_MATERIALIZE_TOPK=1` makes the collection path build hits for the request's
+        // top k only, as `run_timed` does. Unset: the setting A11 and A10.3 first ran with (every scored vector).
+        dli.materialize_topk = match std::env::var("DLI_P3_MATERIALIZE_TOPK").as_deref() {
+            Err(_) | Ok("0") => false,
+            Ok("1") => true,
+            Ok(other) => panic!("DLI_P3_MATERIALIZE_TOPK must be 0 or 1, got {other}"),
+        };
     }
     let arm_label = if hnsw_system {
         format!("HNSW/m{}/efc{}/seg{}", config.hnsw_config.m, config.hnsw_config.ef_construct, env_usize("DLI_P3_STATIC_SEGMENTS"))
@@ -2951,6 +2958,7 @@ async fn dli_phase3_workload() {
     };
     super::dli_selection_frontier::set_geometry(dim, distance);
     let (config, static_system, static_model, arm_label, buffer_capacity, arity, base_model) = p3_setup();
+    let dli_config = config.dli_experimental.clone();
     let hnsw_system = std::env::var("DLI_P3_SYSTEM").as_deref() == Ok("hnsw");
     let hnsw_efs: Vec<usize> = if hnsw_system {
         env_list("DLI_P3_HNSW_EFS").expect("DLI_P3_HNSW_EFS").iter().map(|s| s.parse().unwrap()).collect()
@@ -3122,6 +3130,7 @@ async fn dli_phase3_workload() {
         let segments = segment_topology(&collection).await;
         let mut record = serde_json::json!({
             "batch": index, "arm": arm_label, "live": live, "live_sha256": digest,
+            "materialize_topk": dli_config.as_ref().map(|c| c.materialize_topk),
             "ingest_seconds": ingest_seconds, "writes_seconds": writes_seconds, "settle_seconds": settle_seconds,
             "elapsed_seconds": started.elapsed().as_secs_f64(), "segments": segments,
             "static_rebuild": rebuild_every.map(|_| rebuild_now),
@@ -3140,6 +3149,16 @@ async fn dli_phase3_workload() {
                     a11_collection_eval(&collection, &out, &sets, A11Arm::Hnsw, &hnsw_efs).await;
                 } else {
                     a11_collection_eval(&collection, &out, &sets, A11Arm::Dli, &budgets).await;
+                    // Paired diagnostic (2026-12-22): the same collection state again with the other setting.
+                    if std::env::var("DLI_P3_TOPK_PAIRED").as_deref() == Ok("1") {
+                        let dli = dli_config.as_ref().expect("DLI system");
+                        for (dir, topk) in [("paired_other", !dli.materialize_topk), ("paired_repeat", dli.materialize_topk)] {
+                            local
+                                .configure_local_dli_query_for_test(topk, dli.routing_policy, dli.candidate_budget)
+                                .await;
+                            a11_collection_eval(&collection, &out.join(dir), &sets, A11Arm::Dli, &budgets).await;
+                        }
+                    }
                 }
                 record["collection_eval_seconds"] = eval_started.elapsed().as_secs_f64().into();
             }

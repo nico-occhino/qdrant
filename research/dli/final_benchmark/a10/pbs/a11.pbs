@@ -18,7 +18,8 @@ set -euo pipefail
 QUERIES="${QUERIES:-}"
 ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
 A10="$ROOT/a10-20261202"
-BINCACHE="$ROOT/dli-emma-path-20261120/bin-cache"
+NEW="/storage/brno2/home/$(id -un)/lmi-metacentrum/dli-topk-20261222"   # rerun of 2026-12-22: outputs and binaries go here, not to the full array
+BINCACHE="$NEW/bin-cache"
 CORPUS="$ROOT/results/sisap23-matched-final-20261028-01/corpus.f16le"
 PREFIX_BYTES=1536000000
 PREFIX_SHA=6e1c72378fee6a1018b7c131d9f171e51dd6e167d81e25d62116fb5a229b1df2
@@ -26,8 +27,9 @@ PLANDIR="$ROOT/final-benchmark-20261126/plans/$WL-20261201"
 A8R="$ROOT/cli-20261128/results"
 EXPECTED_COMMIT=$(cat "$IN/native.commit")
 LABEL="a11-$WL-$ARM${QUERIES:+-q${QUERIES/:/-}}"
-OUT="$A10/a11/$LABEL-$PBS_JOBID"
-mkdir -p "$A10/a11"; mkdir "$OUT"
+[[ "$ARM" == DLI-best ]] || { echo "the 2026-12-22 rerun covers DLI-best only"; exit 2; }
+OUT="$NEW/a11/$LABEL-topk-$PBS_JOBID"
+mkdir -p "$NEW/a11" "$BINCACHE"; mkdir "$OUT"
 exec > >(tee "$OUT/job.log") 2>&1
 W="$SCRATCHDIR/work"
 phase=start
@@ -120,7 +122,7 @@ case "$ARM" in
     A8=$(ls -d "$A8R"/cli-primary-$WL-20261201-$ARM-*.pbs-m1.metacentrum.cz | head -1) ;;
   DLI-best)
     ENVS+=(DLI_ARM=E1 DLI_P3_SYSTEM=dli DLI_P3_VARIANT=dlibest DLI_FRONTIER_BUDGETS=$DLI_BUDGETS DLI_P3_STATIC_BATCHES=
-           DLI_P3_COLLECTION_PATH=1)
+           DLI_P3_COLLECTION_PATH=1 DLI_P3_MATERIALIZE_TOPK=1)
     TEST=tests::lmi_lifecycle::dli_sisap_scaling_benchmark::dli_phase3_workload ;;
   HNSW)
     ENVS+=(DLI_ARM=E1 DLI_P3_SYSTEM=hnsw DLI_P3_HNSW_M=16 DLI_P3_HNSW_EF_CONSTRUCT=100 DLI_P3_STATIC_SEGMENTS=1
@@ -137,6 +139,13 @@ env "${ENVS[@]}" /usr/bin/time -v "$BIN" --ignored --exact "$TEST" --nocapture >
 phase=gates
 "$PY" -I "$HERE/a10/a11_gates.py" --run "$OUT/run" --plan "$W/plan/plan.json" --arm "$ARM" --set test \
     ${QUERIES:+--queries "$QUERIES"} ${A8:+--a8 "$A8"} --out "$OUT/gates.json"
+
+phase=setting   # the run must record the corrected setting in every batch
+"$PY" -I -c "
+import json,sys
+v=[json.loads(l)['materialize_topk'] for l in open(sys.argv[1])]
+assert len(v)==21 and all(x is True for x in v), v
+print('materialize_topk true in', len(v), 'batches')" "$OUT/run/batches.jsonl" | tee "$OUT/setting-check.txt"
 
 phase=persist
 ( cd "$OUT" && find . -type f ! -name SHA256SUMS ! -name job.log -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS )
