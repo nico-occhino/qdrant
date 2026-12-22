@@ -55,3 +55,8 @@ Commit `adb4c2c81`, walltime 12 h, 8 CPUs and 96 GB per node. Outputs under `dli
 | A10.3 | S = 1, the other seven parts in order | 26702724-30 | after 26702723 succeeds |
 | A10.3 | S = 2, four parts in order | 26702732-35 | after 26702723 succeeds |
 | A10.3 | S = 4, four parts in order | 26702736-39 | after 26702723 succeeds |
+
+**Change, 2026-12-22 22:21, approved by the author:** the "after ... succeeds" conditions above were removed from the 18 jobs before any job had
+started. MetaCentrum starts no new jobs from the afternoon of 23 December to 3 January, so waiting for the first two would have pushed the rest into
+January. The jobs are independent: own output directory, own ports; the shared binary cache is filled by one atomic rename and its checksum is checked before use.
+Inputs, scripts, nodes and limits are unchanged. If a first job fails, the others are no longer stopped automatically.
