@@ -35,3 +35,22 @@ Same plans, seed (20261201), panels, budgets, driver and gates. The only change 
 One process, one collection state per batch, timed with the setting off, on, and off again. It uses its own plan
 (990,000 rows, seed 20261222, 100 queries), not a benchmark plan. The cause is accepted if, at every evaluated batch,
 recall and work are equal in all three passes and "on" is faster than both "off" passes.
+
+### Diagnostic outcome (2026-12-22, before any rerun data)
+- Batches 1, 5, 10, 15 and 19: recall and work equal in all three passes on every row; "on" faster than both "off"
+  passes at every budget (3.8-4.9x at budgets 5,000-28,000; 11-23x at the exhaustive budget).
+- Batch 20: recall and work equal in all three work passes; "on" 4.8-5.1x faster than the first "off" pass (42x at the
+  exhaustive budget). The second "off" timed pass had not finished when the jobs were submitted.
+- It shows the setting's cost. It does not test A11's swings between batches.
+
+## Submission (2026-12-22, authorised by the author the same day)
+Commit `adb4c2c81`, walltime 12 h, 8 CPUs and 96 GB per node. Outputs under `dli-topk-20261222` on brno2.
+
+| Study | Part | Job | Starts |
+|---|---|---|---|
+| A11 | W2, whole panel (EPYC 9454 nodes, as the original) | 26702719 | first |
+| A11 | W1, 0:334 / 334:667 / 667:1000 (EPYC 9555 nodes, as the original) | 26702720 / 21 / 22 | after 26702719 succeeds |
+| A10.3 | S = 1, 0:125 | 26702723 | first |
+| A10.3 | S = 1, the other seven parts in order | 26702724-30 | after 26702723 succeeds |
+| A10.3 | S = 2, four parts in order | 26702732-35 | after 26702723 succeeds |
+| A10.3 | S = 4, four parts in order | 26702736-39 | after 26702723 succeeds |
