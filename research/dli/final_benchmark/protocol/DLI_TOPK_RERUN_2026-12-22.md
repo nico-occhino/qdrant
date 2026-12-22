@@ -41,6 +41,7 @@ recall and work are equal in all three passes and "on" is faster than both "off"
   passes at every budget (3.8-4.9x at budgets 5,000-28,000; 11-23x at the exhaustive budget).
 - Batch 20: recall and work equal in all three work passes; "on" 4.8-5.1x faster than the first "off" pass (42x at the
   exhaustive budget). The second "off" timed pass had not finished when the jobs were submitted.
+  It finished later the same day: "on" was also faster than it at every budget (4.5-5.0x; 31x exhaustive). Accepted.
 - It shows the setting's cost. It does not test A11's swings between batches.
 
 ## Submission (2026-12-22, authorised by the author the same day)
