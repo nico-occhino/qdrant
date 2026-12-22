@@ -2642,5 +2642,16 @@
   "authorised": "2026-12-06 (author: 'prepare and start jobs where possible for cli and c-cli'; A14 frozen)",
   "status": "submitted 2026-12-07",
   "agreement": "two-analyzer rule before reporting"
+ },
+ "topk_rerun_2026_12_22": {
+  "what": "DLI-best rerun of A11 (4 jobs) and A10.3 (16 jobs) with materialize_topk=true (PREREGISTRATION.md A17)",
+  "jobs": "26702719-26702730, 26702732-26702739; job -> cell in a10/topk_make_inputs.py",
+  "commit": "adb4c2c81 (staged in-adb4c2c81854, source.bundle f324f365...; code on the PostgreSQL session's clone, branch engineering/a11-a10-3-topk-20261222)",
+  "output": "dli-topk-20261222/{a11,a10_3} on brno2 ($TOPK)",
+  "select": "S:ncpus=8:mem=96gb:scratch_ssd=100gb:cpu_vendor=amd",
+  "walltime": "12:00:00",
+  "submitted_by": "PostgreSQL session",
+  "authorised": "author 2026-12-22 (20 jobs, DLI-best only)",
+  "status": "submitted 2026-12-22; at 20:58 CET none had started (2 queued, 18 held on them); A17 adopted and pending input lists written then"
  }
 }

@@ -1,5 +1,12 @@
 # A14.3 distributed scale for the CLI arms, results (Qdrant multi-node cluster)
 
+> **DLI-best latency is being rerun (2026-12-22). Do not cite it from this page.** The runs behind it had a configuration error
+> (`materialize_topk: false`: the search built a full hit for every scored vector, not only the 30 results), which made DLI-best
+> slower than it is; a local test showed about 4-5x. [PREREGISTRATION.md](../PREREGISTRATION.md) A17,
+> [dated note](../protocol/DLI_TOPK_RERUN_2026-12-22.md).
+> **Affected:** only the DLI-best reference row's latency (§2) and the sentences of §3 comparing latency with DLI-best.
+> **Not affected:** all 16 Family D-CLI rows and decisions; every work value.
+
 **Status: COMPLETE (2026-12-09).** Analysis agreed by two independent analyzers (A9.6d): the PostgreSQL side's analyzer
 (job 26413368) admitted the same 41 runs with its own admission script and recomputed all 16 Family D-CLI rows:
 720 numeric values (R, ordinary and Bonferroni interval endpoints, per-batch X and Y) within 1e-9 relative, maximum

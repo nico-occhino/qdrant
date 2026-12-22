@@ -1,0 +1,196 @@
+{
+ "a10_3": "PREREGISTRATION.md A10.3, A10.3a, A10.3b, A10.4",
+ "plan": "$ROOT/final-benchmark-20261126/plans/W1-20261201/plan.json",
+ "note": "Runs whose completion is 'persist cleanup fault' exited 1 in the persist phase after their gates (script before 42999be7a); admission re-checks their SHA256SUMS except node-*.log.",
+ "runs": [
+  {
+   "arm": "HNSW",
+   "S": 1,
+   "job": "26295517.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-HNSW-S1-26295517.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed"
+  },
+  {
+   "arm": "HNSW",
+   "S": 2,
+   "job": "26296298.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-HNSW-S2-26296298.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "persist cleanup fault",
+   "admission": "A10.3 gates passed"
+  },
+  {
+   "arm": "HNSW",
+   "S": 4,
+   "job": "26299596.pbs-m1.metacentrum.cz",
+   "path": "$ROOT/a10-20261202/a10_3/a10-3-HNSW-S4-26299596.pbs-m1.metacentrum.cz/run",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "completion": "complete",
+   "admission": "A10.3 gates passed"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26702723.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S1-q0-125-topk-26702723.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "0:125"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26702724.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S1-q125-250-topk-26702724.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "125:250"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26702725.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S1-q250-375-topk-26702725.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "250:375"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26702726.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S1-q375-500-topk-26702726.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "375:500"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26702727.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S1-q500-625-topk-26702727.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "500:625"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26702728.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S1-q625-750-topk-26702728.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "625:750"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26702729.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S1-q750-875-topk-26702729.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "750:875"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 1,
+   "job": "26702730.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S1-q875-1000-topk-26702730.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "875:1000"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 2,
+   "job": "26702732.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S2-q0-250-topk-26702732.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "0:250"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 2,
+   "job": "26702733.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S2-q250-500-topk-26702733.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "250:500"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 2,
+   "job": "26702734.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S2-q500-750-topk-26702734.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "500:750"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 2,
+   "job": "26702735.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S2-q750-1000-topk-26702735.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "750:1000"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 4,
+   "job": "26702736.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S4-q0-250-topk-26702736.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "0:250"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 4,
+   "job": "26702737.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S4-q250-500-topk-26702737.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "250:500"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 4,
+   "job": "26702738.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S4-q500-750-topk-26702738.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "500:750"
+  },
+  {
+   "arm": "DLI-best",
+   "S": 4,
+   "job": "26702739.pbs-m1.metacentrum.cz",
+   "path": "$TOPK/a10_3/a10-3-DLI-best-S4-q750-1000-topk-26702739.pbs-m1.metacentrum.cz/run",
+   "cpu": null,
+   "completion": "PENDING",
+   "admission": "PENDING",
+   "queries": "750:1000"
+  }
+ ],
+ "topk_rerun": "PREREGISTRATION.md A17: DLI-best replaced by the materialize_topk=true runs of commit adb4c2c81; every other entry unchanged from a10_3_inputs.json",
+ "status": "PENDING: written before any rerun data; not analysable until finalized"
+}

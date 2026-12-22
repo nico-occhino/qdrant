@@ -1908,6 +1908,35 @@ They differ in about 80-100 of 30,000 neighbours per batch. Only a full search t
 - **Reporting** as A15: every run reported; a failure is a finding; any fix is dated and the failing runs are rerun after
   it, both reported.
 
+### A17 Dated amendment, 2026-12-22 (author approved the 20 reruns on 2026-12-22; adopted before any rerun job had started): DLI-best latency in A11 and A10.3 with top-k results
+- **Adopted:** [`protocol/DLI_TOPK_RERUN_2026-12-22.md`](protocol/DLI_TOPK_RERUN_2026-12-22.md), verbatim (sha256 `d4ec1752a78ee54c...`), written by the
+  PostgreSQL session, which found the error by an audit, prepared the code and submitted the jobs. It is a correction of a configuration error made
+  **after** the A11 and A10.3 results were released and read.
+- **Checked by this side (2026-12-22).**
+  - *The error is real.* `collection_config` sets `materialize_topk: false` and `p3_setup` never changed it. The collection and server search path
+    (`dli_research.rs`) then asks the route for every scored vector instead of the request's top 30. A11 and A10.3 used that path for DLI-best.
+  - *Scope.* The primary, A9, A10.1, A10.2 and A13 time DLI through `run_timed`, which asks for the top 30: not affected. CLI, C-CLI and HNSW do not
+    use the setting. `dli_service_workload` has it off too, but no final-benchmark result comes from it.
+  - *Local diagnostic*, recomputed from its raw rows (6 batches, 600 rows each, three passes): G1 recall and work equal on every row; "on" faster
+    than both "off" passes at every batch and budget, 3.8-5.1x at budgets 5,000-28,000.
+  - *Jobs:* arms, S and query ranges as in the note's table; staged commit `adb4c2c81`.
+- **Clarifications to the note, fixed now.**
+  1. "Recall" means G1 recall. The plain `recall30` differs between the settings on 16 of the diagnostic's 3,600 rows: among tied scores another
+     copy is returned. Rule 2's equality share uses `scored_total` and `recall30_g1`.
+  2. The note's "base commit `42999be7a` for both studies" is the reruns' base. The original A11 runs used `60b92b43e`. Between the two the search
+     code changes only by the counter behind `vectors_scored` (A10.3). To disclose: A11's DLI-best is then timed with another binary than its CLI,
+     C-CLI and HNSW runs. The A10.3 originals (`6f350a390`, `fe1c14a24`, `42999be7a`) have identical `lib/` and `src/`; the rerun changes test code only.
+  3. **A14.1:** SC (latency) comes from the rerun; the released MC (writes and maintenance) stands, because the setting affects searches only. The
+     rerun's MC is reported beside it. AC, QPS and every QF* involving DLI-best are recomputed from these.
+  4. **All or nothing per study:** old and new DLI-best parts are never mixed in one estimate. A study is analysed only when all its rerun parts are
+     admitted (4 for A11, 16 for A10.3).
+  5. **Family D** keeps its size (18) and rules. Its latency rows with DLI-best are decided again on the rerun; the superseded values and decisions
+     stay visible. The work rows keep the released values.
+  6. **A14.3's** 16 rows do not use DLI-best and do not change; only its reference row and the sentences comparing with DLI-best do.
+- **Input lists,** written before any rerun data: `a10/a11_inputs_topk.json` (22 runs) and `a10/a10_3_inputs_topk.json` (19 runs), from
+  `a10/topk_make_inputs.py`. They are marked PENDING, which the analyzers refuse, until all 20 runs are admitted (`finalize`).
+- **Until release,** DLI-best's latency in A11, A10.3, A14.1 and A14.3 is marked "being rerun" and must not be cited. Work and recall stand.
+
 #### Date correction (recorded 2026-12-06)
 A13.8 and A14 were first written with the date 2026-12-07; both were drafted and frozen on 2026-12-06 (the clock of
 the MetaCentrum frontend and every job record of that day). The dates were corrected the same day; no content changed.

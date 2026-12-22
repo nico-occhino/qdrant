@@ -1,5 +1,12 @@
 # A14.1 A12 for the CLI arms, results (Qdrant)
 
+> **DLI-best latency is being rerun (2026-12-22). Do not cite it from this page.** The runs behind it had a configuration error
+> (`materialize_topk: false`: the search built a full hit for every scored vector, not only the 30 results), which made DLI-best
+> slower than it is; a local test showed about 4-5x. [PREREGISTRATION.md](../PREREGISTRATION.md) A17,
+> [dated note](../protocol/DLI_TOPK_RERUN_2026-12-22.md).
+> **Affected:** DLI-best's SC, AC and QPS (§2), every break-even QF\* with DLI-best, and the sentences of §3 that compare with DLI-best's cost.
+> **Not affected:** §1; maintenance costs (MC); every CLI, C-CLI and HNSW value and the break-evens among them.
+
 **Status: COMPLETE (2026-12-07), descriptive.** Values agreed by two independent analyzers (A12.4): the PostgreSQL
 side's analyzer recomputed all 366 values (24 A12.1 cells, 8 production-path cells, 12 break-even rows) to 4.0e-15
 relative, with no mismatch (`../crosschecks/A14_CROSS_CHECK_REQUEST.md`; PostgreSQL repository

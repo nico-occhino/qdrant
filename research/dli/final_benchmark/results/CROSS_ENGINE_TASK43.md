@@ -149,7 +149,7 @@ DLI-best and HNSW.
 a cross-cluster stall confounded (preregistered fallback). Its single-cluster rerun, agreed by both analyzers as a
 descriptive sensitivity analysis, shows DLI-best's latency growing only 1.166 [1.161, 1.171] at S = 2 and
 1.207 [1.203, 1.211] at S = 4, and DLI-best 5.6 and 4.6 times slower than HNSW. Qdrant A10.3 found 1.091 and 0.647
-for DLI-best's own scaling and 10.04 and 5.93 against HNSW. These are within-engine readings: the two systems'
+for DLI-best's own scaling and 10.04 and 5.93 against HNSW (**being rerun since 22 December, do not cite:** `PREREGISTRATION.md` A17). These are within-engine readings: the two systems'
 clients, coordinators and networks differ, so no latency ratio is formed across engines.
 
 **Added 17 December 2026 (supersedes "no PostgreSQL counterpart" above).** A14.3-PG is released (PostgreSQL `task43/A14_3_PG_RESULTS.md`). Work at

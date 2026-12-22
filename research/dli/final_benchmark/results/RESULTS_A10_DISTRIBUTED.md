@@ -1,5 +1,12 @@
 # A10.3 distributed scale, results (Qdrant multi-node cluster)
 
+> **DLI-best latency is being rerun (2026-12-22). Do not cite it from this page.** The runs behind it had a configuration error
+> (`materialize_topk: false`: the search built a full hit for every scored vector, not only the 30 results), which made DLI-best
+> slower than it is; a local test showed about 4-5x. [PREREGISTRATION.md](../PREREGISTRATION.md) A17,
+> [dated note](../protocol/DLI_TOPK_RERUN_2026-12-22.md).
+> **Affected:** every DLI-best latency (§2), the four Family D latency rows with DLI-best (§1) with their decisions, and the latency readings in §3.
+> **Not affected:** all work rows and decisions; HNSW's latency.
+
 **Status: COMPLETE (2026-12-06).** Analysis agreed by two independent analyzers (A9.6d, A10.4): the PostgreSQL side's
 analyzer (job 26326767) admitted the same 19 runs with its own gate and recomputed all 18 Family D rows: 552 numeric
 checks, maximum relative difference 3.15e-14, no decision mismatch. Its output hashes were committed before it

@@ -1,5 +1,12 @@
 # A11 production-path latency, results (Qdrant)
 
+> **DLI-best latency is being rerun (2026-12-22). Do not cite it from this page.** The runs behind it had a configuration error
+> (`materialize_topk: false`: the search built a full hit for every scored vector, not only the 30 results), which made DLI-best
+> slower than it is; a local test showed about 4-5x. [PREREGISTRATION.md](../PREREGISTRATION.md) A17,
+> [dated note](../protocol/DLI_TOPK_RERUN_2026-12-22.md).
+> **Affected:** the CLI / DLI-best and C-CLI / DLI-best ratios (§1), DLI-best's latency (§2), and what §3 says about DLI-best's speed, its swings between batches, "less work does not mean less time", and C-CLI being the fastest learned arm.
+> **Not affected:** work and recall; every CLI, C-CLI and HNSW value and the ratios among them.
+
 **Status: COMPLETE (2026-12-05), descriptive.** Cross-checked independently (A9.6d): the PostgreSQL-side agent
 recomputed every value from the kept rows with its own code. All 66 numerical values (R and both 95% and Bonferroni
 CI endpoints of the 10 comparisons, and the 8 per-arm descriptive means) agree to 2.1e-14 relative, and all 400
