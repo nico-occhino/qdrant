@@ -93,13 +93,13 @@ SOURCES = [
     ("Final benchmark (Qdrant)", "A9 cross-dataset", "file", "research/dli/final_benchmark/results/RESULTS_A9_CROSS_DATASET.md"),
     ("Final benchmark (Qdrant)", "A10.1 filtering", "file", "research/dli/final_benchmark/results/RESULTS_A10_FILTERING.md"),
     ("Final benchmark (Qdrant)", "A10.2 memory budget", "file", "research/dli/final_benchmark/results/RESULTS_A10_MEMORY.md"),
-    ("Final benchmark (Qdrant)", "A10.3 multi-node", "file", "research/dli/final_benchmark/results/RESULTS_A10_DISTRIBUTED.md"),
-    ("Final benchmark (Qdrant)", "A11 production-path latency", "file", "research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md"),
+    ("Final benchmark (Qdrant)", "A10.3 multi-node [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A10_DISTRIBUTED.md"),
+    ("Final benchmark (Qdrant)", "A11 production-path latency [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md"),
     ("Final benchmark (Qdrant)", "A12 secondaries", "file", "research/dli/final_benchmark/results/RESULTS_A12_SECONDARIES.md"),
-    ("Final benchmark (Qdrant)", "A14.1 A12 for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_1_A12_CLI.md"),
+    ("Final benchmark (Qdrant)", "A14.1 A12 for CLI [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A14_1_A12_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.2 memory for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_2_MEMORY_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.4 filtering for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_4_FILTERING_CLI.md"),
-    ("Final benchmark (Qdrant)", "A14.3 multi-node cluster for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_3_DISTRIBUTED_CLI.md"),
+    ("Final benchmark (Qdrant)", "A14.3 multi-node cluster for CLI [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A14_3_DISTRIBUTED_CLI.md"),
     ("Final benchmark (Qdrant)", "A16 snapshots and shard transfer", "file", "research/dli/final_benchmark/results/RESULTS_A16_SNAPSHOTS_TRANSFER.md"),
     ("Final benchmark (Qdrant)", "C1 census check", "file", "research/dli/final_benchmark/results/C1_CENSUS_CHECK.md"),
     ("Final benchmark (Qdrant)", "Comparison with prior FI MU theses", "file", "research/dli/final_benchmark/results/COMPARISON_WITH_PRIOR_THESES.md"),
@@ -327,7 +327,7 @@ table(S3, "A10.2 memory budget and A14.2 (CLI arms): warm p50 latency (ms) at me
       "research/dli/final_benchmark/results/RESULTS_A10_MEMORY.md, RESULTS_A14_2_MEMORY_CLI.md")
 table(S3, "A10.3 multi-node Qdrant cluster (1M W1, test panel): per arm, mean over batches 1–20 at W@0.90",
       ["Arm", "S (nodes)", "Work (vectors scored, all shards)", "Latency (ms, client median)"],
-      [["DLI-best", "1", "16,830", "33.2"], ["DLI-best", "2", "36,870", "36.2"], ["DLI-best", "4", "43,130", "21.5"],
+      [["DLI-best", "1", "16,830", "33.2 (being rerun, do not cite: A17)"], ["DLI-best", "2", "36,870", "36.2 (being rerun, do not cite: A17)"], ["DLI-best", "4", "43,130", "21.5 (being rerun, do not cite: A17)"],
        ["HNSW", "1", "8,354 (upper bound)", "3.31"], ["HNSW", "2", "16,350 (upper bound)", "3.61"],
        ["HNSW", "4", "26,890 (upper bound)", "3.62"]],
       "research/dli/final_benchmark/results/RESULTS_A10_DISTRIBUTED.md §2")
@@ -344,9 +344,9 @@ table(S3, "A14.3 CLI arms on the multi-node cluster (1M W1): Family D-CLI, R [95
       "research/dli/final_benchmark/results/RESULTS_A14_3_DISTRIBUTED_CLI.md (released 9 Dec, two analyzers)")
 table(S3, "A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",
       ["Workload", "Arm", "Mean latency (ms)", "Mean W@0.90 (scored vectors)"],
-      [["W1", "HNSW", "0.652", "not recorded"], ["W1", "C-CLI", "10.01", "4,880"], ["W1", "DLI-best", "26.21", "16,829"],
+      [["W1", "HNSW", "0.652", "not recorded"], ["W1", "C-CLI", "10.01", "4,880"], ["W1", "DLI-best", "26.21 (being rerun, do not cite: A17)", "16,829"],
        ["W1", "CLI", "30.26", "12,172"], ["W2", "HNSW", "0.657", "not recorded"], ["W2", "C-CLI", "7.89", "3,433"],
-       ["W2", "DLI-best", "8.75", "7,339"], ["W2", "CLI", "14.27", "5,732"]],
+       ["W2", "DLI-best", "8.75 (being rerun, do not cite: A17)", "7,339"], ["W2", "CLI", "14.27", "5,732"]],
       "research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md")
 
 S4 = "compare"
@@ -368,8 +368,8 @@ table(S4, "Same scope: how much faster HNSW is than a learned index, across stud
        ["Static ablation Tier 3B", "Qdrant 1.20, 10M", "IVF-8192 12.4 ms (R 0.946)", "0.95 ms (R 0.952)", J("Part IX")],
        ["Static 10M (PostgreSQL)", "PostgreSQL + pgvector, 10M, equal recall", "LMI 188 ms (median)", "11.8 ms (≈16×)", J("Part XIII")],
        ["A10.2 in memory (f = 1)", "Qdrant, 1M W1 end", "DLI-best 5.85 ms", "0.68 ms", "RESULTS_A10_MEMORY.md"],
-       ["A10.3 cluster", "Qdrant, 1M, S = 1/2/4", "DLI-best 33.2 / 36.2 / 21.5 ms", "3.31 / 3.61 / 3.62 ms", "RESULTS_A10_DISTRIBUTED.md"],
-       ["A11 production path", "Qdrant, 1M", "every learned arm", "12–46× faster (≈0.65 ms)", "RESULTS_A11_LATENCY.md"],
+       ["A10.3 cluster", "Qdrant, 1M, S = 1/2/4", "DLI-best 33.2 / 36.2 / 21.5 ms (being rerun, do not cite: A17)", "3.31 / 3.61 / 3.62 ms", "RESULTS_A10_DISTRIBUTED.md"],
+       ["A11 production path", "Qdrant, 1M", "CLI and C-CLI (DLI-best is being rerun: A17)", "12–46× faster (≈0.65 ms)", "RESULTS_A11_LATENCY.md"],
        ["R3 Insert-only (same node)", "PostgreSQL, 1M", "E1 31.651 ms", "10.474 ms (small HNSW)", "PG R3_INSERT_ONLY_RESULTS.md"]],
       "see each row")
 
@@ -436,7 +436,7 @@ table(S5, "Task 4.3 distribution, work ratios: Qdrant A10.3 beside PostgreSQL D-
        ["DLI-best / HNSW, S = 4", "1.60 [1.58, 1.62] worse", "16.547 [16.355, 16.747] worse"],
        ["Latency, DLI-best S = 2 / S = 1 (within each engine)", "1.091 [1.086, 1.095] worse", "3.677 worse (original, cross-cluster stall); single-cluster rerun 1.166 [1.161, 1.171], descriptive"],
        ["Latency, DLI-best S = 4 / S = 1 (within each engine)", "0.647 [0.644, 0.650] better", "4.163 worse (original); rerun 1.207 [1.203, 1.211], descriptive"],
-       ["Latency, DLI-best / HNSW, S = 2 / S = 4", "10.04 / 5.93 worse", "1.388 / 0.886 (original, stall-confounded); rerun 5.605 / 4.588, descriptive"]],
+       ["Latency, DLI-best / HNSW, S = 2 / S = 4", "10.04 / 5.93 worse (being rerun, do not cite: A17)", "1.388 / 0.886 (original, stall-confounded); rerun 5.605 / 4.588, descriptive"]],
       "RESULTS_A10_DISTRIBUTED.md §1; PG task43/dpg/DPG_RESULTS.md §1, §2, §2b (work released 9 Dec; latency 11 Dec under the fallback; rerun agreed 11 Dec); CROSS_ENGINE_TASK43.md §3",
       "DLI-best's work grows by the same factor in both engines (overlapping intervals). DLI-best/HNSW differs by an order "
       "of magnitude because every Qdrant HNSW shard keeps an unindexed plain segment scanned in full (A10.3 §2); "
@@ -659,6 +659,7 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
+    ("DLI-best latency in A11, A10.3, A14.1 and A14.3", "being rerun since 22 Dec (20 jobs): the released runs built a hit for every scored vector (materialize_topk off), so DLI-best was timed slower than it is. Work and recall stand. PREREGISTRATION.md A17"),
     ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "19 Dec: every arm but IVF/5 has all batch-20 rows; E1 and DLI-best accepted under A13.16 after a real full search at batch 20; IVF/5 has three of its five windows; the last two were resubmitted on 19 Dec. No result before both analyzers agree"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
@@ -871,7 +872,7 @@ def build_charts():
                                 ["S = 1", "S = 2", "S = 4"], {"DLI-best": [16830, 36870, 43130],
                                                                "HNSW (upper bound)": [8354, 16350, 26890]},
                                 "vectors scored per query")
-    CHARTS["a11"] = bars_chart("a11", "A11 production path: mean latency per arm (ms, log scale)", ["W1", "W2"],
+    CHARTS["a11"] = bars_chart("a11", "A11 production path: mean latency per arm (ms, log scale); DLI-best is being rerun, do not cite it (A17)", ["W1", "W2"],
                                {"HNSW": [0.652, 0.657], "C-CLI": [10.01, 7.89], "DLI-best": [26.21, 8.75], "CLI": [30.26, 14.27]},
                                "mean latency (ms)", log=True)
     CHARTS["engines"] = dot_ci_chart("engines", "Qdrant and PostgreSQL on the same plans: values with 95% CI where reported",

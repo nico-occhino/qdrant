@@ -4,7 +4,7 @@
 > (`materialize_topk: false`: the search built a full hit for every scored vector, not only the 30 results), which made DLI-best
 > slower than it is; a local test showed about 4-5x. [PREREGISTRATION.md](../PREREGISTRATION.md) A17,
 > [dated note](../protocol/DLI_TOPK_RERUN_2026-12-22.md).
-> **Affected:** the CLI / DLI-best and C-CLI / DLI-best ratios (§1), DLI-best's latency (§2), and what §3 says about DLI-best's speed, its swings between batches, "less work does not mean less time", and C-CLI being the fastest learned arm.
+> **Affected:** the CLI / DLI-best and C-CLI / DLI-best ratios (§1), DLI-best's latency (§2), and what §3 says about DLI-best's speed, its swings between batches, "less work does not mean less time", C-CLI being the fastest learned arm, and "12–46×" as far as it covers DLI-best (its bounds come from C-CLI and CLI).
 > **Not affected:** work and recall; every CLI, C-CLI and HNSW value and the ratios among them.
 
 **Status: COMPLETE (2026-12-05), descriptive.** Cross-checked independently (A9.6d): the PostgreSQL-side agent
