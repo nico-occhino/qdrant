@@ -1854,6 +1854,7 @@ only, never across engines.
   later). The author let it run to batch 1 as a measurement: at 10M the MLP router left **86% of its 40,000 buckets
   empty** (5,461 kept), and inserts cost 0.35 ms each. So my CLI projection (bucket count growing as at 1M) was too
   pessimistic; it is corrected in the note. The MLP's collapse at scale is itself a finding.
+  **Withdrawn 23 December:** the index held only 1,365,334 of the 10M points; no bucket was empty and nothing collapsed (A13 E-25).
 - **Making CLI inserts faster without changing a result.** Three steps, each bit-identical by construction and tested:
   routing scores computed once per insert (the MLP ran twice), an exact multi-centroid kernel (eight sums side by
   side, each in the original order), and **placement in batches**: upserts are queued and routed together under one
@@ -2131,6 +2132,19 @@ Other empty or inconsistent replies still fail.
 - **Llama, HNSW never reaches 0.90:** at `ef_search` 1,000 mean recall falls from 0.55 to 0.38 on W1 and is 0.57–0.69 on W2. No ratio exists,
   and this is not a win for DLI-best. S-LMI/4 needs half of DLI-best's work on W1; the other three rows are not decidable.
 
+### 23 December: A13 at 100M, two families released and the CLI family withdrawn
+
+*Sources: `RESULTS_A13_SCALE_100M.md`; `a13/A13_ENGINEERING.md` E-24, E-25; `PREREGISTRATION.md` A13.17; PostgreSQL `docs/research/a13_independent/` (`570e644`).*
+
+- **A-100M is not supported.** DLI-best scores 8% more vectors than E1 (R 1.081 [1.037, 1.131]); at 1M it scored 23% fewer. It is cheaper at 32.5M and dearer at 55M, 77.5M and 100M. Bucket sizes differ from
+  1M (10,000 against 5,000), so size alone is not shown to be the cause.
+- **B-100M.** Against HNSW DLI-best is worse in work (4.68) and latency (2.76). Against IVF/5 it is worse in work (2.30) and better in latency (0.910), with different chunk sizes. HNSW and IVF/5 run as
+  up to 83 and 75 segments.
+- **Agreement.** The second analyzer agreed on all 15 rows; one maintenance field was named imprecisely in the request.
+- **What agreement did not catch.** On first reading, CLI's work was the same number at every batch while the collection tripled. The CLI index covered one Qdrant segment, 1,365,334 points; the rest was scanned in full and not
+  counted. The error is in this project's CLI integration. Eight windows are lost for CLI and C-CLI. The CLI studies at up to 1M have full coverage in their records.
+- **Missed warning.** On 16 December it was noted that CLI reaches the known answer with less than a full search. That was the symptom.
+
 ---
 
 ## 14. Cross-cutting lessons
@@ -2253,7 +2267,7 @@ Other empty or inconsistent replies still fail.
 | 7–8 Dec | F-PG wave 1 sized from early batches (PostgreSQL) | 22 windows cut at 24 h; 9 W2 windows stopped at the delete-cleanup gate | One extra VACUUM; partial windows admitted and resumed; re-plan from measured times |
 | 8 Dec | PostgreSQL page-leak re-measurement (26399688) | Failed at start: an unbound shell variable | Fix staged; check scripts with `set -u` locally first |
 | 20–22 Oct | Statistical routing instead of CLI's MLP (Bellitto) | Cheaper and better than the adapted CLI; no robust advantage over IVF-768; fails on text queries (.5023 vs .6462) | A trained router is not needed; full-dimensional IVF stays the reference |
-| 8 Dec | CLI at b_max 500 at 100M | Insert cost grows with the bucket count; the MLP left 86% of 40,000 buckets empty at 10M | A13.11: the prior theses' 100M bucket sizes; batched placement |
+| 8 Dec | CLI at b_max 500 at 100M | Insert cost grows with the bucket count (the "86% of buckets empty" reading is withdrawn: A13 E-25) | A13.11: the prior theses' 100M bucket sizes; batched placement |
 | 9 Dec | IVF/5 pilot with a 4 h rebuild wait | Failed at the batch-5 rebuild (32.5M points) | Wait limit configurable (50 h for IVF/5) |
 | 9 Dec | E-2 resume checked on rows only | WAL replay on reopen shifted the CLI drift signal unseen | Flush and acknowledge at window end; compare every recorded field |
 | 16 Dec | DLI-best ≥ 10% cheaper than E1 on other datasets, PostgreSQL (A9-PG) | Supported in 5 of 10 cells | The limit seen in Qdrant holds in the second engine |
@@ -2261,6 +2275,8 @@ Other empty or inconsistent replies still fail.
 | 17 Dec | DLI-best ≥ 10% cheaper than E1 under shift, PostgreSQL (W3–W5-PG) | Replicates on 1 of 3 panels (Qdrant: 2 of 3) | Under shift the gain depends on the seed |
 | 18–19 Dec | DLI-best ≥ 10% cheaper than E1 on Llama (inner product), PostgreSQL | Not supported (1.002, 1.000); both arms scan most of the data | Learned partitions save little on this dataset; state it as a limit |
 | 17 Dec | Qdrant-side A14.3-PG analyzer, first output | Four latency ratios differed: server time at S = 1 instead of client time | Two analyzers and a frozen definition caught it; check each study's clock before the run |
+| 23 Dec | DLI-best ≥ 10% cheaper than E1 at 100M, insert-only (A-100M) | Not supported: R 1.081 [1.037, 1.131] | The 1M gain on W1 does not carry over to this setting (bucket sizes differ too) |
+| 23 Dec | CLI and C-CLI at 100M | Invalid: the index held 1.4% of the points, the rest was scanned uncounted | Gate "indexed points = live points" for every arm; a known answer cannot detect missing coverage |
 | 16–17 Dec | Page reuse with deletes, DLI-best (PostgreSQL) | Publication aborted after a vacuum generation; earlier tests were insert-only | Fixed and retested with deletes and kills; test maintenance features with deletes |
 
 ---

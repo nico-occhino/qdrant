@@ -81,6 +81,8 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | PostgreSQL F-PG (filtering): DLI-best cheaper than E1 in 11 of 11 cells; C-CLI cheaper than DLI-best in 11 of 11 | PostgreSQL `task43/fpg/FPG_RESULTS.md` | its preregistration | 2A (released 11 Dec, 91 of 91 comparisons) |
 | PostgreSQL physical replication and restore (A16-PG, 1M): every learned access method's changes are WAL-logged and replay to identical pages; replicas and point-in-time recovery answer as the primary; logical dumps lose learned state | PostgreSQL `engineering/A16_PG_RESULTS.md` | its frozen A16-PG protocol | D (pass/fail engineering, one analysis; complete 12 Dec) |
 | Across engines (Task 4.3): learned routing beats E1 under moderate filters in both; sharding multiplies DLI-best's work by the same factor in both; narrow-filter and memory-pressure behaviour differ by system design | `FB/results/CROSS_ENGINE_TASK43.md`; compendium §5 | each engine's own | D (synthesis of released results) |
+| At 100M, insert-only, DLI-best is **not** cheaper than E1 (work R 1.081 [1.037, 1.131], A-100M not supported) | `FB/results/RESULTS_A13_SCALE_100M.md` §1 | PR A13 | A, two analyzers |
+| At 100M, DLI-best against HNSW: worse in work (4.68) and latency (2.76); against IVF/5: worse in work (2.30), better in latency (0.910, chunk sizes differ) | `FB/results/RESULTS_A13_SCALE_100M.md` §2 | PR A13 | B, two analyzers |
 
 ## 5b. Related evidence outside the benchmark
 
@@ -94,12 +96,12 @@ Paths are relative to `research/`; `FB` = `dli/final_benchmark/`; `PR` = `FB/PRE
 | Study | State (8 Dec) | Where it will be |
 |---|---|---|
 | A14.3 (distributed CLI) | **released 9 Dec** (see §5) | `FB/results/RESULTS_A14_3_DISTRIBUTED_CLI.md` (skeleton) after analysis and agreement |
-| A13 (100M scale; DLI-best, E1, HNSW, IVF/5, CLI, C-CLI) | A13.11 bucket sizes (9 Dec); all gates passed (CLI equality gate running); pilots running or queued | `FB/results/RESULTS_A13_SCALE_100M.md` (skeleton); stop rule: not complete by about 10 Jan → reported as not completed |
+| CLI and C-CLI at 100M (A13, Family CLI-100M) | **Invalid** (23 Dec): the index covered 1.4% of the points at 100M; no result, do not cite (A13.17, A13 E-25) | needs a fix and a new author decision |
 | PostgreSQL A15-PG (crash injection at 1M) | E1, DLI-best 80/80 passed; CLI, C-CLI, HNSW running (12 Dec) | PostgreSQL `engineering/A15_PG_RESULTS.md` |
 
 ## 7. Stated limits (claims the thesis must not make)
 - One corpus family carries the primary (SISAP23 LAION CLIP-768); A9 covers seven more datasets with mixed results.
-- 1M primary scale; 10M in the earlier studies; 100M only if A13 completes.
+- 1M primary scale; 10M in the earlier studies; 100M for DLI-best, E1, HNSW and IVF/5 only (A13: one seed, insert-only, other bucket sizes than at 1M). Nothing on CLI at 100M.
 - Sustained concurrent service not run (A12.1e); CLI maintenance holds the segment write lock.
 - S-LMI not run at 100M (A13.10); the private 2024 queries are not used.
 - Distributed lifecycle beyond shard transfer (replication, resharding) not exercised.

@@ -65,3 +65,7 @@ queued (author, 2026-12-08); they never started.
   1M (one per about 290 points). The C-CLI projection rests on centroid routing, which does not collapse this way; it
   is not re-measured here. The A13.11 decision follows the prior theses' 100M settings and does not depend on the CLI
   projection. The MLP collapse at 10M (86% empty outputs) is descriptive and worth reporting with CLI at scale.
+
+## Correction, 2026-12-23: the section above is wrong (A13 E-25)
+- The pilot's CLI index held 1,365,334 of the 10M points, one Qdrant segment. It built 2 x 1,365,334 / 500 = 5,461 buckets, about 250 points each. **No bucket was left empty: the router did not collapse.**
+- The 0.35 ms per insert is not the cost of CLI inserts at 10M, since most points never reached the index. The first projection (about 580 h) is therefore not refuted by it.

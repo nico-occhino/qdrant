@@ -1,0 +1,290 @@
+{
+ "DLI-best": {
+  "per_batch": {
+   "0": {
+    "W": 104368.36837705121,
+    "kind": "interpolated",
+    "knob": 113000,
+    "recall_at_knob": 0.9199999999999985,
+    "latency_ms": 38.353716
+   },
+   "5": {
+    "W": 85901.7323043491,
+    "kind": "interpolated",
+    "knob": 80000,
+    "recall_at_knob": 0.9038999999999985,
+    "latency_ms": 39.0459795
+   },
+   "10": {
+    "W": 155065.69594340003,
+    "kind": "interpolated",
+    "knob": 160000,
+    "recall_at_knob": 0.9159333333333313,
+    "latency_ms": 107.157819
+   },
+   "15": {
+    "W": 172850.92611521488,
+    "kind": "interpolated",
+    "knob": 160000,
+    "recall_at_knob": 0.9030333333333318,
+    "latency_ms": 86.6392505
+   },
+   "20": {
+    "W": 212814.14138005633,
+    "kind": "interpolated",
+    "knob": 226000,
+    "recall_at_knob": 0.9166333333333335,
+    "latency_ms": 132.879679
+   }
+  },
+  "mean_W": 156658.1239357551,
+  "mean_latency_ms": 91.430682,
+  "maintenance_seconds_per_batch": 2991.90768247005,
+  "maintenance_seconds_total_1_20": 59838.153649401,
+  "batch0_seconds": 2247.324461779,
+  "peak_rss_gb": 303.656853504,
+  "segments_at_20": 5,
+  "plain_live_at_20": 0,
+  "index_overhead_bytes_per_point": 4.07396584
+ },
+ "E1": {
+  "per_batch": {
+   "0": {
+    "W": 92733.9122304936,
+    "kind": "interpolated",
+    "knob": 113000,
+    "recall_at_knob": 0.9227999999999991,
+    "latency_ms": 35.283445
+   },
+   "5": {
+    "W": 129143.21086131647,
+    "kind": "interpolated",
+    "knob": 160000,
+    "recall_at_knob": 0.9209999999999996,
+    "latency_ms": 87.714879
+   },
+   "10": {
+    "W": 109952.17502212524,
+    "kind": "interpolated",
+    "knob": 113000,
+    "recall_at_knob": 0.9080666666666655,
+    "latency_ms": 70.748908
+   },
+   "15": {
+    "W": 153255.14160138453,
+    "kind": "interpolated",
+    "knob": 160000,
+    "recall_at_knob": 0.9087666666666656,
+    "latency_ms": 98.280754
+   },
+   "20": {
+    "W": 187450.8448775552,
+    "kind": "interpolated",
+    "knob": 226000,
+    "recall_at_knob": 0.9191999999999988,
+    "latency_ms": 150.2368165
+   }
+  },
+  "mean_W": 144950.3430905954,
+  "mean_latency_ms": 101.74533937500001,
+  "maintenance_seconds_per_batch": 3079.99164309615,
+  "maintenance_seconds_total_1_20": 61599.832861922994,
+  "batch0_seconds": 2732.02183921,
+  "peak_rss_gb": 328.428802048,
+  "segments_at_20": 4,
+  "plain_live_at_20": 0,
+  "index_overhead_bytes_per_point": 4.06478848
+ },
+ "HNSW": {
+  "per_batch": {
+   "0": {
+    "W": 4870.957,
+    "kind": "upper_bound",
+    "knob": 30,
+    "recall_at_knob": 0.9255333333333327,
+    "latency_ms": 3.3567245
+   },
+   "5": {
+    "W": 16404.153,
+    "kind": "upper_bound",
+    "knob": 30,
+    "recall_at_knob": 0.931533333333332,
+    "latency_ms": 10.47376
+   },
+   "10": {
+    "W": 28567.257,
+    "kind": "upper_bound",
+    "knob": 30,
+    "recall_at_knob": 0.9345333333333337,
+    "latency_ms": 24.277895
+   },
+   "15": {
+    "W": 38974.007,
+    "kind": "upper_bound",
+    "knob": 30,
+    "recall_at_knob": 0.9349999999999994,
+    "latency_ms": 42.906878
+   },
+   "20": {
+    "W": 49960.95,
+    "kind": "upper_bound",
+    "knob": 30,
+    "recall_at_knob": 0.935266666666665,
+    "latency_ms": 54.8648125
+   }
+  },
+  "mean_W": 33476.59175,
+  "mean_latency_ms": 33.130836375,
+  "maintenance_seconds_per_batch": 404.26636679965003,
+  "maintenance_seconds_total_1_20": 8085.327335993001,
+  "batch0_seconds": 849.548327202,
+  "peak_rss_gb": 326.24201728,
+  "segments_at_20": 83,
+  "plain_live_at_20": 0,
+  "index_overhead_bytes_per_point": 140.26666641
+ },
+ "IVF5": {
+  "per_batch": {
+   "0": {
+    "W": 16117.637028742833,
+    "kind": "interpolated",
+    "knob": 16,
+    "recall_at_knob": 0.9331333333333311,
+    "latency_ms": 17.750771
+   },
+   "5": {
+    "W": 36950.55627881235,
+    "kind": "interpolated",
+    "knob": 8,
+    "recall_at_knob": 0.9033666666666655,
+    "latency_ms": 46.206769
+   },
+   "10": {
+    "W": 58923.35613995329,
+    "kind": "interpolated",
+    "knob": 8,
+    "recall_at_knob": 0.9112666666666656,
+    "latency_ms": 82.927608
+   },
+   "15": {
+    "W": 79613.88991414258,
+    "kind": "interpolated",
+    "knob": 8,
+    "recall_at_knob": 0.9156333333333314,
+    "latency_ms": 115.5500835
+   },
+   "20": {
+    "W": 97264.05083744266,
+    "kind": "interpolated",
+    "knob": 8,
+    "recall_at_knob": 0.921133333333331,
+    "latency_ms": 157.390156
+   }
+  },
+  "mean_W": 68187.96329258772,
+  "mean_latency_ms": 100.518654125,
+  "maintenance_seconds_per_batch": 7533.6827046325,
+  "maintenance_seconds_total_1_20": 150673.65409265,
+  "batch0_seconds": 15482.853025406,
+  "peak_rss_gb": 323.072176128,
+  "segments_at_20": 75,
+  "plain_live_at_20": 0,
+  "index_overhead_bytes_per_point": 26.82160592
+ },
+ "CLI": {
+  "per_batch": {
+   "0": {
+    "W": 6098.552,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9543666666666634,
+    "latency_ms": 214.906072
+   },
+   "5": {
+    "W": 5656.754,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9864666666666667,
+    "latency_ms": 393.380072
+   },
+   "10": {
+    "W": 5656.754,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9928000000000005,
+    "latency_ms": 1001.700844
+   },
+   "15": {
+    "W": 5656.754,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9953333333333338,
+    "latency_ms": 1437.3618985
+   },
+   "20": {
+    "W": 5656.754,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9965333333333337,
+    "latency_ms": 1298.807347
+   }
+  },
+  "mean_W": 5656.754,
+  "mean_latency_ms": 1032.812540375,
+  "maintenance_seconds_per_batch": 2657.3621274066,
+  "maintenance_seconds_total_1_20": 53147.242548132,
+  "batch0_seconds": 5383.958890052,
+  "peak_rss_gb": 211.911962624,
+  "segments_at_20": 75,
+  "plain_live_at_20": 100000000,
+  "index_overhead_bytes_per_point": null
+ },
+ "C-CLI": {
+  "per_batch": {
+   "0": {
+    "W": 6076.88,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9543333333333313,
+    "latency_ms": 208.575419
+   },
+   "5": {
+    "W": 5613.912,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9866333333333334,
+    "latency_ms": 393.4088265
+   },
+   "10": {
+    "W": 5613.912,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9931000000000003,
+    "latency_ms": 756.8793105
+   },
+   "15": {
+    "W": 5613.912,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9959000000000005,
+    "latency_ms": 1055.808334
+   },
+   "20": {
+    "W": 5613.912,
+    "kind": "upper_bound",
+    "knob": 1000,
+    "recall_at_knob": 0.9969000000000001,
+    "latency_ms": 1219.6552955
+   }
+  },
+  "mean_W": 5613.912,
+  "mean_latency_ms": 856.4379416249999,
+  "maintenance_seconds_per_batch": 3111.9136863644503,
+  "maintenance_seconds_total_1_20": 62238.27372728901,
+  "batch0_seconds": 5661.309483118,
+  "peak_rss_gb": 212.06665216,
+  "segments_at_20": 75,
+  "plain_live_at_20": 100000000,
+  "index_overhead_bytes_per_point": null
+ }
+}

@@ -1908,6 +1908,14 @@ They differ in about 80-100 of 30,000 neighbours per batch. Only a full search t
 - **Reporting** as A15: every run reported; a failure is a finding; any fix is dated and the failing runs are rerun after
   it, both reported.
 
+#### A13.17 Dated note, 2026-12-23 (AFTER all A13 values were read; the author's confirmation is pending): Family CLI-100M has no result
+- **Fact (A13 E-25).** In every CLI and C-CLI window the CLI index held 1,365,334 points, one Qdrant segment, of 10M to 100M live. The other segments were scanned in full and the scan was not counted as work.
+- **Rule applied.** A13.10 registers CLI "as in A8", an index over the whole collection. The runs are not that arm, so the four CLI-100M comparisons, the exploratory C-CLI / CLI rows and the descriptive CLI
+  latency rows are reported as "no result: invalid measurement". This replaces the acceptance of CLI and C-CLI of 23 December, which was given without this fact.
+- **It removes results that favoured CLI** (three "better" decisions in the analyzer's output). No threshold, estimator, family size or decision of A-100M or B-100M changes: neither uses a CLI row.
+- **Notes of 9 and 10 December that rest on the same fault:** the CLI pilots behind A13.13, and the "86% empty buckets at 10M" reading in `a13/A13_CLI_FEASIBILITY_NOTE.md`, now corrected.
+- **A rerun** needs a fix, a coverage gate (indexed points equal live points at every batch), a new pilot and a new dated decision of the author.
+
 ### A17 Dated amendment, 2026-12-22 (author approved the 20 reruns on 2026-12-22; adopted before any rerun job had started): DLI-best latency in A11 and A10.3 with top-k results
 - **Adopted:** [`protocol/DLI_TOPK_RERUN_2026-12-22.md`](protocol/DLI_TOPK_RERUN_2026-12-22.md), verbatim (sha256 `d4ec1752a78ee54c...`), written by the
   PostgreSQL session, which found the error by an audit, prepared the code and submitted the jobs. It is a correction of a configuration error made

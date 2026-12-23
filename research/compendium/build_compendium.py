@@ -96,6 +96,7 @@ SOURCES = [
     ("Final benchmark (Qdrant)", "A10.3 multi-node [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A10_DISTRIBUTED.md"),
     ("Final benchmark (Qdrant)", "A11 production-path latency [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md"),
     ("Final benchmark (Qdrant)", "A12 secondaries", "file", "research/dli/final_benchmark/results/RESULTS_A12_SECONDARIES.md"),
+    ("Final benchmark (Qdrant)", "A13 scale at 100M (CLI and C-CLI invalid: A13.17)", "file", "research/dli/final_benchmark/results/RESULTS_A13_SCALE_100M.md"),
     ("Final benchmark (Qdrant)", "A14.1 A12 for CLI [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A14_1_A12_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.2 memory for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_2_MEMORY_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.4 filtering for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_4_FILTERING_CLI.md"),
@@ -660,7 +661,7 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
 
 PENDING = [
     ("DLI-best latency in A11, A10.3, A14.1 and A14.3", "being rerun since 22 Dec (20 jobs): the released runs built a hit for every scored vector (materialize_topk off), so DLI-best was timed slower than it is. Work and recall stand. PREREGISTRATION.md A17"),
-    ("A13 scale at 100M (Families A-100M, B-100M, CLI-100M)", "19 Dec: every arm but IVF/5 has all batch-20 rows; E1 and DLI-best accepted under A13.16 after a real full search at batch 20; IVF/5 has three of its five windows; the last two were resubmitted on 19 Dec. No result before both analyzers agree"),
+    ("CLI and C-CLI at 100M (Family CLI-100M)", "no result (23 Dec): the CLI index covered 1,365,334 of up to 100M points, the rest was scanned uncounted. A-100M and B-100M are released. PREREGISTRATION.md A13.17"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
 
@@ -1037,7 +1038,7 @@ def main():
         f'Recall@30 at a nominal candidate budget (full buckets visited), not W@0.90, and runs outside Qdrant, so its '
         f'numbers are compared with the thesis only in direction.</p>{render_curated("bellitto")}{render_chart(c["bellE"])}</section>',
         '<section id="pending"><h2>7. Pending (no values until agreed)</h2><div class="card">'
-        + html_table(["Study", "State on 17 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
+        + html_table(["Study", "State on 23 Dec"], [[a, b] for a, b in PENDING]) + '</div></section>',
         f'<section id="appendix"><h2>Appendix: every table, verbatim</h2><input id="appsearch" class="search" '
         f'placeholder="Filter tables by any text (e.g. W2, HNSW, 10M, PostgreSQL)…">{"".join(appendix)}'
         + (f'<p class="muted">Not found: {esc(", ".join(missing))}</p>' if missing else "") + '</section>',

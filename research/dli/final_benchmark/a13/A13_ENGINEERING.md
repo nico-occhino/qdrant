@@ -452,3 +452,26 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
 - **Analysis complete (26716154, 23 December 09:49-09:51 CET, exit 0, commit `924d334d3`):** admission 24 of 24 windows; 15 of 15 rows complete, each on batches 5,
   10, 15 and 20 with every resample reaching 0.90. Hashes: `A13.json` `448276ec...`, `A13_descriptive.json` `919370ef...`. Values held until the second analyzer agrees;
   request: `../crosschecks/A13_CROSS_CHECK_REQUEST.md`.
+
+## E-25 The CLI index covered one segment of the collection: CLI and C-CLI at 100M are invalid (2026-12-23)
+*Found by this side after the second analyzer agreed, on first reading the values and before release. My error: the CLI integration and its gates.*
+- **What looked wrong.** CLI's work at W@0.90 was exactly 5,656.754 vectors at batches 5, 10, 15 and 20 while the collection tripled; recall was 0.987-0.997 and a query took 0.4-1.4 s.
+- **Evidence** (`batches.jsonl` of all eight windows, `rows.jsonl` of the evaluated batches):
+
+| Live points | Points in the CLI index (`maintenance.live`) | Vectors counted at budget 2,000,000 | Recall there |
+|---:|---:|---:|---:|
+| 10,000,000 | 1,365,334 | 1,365,334 | 0.9997 |
+| 55,000,000 | 1,365,334 | 1,365,334 | 0.9998 |
+| 100,000,000 | 1,365,334 | 1,365,334 | 0.9999 |
+
+  At batch 20 the collection has 75 segments, all appendable, none with a learned index in the topology record. Two hold 165,309 points and 73 hold 1,365,334. C-CLI shows the same.
+- **Cause.** The harness sets one initial segment and no optimizer threads, but leaves the segment size limit at its default. Qdrant opens a new segment when the current one is full. `cli_maintenance.rs` looks for "the shard's
+  single CLI shell segment", finds the first one, and maintains only that. Searches scan the others as plain segments, and `HwMetric::DliScored` does not count them.
+- **Why no gate caught it.** The ledger gate compares the collection's live points with the plan, not the index's. The known answer passes because plain scans are exact. Completeness, monotone work and timed = work say nothing about coverage.
+  The parity gates ran at 1M, below the limit. Two analyzers read the same rows. The symptom was on record since 16 December, "CLI reaches the known answer with less than a full search" (A13.16, point 6), and I read it as good recall.
+- **Affected:** all CLI and C-CLI windows and pilots of A13, including E-9's timing decision, A13.13's evidence, and the insert and maintenance times measured on them.
+- **Not affected:** the four other arms (coverage checked at batches 5-20, results page section 0); the released CLI studies at up to 1M points. Checked from the CLI maintenance records, summed over shards: index points equal live points in every batch of
+  every run directory of A11 (357), A14.2 (42), the A10.3/A14.3 cluster (909) and A14.4 (714). A8 and A9 (Stage B) drive a single segment directly. The check
+  was needed because the default size limit follows the number of indexing threads (`get_max_segment_size_kb`: 16 x 256,000 KB, at 3 KB per vector 1,365,334), so "below the limit at 1M" is not safe with fewer CPUs.
+- **What the analyzer printed for these rows,** for the record and not to be cited: CLI "better" than E1, DLI-best and IVF/5 (R 0.039, 0.036, 0.083), "not decidable" against HNSW.
+- **Fix, not started:** raise the segment size limit for the CLI arms (or support several segments), and add the gate "points in the index = live points" to every arm at every batch.

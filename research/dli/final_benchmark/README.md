@@ -9,7 +9,7 @@ before or after data.
 |---|---|
 | `PREREGISTRATION.md` | Protocol §1–§13, amendments A1–A16, notes A13.6a–A13.11, A14.5, A14.6, correction C1 |
 | [protocol/](protocol/) | The freeze record and the drafts that became A9 and A10 (kept as written) |
-| [results/](results/) | Every released results document, the comparison with the prior theses, the C1 census; and one skeleton marked DRAFT (A13), which holds no values |
+| [results/](results/) | Every released results document, the comparison with the prior theses, the C1 census |
 | [crosschecks/](crosschecks/) | Requests to the independent analyzer and their outcomes |
 | `a9/`, `a10/`, `a13/` | Scripts, job scripts (`pbs/`), input lists, manifests and engineering notes of A9, A10–A12/A14/A16, A13 |
 | `a15/`, `a16/` | Per-trial and per-run records of the crash-injection and snapshot/transfer tests |
@@ -40,13 +40,8 @@ before or after data.
 **Running (8 Dec):**
 - **A14.3** (distributed CLI): **released 9 Dec** after the independent check agreed:
   [results/RESULTS_A14_3_DISTRIBUTED_CLI.md](results/RESULTS_A14_3_DISTRIBUTED_CLI.md).
-- **A13** (100M), under **A13.11** (9 Dec: bucket size 10,000 for E1/DLI-best and b_max 10,240 for CLI/C-CLI, the prior
-  theses' 100M settings): every A13.6a parity gate passed; the C-CLI code-equality gate passed (new batched CLI
-  placement reproduces 72,000 old rows exactly); pilots running or queued (HNSW done). Analyzer `a13/a13_analyze.py`.
-  Skeleton: [results/RESULTS_A13_SCALE_100M.md](results/RESULTS_A13_SCALE_100M.md); feasibility evidence
-  [a13/A13_CLI_FEASIBILITY_NOTE.md](a13/A13_CLI_FEASIBILITY_NOTE.md).
-
-Both skeletons are filled only after two-analyzer agreement.
+- **A13** (100M): **Families A-100M and B-100M released 23 Dec** after the independent check agreed. A-100M is not supported. **CLI-100M has no result:** the CLI index covered one segment only
+  (A13.17, [a13/A13_ENGINEERING.md](a13/A13_ENGINEERING.md) E-25). [results/RESULTS_A13_SCALE_100M.md](results/RESULTS_A13_SCALE_100M.md).
 
 ## Engineering notes (beside their code)
 - [a9/A9_ENGINEERING.md](a9/A9_ENGINEERING.md): the cross-dataset study's pipeline.
