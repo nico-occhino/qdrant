@@ -1092,6 +1092,15 @@
    "commit": "38c237ed9 (staged in-analyze-38c237ed98b5)",
    "authorised": "author 2026-12-23 ('start the whole 100m campaign analysis now')",
    "status": "FAILED 2026-12-23 09:47 CET, exit 1 after 45 s in admission (wrong job IDs in the input list, E-24); no analysis step ran, no value computed. Rerun after the fix"
+  },
+  {
+   "job": "26716154.pbs-m1.metacentrum.cz",
+   "kind": "A13 analysis, rerun of 26716144 after the job-ID fix",
+   "select": "1:ncpus=4:mem=32gb:scratch_ssd=10gb:cpu_vendor=amd",
+   "walltime": "04:00:00",
+   "commit": "924d334d3 (staged in-analyze-924d334d3dd7)",
+   "authorised": "author 2026-12-23 ('start the whole 100m campaign analysis now')",
+   "status": "COMPLETED 2026-12-23 09:51 CET, exit 0; admission 24/24; A13.json sha256 448276ec365f2993..., A13_descriptive.json 919370eff328df30...; held for the second analyzer"
   }
  ],
  "prepare_and_parity": "2026-12-08: prepare 26377668 COMPLETE (5.8 h; 102,144,212 rows converted; plan W1-100M over the first 100M, plan.json f4b8d08c...; official-gold overlap at batch 20, descriptive: test 0.974, val 0.973). Parity gates CLI 26377826 and C-CLI 26377828 PASSED (18,000/18,000 rows equal at batches 5 and 10).",

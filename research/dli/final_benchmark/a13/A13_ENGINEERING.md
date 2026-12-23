@@ -449,3 +449,6 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
   list held `m1.metacentrum.cz` in place of each job ID, so the post-hoc hashes of the two E-14 windows were not found. An error of
   `a13_make_inputs.py`. No analysis step ran and no ratio was computed. Fixed: the 24 `job` fields are the only change to the list; the test now covers it.
   Rerun from the fixed commit under the same authorisation ("start the whole 100m campaign analysis now").
+- **Analysis complete (26716154, 23 December 09:49-09:51 CET, exit 0, commit `924d334d3`):** admission 24 of 24 windows; 15 of 15 rows complete, each on batches 5,
+  10, 15 and 20 with every resample reaching 0.90. Hashes: `A13.json` `448276ec...`, `A13_descriptive.json` `919370ef...`. Values held until the second analyzer agrees;
+  request: `../crosschecks/A13_CROSS_CHECK_REQUEST.md`.
