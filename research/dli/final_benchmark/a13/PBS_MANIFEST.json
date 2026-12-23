@@ -1034,7 +1034,8 @@
    "priority": 100,
    "commit": "6d07cb753775 (as 26547436)",
    "authorised": "author 2026-12-19 ('yes submit')",
-   "status": "submitted 2026-12-19 09:21 CET"
+   "status": "submitted 2026-12-19 09:21 CET",
+   "outcome": "COMPLETED 2026-12-21 03:01 CET (exit 0, walltime about 41 h, halmir13); batches 15-19, state/IVF5 after_window 15:20."
   },
   {
    "job": "26630173.pbs-m1.metacentrum.cz",
@@ -1044,7 +1045,8 @@
    "priority": 100,
    "commit": "6d07cb753775 (as 26547437)",
    "authorised": "author 2026-12-19 ('yes submit', batch 20 below 96 h: set to 60 h, the limit of A13.10)",
-   "status": "submitted 2026-12-19 09:21 CET, held on dependency"
+   "status": "submitted 2026-12-19 09:21 CET, held on dependency",
+   "outcome": "COMPLETED 2026-12-23 02:08 CET (exit 0, walltime 46:59:15 of 60, PBS mem 459 GB, max RSS 323 GB, halmir13); batch 20. IVF/5 complete through batch 20: every A13 arm is."
   },
   {
    "job": "26656817.pbs-m1.metacentrum.cz",

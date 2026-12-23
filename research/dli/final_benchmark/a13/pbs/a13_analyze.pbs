@@ -1,0 +1,43 @@
+#!/bin/bash
+#PBS -N a13-analyze
+#PBS -l select=1:ncpus=4:mem=32gb:scratch_ssd=10gb:cpu_vendor=amd
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#
+# A13 analysis (PREREGISTRATION.md A13.5, A13.10, A13.15, A13.16): families A-100M (1), B-100M (4), CLI-100M (4), the
+# exploratory and descriptive rows, and the per-arm descriptive table. Reads small row files; only JSON is kept.
+#  1. a13_admit.py: every window's checksums and frozen gates again; any failure stops the job.
+#  2. a13_analyze.py families (unchanged since before the first A13 row was read; estimator analyze_final.py unchanged).
+#  3. a13_descriptive.py.
+#   qsub -v IN=<staged dir>,A13_OUT_ROOT=<A13 output root> a13_analyze.pbs
+# IN holds code/ (git archive of the commit in native.commit) and inputs.sha256 over every staged file.
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${IN:?}" "${A13_OUT_ROOT:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+COMMIT=$(cat "$IN/native.commit")
+OUT="$A13_OUT_ROOT/analysis/a13-${COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$A13_OUT_ROOT/analysis"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+trap 'rc=$?; [[ $rc -ne 0 ]] && echo "{\"job\":\"$PBS_JOBID\",\"exit\":$rc}" > "$OUT/FAILED.json"; exit $rc' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) commit=$COMMIT"
+( cd "$IN" && sha256sum -c --quiet inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+PY="$SISAP23_PYTHON_ENV/bin/python"
+"$PY" -c "import numpy; print('numpy', numpy.__version__)" | tee "$OUT/toolchain.txt"
+H="$IN/code/research/dli/final_benchmark/a13"
+PLAN="$ROOT/a13-20261204/plans/W1-100M/plan.json"
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+for t in test_a13_analyze test_a13_pipeline; do "$PY" -I -B "$H/$t.py"; done > "$OUT/python-tests.log"
+sha256sum "$H/a13_inputs.json" "$H/a13_analyze.py" "$H/../analyze_final.py" "$PLAN" | sed "s|$IN/||;s|$ROOT|\$PROJECT|" | tee "$OUT/inputs.sha256"
+echo "f4b8d08c4e82a5477df02459ce17a8dd8994c53d05a996ceb714e59dfb69ff12  $PLAN" | sha256sum -c --quiet
+echo "ADMISSION $(date -u +%FT%TZ)"
+"$PY" -I -B "$H/a13_admit.py" --inputs "$H/a13_inputs.json" --root "$A13_OUT_ROOT" --plan "$PLAN" --manifest "$H/PBS_MANIFEST.json" \
+    --out "$OUT/admission.json"
+echo "ANALYZE $(date -u +%FT%TZ)"
+"$PY" -I -B "$H/a13_analyze.py" families --inputs "$H/a13_inputs.json" --root "$A13_OUT_ROOT" --out "$OUT/A13.json" > "$OUT/analyze.log" 2>&1 &
+A=$!
+"$PY" -I -B "$H/a13_descriptive.py" --inputs "$H/a13_inputs.json" --root "$A13_OUT_ROOT" --out "$OUT/A13_descriptive.json" > "$OUT/descriptive.log" 2>&1
+wait $A
+( cd "$OUT" && sha256sum A13.json A13_descriptive.json admission.json > SHA256SUMS; cat SHA256SUMS )
+echo "COMPLETE $(date -u +%FT%TZ)"

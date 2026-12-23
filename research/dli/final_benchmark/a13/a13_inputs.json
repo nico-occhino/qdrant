@@ -1,0 +1,315 @@
+{
+ "a13": "PREREGISTRATION.md A13 (families A13.5, A13.10; A13.15; A13.16)",
+ "root": "$ROOT = A13_OUT_ROOT on brno2",
+ "log": "each window's run.log is beside its run/ directory",
+ "acceptance_decision": "HNSW, CLI and C-CLI accepted by the author with their provenance differences disclosed, 2026-12-23 ('Accept all three'), before any W@0.90, latency or ratio of A13 was computed; E1 and DLI-best under A13.16; IVF/5 passes every check",
+ "plan": "plans/W1-100M/plan.json, sha256 f4b8d08c...",
+ "runs": [
+  {
+   "arm": "DLI-best",
+   "path": "$ROOT/runs/a13-window-DLI-best-c32m-w0-5-26516210.pbs-m1.metacentrum.cz/run",
+   "batches": "0:5",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "1d350e12889f9f3649b2f47953ff3583b40f341fcda76c609d38e8fffcb54090",
+   "sha256sums_sha256": "7e514ee718e517d7442e676a640bfd7def7ac23f54563cbb0666aae0e243aec5",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "known-answer gate: A13.16"
+   ]
+  },
+  {
+   "arm": "DLI-best",
+   "path": "$ROOT/runs/a13-window-DLI-best-c32m-w5-11-26532151.pbs-m1.metacentrum.cz/run",
+   "batches": "5:11",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "1d350e12889f9f3649b2f47953ff3583b40f341fcda76c609d38e8fffcb54090",
+   "sha256sums_sha256": "26e88671f06b5b685707be1bb1a33008522add13832692cee25b993244667fde",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "known-answer gate: A13.16"
+   ]
+  },
+  {
+   "arm": "DLI-best",
+   "path": "$ROOT/runs/a13-window-DLI-best-c32m-w11-16-26547431.pbs-m1.metacentrum.cz/run",
+   "batches": "11:16",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "1d350e12889f9f3649b2f47953ff3583b40f341fcda76c609d38e8fffcb54090",
+   "sha256sums_sha256": "f94a7d359f83254279e17c44f0dd31c4dd20049da326d0abf8e5304634fb06c1",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "known-answer gate: A13.16"
+   ]
+  },
+  {
+   "arm": "DLI-best",
+   "path": "$ROOT/runs/a13-window-DLI-best-c32m-w16-21-26547432.pbs-m1.metacentrum.cz/run",
+   "batches": "16:21",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "1d350e12889f9f3649b2f47953ff3583b40f341fcda76c609d38e8fffcb54090",
+   "sha256sums_sha256": "f4f30f0b3f1b1b01fe9d81665057275f54c72cfca3345aea4f3a5c06d48cd9cd",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "known-answer gate: A13.16"
+   ]
+  },
+  {
+   "arm": "E1",
+   "path": "$ROOT/runs/a13-window-E1-c32m-w0-5-26516205.pbs-m1.metacentrum.cz/run",
+   "batches": "0:5",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "1d350e12889f9f3649b2f47953ff3583b40f341fcda76c609d38e8fffcb54090",
+   "sha256sums_sha256": "54655cffaea02cb15fe9bef40c5c94fb6bd7533f06b10da4dcad1823df0834c9",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "E1",
+   "path": "$ROOT/runs/a13-window-E1-c32m-w5-11-26516206.pbs-m1.metacentrum.cz/run",
+   "batches": "5:11",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "1d350e12889f9f3649b2f47953ff3583b40f341fcda76c609d38e8fffcb54090",
+   "sha256sums_sha256": "624e095879ef91bbf1743fd2d696209a2d00fc3b3c3a2a3cd48b1bf40f37eec4",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "known-answer gate: A13.16"
+   ]
+  },
+  {
+   "arm": "E1",
+   "path": "$ROOT/runs/a13-window-E1-c32m-w11-16-26516207.pbs-m1.metacentrum.cz/run",
+   "batches": "11:16",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "1d350e12889f9f3649b2f47953ff3583b40f341fcda76c609d38e8fffcb54090",
+   "sha256sums_sha256": "3c09cbd610cf94b5ab79db9a7fd78c769e6a60d97c1158787e1a36f2f6407c36",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "known-answer gate: A13.16"
+   ]
+  },
+  {
+   "arm": "E1",
+   "path": "$ROOT/runs/a13-window-E1-c32m-w16-21-26516208.pbs-m1.metacentrum.cz/run",
+   "batches": "16:21",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "1d350e12889f9f3649b2f47953ff3583b40f341fcda76c609d38e8fffcb54090",
+   "sha256sums_sha256": "b7161251fa9b96fa76a4e688e5ac243e97daa0cc722abfa04fd84e8ea5f5e086",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "known-answer gate: A13.16"
+   ]
+  },
+  {
+   "arm": "HNSW",
+   "path": "$ROOT/runs/a13-window-HNSW-w0-5-26437653.pbs-m1.metacentrum.cz/run",
+   "batches": "0:5",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "6caa3369fe1481e9c2c00670faecda978815831e61ce7d08aeab6a03c19485dc",
+   "sha256sums_sha256": "37c36067cfac3cceb6f22772276d097104dc7bd6a46eec1d7e4e856345cbcdd5",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "HNSW",
+   "path": "$ROOT/runs/a13-window-HNSW-w5-13-26446472.pbs-m1.metacentrum.cz/run",
+   "batches": "5:13",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "6caa3369fe1481e9c2c00670faecda978815831e61ce7d08aeab6a03c19485dc",
+   "sha256sums_sha256": "8d0a38fb99689b4c8e43df114e182d2414a58c829e39527d750ce3d6087c0c3d",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "HNSW",
+   "path": "$ROOT/runs/a13-window-HNSW-w13-21-26483140.pbs-m1.metacentrum.cz/run",
+   "batches": "13:21",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "8e36a29c32d51b5a19920835fff0e9fd5c629cb606dfb790c336ce61b57a631d",
+   "sha256sums_sha256": "6533c224d0ecfca047f18696a2f34a95f4d1bce371d3af10c0341622c33b4b08",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "same binary in every window"
+   ]
+  },
+  {
+   "arm": "IVF5",
+   "path": "$ROOT/runs/a13-window-IVF5-w0-5-26547433.pbs-m1.metacentrum.cz/run",
+   "batches": "0:5",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "8e36a29c32d51b5a19920835fff0e9fd5c629cb606dfb790c336ce61b57a631d",
+   "sha256sums_sha256": "94546204c6d56f5a4dee9c716cbaba2d8c826fcc8402cc64b149335d74c7d635",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "IVF5",
+   "path": "$ROOT/runs/a13-window-IVF5-w5-10-26552587.pbs-m1.metacentrum.cz/run",
+   "batches": "5:10",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "8e36a29c32d51b5a19920835fff0e9fd5c629cb606dfb790c336ce61b57a631d",
+   "sha256sums_sha256": "86e0cb6daf2fe64f61f8dca00c17db3089bdfc7ab4c0cf43b93133de4601e67b",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "IVF5",
+   "path": "$ROOT/runs/a13-window-IVF5-w10-15-26547435.pbs-m1.metacentrum.cz/run",
+   "batches": "10:15",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "8e36a29c32d51b5a19920835fff0e9fd5c629cb606dfb790c336ce61b57a631d",
+   "sha256sums_sha256": "252fa4a73c5acaef44a9944d7b7bba049950742e2e51237514e44f8e12f1271c",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "IVF5",
+   "path": "$ROOT/runs/a13-window-IVF5-w15-20-26630172.pbs-m1.metacentrum.cz/run",
+   "batches": "15:20",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "8e36a29c32d51b5a19920835fff0e9fd5c629cb606dfb790c336ce61b57a631d",
+   "sha256sums_sha256": "c936a7233e8da24dc0b1a2e83b55ecf0ee1381d255e6eeacdd0130fd0d50a976",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "IVF5",
+   "path": "$ROOT/runs/a13-window-IVF5-w20-21-26630173.pbs-m1.metacentrum.cz/run",
+   "batches": "20:21",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "8e36a29c32d51b5a19920835fff0e9fd5c629cb606dfb790c336ce61b57a631d",
+   "sha256sums_sha256": "cf17c7fd1a149a1fe6182532cded44fd623b55dc5ffa7299eb36eb0bcbcbfa5f",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "CLI",
+   "path": "$ROOT/runs/a13-window-CLI-w0-5-26461714.pbs-m1.metacentrum.cz/run",
+   "batches": "0:5",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "sha256sums_sha256": "001db6b338c994d2b10961f59fce51a753d0434209576d1e894f3ab6ac25c3ac",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "CLI",
+   "path": "$ROOT/runs/a13-window-CLI-w5-10-26483141.pbs-m1.metacentrum.cz/run",
+   "batches": "5:10",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "sha256sums_sha256": "0e19bf19118ab6fc75e6780b5d439db07521ac1eafb4c5a497607dd858ad4f22",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "CLI",
+   "path": "$ROOT/runs/a13-window-CLI-w10-16-26497238.pbs-m1.metacentrum.cz/run",
+   "batches": "10:16",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "sha256sums_sha256": "7a44dfcb5c5de63d8b12a714b19b3f625e9694f11432110dc9fe6dca80a92cc8",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "CLI",
+   "path": "$ROOT/runs/a13-window-CLI-w16-21-26509081.pbs-m1.metacentrum.cz/run",
+   "batches": "16:21",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "sha256sums_sha256": null,
+   "admission": "A13 gates passed",
+   "disclose": [
+    "killed in the final state save; blind review and author's acceptance, E-14"
+   ]
+  },
+  {
+   "arm": "C-CLI",
+   "path": "$ROOT/runs/a13-window-C-CLI-w0-5-26446623.pbs-m1.metacentrum.cz/run",
+   "batches": "0:5",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "017fc930a5b91dd99d0d1d99533a7423ac126b55da3416bc6ae76e603cf57549",
+   "sha256sums_sha256": "e7590bff41fcde5dea81810de0b7cf4bea8876e7be60df2059e1364cd4eda1d0",
+   "admission": "A13 gates passed"
+  },
+  {
+   "arm": "C-CLI",
+   "path": "$ROOT/runs/a13-window-C-CLI-w5-11-26483137.pbs-m1.metacentrum.cz/run",
+   "batches": "5:11",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "sha256sums_sha256": "773ca49cc483aa48daa19cc94f9476444b422e214ac7f075ea9c077c2bb4cdc8",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "same binary in every window",
+    "same settings in every window"
+   ]
+  },
+  {
+   "arm": "C-CLI",
+   "path": "$ROOT/runs/a13-window-C-CLI-w11-16-26491154.pbs-m1.metacentrum.cz/run",
+   "batches": "11:16",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "sha256sums_sha256": "d652b63187146cd16b2d99f2392e7eef5524bfbd7a1aa3c635ad27f92a255bfb",
+   "admission": "A13 gates passed",
+   "disclose": [
+    "same binary in every window",
+    "same settings in every window"
+   ]
+  },
+  {
+   "arm": "C-CLI",
+   "path": "$ROOT/runs/a13-window-C-CLI-w16-21-26509082.pbs-m1.metacentrum.cz/run",
+   "batches": "16:21",
+   "job": "m1.metacentrum.cz",
+   "cpu": "AMD EPYC 7543 32-Core Processor",
+   "binary_sha256": "767f7ba9d0337d353e20f20d2e3fafcf9e5852db9a2f10dff8e67ba8c39365e1",
+   "sha256sums_sha256": null,
+   "admission": "A13 gates passed",
+   "disclose": [
+    "same binary in every window",
+    "same settings in every window",
+    "killed in the final state save; blind review and author's acceptance, E-14"
+   ]
+  }
+ ],
+ "a13_16": {
+  "E1": {
+   "full": "$ROOT/runs/a13-fullcheck-E1-c32m-26570653.pbs-m1.metacentrum.cz",
+   "parity": "$ROOT/runs/a13-parity-E1-c32m-26516204.pbs-m1.metacentrum.cz",
+   "accept": "$ROOT/accept-7e935124f/a13_accept_E1.json",
+   "accept_sha256": "fbdb068e1eae4d2f01608455abf198fbcf6742fd02aad028c02ded47e1a024df"
+  },
+  "DLI-best": {
+   "full": "$ROOT/runs/a13-fullcheck-DLI-best-c32m-26570654.pbs-m1.metacentrum.cz",
+   "parity": "$ROOT/runs/a13-parity-DLI-best-c32m-26516209.pbs-m1.metacentrum.cz",
+   "accept": "$ROOT/accept-7e935124f/a13_accept_DLI-best.json",
+   "accept_sha256": "4541dbe94127b3b78122a25690070c3024f82cc3beaebb8093dc00e85ffb97df"
+  }
+ },
+ "stored_sample": {
+  "CLI": "$ROOT/runs/a13-storedsample-CLI-26670331.pbs-m1.metacentrum.cz",
+  "C-CLI": "$ROOT/runs/a13-storedsample-C-CLI-26670332.pbs-m1.metacentrum.cz"
+ },
+ "acceptance_records": {
+  "DLI-best": "4541dbe94127b3b78122a25690070c3024f82cc3beaebb8093dc00e85ffb97df",
+  "E1": "fbdb068e1eae4d2f01608455abf198fbcf6742fd02aad028c02ded47e1a024df",
+  "HNSW": "979f8a338da31387576d4fafefd0a4713332e75586d5d9b803e3fd517c21d2b8",
+  "IVF5": "65b6df0bcbb443065fac031813beb1b38ac2b0364cee149d770d5690130603c0",
+  "CLI": "6ef57d4c7f2e7bd167bce6cfd1e53c9825b18a06c5f43bc9dd0000756a906044",
+  "C-CLI": "0c05f6f8c444afb9e958ff2a5362f3b3d16b013178ac8bc5a31457ef2a4994ed"
+ }
+}

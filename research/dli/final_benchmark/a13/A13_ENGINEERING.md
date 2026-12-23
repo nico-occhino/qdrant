@@ -425,3 +425,23 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
   SHA256SUMS verified; binary `d4807827...` (the third CLI binary, as disclosed above). Section 6 gate 3 is therefore met for CLI (after batch 20)
   and for C-CLI (after batch 15 only). PBS memory 346 / 266 GB was mostly page cache from the copy; the test process peaked at 7.6 / 6.2 GB RSS.
   Acceptance of CLI and C-CLI still waits for the author's decision on the binary/settings provenance (E-21).
+
+## E-24 IVF/5 accepted, the author's decision on the other arms, and the frozen input list (2026-12-23)
+*Written before any W@0.90, latency or ratio of A13 was computed or read by this side.*
+- **IVF/5 complete.** 26630173 (batch 20) ended 02:08 CET, exit 0, 47.0 h of 60 h. All six arms have all 21 batches before the cut-off of 31 December: the
+  fallback of A13.15 is not used, and every comparison has the frozen batches 5, 10, 15 and 20.
+- **IVF/5 acceptance** (`a13_accept.py`, unchanged since `89ae95e17`): PASS in all five windows, every gate and check; stored-vector read-back 2,000 of 2,000
+  identical. `../derived/a13_accept_IVF5.json` (`65b6df0b...`).
+- **Author's decision, 23 December ("Accept all three"):** HNSW, CLI and C-CLI enter the analysis with these differences disclosed:
+  - HNSW: batches 13-20 ran a second binary (`6d07cb753` after `c580ae302`; 21 lines of one test file differ, no engine code).
+  - C-CLI: windows 2-4 ran a second binary, and timed only the W@0.90 budget (E-9); window 1 timed all budgets. Batch 0 is descriptive.
+  - CLI and C-CLI: gate 3 (stored vectors) was run afterwards from saved states, with a third binary; C-CLI after batch 15 only (E-23). Their
+    16:21 windows were killed in the final state save and reviewed blind (E-14).
+- **One root.** The four windows on budejovice1 (HNSW 0:5 and 5:13, CLI 0:5, C-CLI 0:5) are reached through links with the same names in
+  `$ROOT/runs`, `$ROOT` being the A13 output root on brno2. No file was moved or copied.
+- **Input list, frozen:** `a13_inputs.json` (24 windows, 6 arms, with the `a13_16` section), built by `a13_make_inputs.py` from the acceptance records.
+- **Analysis job** `pbs/a13_analyze.pbs`: `a13_admit.py` (checksums and gates of every window again), then `a13_analyze.py families` and `analyze_final.py`, both
+  unchanged since before any A13 test row was read, then `a13_descriptive.py` (A13.4's table, no decision). Tests: `test_a13_pipeline.py`.
+- **Known before the results, to state with them:** the DLI-best / HNSW and DLI-best / IVF/5 latency cells mix chunk sizes (32 MiB against 512 KiB,
+  A13.15). At batch 20 HNSW has 83 segments and IVF/5 75, and Qdrant searches every segment, so neither is one graph or one list set over 100M.
+- **Release rule:** this side commits its output hashes before opening the second analyzer's; no value is reported before both agree.
