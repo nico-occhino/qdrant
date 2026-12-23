@@ -445,3 +445,7 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
 - **Known before the results, to state with them:** the DLI-best / HNSW and DLI-best / IVF/5 latency cells mix chunk sizes (32 MiB against 512 KiB,
   A13.15). At batch 20 HNSW has 83 segments and IVF/5 75, and Qdrant searches every segment, so neither is one graph or one list set over 100M.
 - **Release rule:** this side commits its output hashes before opening the second analyzer's; no value is reported before both agree.
+- **First attempt failed before any result (26716144, 23 December 09:47 CET, exit 1 after 45 s).** Admission passed 19 windows, then stopped at CLI 16:21: the input
+  list held `m1.metacentrum.cz` in place of each job ID, so the post-hoc hashes of the two E-14 windows were not found. An error of
+  `a13_make_inputs.py`. No analysis step ran and no ratio was computed. Fixed: the 24 `job` fields are the only change to the list; the test now covers it.
+  Rerun from the fixed commit under the same authorisation ("start the whole 100m campaign analysis now").

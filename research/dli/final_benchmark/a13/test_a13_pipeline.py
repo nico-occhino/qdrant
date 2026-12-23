@@ -17,6 +17,12 @@ acc = {a: json.loads((HERE.parent / "derived" / f"a13_accept_{a}.json").read_tex
 out = M.make(acc, {}, "test")
 assert len(out["runs"]) == 4 + 4 + 3 + 5 + 4 + 4 and all(len(e["binary_sha256"]) == 64 for e in out["runs"])
 
+manifest = {j["job"]: j for j in json.loads((HERE / "PBS_MANIFEST.json").read_text())["jobs"] if "job" in j}
+assert len({e["job"] for e in out["runs"]}) == 24 and all(e["job"] in manifest for e in out["runs"]), "every window's job is in the manifest"
+for e in out["runs"]:       # a window without SHA256SUMS needs the reviewed post-hoc hashes (26716144 failed on this lookup)
+    assert e["sha256sums_sha256"] or manifest[e["job"]]["review"]["sha256_posthoc"], e["job"]
+assert json.loads((HERE / "a13_inputs.json").read_text())["runs"] == out["runs"], "the frozen list is what the records give"
+
 
 def refused(change, arm):
     a = copy.deepcopy(acc)

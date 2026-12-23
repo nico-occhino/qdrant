@@ -39,7 +39,7 @@ def arm_entries(arm, acc):
         bad = {k for k, v in w["checks"].items() if not v}
         if bad - PROVENANCE.get(arm, set()):
             raise ValueError(f"{w['window']}: checks failed without a decision: {sorted(bad)}")
-        e = {"arm": arm, "path": f"$ROOT/runs/{w['window']}/run", "batches": f"{lo}:{hi}", "job": w["window"].rsplit("-", 1)[1],
+        e = {"arm": arm, "path": f"$ROOT/runs/{w['window']}/run", "batches": f"{lo}:{hi}", "job": re.search(r"-(\d+\.pbs-m1\.metacentrum\.cz)$", w["window"])[1],
              "cpu": w["cpu"], "binary_sha256": w["binary"] if arm not in A13_16 else BINARY_A13_15, "sha256sums_sha256": w["sha256sums_sha256"],
              "admission": "A13 gates passed"}
         notes = (["known-answer gate: A13.16"] if "known_answer" in bad_gates else []) + sorted(bad)
