@@ -2652,6 +2652,8 @@
   "walltime": "12:00:00",
   "submitted_by": "PostgreSQL session",
   "authorised": "author 2026-12-22 (20 jobs, DLI-best only)",
-  "status": "submitted 2026-12-22; at 20:58 CET none had started (2 queued, 18 held on them); A17 adopted and pending input lists written then"
+  "status": "submitted 2026-12-22; at 20:58 CET none had started (2 queued, 18 held on them); A17 adopted and pending input lists written then",
+  "a11_status": "26702719-22 COMPLETED, exit 0, gates and checksums passed, admitted 2026-12-23 (A17 update)",
+  "a11_analysis": "26716316 COMPLETED 2026-12-23 10:22 CET, exit 0, commit b9bcb56c5, 22 of 22 runs admitted; A11_topk.json hash in derived/a11_topk/SHA256SUMS; committed before the PostgreSQL side's output was opened"
  }
 }

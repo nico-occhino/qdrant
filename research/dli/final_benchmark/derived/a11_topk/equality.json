@@ -1,0 +1,22 @@
+{
+ "W1": {
+  "rows": 378000,
+  "equal_work": 378000,
+  "equal_recall_g1": 378000,
+  "equal_both": 378000,
+  "mean_W_rerun": 16828.639675984326,
+  "mean_W_original": 16828.639675984326,
+  "relative_difference": 0.0,
+  "investigate_before_release": false
+ },
+ "W2": {
+  "rows": 378000,
+  "equal_work": 378000,
+  "equal_recall_g1": 378000,
+  "equal_both": 378000,
+  "mean_W_rerun": 7339.150465680505,
+  "mean_W_original": 7339.150465680505,
+  "relative_difference": 0.0,
+  "investigate_before_release": false
+ }
+}

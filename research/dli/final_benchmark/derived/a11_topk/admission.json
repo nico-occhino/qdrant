@@ -1,0 +1,159 @@
+{
+ "runs": [
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "queries": "0:200",
+   "job": "26270272.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "queries": "200:400",
+   "job": "26270273.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "queries": "400:600",
+   "job": "26270274.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "queries": "600:800",
+   "job": "26270275.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "C-CLI",
+   "queries": "800:1000",
+   "job": "26270276.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "queries": "0:200",
+   "job": "26270267.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "queries": "200:400",
+   "job": "26270268.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "queries": "400:600",
+   "job": "26270269.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "queries": "600:800",
+   "job": "26270270.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "CLI",
+   "queries": "800:1000",
+   "job": "26270271.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "HNSW",
+   "queries": "all",
+   "job": "26270280.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "queries": "0:334",
+   "job": "26269961.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "queries": "334:667",
+   "job": "26269962.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W2",
+   "arm": "C-CLI",
+   "queries": "667:1000",
+   "job": "26269963.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "queries": "0:334",
+   "job": "26269957.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "queries": "334:667",
+   "job": "26269959.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W2",
+   "arm": "CLI",
+   "queries": "667:1000",
+   "job": "26269960.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W2",
+   "arm": "HNSW",
+   "queries": "all",
+   "job": "26258523.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W2",
+   "arm": "DLI-best",
+   "queries": "all",
+   "job": "26702719.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "DLI-best",
+   "queries": "0:334",
+   "job": "26702720.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "DLI-best",
+   "queries": "334:667",
+   "job": "26702721.pbs-m1.metacentrum.cz",
+   "pass": true
+  },
+  {
+   "workload": "W1",
+   "arm": "DLI-best",
+   "queries": "667:1000",
+   "job": "26702722.pbs-m1.metacentrum.cz",
+   "pass": true
+  }
+ ],
+ "pass": true
+}
