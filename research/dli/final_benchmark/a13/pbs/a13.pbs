@@ -197,6 +197,13 @@ assert not bad, bad; print('plan verified:', len(m['files']), 'files')" "$W/plan
                      DLI_P3_STATIC_INDEXING_KB=20000 DLI_P3_HNSW_EFS=$HNSW_EFS) ;;
     *) echo "unknown ARM $ARM"; exit 2 ;;
   esac
+  # 2026-12-23 (A13 E-25, E-26): the CLI host serves one segment, so the CLI arms need a segment limit above the whole corpus
+  # (100M x 3 KB = 300,000,000 KB). The harness stops at the first batch whose index does not hold every live point. In window
+  # mode a state tag is required, so that a state from before the fix is never loaded.
+  if [[ "$ARM" == CLI || "$ARM" == C-CLI ]]; then
+    [[ "$MODE" == window && -z "${A13_STATE_TAG:-}" ]] && { echo "the CLI arms need A13_STATE_TAG (E-26)"; exit 2; }
+    ENVS+=(CLI_MAX_SEGMENT_KB=400000000)
+  fi
   [[ -n "${A13_CHUNK_BYTES:-}" ]] && ENVS+=(QDRANT_TEST_VECTOR_CHUNK_BYTES="$A13_CHUNK_BYTES")
   printf '%s\n' "${ENVS[@]}" | sed "s|$W|\$W|g" > "$OUT/run-env.txt"
 

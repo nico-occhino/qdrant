@@ -475,3 +475,19 @@ script (it hashed the missing `SHA256SUMS`); fixed in `89ae95e17` and rerun. The
   was needed because the default size limit follows the number of indexing threads (`get_max_segment_size_kb`: 16 x 256,000 KB, at 3 KB per vector 1,365,334), so "below the limit at 1M" is not safe with fewer CPUs.
 - **What the analyzer printed for these rows,** for the record and not to be cited: CLI "better" than E1, DLI-best and IVF/5 (R 0.039, 0.036, 0.083), "not decidable" against HNSW.
 - **Fix, not started:** raise the segment size limit for the CLI arms (or support several segments), and add the gate "points in the index = live points" to every arm at every batch.
+
+## E-26 The CLI fix and its local tests (2026-12-23; nothing submitted)
+- **Change** (test harness only, `dli_sisap_scaling_benchmark.rs`; no engine file): `CLI_MAX_SEGMENT_KB` sets the collection's segment size limit; `a13.pbs` sets it to 400,000,000 KB
+  for CLI and C-CLI. New gate, always on: after each batch's maintenance the index must hold every live point, or the run stops.
+- **Local tests** (synthetic 12,000-row plan, batches 0-2, both arms):
+
+| Test | CLI | C-CLI |
+|---|---|---|
+| Limit of 6,000 KB: the fault of E-25 on a small scale | stopped at batch 1, 4,000 of 4,800 indexed | the same |
+| Large limit against no limit: 96 rows (work and recall) | equal | equal |
+| Large limit, windows 0:2 and 2:3 against one run | equal | equal |
+| Points indexed after each batch | 1,200 / 4,800 / 8,400, all live points | the same |
+
+- **Correction to my advice of the same day.** I advised against a rerun without having measured its cost. The code-equality and parity runs of 9 December (index complete at 1M) give 0.43-0.64 ms per insert between 19 and
+  3,409 buckets. That puts the inserts at about 14-25 h per arm at 100M, an extrapolation to about 17,000 buckets. Maintenance and evaluation at that size are not measured; the pilot measures them.
+- **The old windows cannot be repaired.** The index is built as points arrive, and those points never reached it.

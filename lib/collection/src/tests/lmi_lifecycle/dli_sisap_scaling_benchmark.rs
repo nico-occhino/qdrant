@@ -4020,6 +4020,11 @@ async fn cli_collection_workload() {
     config.optimizer_config.indexing_threshold = None;
     config.optimizer_config.default_segment_number = 1;
     config.optimizer_config.max_optimization_threads = Some(0);
+    // A13 E-25: the CLI host serves one segment. Qdrant opens another once a segment reaches max_segment_size (by default
+    // 256,000 KB per indexing thread), and its points would be scanned, not indexed. Unset: unchanged behaviour.
+    if let Ok(kb) = std::env::var("CLI_MAX_SEGMENT_KB") {
+        config.optimizer_config.max_segment_size = Some(kb.parse().expect("CLI_MAX_SEGMENT_KB"));
+    }
     config.cli_experimental = Some(crate::config::CliExperimentalConfig { params: params.clone(), maintain_every_points: None });
     let shards: u32 = std::env::var("DLI_P3_SHARDS").map_or(1, |v| v.parse().unwrap());
     config.params.shard_number = NonZeroU32::new(shards).unwrap();
@@ -4209,6 +4214,12 @@ async fn cli_collection_workload() {
         let (live, digest) = live_id_digest(&collection).await;
         assert_eq!(live as u64, batch["live_count"].as_u64().unwrap(), "batch {index} live count");
         assert_eq!(digest, batch["live_sha256"].as_str().unwrap(), "batch {index} live set");
+        // Coverage gate (A13 E-25): the CLI index holds every live point, summed over the shards.
+        let covered: u64 = match &record {
+            serde_json::Value::Array(all) => all.iter().map(|r| r["live"].as_u64().expect("record live")).sum(),
+            one => one["live"].as_u64().expect("record live"),
+        };
+        assert_eq!(covered, live as u64, "batch {index}: the CLI index does not hold every live point");
 
         if eval.as_ref().is_some_and(|e| !e.contains(&index)) {
             writeln!(log, "{}", serde_json::json!({
