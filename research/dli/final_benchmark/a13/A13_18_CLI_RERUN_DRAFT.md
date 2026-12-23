@@ -1,6 +1,6 @@
 # DRAFT A13.18: CLI and C-CLI at 100M run again with a complete index (2026-12-23)
 
-**Not frozen. Needs the author's approval.** If approved, this text goes into `PREREGISTRATION.md` with its date, before any job is submitted.
+**FROZEN by the author on 23 December 2026** as `PREREGISTRATION.md` A13.18, which is the binding text. Kept as drafted.
 
 - **Why.** The first runs indexed 1,365,334 of up to 100M points (A13.17, E-25). They stay withdrawn, whatever the new runs show.
 - **What had been seen.** All values of the first CLI and C-CLI runs, and the released 100M values of DLI-best, E1, HNSW and IVF/5. This is a repair after the results were read, and is reported as such.
