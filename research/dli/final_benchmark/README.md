@@ -27,9 +27,9 @@ before or after data.
 | A10.1, filter selectivity | [results/RESULTS_A10_FILTERING.md](results/RESULTS_A10_FILTERING.md) | A10.1 | two analyzers |
 | A10.2, memory budget | [results/RESULTS_A10_MEMORY.md](results/RESULTS_A10_MEMORY.md) | A10.2 | cross-checked (descriptive) |
 | A10.3, multi-node cluster | [results/RESULTS_A10_DISTRIBUTED.md](results/RESULTS_A10_DISTRIBUTED.md) | A10.3 | two analyzers; DLI-best latency being rerun (A17) |
-| A11, production-path latency | [results/RESULTS_A11_LATENCY.md](results/RESULTS_A11_LATENCY.md) | A11 | two analyzers; DLI-best latency being rerun (A17) |
+| A11, production-path latency | [results/RESULTS_A11_LATENCY.md](results/RESULTS_A11_LATENCY.md) | A11 | two analyzers; DLI-best latency corrected 23 Dec (A17) |
 | A12, secondaries and amortized cost | [results/RESULTS_A12_SECONDARIES.md](results/RESULTS_A12_SECONDARIES.md) | A12 | two analyzers |
-| A14.1, A12 for the CLI arms | [results/RESULTS_A14_1_A12_CLI.md](results/RESULTS_A14_1_A12_CLI.md) | A14.1 | two analyzers; DLI-best latency being rerun (A17) |
+| A14.1, A12 for the CLI arms | [results/RESULTS_A14_1_A12_CLI.md](results/RESULTS_A14_1_A12_CLI.md) | A14.1 | two analyzers; DLI-best latency corrected 23 Dec (A17) |
 | A14.2, memory budget for the CLI arms | [results/RESULTS_A14_2_MEMORY_CLI.md](results/RESULTS_A14_2_MEMORY_CLI.md) | A14.2, A14.5 | two analyzers |
 | A14.4, filtering for the CLI arms | [results/RESULTS_A14_4_FILTERING_CLI.md](results/RESULTS_A14_4_FILTERING_CLI.md) | A14.4 | two analyzers |
 | A16, snapshots and shard transfer | [results/RESULTS_A16_SNAPSHOTS_TRANSFER.md](results/RESULTS_A16_SNAPSHOTS_TRANSFER.md) | A16 | engineering pass/fail |

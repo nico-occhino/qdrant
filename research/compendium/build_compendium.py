@@ -94,10 +94,10 @@ SOURCES = [
     ("Final benchmark (Qdrant)", "A10.1 filtering", "file", "research/dli/final_benchmark/results/RESULTS_A10_FILTERING.md"),
     ("Final benchmark (Qdrant)", "A10.2 memory budget", "file", "research/dli/final_benchmark/results/RESULTS_A10_MEMORY.md"),
     ("Final benchmark (Qdrant)", "A10.3 multi-node [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A10_DISTRIBUTED.md"),
-    ("Final benchmark (Qdrant)", "A11 production-path latency [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md"),
+    ("Final benchmark (Qdrant)", "A11 production-path latency (DLI-best corrected 23 Dec: A17)", "file", "research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md"),
     ("Final benchmark (Qdrant)", "A12 secondaries", "file", "research/dli/final_benchmark/results/RESULTS_A12_SECONDARIES.md"),
     ("Final benchmark (Qdrant)", "A13 scale at 100M (CLI and C-CLI invalid: A13.17)", "file", "research/dli/final_benchmark/results/RESULTS_A13_SCALE_100M.md"),
-    ("Final benchmark (Qdrant)", "A14.1 A12 for CLI [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A14_1_A12_CLI.md"),
+    ("Final benchmark (Qdrant)", "A14.1 A12 for CLI (DLI-best corrected 23 Dec: A17)", "file", "research/dli/final_benchmark/results/RESULTS_A14_1_A12_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.2 memory for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_2_MEMORY_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.4 filtering for CLI", "file", "research/dli/final_benchmark/results/RESULTS_A14_4_FILTERING_CLI.md"),
     ("Final benchmark (Qdrant)", "A14.3 multi-node cluster for CLI [DLI-best latency being rerun since 22 Dec, do not cite it: A17]", "file", "research/dli/final_benchmark/results/RESULTS_A14_3_DISTRIBUTED_CLI.md"),
@@ -345,9 +345,9 @@ table(S3, "A14.3 CLI arms on the multi-node cluster (1M W1): Family D-CLI, R [95
       "research/dli/final_benchmark/results/RESULTS_A14_3_DISTRIBUTED_CLI.md (released 9 Dec, two analyzers)")
 table(S3, "A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",
       ["Workload", "Arm", "Mean latency (ms)", "Mean W@0.90 (scored vectors)"],
-      [["W1", "HNSW", "0.652", "not recorded"], ["W1", "C-CLI", "10.01", "4,880"], ["W1", "DLI-best", "26.21 (being rerun, do not cite: A17)", "16,829"],
+      [["W1", "HNSW", "0.652", "not recorded"], ["W1", "C-CLI", "10.01", "4,880"], ["W1", "DLI-best", "5.43 (corrected 23 Dec, was 26.21: A17)", "16,829"],
        ["W1", "CLI", "30.26", "12,172"], ["W2", "HNSW", "0.657", "not recorded"], ["W2", "C-CLI", "7.89", "3,433"],
-       ["W2", "DLI-best", "8.75 (being rerun, do not cite: A17)", "7,339"], ["W2", "CLI", "14.27", "5,732"]],
+       ["W2", "DLI-best", "3.04 (corrected 23 Dec, was 8.75: A17)", "7,339"], ["W2", "CLI", "14.27", "5,732"]],
       "research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md")
 
 S4 = "compare"
@@ -370,7 +370,7 @@ table(S4, "Same scope: how much faster HNSW is than a learned index, across stud
        ["Static 10M (PostgreSQL)", "PostgreSQL + pgvector, 10M, equal recall", "LMI 188 ms (median)", "11.8 ms (≈16×)", J("Part XIII")],
        ["A10.2 in memory (f = 1)", "Qdrant, 1M W1 end", "DLI-best 5.85 ms", "0.68 ms", "RESULTS_A10_MEMORY.md"],
        ["A10.3 cluster", "Qdrant, 1M, S = 1/2/4", "DLI-best 33.2 / 36.2 / 21.5 ms (being rerun, do not cite: A17)", "3.31 / 3.61 / 3.62 ms", "RESULTS_A10_DISTRIBUTED.md"],
-       ["A11 production path", "Qdrant, 1M", "CLI and C-CLI (DLI-best is being rerun: A17)", "12–46× faster (≈0.65 ms)", "RESULTS_A11_LATENCY.md"],
+       ["A11 production path", "Qdrant, 1M", "CLI and C-CLI (DLI-best: 5.43 / 3.04 ms)", "12–46× faster (≈0.65 ms)", "RESULTS_A11_LATENCY.md"],
        ["R3 Insert-only (same node)", "PostgreSQL, 1M", "E1 31.651 ms", "10.474 ms (small HNSW)", "PG R3_INSERT_ONLY_RESULTS.md"]],
       "see each row")
 
@@ -660,7 +660,7 @@ table(S6, "Stage F: arrival-order shift (F.1, 300K) and cross-modal query shift 
       "robust general advantage over full-dimensional IVF.")
 
 PENDING = [
-    ("DLI-best latency in A11, A10.3, A14.1 and A14.3", "being rerun since 22 Dec (20 jobs): the released runs built a hit for every scored vector (materialize_topk off), so DLI-best was timed slower than it is. Work and recall stand. PREREGISTRATION.md A17"),
+    ("DLI-best latency in A10.3, and the reference row of A14.3", "being rerun since 22 Dec (16 jobs; A11 and A14.1 corrected and released 23 Dec): the released runs built a hit for every scored vector (materialize_topk off), so DLI-best was timed slower than it is. Work and recall stand. PREREGISTRATION.md A17"),
     ("CLI and C-CLI at 100M (Family CLI-100M)", "no result (23 Dec): the CLI index covered 1,365,334 of up to 100M points, the rest was scanned uncounted. A-100M and B-100M are released. PREREGISTRATION.md A13.17"),
     ("PostgreSQL page-leak fix at 10M (26407830)", "passed in the PostgreSQL session's report (0 unreachable pages); not yet released"),
 ]
@@ -873,8 +873,8 @@ def build_charts():
                                 ["S = 1", "S = 2", "S = 4"], {"DLI-best": [16830, 36870, 43130],
                                                                "HNSW (upper bound)": [8354, 16350, 26890]},
                                 "vectors scored per query")
-    CHARTS["a11"] = bars_chart("a11", "A11 production path: mean latency per arm (ms, log scale); DLI-best is being rerun, do not cite it (A17)", ["W1", "W2"],
-                               {"HNSW": [0.652, 0.657], "C-CLI": [10.01, 7.89], "DLI-best": [26.21, 8.75], "CLI": [30.26, 14.27]},
+    CHARTS["a11"] = bars_chart("a11", "A11 production path: mean latency per arm (ms, log scale) (DLI-best corrected 23 Dec: A17)", ["W1", "W2"],
+                               {"HNSW": [0.652, 0.657], "C-CLI": [10.01, 7.89], "DLI-best": [5.43, 3.04], "CLI": [30.26, 14.27]},
                                "mean latency (ms)", log=True)
     CHARTS["engines"] = dot_ci_chart("engines", "Qdrant and PostgreSQL on the same plans: values with 95% CI where reported",
                                      [("Q1 E1/static work, 10.12M", [(2.40, 2.03, 2.79), (2.35, 1.88, 3.19)]),

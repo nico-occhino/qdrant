@@ -98,8 +98,8 @@ S = 4 means from the same file (16,353 and 26,888 vectors; 3.607 and 3.623 ms) r
   node's 11,600, so the per-shard work, which runs in parallel, falls already at two nodes. C-CLI's gain flattens from
   S = 2 to S = 4 (13.4 to 12.9 ms) while its per-shard work keeps falling (about 3,700 to 3,000), consistent with a
   fixed per-request cost (REST, fan-out, merge and the router) taking over.
-- **HNSW stays 3.6–7.2× faster** at S = 2 and 4 (decided on one CPU model). C-CLI is the fastest learned arm on the
-  cluster, as on the single-node production path (A11): 3.7× and 3.6× HNSW's latency against CLI's 7.2× and 5.3×, and
+- **HNSW stays 3.6–7.2× faster** at S = 2 and 4 (decided on one CPU model). C-CLI was the fastest learned arm on the
+  cluster against DLI-best's superseded latency (being rerun, A17; on the single-node path the corrected A11 has DLI-best faster than C-CLI): 3.7× and 3.6× HNSW's latency against CLI's 7.2× and 5.3×, and
   below DLI-best's 10.0× and 5.9× (A10.3).
 - **Against HNSW on work, nothing is decided:** HNSW's work is an upper bound in every batch, inflated by each shard's
   unindexed tail (A10.3 §3), so the C-CLI/HNSW ratios of about 0.45 are not evidence that C-CLI scores fewer vectors

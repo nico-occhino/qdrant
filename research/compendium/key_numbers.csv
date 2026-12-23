@@ -216,7 +216,7 @@ final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W1,Mean latency (ms),10.01,research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W1,Mean W@0.90 (scored vectors),"4,880",research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W1,Arm,DLI-best,research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
-final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W1,Mean latency (ms),"26.21 (being rerun, do not cite: A17)",research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
+final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W1,Mean latency (ms),"5.43 (corrected 23 Dec, was 26.21: A17)",research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W1,Mean W@0.90 (scored vectors),"16,829",research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W1,Arm,CLI,research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W1,Mean latency (ms),30.26,research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
@@ -228,7 +228,7 @@ final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W2,Mean latency (ms),7.89,research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W2,Mean W@0.90 (scored vectors),"3,433",research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W2,Arm,DLI-best,research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
-final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W2,Mean latency (ms),"8.75 (being rerun, do not cite: A17)",research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
+final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W2,Mean latency (ms),"3.04 (corrected 23 Dec, was 8.75: A17)",research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W2,Mean W@0.90 (scored vectors),"7,339",research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W2,Arm,CLI,research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
 final,"A11 production path (Collection::search, 1M): mean latency and W@0.90 per arm",W2,Mean latency (ms),14.27,research/dli/final_benchmark/results/RESULTS_A11_LATENCY.md
@@ -279,7 +279,7 @@ compare,"Same scope: how much faster HNSW is than a learned index, across studie
 compare,"Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",A10.3 cluster,HNSW,3.31 / 3.61 / 3.62 ms,see each row
 compare,"Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",A10.3 cluster,Source,RESULTS_A10_DISTRIBUTED.md,see each row
 compare,"Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",A11 production path,"Engine, scale","Qdrant, 1M",see each row
-compare,"Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",A11 production path,Learned arm,CLI and C-CLI (DLI-best is being rerun: A17),see each row
+compare,"Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",A11 production path,Learned arm,CLI and C-CLI (DLI-best: 5.43 / 3.04 ms),see each row
 compare,"Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",A11 production path,HNSW,12–46× faster (≈0.65 ms),see each row
 compare,"Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",A11 production path,Source,RESULTS_A11_LATENCY.md,see each row
 compare,"Same scope: how much faster HNSW is than a learned index, across studies (each at its own recall target)",R3 Insert-only (same node),"Engine, scale","PostgreSQL, 1M",see each row

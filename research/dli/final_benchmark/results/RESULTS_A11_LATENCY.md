@@ -1,13 +1,14 @@
 # A11 production-path latency, results (Qdrant)
 
-> **DLI-best latency is being rerun (2026-12-22). Do not cite it from this page.** The runs behind it had a configuration error
-> (`materialize_topk: false`: the search built a full hit for every scored vector, not only the 30 results), which made DLI-best
-> slower than it is; a local test showed about 4-5x. [PREREGISTRATION.md](../PREREGISTRATION.md) A17,
-> [dated note](../protocol/DLI_TOPK_RERUN_2026-12-22.md).
-> **Affected:** the CLI / DLI-best and C-CLI / DLI-best ratios (§1), DLI-best's latency (§2), and what §3 says about DLI-best's speed, its swings between batches, "less work does not mean less time", C-CLI being the fastest learned arm, and "12–46×" as far as it covers DLI-best (its bounds come from C-CLI and CLI).
-> **Not affected:** work and recall; every CLI, C-CLI and HNSW value and the ratios among them.
+> **DLI-best latency corrected on 2026-12-23 ([PREREGISTRATION.md](../PREREGISTRATION.md) A17, [dated note](../protocol/DLI_TOPK_RERUN_2026-12-22.md)).** The first
+> runs built a full hit for every scored vector (`materialize_topk: false`), which made DLI-best 4.8 times (W1) and 2.9 times (W2) slower than it is. Its four parts were
+> rerun with the top 30 only (26702719-22). The superseded values stay beside the corrected ones. **Withdrawn: "C-CLI is the fastest learned arm".** DLI-best is.
+> - The setting changed only the time: all 378,000 rows per workload have the same work and G1 recall as before.
+> - **Two analyzers agree** on the corrected A11 and A14.1 values: 593 checks, at most 2.1e-14 relative ([compare.json](../derived/a11_topk/compare.json)). Each side committed its hashes before opening the other's
+>   (`0edac3b47` here, `66d64258c` there). Analysis job 26716316; it also reproduced the first release's `A11.json` byte for byte from the old list.
+> - **To disclose:** DLI-best now runs another binary than the other arms (`adb4c2c81` against `60b92b43e`), on the same CPU models as before. The error was found after the first results had been read.
 
-**Status: COMPLETE (2026-12-05), descriptive.** Cross-checked independently (A9.6d): the PostgreSQL-side agent
+**Status: COMPLETE (2026-12-05; DLI-best latency corrected 2026-12-23), descriptive.** The agreement below is that of the first release. Cross-checked independently (A9.6d): the PostgreSQL-side agent
 recomputed every value from the kept rows with its own code. All 66 numerical values (R and both 95% and Bonferroni
 CI endpoints of the 10 comparisons, and the 8 per-arm descriptive means) agree to 2.1e-14 relative, and all 400
 per-batch X/Y medians are equal exactly (PostgreSQL repo `d62ea28`, `docs/research/A11_INDEPENDENT_REVIEW_2026-12-05.md`;
@@ -39,20 +40,20 @@ work as W@0.90); each correction is tied to a frozen clause, not to this output.
   PostgreSQL side (26301355, after 26296632 failed before reading rows): the four totals agree exactly. See §2a.
 
 ## 1. Latency ratios
-| Workload | X / Y | R | 95% CI |
-|---|---|---:|---|
-| W1 | CLI / DLI-best | 1.154 | [1.145, 1.165] |
-| W1 | CLI / HNSW | 46.39 | [46.22, 46.51] |
-| W1 | C-CLI / DLI-best | 0.382 | [0.379, 0.387] |
-| W1 | C-CLI / HNSW | 15.35 | [15.31, 15.47] |
-| W1 | C-CLI / CLI | 0.331 | [0.330, 0.334] |
-| W2 | CLI / DLI-best | 1.631 | [1.620, 1.650] |
-| W2 | CLI / HNSW | 21.71 | [21.54, 21.96] |
-| W2 | C-CLI / DLI-best | 0.902 | [0.900, 0.904] |
-| W2 | C-CLI / HNSW | 12.01 | [11.96, 12.05] |
-| W2 | C-CLI / CLI | 0.553 | [0.547, 0.557] |
+| Workload | X / Y | R | 95% CI | Superseded (first release) |
+|---|---|---:|---|---|
+| W1 | CLI / DLI-best | **5.570** | [5.539, 5.601] | 1.154 [1.145, 1.165] |
+| W1 | CLI / HNSW | 46.39 | [46.22, 46.51] | |
+| W1 | C-CLI / DLI-best | **1.843** | [1.833, 1.862] | 0.382 [0.379, 0.387] |
+| W1 | C-CLI / HNSW | 15.35 | [15.31, 15.47] | |
+| W1 | C-CLI / CLI | 0.331 | [0.330, 0.334] | |
+| W2 | CLI / DLI-best | **4.688** | [4.652, 4.745] | 1.631 [1.620, 1.650] |
+| W2 | CLI / HNSW | 21.71 | [21.54, 21.96] | |
+| W2 | C-CLI / DLI-best | **2.593** | [2.581, 2.605] | 0.902 [0.900, 0.904] |
+| W2 | C-CLI / HNSW | 12.01 | [11.96, 12.05] | |
+| W2 | C-CLI / CLI | 0.553 | [0.547, 0.557] | |
 
-Full precision and Bonferroni intervals are in `A11.json`.
+Full precision is in [`A11_topk.json`](../derived/a11_topk/A11_topk.json).
 
 ## 2. Per arm (descriptive)
 Mean over batches 1–20 of the per-batch median latency at the W@0.90 grid point, and mean interpolated W@0.90.
@@ -61,11 +62,11 @@ Mean over batches 1–20 of the per-batch median latency at the W@0.90 grid poin
 |---|---|---:|---:|---|
 | W1 | HNSW | 0.652 | not recorded | 9555 |
 | W1 | C-CLI | 10.01 | 4,880 | 9554 ×2, 9555 ×3 |
-| W1 | DLI-best | 26.21 | 16,829 | 9555 ×3 |
+| W1 | DLI-best | **5.43** (superseded: 26.21) | 16,829 | 9555 ×3 |
 | W1 | CLI | 30.26 | 12,172 | 9554 ×5 |
 | W2 | HNSW | 0.657 | not recorded | 9554 |
 | W2 | C-CLI | 7.89 | 3,433 | 7543, 9554, 9454 |
-| W2 | DLI-best | 8.75 | 7,339 | 9454 |
+| W2 | DLI-best | **3.04** (superseded: 8.75) | 7,339 | 9454 |
 | W2 | CLI | 14.27 | 5,732 | 9474F ×2, 9554 |
 
 HNSW's work counter (`scoring_work_snapshot`) reads zero on this path in every A11 run: the counter was not
@@ -89,34 +90,19 @@ Rows are (batch, query, budget) over batches 0–20 of the test panel; work = sc
   latency ratios do not depend on this item.
 
 ## 3. What the results show
-- **HNSW is 12–46× faster than every learned arm on Qdrant's production path** (lowest: C-CLI / HNSW on W2, 12.0;
-  highest: CLI / HNSW on W1, 46.4). Its latency is about 0.65 ms on both workloads. This agrees with the memory study
-  (A10.2, HNSW warm p50 0.68 ms in memory) and with the static campaign of November (27× at recall 0.95).
-- **Less work does not mean less time.** CLI scores fewer vectors than DLI-best at W@0.90 (12,172 against 16,829 on
-  W1; 5,732 against 7,339 on W2) and is still slower (R 1.15 and 1.63). From the means in §2, CLI spends about
-  2.5 µs per scored vector on both workloads and DLI-best 1.6 (W1) and 1.2 (W2) µs (ratios of the means). A11 does
-  not time CLI's routing separately. The excess is consistent with A8's finding that CLI's MLP router is its main
-  cost in Qdrant, and with C-CLI (same buckets, centroid routing) being much faster.
-- **C-CLI is the fastest learned arm.** Routing by nearest centroid over the same buckets makes it 3.0× (W1) and
-  1.8× (W2) faster than CLI and 2.6× faster than DLI-best on W1. On W2 it is only 10% faster than DLI-best
-  (R 0.90), although it scores less than half the vectors (3,433 against 7,339): part of each query's latency does
-  not scale with work.
-- **DLI-best's latency varies strongly between batches; the CLI arms' does not.**
-  - W1 DLI-best: 10.6 to 41.8 ms per batch, with no trend.
-  - W2 DLI-best alternates: about 6.2–7.1 ms in odd batches and 10.4–13.0 ms in even ones.
-  - CLI rises in steps (W1: about 19, then 28, then 41 ms), and C-CLI stays within 7.5–13.7 ms.
-  - The settled snapshot of A10.2 (end of W1, in memory) gave DLI-best a warm p50 of 5.85 ms. A11's W1 batch 20 gives
-    32.8 ms.
-  - So most of DLI-best's production latency here depends on the collection's state at query time, not on the
-    learned route's work. A11 does not establish the cause. Candidates, not tested:
-    - segments not yet indexed and searched exhaustively (A10.1 found such plain segments on W1);
-    - maintenance running concurrently;
-    - host differences.
+*Rewritten 2026-12-23 with the corrected DLI-best latency.*
+- **HNSW is the fastest arm on Qdrant's production path.** It is 12-46× faster than CLI and C-CLI (lowest: C-CLI on W2, 12.0; highest: CLI on W1, 46.4). From the means in §2 it is 8.3× (W1) and 4.6× (W2) faster than DLI-best;
+  that pair is not a registered ratio, so it has no interval. HNSW's latency is about 0.65 ms on both workloads, in line with the memory study (A10.2, 0.68 ms in memory).
+- **DLI-best is the fastest learned arm.** C-CLI takes 1.84× (W1) and 2.59× (W2) its time, CLI 5.57× and 4.69×.
+- **Less work does not mean less time.** C-CLI scores the fewest vectors (4,880 and 3,433, against 16,829 and 7,339 for DLI-best) and is still slower. From the means in §2, CLI spends about 2.5 µs per scored vector, C-CLI 2.1-2.3 and
+  DLI-best 0.3-0.4. A11 does not time routing separately, so where the difference comes from is not measured here.
+- **C-CLI is 3.0× (W1) and 1.8× (W2) faster than CLI.** The buckets are the same; only the routing differs, nearest centroid against MLP.
+- **DLI-best's latency still varies between batches.** W1: 2.9 to 8.3 ms, with no trend (superseded: 10.6 to 41.8). W2 alternates: about 2.1-2.3 ms in odd batches and 3.6-4.0 ms in even ones. The cause is not established.
 
 ## 4. Limits (what it may claim)
 - **Descriptive, one host class.** Arms and parts ran on five AMD EPYC models (7543, 9454, 9474F, 9554, 9555) and A11
-  does not normalise host speed. The CIs cover query sampling only, not host or batch variation. Ratios near 1
-  (W2 C-CLI / DLI-best) are within what a host difference can move. The 12–46× gap to HNSW is not.
+  does not normalise host speed. The CIs cover query sampling only, not host or batch variation. The W2 C-CLI / DLI-best
+  ratio also mixes hosts (C-CLI on 7543, 9454 and 9554; DLI-best on 9454). The 12–46× gap between HNSW and the CLI arms is far beyond a host difference.
 - **Single-thread request latency only**; concurrency and write throughput are not measured (§A11).
 - **One corpus** (SISAP23 LAION 1M), two workloads, one seed.
 - **HNSW's work is missing** (§2), so A11 gives no work comparison against HNSW; the primary does.

@@ -104,8 +104,8 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 - **The CLI arms** beat both DLI variants everywhere and still need more work than the rebuilt static baselines; a
   centroid-routed CLI beats the MLP-routed one in every cell.
 - **On Qdrant's production search path (A11)** HNSW is 12–46× faster than every learned arm (about 0.65 ms per
-  query). Less work does not mean less time: CLI scores fewer vectors than DLI-best and is slower; the centroid-routed
-  C-CLI is the fastest learned arm.
+  query) for CLI and C-CLI. Less work does not mean less time: both score fewer vectors than DLI-best and are slower.
+  DLI-best is the fastest learned arm (corrected 23 December, A17: the first release timed it 3-5× too slow).
 - **Task 4.3 (A10) is answered on Qdrant**, every part cross-checked by the second analyzer:
   - filtering (A10.1): DLI-best keeps its edge over E1 down to 10% selectivity; HNSW leads wherever decidable;
   - memory (A10.2): under a cap DLI-best collapses (125–191× its in-memory latency) while HNSW degrades 12–14×;
@@ -123,7 +123,7 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
   - **A14:** A14.1, A14.2 and A14.4 released after the independent check agreed (A14.2 after the author fixed the
     latency percentile convention, A14.5); A14.3 main runs on the cluster. Under filters C-CLI keeps its edge to
     s = 0.03; under a memory cap the MLP-routed CLI does not fit B + F even at f = 1.0; on the production path C-CLI is
-    the cheapest learned arm per query and the slowest to maintain.
+    the slowest arm to maintain, and never cheaper than DLI-best (corrected 23 December, A17).
 - **Status, 9 Dec** (added): A14.3's analysis is complete and waits for the independent check. A13 runs at the
   prior theses' 100M bucket sizes (A13.11); the CLI write path was made 5–20× faster with bit-identical results; every
   gate has passed; the pilots are running (Part XXIV).
@@ -168,7 +168,7 @@ persistence and exact scoring. If it can, under which workloads does it pay off?
 | 26 Nov – 1 Dec | Final benchmark | Preregistered primary, 5 workloads, 2 seeds, 5 arms + CLI (A8) | DLI-best beats E1; loses to static, IVF, HNSW at matched recall |
 | 29 Nov – 2 Dec | A9 | Seven more datasets, two-analyzer agreement | DLI-best > E1 in 6 of 14 cells |
 | 2–6 Dec | A10 (Task 4.3) | Filtered search (14 jobs), memory budget (9 capped jobs), multi-node gate and 19 cluster runs | A10.1, A10.2, A10.3 released, each cross-checked |
-| 3–5 Dec | A11 | Every arm timed through `Collection::search` (22 jobs), two-analyzer agreement | HNSW 12–46× faster than every learned arm |
+| 3–5 Dec | A11 | Every arm timed through `Collection::search` (22 jobs), two-analyzer agreement | HNSW 12–46× faster than CLI and C-CLI; DLI-best corrected on 23 Dec (A17) |
 | 4–5 Dec | A12, A13, C1 | Secondaries and amortized cost; 100M study frozen (data missing); exact 0.90 rule | A12 released; C1: one boundary cell, no decision changed |
 | 6 Dec | A13.8, A14 | 10M fallback frozen; CLI and C-CLI added to A12, memory, distributed and filtering (new filtered CLI route, server step endpoint) | A14.1 computed; A14.2–A14.4 jobs running |
 | 6–7 Dec | A15, A16 | Crash injection; snapshots, restore and shard transfer (two defects fixed) | Every trial and run passes |
@@ -1617,6 +1617,7 @@ only, never across engines.
   Its first completed attempt disagreed. It had taken HNSW's exact-search audit row as a knob, and grid-point work
   as W@0.90. Codex fixed both from frozen clauses, not from our output, and recorded the attempt.
 - **Results:**
+  - *DLI-best's latency below is superseded (23 December, A17): 5.43 and 3.04 ms, and it is the fastest learned arm.*
   - HNSW is 12–46× faster than every learned arm (about 0.65 ms).
   - CLI scores 28% (W1) and 22% (W2) fewer vectors than DLI-best but is 15% and 63% slower.
   - C-CLI is the fastest learned arm (0.33–0.55× CLI; 0.38× DLI-best on W1, 0.90× on W2).
@@ -2143,7 +2144,17 @@ Other empty or inconsistent replies still fail.
 - **Agreement.** The second analyzer agreed on all 15 rows; one maintenance field was named imprecisely in the request.
 - **What agreement did not catch.** On first reading, CLI's work was the same number at every batch while the collection tripled. The CLI index covered one Qdrant segment, 1,365,334 points; the rest was scanned in full and not
   counted. The error is in this project's CLI integration. Eight windows are lost for CLI and C-CLI. The CLI studies at up to 1M have full coverage in their records.
+- **Lesson.** Read the values for plausibility before release: agreement between analyzers tests the computation, not the measurement.
 - **Missed warning.** On 16 December it was noted that CLI reaches the known answer with less than a full search. That was the symptom.
+
+### 23 December: DLI-best's production latency corrected (A11, A14.1)
+
+*Sources: `RESULTS_A11_LATENCY.md`, `RESULTS_A14_1_A12_CLI.md`, `protocol/DLI_TOPK_RERUN_2026-12-22.md`, `PREREGISTRATION.md` A17.*
+
+- **Error.** A11 and A10.3 timed DLI-best with `materialize_topk` off, so each query built a full hit for every scored vector. The PostgreSQL session found it in an audit on 22 December.
+- **Correction.** Four A11 parts rerun. Work and recall are identical in all 756,000 rows. Mean latency falls from 26.21 to 5.43 ms (W1) and from 8.75 to 3.04 ms (W2).
+- **A conclusion is reversed.** DLI-best, not C-CLI, is the fastest learned arm: C-CLI takes 1.84 and 2.59 times its time. C-CLI is never cheaper than DLI-best at any query load. HNSW is still faster than all of them.
+- **Agreement:** 593 checks, at most 2.1e-14 relative. A10.3 and the reference row of A14.3 are still being rerun.
 
 ---
 

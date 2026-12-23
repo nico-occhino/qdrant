@@ -1,11 +1,9 @@
 # A14.1 A12 for the CLI arms, results (Qdrant)
 
-> **DLI-best latency is being rerun (2026-12-22). Do not cite it from this page.** The runs behind it had a configuration error
-> (`materialize_topk: false`: the search built a full hit for every scored vector, not only the 30 results), which made DLI-best
-> slower than it is; a local test showed about 4-5x. [PREREGISTRATION.md](../PREREGISTRATION.md) A17,
-> [dated note](../protocol/DLI_TOPK_RERUN_2026-12-22.md).
-> **Affected:** DLI-best's SC, AC and QPS (§2), every break-even QF\* with DLI-best, and the sentences of §3 that compare with DLI-best's cost.
-> **Not affected:** §1; maintenance costs (MC); every CLI, C-CLI and HNSW value and the break-evens among them.
+> **DLI-best's search cost corrected on 2026-12-23 ([PREREGISTRATION.md](../PREREGISTRATION.md) A17).** Its SC in §2 now comes from the A11 rerun that builds only the top 30 hits; the first release built a hit
+> for every scored vector. Its MC is the released one, because the setting affects searches only; the rerun's own MC is 12.64 s (W1) and 8.90 s (W2) per batch, not used. AC, QPS and the break-evens with DLI-best are
+> recomputed. §1 and every other arm are unchanged. **Withdrawn: "C-CLI is the cheapest learned arm per query".** Two analyzers agree (593 checks with A11, at most 2.1e-14 relative). Output
+> [`A14_1_topk.json`](../derived/a11_topk/A14_1_topk.json).
 
 **Status: COMPLETE (2026-12-07), descriptive.** Values agreed by two independent analyzers (A12.4): the PostgreSQL
 side's analyzer recomputed all 366 values (24 A12.1 cells, 8 production-path cells, 12 break-even rows) to 4.0e-15
@@ -76,11 +74,11 @@ A11's host caveat applies: its runs used five CPU models.
 |---|---|---|---|---|---|---|---|---|
 | W1 | CLI | 5 | 30.26 | 48.73 | 31.34 | 33.1 | 923 | — |
 | W1 | C-CLI | 5 | 10.01 | 178.92 | 13.99 | 99.9 | 252 | — |
-| W1 | DLI-best | 3 | 26.21 | 13.10 | 26.50 | 38.2 | 3,435 | — |
+| W1 | DLI-best | 3 | **5.43** (was 26.21) | 13.10 | **5.72** (was 26.50) | **184.1** (was 38.2) | 3,435 | — |
 | W1 | HNSW | 1 | 0.65 | 6.51 | 0.80 | 1,533 | 6,908 | — |
 | W2 | CLI | 3 | 14.27 | 19.37 | 14.70 | 70.1 | 2,323 | 2,323 |
 | W2 | C-CLI | 3 | 7.89 | 35.53 | 8.68 | 126.7 | 1,266 | 1,266 |
-| W2 | DLI-best | 1 | 8.75 | 7.84 | 8.92 | 114.3 | 5,737 | 5,737 |
+| W2 | DLI-best | 1 | **3.04** (was 8.75) | 7.84 | **3.22** (was 8.92) | **328.5** (was 114.3) | 5,737 | 5,737 |
 | W2 | HNSW | 1 | 0.66 | 10.90 | 0.90 | 1,521 | 4,130 | 4,130 |
 
 **Break-even QF\*** (the QF at which two arms' AC are equal), for every pair among the four arms:
@@ -90,27 +88,24 @@ A11's host caveat applies: its runs used five CPU models.
 | W1 | CLI, C-CLI | 0.143 | CLI cheaper below QF\* |
 | W1 | CLI, DLI-best | — | CLI never cheaper |
 | W1 | CLI, HNSW | — | CLI never cheaper |
-| W1 | C-CLI, DLI-best | 0.228 | C-CLI cheaper above QF\* |
+| W1 | C-CLI, DLI-best | — | **C-CLI never cheaper** (superseded: cheaper above 0.228) |
 | W1 | C-CLI, HNSW | — | C-CLI never cheaper |
 | W1 | DLI-best, HNSW | — | DLI-best never cheaper |
 | W2 | CLI, C-CLI | 0.056 | CLI cheaper below QF\* |
 | W2 | CLI, DLI-best | — | CLI never cheaper |
 | W2 | CLI, HNSW | — | CLI never cheaper |
-| W2 | C-CLI, DLI-best | 0.718 | C-CLI cheaper above QF\* |
+| W2 | C-CLI, DLI-best | — | **C-CLI never cheaper** (superseded: cheaper above 0.718) |
 | W2 | C-CLI, HNSW | — | C-CLI never cheaper |
-| W2 | DLI-best, HNSW | 0.0084 | DLI-best cheaper below QF\* |
+| W2 | DLI-best, HNSW | **0.0284** (superseded: 0.0084) | DLI-best cheaper below QF\* |
 
 ## 3. What it shows
-- **C-CLI is the cheapest learned arm per query on the production path,** and the slowest to maintain. On W1 its SC
-  is 10.0 ms against CLI's 30.3 and DLI-best's 26.2, but its MC is 179 s per batch against 49 and 13. So it beats
-  DLI-best only above about 0.23 queries per inserted point on W1 (0.72 on W2).
-- **CLI is never cheaper than DLI-best on the production path.** Its SC and its MC are both higher on W1; on W2 its
-  MC is 2.5× DLI-best's and its SC 1.6×. This matches A11: CLI scores fewer vectors than DLI-best yet is slower.
-- **HNSW is cheaper than every learned arm at every QF on W1.** On W2 only DLI-best undercuts it, and only below
-  0.0084 queries per inserted point, where maintenance dominates.
-- **Production path against A12's in-process table.** A12 found DLI-best cheaper than HNSW below 0.03–0.10 queries per
-  inserted point on W1 and W2 (in-process). On the production path that range is gone on W1 and shrinks to 0.0084 on
-  W2. These cells sit beside A12's table, not inside it (A14.1).
+*Rewritten 2026-12-23 with the corrected DLI-best search cost.*
+- **DLI-best is the cheapest learned arm on the production path, at every QF.** It has both the lowest search cost and the lowest maintenance cost of the three: 5.4 ms and 13 s per batch on W1, against 10.0 ms and 179 s for C-CLI and
+  30.3 ms and 49 s for CLI. So neither CLI arm is ever cheaper than DLI-best.
+- **C-CLI searches faster than CLI and is slower to maintain.** It is the cheaper of the two above about 0.14 (W1) and 0.06 (W2) queries per inserted point.
+- **HNSW is cheaper than every learned arm at every QF on W1.** On W2 only DLI-best undercuts it, and only below 0.028 queries per inserted point, where maintenance dominates.
+- **Production path against A12's in-process table.** A12 found DLI-best cheaper than HNSW below 0.03-0.10 queries per inserted point on W1 and W2 (in-process). On the production path that range is gone on W1; on W2 it ends at
+  0.028. These cells sit beside A12's table, not inside it (A14.1).
 
 ## 4. What it does not claim
 - Descriptive only (A12, A14.1): no decision family.
