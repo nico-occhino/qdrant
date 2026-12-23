@@ -9,11 +9,10 @@
 #  1. a13_admit.py: every window's checksums and frozen gates again; any failure stops the job.
 #  2. a13_analyze.py families (unchanged since before the first A13 row was read; estimator analyze_final.py unchanged).
 #  3. a13_descriptive.py.
-#   qsub -v IN=<staged dir>,A13_OUT_ROOT=<A13 output root> a13_analyze.pbs
+#   qsub -v ROOT=<project root>,IN=<staged dir>,A13_OUT_ROOT=<A13 output root> a13_analyze.pbs
 # IN holds code/ (git archive of the commit in native.commit) and inputs.sha256 over every staged file.
 set -euo pipefail
-: "${PBS_JOBID:?must run under PBS}" "${IN:?}" "${A13_OUT_ROOT:?}"
-ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+: "${PBS_JOBID:?must run under PBS}" "${IN:?}" "${A13_OUT_ROOT:?}" "${ROOT:?}"
 COMMIT=$(cat "$IN/native.commit")
 OUT="$A13_OUT_ROOT/analysis/a13-${COMMIT:0:12}-$PBS_JOBID"
 mkdir -p "$A13_OUT_ROOT/analysis"; mkdir "$OUT"

@@ -8,10 +8,9 @@
 #  1. Admission: all 22 runs re-gated with a11_gates.py; SHA256SUMS of the four rerun jobs; the list must be finalized.
 #  2. a11_analyze.py, unchanged, on the rerun list and again on the frozen list (must reproduce the released A11.json).
 #  3. a11_topk.py: row equality and mean W@0.90 against the originals; A14.1's production-path cells and break-evens.
-# Prints no measured value.   qsub -v IN=<staged dir>,TOPK=<rerun output root> a11_topk_analyze.pbs
+# Prints no measured value.   qsub -v ROOT=<project root>,IN=<staged dir>,TOPK=<rerun output root> a11_topk_analyze.pbs
 set -euo pipefail
-: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?}" "${IN:?}" "${TOPK:?}"
-ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?}" "${IN:?}" "${TOPK:?}" "${ROOT:?}"
 COMMIT=$(cat "$IN/native.commit")
 OUT="$TOPK/analysis-qdrant/a11-${COMMIT:0:12}-$PBS_JOBID"
 mkdir -p "$TOPK/analysis-qdrant"; mkdir "$OUT"
