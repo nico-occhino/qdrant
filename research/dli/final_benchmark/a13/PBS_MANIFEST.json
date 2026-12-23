@@ -1110,7 +1110,8 @@
    "commit": "f3a7dd0fd (staged in-f3a7dd0fdd24; pbs-f3a7dd0fdd24/a13.pbs 49bee075...)",
    "settings": "A13_CHUNK_BYTES=33554432, A13_STATE_TAG=full, CLI_MAX_SEGMENT_KB=400000000 (script), A13_OUT_ROOT on brno2",
    "authorised": "author 2026-12-23 ('yes, I approve, freeze A13.18 and submit the four jobs')",
-   "status": "submitted 2026-12-23 10:39 CET"
+   "status": "submitted 2026-12-23 10:39 CET",
+   "outcome": "COMPLETED 2026-12-23 (exit 0, elmu1-18, walltime 02:38:06): in-job parity 2/2; compare-ref.json pass, every row and maintenance record equal to the 9 December run"
   },
   {
    "job": "26717048.pbs-m1.metacentrum.cz",
@@ -1130,7 +1131,8 @@
    "commit": "f3a7dd0fd (staged in-f3a7dd0fdd24; pbs-f3a7dd0fdd24/a13.pbs 49bee075...)",
    "settings": "A13_CHUNK_BYTES=33554432, A13_STATE_TAG=full, CLI_MAX_SEGMENT_KB=400000000 (script), A13_OUT_ROOT on brno2",
    "authorised": "author 2026-12-23 ('yes, I approve, freeze A13.18 and submit the four jobs')",
-   "status": "submitted 2026-12-23 10:39 CET"
+   "status": "submitted 2026-12-23 10:39 CET",
+   "outcome": "COMPLETED 2026-12-23 (exit 0, fobos5, walltime 03:05:14): in-job parity 2/2; compare-ref.json pass, every row and maintenance record equal to the 9 December run"
   },
   {
    "job": "26717050.pbs-m1.metacentrum.cz",
