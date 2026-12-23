@@ -1,0 +1,63 @@
+#!/bin/bash
+#PBS -N a11-topk-analyze
+#PBS -l select=1:ncpus=4:mem=64gb:scratch_ssd=10gb:cpu_vendor=amd
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#
+# A11 and A14.1 part 2 with DLI-best's top-k rerun (PREREGISTRATION.md A17). Small JSON only.
+#  1. Admission: all 22 runs re-gated with a11_gates.py; SHA256SUMS of the four rerun jobs; the list must be finalized.
+#  2. a11_analyze.py, unchanged, on the rerun list and again on the frozen list (must reproduce the released A11.json).
+#  3. a11_topk.py: row equality and mean W@0.90 against the originals; A14.1's production-path cells and break-evens.
+# Prints no measured value.   qsub -v IN=<staged dir>,TOPK=<rerun output root> a11_topk_analyze.pbs
+set -euo pipefail
+: "${PBS_JOBID:?must run under PBS}" "${SCRATCHDIR:?}" "${IN:?}" "${TOPK:?}"
+ROOT=/storage/budejovice1/home/nico/lmi-metacentrum
+COMMIT=$(cat "$IN/native.commit")
+OUT="$TOPK/analysis-qdrant/a11-${COMMIT:0:12}-$PBS_JOBID"
+mkdir -p "$TOPK/analysis-qdrant"; mkdir "$OUT"
+exec > >(tee "$OUT/job.log") 2>&1
+trap 'rc=$?; [[ $rc -ne 0 ]] && echo "{\"job\":\"$PBS_JOBID\",\"exit\":$rc}" > "$OUT/FAILED.json"; exit $rc' EXIT
+echo "START $(date -u +%FT%TZ) host=$(hostname) commit=$COMMIT"
+( cd "$IN" && sha256sum -c --quiet inputs.sha256 )
+source "$ROOT/development-search-timeout-24900597-20261026/sisap23-build-environment-v1.sh"
+sisap23_export_build_environment
+PY="$SISAP23_PYTHON_ENV/bin/python"
+export PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+F="$IN/code/research/dli/final_benchmark"; H="$F/a10"
+for t in a10/test_a11_analyze a10/test_a11_gates a10/test_topk_make_inputs a10/test_a11_topk test_a14_1_cli; do "$PY" -I -B "$F/$t.py"; done > "$OUT/python-tests.log"
+"$PY" -I -B "$H/topk_make_inputs.py" resolve --in "$H/a11_inputs_topk.json" --topk "$TOPK" --out "$SCRATCHDIR/new.json"
+cp "$H/a11_inputs.json" "$SCRATCHDIR/old.json"
+( cd "$F" && sha256sum a10/a11_inputs_topk.json a10/a11_inputs.json a10/a11_analyze.py a10/a11_topk.py a14_1_cli.py analyze_final.py ) | tee "$OUT/inputs.sha256"
+
+echo "ADMISSION $(date -u +%FT%TZ)"
+"$PY" -I -B - "$SCRATCHDIR/new.json" "$ROOT" "$H" "$OUT" <<'EOF'
+import json, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+inputs, root, h, out = sys.argv[1:]
+def one(r):
+    run = r["path"].replace("$ROOT", root)
+    g = f"{os.environ['SCRATCHDIR']}/g-{r['job'].split('.')[0]}.json"
+    cmd = [sys.executable, "-I", "-B", f"{h}/a11_gates.py", "--run", run, "--plan", f"{root}/final-benchmark-20261126/plans/{r['workload']}-20261201/plan.json",
+           "--arm", r["arm"], "--set", "test", "--out", g] + (["--queries", r["queries"]] if "queries" in r else [])
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    ok = p.returncode == 0 and json.load(open(g))["pass"] is True
+    if r["arm"] == "DLI-best":
+        ok = ok and subprocess.run(["sha256sum", "-c", "--quiet", "SHA256SUMS"], cwd=os.path.dirname(run), capture_output=True).returncode == 0
+    return {"workload": r["workload"], "arm": r["arm"], "queries": r.get("queries", "all"), "job": r["job"], "pass": ok}
+with ThreadPoolExecutor(4) as ex:
+    res = list(ex.map(one, json.load(open(inputs))["runs"]))
+for r in res:
+    print(*r.values(), flush=True)
+json.dump({"runs": res, "pass": all(r["pass"] for r in res)}, open(f"{out}/admission.json", "w"), indent=1)
+sys.exit(0 if len(res) == 22 and all(r["pass"] for r in res) else 1)
+EOF
+
+echo "ANALYZE $(date -u +%FT%TZ)"
+run() { "$PY" -I -B "$@"; }
+run "$H/a11_analyze.py" --inputs "$SCRATCHDIR/new.json" --root "$ROOT" --out "$OUT/A11_topk.json" > "$OUT/analyze.log" 2>&1 & P1=$!
+run "$H/a11_analyze.py" --inputs "$SCRATCHDIR/old.json" --root "$ROOT" --out "$OUT/A11_original_repeat.json" > "$OUT/repeat.log" 2>&1 & P2=$!
+run "$H/a11_topk.py" --new "$SCRATCHDIR/new.json" --old "$SCRATCHDIR/old.json" --root "$ROOT" --out-equality "$OUT/equality.json" \
+    --out-a14 "$OUT/A14_1_topk.json" > "$OUT/a11_topk.log" 2>&1 & P3=$!
+wait $P1; wait $P2; wait $P3
+( cd "$OUT" && sha256sum A11_topk.json A14_1_topk.json equality.json A11_original_repeat.json admission.json > SHA256SUMS; cat SHA256SUMS )
+echo "COMPLETE $(date -u +%FT%TZ)"

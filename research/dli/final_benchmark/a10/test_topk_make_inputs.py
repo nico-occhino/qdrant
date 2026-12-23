@@ -69,4 +69,8 @@ with tempfile.TemporaryDirectory() as t:
         (d / name).write_text(good)
     (d / "FAILED.json").write_text("{}")
     assert refuses(lambda: T.build(t)), "a failed run"
+    # 2026-12-23: one study can be finalized while the other is incomplete, and only that one.
+    one = T.build(t, "a11")
+    assert list(one) == ["a11_inputs_topk.json"] and one["a11_inputs_topk.json"] == done["a11_inputs_topk.json"]
+    assert refuses(lambda: T.build(t, "a10_3")), "the incomplete study is still refused"
 print("finalize, resolve and refusals: OK")

@@ -1937,6 +1937,15 @@ They differ in about 80-100 of 30,000 neighbours per batch. Only a full search t
   `a10/topk_make_inputs.py`. They are marked PENDING, which the analyzers refuse, until all 20 runs are admitted (`finalize`).
 - **Until release,** DLI-best's latency in A11, A10.3, A14.1 and A14.3 is marked "being rerun" and must not be cited. Work and recall stand.
 
+#### A17 update, 2026-12-23 (before this side computed or read any rerun latency, work or recall value): A11 admitted on its own
+- **Change.** The last-but-one point above has both lists PENDING "until all 20 runs are admitted". That was stricter than clarification 4, which decides
+  completeness per study. `finalize --study a11` now admits A11 with its 4 parts; A10.3 stays PENDING until its 16 parts are admitted. Clarification 4 is unchanged.
+- **What was known.** The four A11 jobs (26702719-22) had ended with exit 0; this side had read only `COMPLETE.json`, `gates.json`, `setting-check.txt`, `hardware.txt`
+  and the checksum result. The PostgreSQL side had already computed its A11 and A14.1 results and sent their hashes; they were not opened.
+- **List:** `a10/a11_inputs_topk.json`, sha256 `752b28cc...`: 22 runs, 18 of them unchanged from `a11_inputs.json`.
+- **Computation:** `a10/pbs/a11_topk_analyze.pbs`: `a11_analyze.py`, `a14_1_cli.py` and `analyze_final.py` unchanged; `a10/a11_topk.py` applies rule 2 (row equality, 1% on
+  mean W@0.90) and clarification 3 (SC from the rerun, released MC). Output hashes are committed before the other side's are opened.
+
 #### Date correction (recorded 2026-12-06)
 A13.8 and A14 were first written with the date 2026-12-07; both were drafted and frozen on 2026-12-06 (the clock of
 the MetaCentrum frontend and every job record of that day). The dates were corrected the same day; no content changed.

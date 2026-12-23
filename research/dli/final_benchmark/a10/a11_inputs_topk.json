@@ -167,16 +167,16 @@
    "arm": "DLI-best",
    "job": "26702719.pbs-m1.metacentrum.cz",
    "path": "$TOPK/a11/a11-W2-DLI-best-topk-26702719.pbs-m1.metacentrum.cz/run",
-   "cpu": null,
-   "admission": "PENDING"
+   "cpu": "AMD EPYC 9454 48-Core Processor",
+   "admission": "A11 gates passed"
   },
   {
    "workload": "W1",
    "arm": "DLI-best",
    "job": "26702720.pbs-m1.metacentrum.cz",
    "path": "$TOPK/a11/a11-W1-DLI-best-q0-334-topk-26702720.pbs-m1.metacentrum.cz/run",
-   "cpu": null,
-   "admission": "PENDING",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
    "queries": "0:334"
   },
   {
@@ -184,8 +184,8 @@
    "arm": "DLI-best",
    "job": "26702721.pbs-m1.metacentrum.cz",
    "path": "$TOPK/a11/a11-W1-DLI-best-q334-667-topk-26702721.pbs-m1.metacentrum.cz/run",
-   "cpu": null,
-   "admission": "PENDING",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
    "queries": "334:667"
   },
   {
@@ -193,11 +193,10 @@
    "arm": "DLI-best",
    "job": "26702722.pbs-m1.metacentrum.cz",
    "path": "$TOPK/a11/a11-W1-DLI-best-q667-1000-topk-26702722.pbs-m1.metacentrum.cz/run",
-   "cpu": null,
-   "admission": "PENDING",
+   "cpu": "AMD EPYC 9555 64-Core Processor",
+   "admission": "A11 gates passed",
    "queries": "667:1000"
   }
  ],
- "topk_rerun": "PREREGISTRATION.md A17: DLI-best replaced by the materialize_topk=true runs of commit adb4c2c81; every other entry unchanged from a11_inputs.json",
- "status": "PENDING: written before any rerun data; not analysable until finalized"
+ "topk_rerun": "PREREGISTRATION.md A17: DLI-best replaced by the materialize_topk=true runs of commit adb4c2c81; every other entry unchanged from a11_inputs.json"
 }

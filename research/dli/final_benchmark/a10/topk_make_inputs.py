@@ -1,11 +1,12 @@
 """Input lists of the DLI-best top-k rerun (PREREGISTRATION.md A17): A11 and A10.3 with the new DLI-best runs.
 
     topk_make_inputs.py plan     --out-dir DIR                      # before the runs: job -> path, admission PENDING
-    topk_make_inputs.py finalize --topk TOPK_DIR --out-dir DIR      # after all 20 runs: admission checks, CPU models
+    topk_make_inputs.py finalize --study a11|a10_3|all --topk TOPK_DIR --out-dir DIR   # after a study's runs: admission checks, CPU models
     topk_make_inputs.py resolve  --in LIST --topk TOPK_DIR --out F  # in the analysis job: $TOPK -> TOPK_DIR
 
 Every entry that is not DLI-best is copied unchanged from the frozen a11_inputs.json / a10_3_inputs.json; every
-DLI-best entry is replaced by its rerun part. Old and new DLI-best parts are never mixed: finalize needs all 20 runs.
+DLI-best entry is replaced by its rerun part. Old and new DLI-best parts are never mixed: finalize needs every run of the
+study (4 for A11, 16 for A10.3; A17 clarification 4). Until 2026-12-23 the tool asked for all 20 at once, stricter than A17.
 A PENDING list cannot be analysed (a11_analyze.py and a10_3_analyze.py assert the admission text).
 finalize reads only small files of each job directory (COMPLETE.json, gates.json, setting-check.txt, hardware.txt); the
 analysis job re-checks SHA256SUMS and the gates. $TOPK is the rerun's output root, which is not under $ROOT.
@@ -62,13 +63,15 @@ def admit(e, topk):
     return out
 
 
-def build(topk=None):
+def build(topk=None, study="all"):
     new11, new103 = planned()
-    if topk is not None:
-        new11, new103 = [admit(e, topk) for e in new11], [admit(e, topk) for e in new103]
     out = {}
-    for base, name, new in (("a11_inputs.json", "a11_inputs_topk.json", new11),
-                            ("a10_3_inputs.json", "a10_3_inputs_topk.json", new103)):
+    for key, base, name, new in (("a11", "a11_inputs.json", "a11_inputs_topk.json", new11),
+                                 ("a10_3", "a10_3_inputs.json", "a10_3_inputs_topk.json", new103)):
+        if study not in (key, "all"):
+            continue
+        if topk is not None:
+            new = [admit(e, topk) for e in new]
         spec = json.loads((HERE / base).read_text())
         spec["topk_rerun"] = ("PREREGISTRATION.md A17: DLI-best replaced by the materialize_topk=true runs of commit "
                               f"{COMMIT[:9]}; every other entry unchanged from {base}")
@@ -83,6 +86,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("mode", choices=("plan", "finalize", "resolve"))
     p.add_argument("--topk")
+    p.add_argument("--study", choices=("a11", "a10_3", "all"), default="all")
     p.add_argument("--in", dest="src")
     p.add_argument("--out")
     p.add_argument("--out-dir")
@@ -95,7 +99,7 @@ def main():
         return
     if a.mode == "finalize" and not a.topk:
         raise SystemExit("finalize needs --topk")
-    for name, spec in build(a.topk.rstrip("/") if a.mode == "finalize" else None).items():
+    for name, spec in build(a.topk.rstrip("/") if a.mode == "finalize" else None, a.study).items():
         (Path(a.out_dir) / name).write_text(json.dumps(spec, indent=1) + "\n")
         print(name, len(spec["runs"]), "runs", "PENDING" if a.mode == "plan" else "finalized")
 
